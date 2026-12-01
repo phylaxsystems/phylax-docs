@@ -16,3 +16,15 @@ dangerouslyAllowAllBuilds: false
 allowBuilds:
   sharp: true
   puppeteer: false
+
+# Apply the reviewed fixes for CVE-2026-139876, CVE-2026-140009,
+# and CVE-2026-137200 without lowering the age gate for other packages.
+minimumReleaseAgeExclude:
+  - axios@1.21.0
+  - ws@8.23.0
+  - engine.io@6.6.12
+
+overrides:
+  'axios@>=1.7.6 <1.21.0': '1.21.0'
+  'ws@>=8.0.0 <8.23.0': '8.23.0'
+  'engine.io@>=6.0.0 <6.6.12': '6.6.12'
