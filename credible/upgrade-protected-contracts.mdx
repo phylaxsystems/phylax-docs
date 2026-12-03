@@ -29,6 +29,8 @@ If the upgrade spans multiple projects or policy sets, prepare and track each re
 
 The Protocol Manager reviews and signs the policy change. Creating a release with `pcl apply`, logging into the platform, or collecting Safe signatures does not complete onchain deployment.
 
+Your FDE or developer can prepare the maintenance and restoration policy sets so the manager can review and authorize them in the UI without installing the CLI. Recheck each release diff against the current active set before signing. A removed release cannot be reactivated in the platform; create a new release for restoration, even if it reuses supported assertion IDs.
+
 ## 3. Wait for the Policy Change to Take Effect
 
 After the deployment transaction confirms, verify the affected assertions' lifecycle state and activation windows. A release marked **Active** does not mean every addition or removal has taken effect. Wait for each required removal to become inactive and each required replacement to be enforced.

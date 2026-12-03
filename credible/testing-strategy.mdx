@@ -49,11 +49,25 @@ See [Guard Testing](./testing-credible-block-guard) for the local harness. Its f
 
 For a proxy guard, test guarded and unguarded selectors, selector collisions, and internal routes to protected operations. For a hook adapter, verify that every covered operation reaches `check(true)` through the authorized caller. If proxy queue mode is enabled, verify the event, unchanged state, retry identity, and caller behavior after a successful return with no effect.
 
+### Run an Isolated Safe Pilot
+
+To exercise the real production path, use a separate test Safe with no production assets or authority, an independent Protocol Manager, and harmless calls. A mainnet pilot still uses real transactions and gas. Agree the environment and cleanup with your FDE first.
+
+1. Prepare and locally test a narrow policy that permits one harmless target/selector and rejects another call that would otherwise succeed. The [Safe policy configuration](https://github.com/phylaxsystems/credible-layer-contracts/blob/8f56c1cdb370e477640cf580d170c486d8bf4b8d/docs/SAFE_GUARD.md#required-clean-starting-state) describes `SafeTxShapeAssertion` and its separate batch controls. Specify any recovery calls explicitly; an allowlist that blocks its own removal can strand the test Safe.
+2. Verify that the test Safe meets the [supported guard requirements](./credible-layer-contracts#credible-safe-guard). Deploy the reviewed guard with the intended Registry, fallback threshold, and initial manager, then have the Safe execute its own `setGuard` transaction. Verify the installed address onchain.
+3. Have your FDE or developer prepare a release for the test Safe and the agreed environment. Review and deploy it using the Protocol Manager, then verify effective Production activation. Assertion registration follows the [release workflow](./deploy-assertions-dapp); deploying the assertion as an ordinary Ethereum contract is not that workflow.
+4. Configure the actual Safe transaction executor's submission route. Send the allowed call and verify its receipt and intended state change.
+5. Submit the disallowed candidate through the same route. Collect the matching assertion invalidation and check that the protected state did not change. Check for inclusion elsewhere; a timeout alone proves neither exclusion nor protection.
+6. Exercise the noncredible-block and fallback cases in the local guard harness, where the conditions can be controlled. Do not claim a live fallback test based only on the two calls above.
+7. Rehearse the agreed policy removal and guard cleanup, including delays, while the independent manager remains available. Record the release, assertion IDs, transaction evidence, and results separately from local test results.
+
 ## 5. Rehearse Recovery
 
 Test the configured fail-open boundary, Registry-read failures, authorized bypasses, assertion changes, and manager recovery. Use the exact guard implementation: Safe and generic contract guards do not handle Registry failures identically.
 
 Test restrictive assertions while builders continue producing credible blocks. This scenario may never trigger a block-gap fallback. Verify that recovery remains authorized and executable, then test safe resubmission or reconciliation of excluded operations.
+
+Include [manager transfer and key-loss recovery](./recover-protocol-manager), checking both onchain authority and platform settings. Record any recovery case that requires support rather than a self-service action.
 
 ## 6. Review Production Readiness
 

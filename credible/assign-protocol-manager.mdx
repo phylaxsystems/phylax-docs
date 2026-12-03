@@ -45,3 +45,5 @@ Wait for the configured activation delay, then check the active policies. See [R
 Open **Settings → Protocol Manager** and connect the current manager. Enter the **New manager address**, select **Change Protocol Manager**, and approve the change.
 
 For active contracts, the new manager must connect and **Accept manager transfer** before the transfer takes effect. Confirm that the pending transfer is complete and the new address is displayed before using it to deploy releases.
+
+The Safe guard's `initialProtocolManager` constructor value does not prevent this transfer; the State Oracle holds the current authority. For multiple chain/environment groups, mismatched addresses, or a lost signing key, follow [How to Transfer or Recover a Protocol Manager](./recover-protocol-manager) before changing settings or deploying another release.

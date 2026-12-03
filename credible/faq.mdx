@@ -1,11 +1,35 @@
 ---
 title: 'Enforcement FAQ'
-description: 'Technical answers about Ethereum builders, guards, routing, transaction rejection, and recovery.'
+description: 'Answers about onboarding, policy scope, Ethereum guards, routing, transaction rejection, and recovery.'
 ---
 
 Find answers about how Ethereum policies are enforced and what happens when transactions are rejected or enforcement is interrupted. Exact behavior depends on the deployed contracts and configuration.
 
 For integration fit, FDE support, testing, and signer setup, see [Should you use Phylax?](./should-you-use-phylax).
+
+## Getting Started and Policy Scope
+
+### Do I need the CLI to review or deploy a prepared release?
+
+No. Your FDE or developer prepares the assertions and release. You can review checks and authorize that release in the platform with your Protocol Manager wallet. Installing `pcl` is required for the documented authoring and release-preparation workflow, not for reviewing a prepared release. Start with [Use the Platform](./use-the-platform).
+
+### Is wallet verification the same as deployment?
+
+No. The verification message proves control of the proposed manager account and records it for the project. Deployment authorizes onchain policy changes; a Safe proposal still needs execution. Installing a guard is another onchain action. Neither signing a verification message nor joining the project enables enforcement. See [Assign a Protocol Manager](./assign-protocol-manager).
+
+### Can I protect upgrades without restricting every governor action?
+
+Yes, if the assertions implement that scope. A Safe transaction guard gates the owner-authorized execution path, while the assertions specify which calls or state changes are forbidden. An implementation lock, a Safe configuration lock, and an allowlist of targets or selectors impose different restrictions.
+
+A release listing several contracts does not mean every action on each contract is restricted. Check the [contract-by-contract scope](./deploy-assertions-dapp#confirm-the-release-scope), including each proxy, implementation, and upgrade coordinator. Upgrade protection alone does not establish coverage for treasury transfers or public withdrawals.
+
+### Does an Active release mean my protocol is protected?
+
+It does not establish the whole integration. Check the environment, each assertion's effective activation window, installed guards, and actual transaction routes. **Alerting** observes failures without blocking live transactions. **Production** needs the [enforcement checks](./deploy-assertions-dapp#verify-ethereum-enforcement), even when release checks passed.
+
+### Can I disable an upgrade lock and restore it from the UI?
+
+You can authorize prepared maintenance and restoration releases through the platform. Each needs review and any applicable onchain transaction and delay. A removed release cannot simply be redeployed; prepare a new release containing the intended policy set. Follow [How to Upgrade Protected Contracts](./upgrade-protected-contracts) for the full sequence.
 
 ## Enforcement and Block Building
 
@@ -41,9 +65,13 @@ An onchain guard revert is different: a caller may catch a failed subcall and co
 
 ### Does installing a Safe transaction guard cover modules too?
 
-No. The Safe transaction guard covers the owner-authorized transaction path. Module execution is separate and needs its own reviewed control or an unavoidable downstream gate.
+No. The [supported Safe guard](./credible-layer-contracts#credible-safe-guard) requires an owner-only Safe with no existing module authorization. It covers the owner-authorized transaction path, not module execution. An existing module-based Safe needs a separately reviewed integration before adopting this guard.
 
 An assertion rejecting module activity at a participating builder does not prevent another builder from including an unguarded module transaction. See [Guard Testing](./testing-credible-block-guard).
+
+### Are MultiSend batches and delegatecalls allowed?
+
+The referenced Safe guard permits them through its credible-block gate. Your assertions can still reject their targets, selectors, delegatecall executors, or inner operations. Confirm the installed guard version and the transaction-shape policy; test the actual encoded batch. See the [Safe integration reference](./credible-layer-contracts#credible-safe-guard).
 
 ## Routing and Transaction Outcomes
 
@@ -71,7 +99,23 @@ L2 system transactions and forced-inclusion queues have separate network rules. 
 
 No. Each chain needs its own supported integration, assertion deployment, and enforcement path. Deploying an assertion for one contract does not automatically protect its counterparts elsewhere. See [L2 and Sequencer Integrations](./l2-integrations/overview) for the separate network model.
 
+### Can blob-carrying batch transactions use the guarded path?
+
+A blob-carrying transaction still executes an EVM call, where the guard can apply. End-to-end support also requires the submitter, RPC, and builder to handle that transaction type and its blob data. Qualify the actual batch submitter with a real blob-carrying test; success with an ordinary transaction or `eth_call` is insufficient.
+
+Blob contents are not directly readable by EVM execution, although their commitments are available ([EIP-4844](https://eips.ethereum.org/EIPS/eip-4844)). A guard or assertion on the settlement call does not by itself establish the validity of all data inside a blob.
+
 ## Authority and Rule Changes
+
+### Can I change a manager that was supplied to the guard constructor?
+
+The referenced Safe guard's immutable `initialProtocolManager` is an initialization hint. The State Oracle records the current manager for each adopter; its transfer procedure changes that authority without changing the constructor value. A platform setting alone does not transfer onchain authority. See [Manager Transfer and Recovery](./recover-protocol-manager).
+
+### What if I lose the manager key or suspect it is compromised?
+
+Use the [manager recovery procedure](./recover-protocol-manager). Normal transfer needs the current manager and acceptance by the replacement. If the current manager cannot sign, guardian revocation and authorized re-registration may recover onchain management; they are not an automatic platform wallet reset. Existing assertions remain in place after revocation.
+
+For suspected platform or infrastructure compromise, use the [compromise response steps](./recover-protocol-manager#if-you-suspect-phylax-was-compromised) to check which authority changed before choosing a recovery action.
 
 ### What can a compromised assertion manager do?
 
@@ -106,6 +150,16 @@ Check the deployed implementation, including overrides and bypass permissions. A
 A reviewed exception authorizes a specific transaction through your protocol's approval process. Raising a threshold changes what the policy permits for other transactions too. Resetting a counter, disabling an assertion, and bypassing a guard each have different effects on protection.
 
 Review the scope, duration, and restoration of protection for the action your integration supports.
+
+### Would a withdrawal limit have stopped a particular attack?
+
+That requires testing the actual policy against the incident and its preceding window state. A rolling limit bounds the configured flow, not lifetime losses, and can permit harmful withdrawals within the remaining allowance. Review the [worked example](./policy-design#exceptions-and-remaining-allowance), combined budgets, liquid reserves, and replay evidence before making a prevention claim.
+
+### Can I greenlight a false positive with one click, Slack, or a passkey?
+
+Do not assume those approval paths are enabled for your integration. Per-transaction bypass requires a configured approval backend and the authorized manager. If the platform reports **Bypass is not available for this contract**, use the reviewed policy-change workflow with your FDE. A **submitted** approval is not evidence that it is effective or that the original transaction landed.
+
+An alert, project membership, or passkey login does not itself grant policy authority. Also agree whether an approved operation still counts toward the rolling limit: approval alone does not imply exclusion from accounting. See [Exceptions and Remaining Allowance](./policy-design#exceptions-and-remaining-allowance).
 
 ### Will a rejected transaction automatically run after we fix the rule?
 

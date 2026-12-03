@@ -44,6 +44,12 @@ A [cumulative-flow circuit breaker](../assertions-book/assertions/circuit-breake
 
 Compare the remaining permitted outflow with actual liquid reserves as well as total assets or lender supply. A limit that rarely flags historical activity can still permit most available cash to leave. If separate budgets cover different kinds of withdrawals, evaluate their combined allowance.
 
+## Exceptions and Remaining Allowance
+
+For a gross-outflow limit of 10 units per window with 8 units already counted, 2 units remain available. A further 3-unit withdrawal exceeds the limit, while a 1-unit withdrawal stays within it, assuming no buckets expire and no other rules fail. The limit can therefore permit some harmful activity below the remaining allowance. Whether it would stop a particular incident requires replaying that incident with the actual prior window state and policy.
+
+Approving a legitimate large operation and excluding it from accounting are different changes. If an approved withdrawal remains counted, later withdrawals can still exceed the limit. Excluding it changes the measured flow; resetting the counter can grant additional allowance to unrelated operations. Define and test exception authorization, expiry, accounting, and subsequent ordinary activity together. A [transaction approval](./faq#can-i-greenlight-a-false-positive-with-one-click-slack-or-a-passkey) is not an implicit counter reset.
+
 ## Recovery Is Part of the Policy
 
 Legitimate pauses, emergency payouts, upgrades, and wind-downs exercise the same checks as ordinary traffic. A policy that blocks the intended recovery transaction can extend an incident. A rejected withdrawal inside an ordered batch can also delay unrelated settlement unless the protocol provides a tested alternative.
