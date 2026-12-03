@@ -29,6 +29,12 @@ Separate wallets provide independent approval only if their signing credentials 
 
 A manager can make changes that affect availability and protection, subject to the configured lifecycle. Secure this role with an appropriate signing policy and review how it can be recovered or transferred. Check the deployed authorization and timing rules rather than assuming a fixed delay.
 
-For assertions protecting a Safe itself, the [current Safe integration requirements](https://github.com/phylaxsystems/credible-layer-contracts/blob/8f56c1cdb370e477640cf580d170c486d8bf4b8d/docs/SAFE_GUARD.md#recovery-precaution-for-assertion-protected-safes) require an independently usable manager. The protected Safe must not manage its own assertions. Two Safes managing each other's assertions can also create a circular recovery dependency. Verify the manager actually registered for those assertions; the guard's immutable `initialProtocolManager` field alone does not establish that relationship.
+For assertions protecting a Safe itself, the [current Safe integration requirements](https://github.com/phylaxsystems/credible-layer-contracts/blob/aee1973c540f397a753a41ad5db7bfce10b902f2/docs/ethereum/SAFE_GUARD.md#recovery-precaution-for-assertion-protected-safes) require an independently usable manager. The protected Safe must not manage its own assertions. Two Safes managing each other's assertions can also create a circular recovery dependency. Verify the manager actually registered for those assertions; the guard's immutable `initialProtocolManager` field alone does not establish that relationship.
 
 See [Trust Model](./trust-model) for compromise and recovery considerations, [Transfer or Recover a Protocol Manager](./recover-protocol-manager) for authority changes, and [How to Upgrade Protected Contracts](./upgrade-protected-contracts) for coordinating policy changes with protocol administration. The [proposed recovery cooldown](./credible-layer-contracts#next-state-oracle-version) changes key-loss timing, so recovery depends on the deployed version.
+
+## Activation and Removal Delays
+
+A submitted change takes effect at the block recorded by the State Oracle. Existing assertions remain active until their removal block; additions begin at their activation block. Review those boundaries together when replacing a release.
+
+The [State Oracle reference](./credible-layer-contracts#state-oracle) gives deployment-specific lifecycle delays. These block delays are separate from Registry administration and the proposed next-version State Oracle timelocks. Follow [Deploy Assertions](./deploy-assertions-dapp) to verify the effective status after signing.

@@ -17,7 +17,7 @@ Use this guide when a planned protocol or Safe upgrade conflicts with an active 
 
 Read the assertion code and constructor arguments. A lock may pin a configured implementation address, or it may reject any change relative to the transaction's starting state. Those policies require different restoration steps.
 
-For example, the repository's [Safe configuration lock](https://github.com/phylaxsystems/credible-layer-contracts/blob/8f56c1cdb370e477640cf580d170c486d8bf4b8d/docs/SAFE_GUARD.md#singleton-configuration-lock) rejects singleton changes while active, including a temporary change that is later restored. It has no singleton address parameter to preapprove. Its supported upgrade path requires a deliberate maintenance interval with the lock inactive.
+For example, the repository's [Safe configuration lock](https://github.com/phylaxsystems/credible-layer-contracts/blob/aee1973c540f397a753a41ad5db7bfce10b902f2/docs/ethereum/SAFE_GUARD.md#singleton-configuration-lock) rejects singleton changes while active, including a temporary change that is later restored. It has no singleton address parameter to preapprove. Its supported upgrade path requires a deliberate maintenance interval with the lock inactive.
 
 Use a policy that permits a specific upgrade destination only if its implementation and tests establish that behavior. Checking only the final implementation does not exclude an intermediate unauthorized implementation. Do not assume a proposed release authorizes an upgrade before its assertions take effect.
 

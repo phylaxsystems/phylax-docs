@@ -7,6 +7,10 @@ Use the [Phylax platform](https://ethereum.phylax.systems) to review the work pr
 
 You do not need to install the CLI to review or authorize a prepared release. Your FDE or developer handles assertion authoring and release preparation. For signer, scope, and activation questions, see the [onboarding FAQ](./faq#getting-started-and-policy-scope).
 
+## Operate Policies with Your Team
+
+Your authorized team can manage prepared policies without waiting for Phylax to sign on its behalf. Developers prepare and test releases; project members review them; the Protocol Manager authorizes onchain changes. FDEs can help with any of those preparation and review steps. Use [Writing Your Own Policies](./writing-your-own-policies) for independent development.
+
 ## Before You Start
 
 Ask your FDE or project admin for access. Have the target contracts and approved policies available for review.
@@ -58,3 +62,11 @@ Phylax supports Slack and PagerDuty notifications. See [Set Up Notifications](./
 Manage collaborators and project details under **Settings**. Use **Audit Log** to review project changes.
 
 When policies change, [replace the release](./managing-your-circuit-breakers#replace-or-remove-a-release) with the complete policy set to retain. Review and authorize it, then verify the resulting protection. Use your agreed [recovery procedures](./work-with-phylax#fallback-paths-and-recovery) during an incident.
+
+## Connect Your Own Tools
+
+For automated release preparation, use the [CLI](./cli-reference) and `pcl apply`. Policy changes still require the authorized manager's onchain action.
+
+For reading private invalidation data, **Project Settings → API keys** supports scoped keys where available in your platform deployment. These keys provide read access to that project's invalidations and transaction traces; they do not authorize policy changes. Set an expiry, store the key in your application's secret manager, and revoke it when no longer needed. Use the supported endpoint and schema supplied for your integration rather than copying the browser's private requests.
+
+If you want an embedded dashboard, a custom management UI, or a webhook beyond the documented [notification integrations](./setting-up-alerting), agree on its API and authentication requirements with your FDE. A read-only invalidation key is not a general policy-management API.

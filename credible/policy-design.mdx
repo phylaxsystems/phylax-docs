@@ -11,6 +11,7 @@ An assertion can compare a transaction's financial result with an independently 
 
 | Operation | Candidate rule | Important boundary or exception |
 | --- | --- | --- |
+| Minting | Newly issued claims are backed by the required increase in reserves or authorized collateral. | Define legitimate issuance and redemption paths, units, and the trusted source for any offchain backing. A token balance alone does not establish external collateral. |
 | Lending repayment | A reduction in borrower debt is covered by fresh repayment assets or an explicitly recognized loss. | New lender deposits must not mask a repayment shortfall. Account for fees, overpayments, and the protocol's declared loss treatment. |
 | Receipt redemption | The recipient receives the quoted asset amount for the receipt or shares consumed. | Compare the correct asset, units, recipient, and call boundary. Later legitimate spending by the recipient need not invalidate the redemption. |
 | Shared bridge withdrawals | Aggregate reserve outflow remains within the permitted window, or end-of-transaction reserves stay above a defined floor. | Specify whether incoming transfers offset outflow. A cumulative-flow limit and a reserve floor are different policies. |
@@ -28,6 +29,8 @@ The protocol still calculates payouts, verifies proofs, manages queues, and appl
 These are separate coverage questions: whether the assertion observes the relevant state or call, and whether every protected path reaches an appropriate guard. A Safe guard on an upgrade administrator does not cover public withdrawal paths. A vault entry-point guard does not intercept an approved spender calling the token directly. See [integration planning](./dapp-integration#map-coverage-and-required-contract-changes).
 
 A policy can also depend on information that the observed transaction does not establish. Receiving the correct number of token units does not prove that the token retains its market value or external backing. Such risks require a separate specification and a trustworthy source of the required information.
+
+For external APIs, private data, cross-chain state, and reused assertions, see [What Policies Can Check](./policy-inputs-and-coverage).
 
 ## Calibration and Evidence
 

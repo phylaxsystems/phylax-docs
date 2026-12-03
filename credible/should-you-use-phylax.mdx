@@ -7,7 +7,7 @@ We often hear a version of the same concern:
 
 > “We want protection against drains and unexpected asset loss, but our engineers are busy and legitimate withdrawals need to keep working.”
 
-This guide explains the protection Phylax can add, the work involved, and the operational tradeoffs, so you can decide when to opt into runtime enforcement. It’s always a good time to think through additional safeguards for your protocol.
+This guide explains the protection Phylax can add, the work involved, and the operational tradeoffs, so you can decide when to opt into runtime enforcement.
 
 ## How much time does it take?
 
@@ -80,7 +80,9 @@ Yes. You can add Phylax policies to contracts that are already deployed. This ca
 
 Review [Ethereum Integration Planning](./dapp-integration) and the [Trust Model](./trust-model). Support must be assessed for each network; [L2 integrations](./l2-integrations/overview) have a separate model.
 
-## What makes Phylax a truly independent security layer?
+<span id="what-makes-phylax-a-truly-independent-security-layer" />
+
+## How does Phylax add a separate security check?
 
 Phylax checks transaction effects against policies defined separately from your protocol's code. A transaction that passes your protocol's own checks can still be rejected by a participating builder if it violates those policies. On Ethereum, guards require protected operations to execute in a credible block while enforcement is active.
 
@@ -101,6 +103,8 @@ Your team controls policy activation through its own signer set, and every proto
 Enforcement still relies on participating builders, the Registry, and correctly configured guards. Read [Policy Control and Decentralization](./neutrality) and the [Trust Model](./trust-model) for those dependencies, and the [recovery testing guidance](./testing-strategy#5-rehearse-recovery) for what to rehearse.
 
 ## What kind of policies do you support?
+
+An active policy checks matching transactions continuously. A circuit breaker is not a switch you turn on after detecting an incident: it rejects activity that exceeds its configured rolling limit while allowing activity within that limit.
 
 The range of policy patterns is wide. The most popular choices tend to be stopping abnormally large asset outflows and unexpected changes to administrative controls.
 
@@ -132,7 +136,7 @@ Within the agreed scope, our FDEs implement assertions and prepare tested contra
 
 <AccordionGroup>
   <Accordion title="Are we giving Phylax control of our protocol?">
-    Your signers authorize policy releases and protocol changes; FDE support does not itself grant signing authority. The deployed State Oracle and Registry also have administrative, guardian, and upgrade powers that can affect protection and availability. Review the [authority boundaries](./trust-model#authority-boundaries) and [denial-of-service scenarios](./availability-and-denial-of-service) before activation.
+    Your signers authorize policy releases and protocol changes; FDE support does not itself grant signing authority. The deployed State Oracle and Registry also have administrative, guardian, and upgrade powers that can affect protection and availability. Review the [authority boundaries](./trust-model#authority-boundaries) and [availability and recovery](./availability-and-denial-of-service) before activation.
   </Accordion>
   <Accordion title="What signer setup is best?">
     We support a wide range of signer setups. We recommend using dedicated keys for policy management that are entirely independent of the keys used to manage any other component of your business.
@@ -155,7 +159,7 @@ Our FDEs run backtests, fork tests, and custom stress scenarios before you go li
     It depends on your protocol and the policies being tested, but we typically spend one week running through various scenarios in alerting mode. We review flagged activity with you and tune the policies before enabling production enforcement.
   </Accordion>
   <Accordion title="Can we green-light a transaction that is proven benign?">
-    Yes. We support green-lighting specific transactions after review confirms they are benign. Approval follows your protocol's authorization process and applies to the reviewed transaction.
+    Where a transaction-approval backend is configured, your authorized manager can approve a reviewed exception. Otherwise, use a reviewed policy change. See [false-positive recovery](./faq#can-i-greenlight-a-false-positive-with-one-click-slack-or-a-passkey) for the available paths and their effect on limits.
   </Accordion>
 </AccordionGroup>
 
@@ -182,7 +186,7 @@ After activation, our FDEs verify live protection with you. The active rules, co
 
 <AccordionGroup>
   <Accordion title="What proves we are protected?">
-    The Phylax platform shows when your policies are live and enforcing against your protocol.
+    Check the active Production policies, covered contract paths, guard, and transaction route together. The platform shows release status; [Check a Protocol’s Protection](./verify-protection) explains how to verify the complete integration.
   </Accordion>
   <Accordion title="Who responds to alerts and keeps the policies current?">
     Monitoring, incident response, and ongoing policy changes follow the operating plan agreed with your team. Phylax can be on-call for your team or join the signer set to help in emergencies. Just remind us of this during our setup call.

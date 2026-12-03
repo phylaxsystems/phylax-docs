@@ -9,9 +9,9 @@ Registering an assertion does not install a guard or configure transaction routi
 
 ## Source and integration guides
 
-[`credible-layer-contracts` PR #61](https://github.com/phylaxsystems/credible-layer-contracts/pull/61) brings the Registry, guards, proxy, adapter, and their examples into the shared contracts repository. The source links below pin the reviewed revision [`8f56c1c`](https://github.com/phylaxsystems/credible-layer-contracts/tree/8f56c1cdb370e477640cf580d170c486d8bf4b8d); the migration is awaiting merge. A source revision does not establish which implementation is deployed at an address.
+[`credible-layer-contracts` PR #61](https://github.com/phylaxsystems/credible-layer-contracts/pull/61) brings the Registry, guards, proxy, adapter, and their examples into the shared contracts repository. The source links below pin the reviewed revision [`aee1973`](https://github.com/phylaxsystems/credible-layer-contracts/tree/aee1973c540f397a753a41ad5db7bfce10b902f2); the migration is awaiting merge. A source revision does not establish which implementation is deployed at an address.
 
-Use the [local guard harness](./testing-credible-block-guard) to test your integration. The repository also contains [Safe installation and compatibility details](https://github.com/phylaxsystems/credible-layer-contracts/blob/8f56c1cdb370e477640cf580d170c486d8bf4b8d/docs/SAFE_GUARD.md), [proxy configuration](https://github.com/phylaxsystems/credible-layer-contracts/blob/8f56c1cdb370e477640cf580d170c486d8bf4b8d/docs/CREDIBLE_PROXY.md), and [adapter configuration](https://github.com/phylaxsystems/credible-layer-contracts/blob/8f56c1cdb370e477640cf580d170c486d8bf4b8d/docs/ASSERTION_ADOPTER.md).
+Use the [local guard harness](./testing-credible-block-guard) to test your integration. The repository also contains [Safe installation and compatibility details](https://github.com/phylaxsystems/credible-layer-contracts/blob/aee1973c540f397a753a41ad5db7bfce10b902f2/docs/ethereum/SAFE_GUARD.md), [proxy configuration](https://github.com/phylaxsystems/credible-layer-contracts/blob/aee1973c540f397a753a41ad5db7bfce10b902f2/docs/ethereum/CREDIBLE_PROXY.md), and [adapter configuration](https://github.com/phylaxsystems/credible-layer-contracts/blob/aee1973c540f397a753a41ad5db7bfce10b902f2/docs/ethereum/ASSERTION_ADOPTER.md).
 
 ## Production deployments
 
@@ -29,9 +29,9 @@ A proxy address does not identify its current implementation. Check the explorer
 
 ## Next State Oracle Version
 
-<Warning>
-**Proposed, not a deployment announcement.** The next-version behavior below comes from the open State Oracle PR stack, reviewed on 3 December 2026. Do not rely on its delays or recovery methods until the deployed implementation, initialized administration controller, and ProxyAdmin ownership establish that the migration is complete. These changes are separate from the Registry/guard repository migration in [PR #61](https://github.com/phylaxsystems/credible-layer-contracts/pull/61).
-</Warning>
+<Info>
+**Next protocol version:** the controls below are proposed in the open State Oracle PR stack. To identify a deployment using them, check its implementation, initialized administration controller, and ProxyAdmin ownership. These changes are separate from the Registry/guard repository migration in [PR #61](https://github.com/phylaxsystems/credible-layer-contracts/pull/61).
+</Info>
 
 The stack covers [administration scheduling (#55)](https://github.com/phylaxsystems/credible-layer-contracts/pull/55), [roles and ownership (#56)](https://github.com/phylaxsystems/credible-layer-contracts/pull/56), [verifier registries (#57)](https://github.com/phylaxsystems/credible-layer-contracts/pull/57), [caller whitelist and limits (#58)](https://github.com/phylaxsystems/credible-layer-contracts/pull/58), [manager recovery (#59)](https://github.com/phylaxsystems/credible-layer-contracts/pull/59), and [upgrade control (#60)](https://github.com/phylaxsystems/credible-layer-contracts/pull/60). The cumulative source reviewed is [`c85a55b`](https://github.com/phylaxsystems/credible-layer-contracts/tree/c85a55b8e2a4ffd49ccedafdbea0699572281dbd).
 
@@ -68,20 +68,20 @@ Repeated exclusions or `NonCredibleBlock` reverts alongside recent markers need 
 
 | Component | Responsibility |
 | --- | --- |
-| [State Oracle](https://github.com/phylaxsystems/credible-layer-contracts/blob/8f56c1cdb370e477640cf580d170c486d8bf4b8d/src/StateOracle.sol) | Assertion assignments, manager authority, and lifecycle timing. |
-| [Admin verifier interface](https://github.com/phylaxsystems/credible-layer-contracts/blob/8f56c1cdb370e477640cf580d170c486d8bf4b8d/src/interfaces/IAdminVerifier.sol) | Authorization checks when registering an assertion adopter. |
-| [DA verifier](https://github.com/phylaxsystems/credible-layer-contracts/blob/8f56c1cdb370e477640cf580d170c486d8bf4b8d/src/verification/da/DAVerifierOnChain.sol) | Checks the hash of the creation data supplied to `addAssertion` on Ethereum mainnet. |
-| [Credible Registry](https://github.com/phylaxsystems/credible-layer-contracts/blob/8f56c1cdb370e477640cf580d170c486d8bf4b8d/src/CredibleRegistry.sol) | Builder authorization and credible-block markers. |
-| [Credible Block Guard](https://github.com/phylaxsystems/credible-layer-contracts/blob/8f56c1cdb370e477640cf580d170c486d8bf4b8d/src/CredibleBlockGuard.sol) | Restriction on protocol operations that invoke the guard. |
-| [Credible Safe Guard](https://github.com/phylaxsystems/credible-layer-contracts/blob/8f56c1cdb370e477640cf580d170c486d8bf4b8d/src/CredibleSafeGuard.sol) | Restriction on Safe owner-authorized transactions through the supported transaction-guard path. |
-| [Credible Proxy](https://github.com/phylaxsystems/credible-layer-contracts/blob/8f56c1cdb370e477640cf580d170c486d8bf4b8d/src/CredibleProxy.sol) | Guard for selected functions behind a compatible existing proxy. |
-| [Assertion Adapter](https://github.com/phylaxsystems/credible-layer-contracts/blob/8f56c1cdb370e477640cf580d170c486d8bf4b8d/src/AssertionAdapter.sol) | Assertion attachment point called by a protocol hook. |
+| [State Oracle](https://github.com/phylaxsystems/credible-layer-contracts/blob/aee1973c540f397a753a41ad5db7bfce10b902f2/src/StateOracle.sol) | Assertion assignments, manager authority, and lifecycle timing. |
+| [Admin verifier interface](https://github.com/phylaxsystems/credible-layer-contracts/blob/aee1973c540f397a753a41ad5db7bfce10b902f2/src/interfaces/IAdminVerifier.sol) | Authorization checks when registering an assertion adopter. |
+| [DA verifier](https://github.com/phylaxsystems/credible-layer-contracts/blob/aee1973c540f397a753a41ad5db7bfce10b902f2/src/verification/da/DAVerifierOnChain.sol) | Checks the hash of the creation data supplied to `addAssertion` on Ethereum mainnet. |
+| [Credible Registry](https://github.com/phylaxsystems/credible-layer-contracts/blob/aee1973c540f397a753a41ad5db7bfce10b902f2/src/ethereum/CredibleRegistry.sol) | Builder authorization and credible-block markers. |
+| [Credible Block Guard](https://github.com/phylaxsystems/credible-layer-contracts/blob/aee1973c540f397a753a41ad5db7bfce10b902f2/src/ethereum/integrations/CredibleBlockGuard.sol) | Restriction on protocol operations that invoke the guard. |
+| [Credible Safe Guard](https://github.com/phylaxsystems/credible-layer-contracts/blob/aee1973c540f397a753a41ad5db7bfce10b902f2/src/ethereum/integrations/CredibleSafeGuard.sol) | Restriction on Safe owner-authorized transactions through the supported transaction-guard path. |
+| [Credible Proxy](https://github.com/phylaxsystems/credible-layer-contracts/blob/aee1973c540f397a753a41ad5db7bfce10b902f2/src/ethereum/integrations/CredibleProxy.sol) | Guard for selected functions behind a compatible existing proxy. |
+| [Assertion Adapter](https://github.com/phylaxsystems/credible-layer-contracts/blob/aee1973c540f397a753a41ad5db7bfce10b902f2/src/ethereum/integrations/AssertionAdapter.sol) | Assertion attachment point called by a protocol hook. |
 
 ### State Oracle
 
 The State Oracle associates protected contract addresses, called assertion adopters, with a Protocol Manager and assertion activation windows. Its configured block delay governs additions and removals. An activation window determines when an assignment applies; it is separate from a cumulative-flow policy's rolling measurement window. The enforcer reads this state to determine applicable assertions.
 
-In the pinned [State Oracle implementation](https://github.com/phylaxsystems/credible-layer-contracts/blob/8f56c1cdb370e477640cf580d170c486d8bf4b8d/src/StateOracle.sol), an assertion ID can be re-added for the same adopter once its previous deactivation block is reached. Re-adding creates a new activation window. Confirm that the deployed implementation supports this lifecycle before planning removal and reactivation.
+In the pinned [State Oracle implementation](https://github.com/phylaxsystems/credible-layer-contracts/blob/aee1973c540f397a753a41ad5db7bfce10b902f2/src/StateOracle.sol), an assertion ID can be re-added for the same adopter once its previous deactivation block is reached. Re-adding creates a new activation window. Confirm that the deployed implementation supports this lifecycle before planning removal and reactivation.
 
 ### Protocol Admin Verification
 
@@ -98,6 +98,8 @@ The public implementation separates governance, operator, and guardian permissio
 Review the deployed roles and timing alongside the [Trust Model](./trust-model). These permissions are separate from Credible Registry administration.
 
 ### Credible Registry
+
+The shared Ethereum Registry serves the guards configured to read it; it is not a separate registry for each protocol. Deploying your own Registry is a distinct integration: configure its marking authorities, governance, guards, and participating builders together. Existing guards and routes do not automatically migrate to a new address.
 
 The table describes the [deployed Ethereum mainnet Registry](#production-deployments). Guard descriptions use the [pinned contracts revision](#source-and-integration-guides); verify the source and configuration of your installed guard separately.
 
@@ -136,7 +138,7 @@ An included guard revert consumes gas. A builder excluding a transaction before 
 
 `CredibleSafeGuard` checks owner-authorized `execTransaction` execution. The repository tests Safe versions 1.3.0, 1.4.0, 1.4.1, and 1.5.0.
 
-Installation requires a verified owner-only starting state. Pre-existing modules, including hidden module authorizations absent from pagination, can bypass or remove the guard; installing it on such a Safe is unsupported. An empty module list alone is insufficient. Follow the [Safe provenance and installation requirements](https://github.com/phylaxsystems/credible-layer-contracts/blob/8f56c1cdb370e477640cf580d170c486d8bf4b8d/docs/SAFE_GUARD.md#required-clean-starting-state).
+Installation requires a verified owner-only starting state. Pre-existing modules, including hidden module authorizations absent from pagination, can bypass or remove the guard; installing it on such a Safe is unsupported. An empty module list alone is insufficient. Follow the [Safe provenance and installation requirements](https://github.com/phylaxsystems/credible-layer-contracts/blob/aee1973c540f397a753a41ad5db7bfce10b902f2/docs/ethereum/SAFE_GUARD.md#required-clean-starting-state).
 
 Installation and removal require an owner-approved Safe transaction that calls the Safe's own `setGuard` function. A direct call from an owner account is insufficient. The Registry address and threshold are immutable; changing either requires a replacement guard.
 
@@ -158,7 +160,7 @@ Configuration is stored at the `CredibleProxy` address. Its admin must call that
 
 Keep `queueNonCredibleCalls` false unless the application explicitly supports deferred calls. When true, a disallowed guarded call with no ETH emits `CredibleCallQueued` and returns success with no state effect or return data. A retry executes as the resubmitter, not the original caller. There is no onchain queue, deduplication, or automatic retry. Contract callers can mistake the successful return for a completed action.
 
-See the [proxy integration reference](https://github.com/phylaxsystems/credible-layer-contracts/blob/8f56c1cdb370e477640cf580d170c486d8bf4b8d/docs/CREDIBLE_PROXY.md) for installation and configuration details.
+See the [proxy integration reference](https://github.com/phylaxsystems/credible-layer-contracts/blob/aee1973c540f397a753a41ad5db7bfce10b902f2/docs/ethereum/CREDIBLE_PROXY.md) for installation and configuration details.
 
 ### Assertion Adapter
 
@@ -166,10 +168,10 @@ See the [proxy integration reference](https://github.com/phylaxsystems/credible-
 
 `check(true)` applies the credible-block gate and strict block-gap fallback. `check(false)` skips Registry reads and the gate, but still touches the adapter so a participating builder can evaluate its assertions. The adapter does not execute assertions onchain. A hook that can be skipped leaves that path unprotected.
 
-Unlike the Safe guard, `check(true)` reverts on Registry read errors or a future marker. See the [adapter reference](https://github.com/phylaxsystems/credible-layer-contracts/blob/8f56c1cdb370e477640cf580d170c486d8bf4b8d/docs/ASSERTION_ADOPTER.md) for constructor configuration and hook examples.
+Unlike the Safe guard, `check(true)` reverts on Registry read errors or a future marker. See the [adapter reference](https://github.com/phylaxsystems/credible-layer-contracts/blob/aee1973c540f397a753a41ad5db7bfce10b902f2/docs/ethereum/ASSERTION_ADOPTER.md) for constructor configuration and hook examples.
 
 ## Fallback and Enforcement
 
 Fallback and bypasses can relax the credible-block requirement. Participating builders can continue enforcing assertions, but operations submitted through other builders may then execute without those checks. Ordinary protocol authorization still applies.
 
-See [Availability and Denial-of-Service Risk](./availability-and-denial-of-service) for recovery assumptions, [Ethereum Integration Planning](./dapp-integration) to select an integration path, and [Guard Testing](./testing-credible-block-guard) to verify local behavior.
+See [Availability and Recovery](./availability-and-denial-of-service) for recovery assumptions, [Ethereum Integration Planning](./dapp-integration) to select an integration path, and [Guard Testing](./testing-credible-block-guard) to verify local behavior.

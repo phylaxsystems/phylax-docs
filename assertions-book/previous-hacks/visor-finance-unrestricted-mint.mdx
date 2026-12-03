@@ -79,3 +79,5 @@ contract VisorBacking is Assertion {
 Configure the actual VISR token and reward-share token; the adopter is the deposit/custody contract. The example bounds operands to uint128 before multiplying and rejects larger magnitudes. Initial minting still needs its own exchange-rate rule, and accounting involving assets held outside this custody address needs a different backing calculation.
 
 <span id="assertion-pattern" />
+
+For designing an issuance rule, see [independent minting and backing checks](../../credible/policy-design#independent-checks-of-business-outcomes). Define legitimate issuance and the source of backing data alongside the rejection condition.

@@ -84,6 +84,8 @@ Switch and test these submitters before enabling the guard. If a configuration a
 
 Ordinary reads and unprotected traffic can retain their existing providers. Test actual submission separately from RPC simulation. The Registry permits [zero-gas-price simulations](./credible-layer-contracts#zero-gas-price-calls), so simulation success does not establish that a paid transaction passes the guard or active assertions.
 
+For RPC compatibility and throughput, test the endpoint with your actual transaction types, methods, concurrency, and peak submission rate. Agree rate limits and retry behavior with the operator; measure them separately from assertion execution cost.
+
 For L2 queues and forced inclusion, see [L2 Integration Planning](./l2-integrations/network-integration#transaction-source-coverage).
 
 ## Authorization Requirements
@@ -110,6 +112,10 @@ Use the [availability risk scenarios](./availability-and-denial-of-service) to p
 3. Keep the manager usable independently of the protected contract. Record who can remove an assertion, change a guard, or grant a bypass, and which of those transactions an active policy can reject.
 4. Agree incident contacts and alternative submission routes with your FDE and builder operators. Test those routes and any agreed intervention; do not assume an automatic override or retry service.
 5. Record which protections each exit relaxes and who verifies their restoration. Keep verified addresses, interfaces, policy artifacts, and signing procedures accessible if the platform is unavailable.
+
+## Bridge Deposits and Withdrawals
+
+Review each direction separately. A guarded withdrawal or settlement call does not automatically cover deposits, message acceptance, or a relayer on another chain. For each direction, identify the contract that changes state, its caller, the guard, and the assertion inputs. A privileged L2 deposit or system transaction may follow a different execution path; use the [transaction source review](./l2-integrations/network-integration#transaction-source-coverage) for that network.
 
 ## What Users Can Verify
 

@@ -7,6 +7,17 @@ Find answers about how Ethereum policies are enforced and what happens when tran
 
 For integration fit, FDE support, testing, and signer setup, see [Should you use Phylax?](./should-you-use-phylax).
 
+## Find an Answer
+
+| Your question | Start here |
+| --- | --- |
+| Can policies use external APIs, KYC lists, private data, or cross-chain state? | [What Policies Can Check](./policy-inputs-and-coverage) |
+| Will gas estimation catch a failure, and what should users see when a transaction is pending? | [Transaction Outcomes and Retries](./transaction-experience) |
+| How can an LP verify active protection or interpret a project badge? | [Check a Protocol’s Protection](./verify-protection) |
+| Who runs the enforcer, what data leaves it, and how is it updated? | [For Ethereum Builders](./ethereum-builder-integration) |
+| How does Phylax fit alongside audits, monitoring, allowlists, and pauses? | [Existing Controls and Policy Composition](./policy-inputs-and-coverage#existing-controls-and-policy-composition) |
+| How do I resolve wallet, project setup, or deployment-status problems? | [Platform Troubleshooting](./troubleshooting#platform-and-wallet-setup) |
+
 ## Getting Started and Policy Scope
 
 ### Do I need the CLI to review or deploy a prepared release?
@@ -25,7 +36,7 @@ A release listing several contracts does not mean every action on each contract 
 
 ### Does an Active release mean my protocol is protected?
 
-It does not establish the whole integration. Check the environment, each assertion's effective activation window, installed guards, and actual transaction routes. **Alerting** observes failures without blocking live transactions. **Production** needs the [enforcement checks](./deploy-assertions-dapp#verify-ethereum-enforcement), even when release checks passed.
+An Active release means you should now verify the complete integration. Check the environment, each assertion's effective activation window, installed guards, and actual transaction routes. **Alerting** observes failures without blocking live transactions. **Production** needs the [enforcement checks](./deploy-assertions-dapp#verify-ethereum-enforcement), even when release checks passed.
 
 ### Can I disable an upgrade lock and restore it from the UI?
 
@@ -72,6 +83,12 @@ An assertion rejecting module activity at a participating builder does not preve
 ### Are MultiSend batches and delegatecalls allowed?
 
 The referenced Safe guard permits them through its credible-block gate. Your assertions can still reject their targets, selectors, delegatecall executors, or inner operations. Confirm the installed guard version and the transaction-shape policy; test the actual encoded batch. See the [Safe integration reference](./credible-layer-contracts#credible-safe-guard).
+
+### How is a Safe guard different from a co-signer or simulation tool?
+
+A co-signer authorizes transactions as part of the wallet's signing policy. The Credible Safe guard instead checks the block's marker on the owner-authorized execution path; it does not add a Phylax signature to every transaction. Builders evaluate the applicable assertions before inclusion. A pre-signing simulation gives earlier feedback but evaluates a different point in time.
+
+Safe modules use a separate execution path and are outside the supported guard integration. Review [Safe guard coverage](./credible-layer-contracts#credible-safe-guard) before combining wallet controls.
 
 ## Routing and Transaction Outcomes
 
@@ -133,6 +150,8 @@ Review additions and removals together to avoid a gap in protection or conflicti
 
 ## Availability, False Positives, and Recovery
 
+For a legitimate transaction that was rejected, start with [Investigate a Rejected Transaction](./investigate-rejected-transaction). Match the evidence before changing a rule or retrying.
+
 ### What happens if participating builders stop producing credible blocks?
 
 While the gate remains active, protected operations cannot succeed in noncredible blocks. A configured fail-open condition can restore access after a gap in credible blocks. The block-gap condition opens only when the gap is **greater than** the configured threshold.
@@ -143,11 +162,11 @@ A block-gap fallback does not resolve a restrictive rule when builders continue 
 
 ### Can Phylax or a builder lock us out, and is there a maximum outage?
 
-A restrictive assertion or censoring builder can deny protected operations while markers remain fresh. Other builders, a manager or guardian policy change, or your protocol's tested guard exit may restore access, depending on the failure. There is no universal finite outage bound: operator response and transaction inclusion are not contract-enforced deadlines, and combined authority misuse can leave guarded operations unavailable indefinitely. See [Availability and Denial-of-Service Risk](./availability-and-denial-of-service) for the scenarios and protection lost through each exit.
+Protected operations can remain unavailable while an active rule rejects them or builders exclude them, even if markers continue. Recovery may use another participating builder, a policy change, or a tested guard exit. There is no single maximum outage because each path has different authorities and timing. [Availability and Recovery](./availability-and-denial-of-service) explains which response fits each situation.
 
 ### Do the proposed three-day State Oracle delays protect our current deployment?
 
-Do not assume so. The administration timelock, separate upgrade timelock, and manager recovery cooldown belong to the [next-version proposal](./credible-layer-contracts#next-state-oracle-version). The Registry's existing builder-change delay and the State Oracle's assertion block delay are separate mechanisms. A listed proxy address or an open PR does not establish that the new controls are deployed.
+These controls belong to the [next-version proposal](./credible-layer-contracts#next-state-oracle-version). The Registry's existing builder-change delay and the State Oracle's assertion block delay are separate mechanisms. Check the proxy’s current implementation and authority configuration to identify its version.
 
 ### Do all guards handle Registry failures the same way?
 
@@ -167,7 +186,7 @@ That requires testing the actual policy against the incident and its preceding w
 
 ### Can I greenlight a false positive with one click, Slack, or a passkey?
 
-Do not assume those approval paths are enabled for your integration. Per-transaction bypass requires a configured approval backend and the authorized manager. If the platform reports **Bypass is not available for this contract**, use the reviewed policy-change workflow with your FDE. A **submitted** approval is not evidence that it is effective or that the original transaction landed.
+Per-transaction approval is available only where an approval backend is configured and the authorized manager can use it. If the platform reports **Bypass is not available for this contract**, use the reviewed policy-change workflow with your FDE. After submitting an approval, check its effective status and the original transaction’s receipt.
 
 An alert, project membership, or passkey login does not itself grant policy authority. Also agree whether an approved operation still counts toward the rolling limit: approval alone does not imply exclusion from accounting. See [Exceptions and Remaining Allowance](./policy-design#exceptions-and-remaining-allowance).
 

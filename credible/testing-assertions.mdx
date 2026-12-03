@@ -178,3 +178,11 @@ When the results match the approved policy, [prepare a release](./apply-assertio
 - If you encounter issues while testing, check the [Troubleshooting Guide](./troubleshooting)
 - Learn more about [Writing Your Own Policies](./writing-your-own-policies)
 - Explore assertion examples in the [Use Cases Book](../assertions-book/assertions-book-intro)
+
+## Testing Complex Protocol State
+
+Start with a small mock when it isolates the rule: for example, expose a controlled asset balance and liability value to test a solvency assertion. Add an allowed case, a violating case, and the boundary between them. Use an independent calculation in the test harness to check rounding and expected values.
+
+Then repeat the relevant cases against the real contract code on a fork. A mock may omit storage layout, proxy behavior, fees, or callbacks that matter to the assertion. Set up unusual state before registering `cl.assertion()`, and confirm that the target operation itself would succeed without the assertion. This distinguishes a policy rejection from an ordinary protocol revert.
+
+For a policy covering several calls, use the [batch operation pattern](#batch-operation-testing-pattern). For factory deployments, include unrelated pools or vaults and verify that one adopter cannot consume another's budget. See [Policy Design](./policy-design) for the scope and threshold decisions behind these tests.

@@ -386,6 +386,16 @@ args = ["0x75634113D6A2fbfF5e65151ce1572195bE1d001A", "42"]
 | `file` | string | Yes | Assertion contract file path. Use `file.sol:ContractName` when the contract name cannot be inferred from the filename |
 | `args` | array or scalar | No | Constructor arguments for the assertion. Values are converted to strings before ABI encoding |
 
+### Array Constructor Arguments
+
+Each item in `args` represents one constructor parameter. For an array parameter, provide its ABI parser representation as one quoted string, rather than flattening its elements into separate parameters. For example, a constructor with signature `constructor(uint256[] memory limits, uint256 window)` can use:
+
+```toml
+args = ["[10,20,30]", "3600"]
+```
+
+Run `pcl verify` against the configuration before preparing the release. Match the parameter order and types exactly. The arguments become part of the [assertion ID](./assertion-da#assertion-id), so changing them creates a different artifact.
+
 ### Contract Name Inference
 
 `pcl` infers assertion contract names from `file` in this order:

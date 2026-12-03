@@ -1,73 +1,68 @@
 ---
-title: 'Availability and Denial-of-Service Risk'
-description: 'Who can restrict protected operations, what can restore access, and which safeguards require the next protocol version.'
+title: 'Availability and Recovery'
+description: 'How protected operations recover from builder outages, restrictive policies, and authority changes.'
 ---
 
-A credible-block guard makes protected operations depend on participating builders while its gate is active. That dependency can also restrict legitimate transactions. Recovery depends on which authority is affected, whether credible blocks continue, and whether your own governance can still act.
+A credible-block guard connects protected operations to participating builders. Your integration should also provide a way to restore access when a builder is unavailable or a policy rejects a legitimate operation. The right response depends on what stopped working.
 
-<Warning>
-**Next protocol version:** the State Oracle administration and upgrade timelocks and manager recovery cooldown described here are proposed in [contracts PRs #55–#60](https://github.com/phylaxsystems/credible-layer-contracts/pull/60), reviewed at revision `c85a55b8e2a4ffd49ccedafdbea0699572281dbd`. They are not guarantees of the deployments currently listed in the docs. The [version and timing reference](./credible-layer-contracts#next-state-oracle-version) separates these proposals from the Registry's existing delay and assertion lifecycle. Verify the deployed implementation and authority configuration before relying on them.
-</Warning>
+<Info>
+**Next protocol version:** the State Oracle administration and upgrade timelocks and manager recovery cooldown below are proposed in [contracts PRs #55–#60](https://github.com/phylaxsystems/credible-layer-contracts/pull/60). They are not yet established features of the listed deployments. The [version reference](./credible-layer-contracts#next-state-oracle-version) separates them from the Registry's existing delay and the assertion lifecycle.
+</Info>
 
 ## Why a Protected Operation Can Become Unavailable
 
-For an ordinary paid transaction, a guard can prevent execution outside a credible block while markers remain recent. A legitimate operation can then remain excluded if participating builders censor it or an active assertion rejects it. A marker attests to the builder's behavior; it does not prove that the builder ran every assertion correctly.
+Two situations need different responses:
 
-The marker is global to the Registry, not a measure of successful transactions for your protocol. Builders can keep marking blocks while excluding all your protected operations. That keeps the block-gap fallback closed. A holder of an authorized marking key could also keep markers fresh by getting marker transactions included through another builder.
+- **Builders stop marking credible blocks.** The guard's block-gap fallback can reopen the protected path after its configured threshold.
+- **Credible blocks continue, but an operation is excluded.** Investigate the assertion or builder decision and use the corresponding recovery path.
 
-An unguarded path can be included by other builders, subject to normal protocol and chain rules. That is a coverage gap, not guaranteed inclusion. A restrictive rule on a shared settlement batch can also stop unrelated work inside that transaction. Native pause or queue-handling paths remain useful only if they are reachable and permitted by the active policies.
+The Registry marker describes the block, not successful activity for your protocol. Markers can remain fresh while a particular protocol's transactions are excluded. This is why a block-gap fallback alone does not resolve every false positive or denial-of-service scenario.
 
 ## Who Can Restore Access
 
-The scenarios below assume your protocol's governance and recovery signers remain available and uncompromised. Phylax's State Oracle roles, Registry roles, and the builders are separate authorities; compromising one does not automatically compromise the others. A compromised protocol upgrade authority is outside this assumption.
+State Oracle roles, Registry roles, builders, and your protocol's governance have different powers. The options below assume the people responsible for recovery still control their keys.
 
-| Failure or misuse | Possible response | Timing and limits |
+| Situation | Response | Timing |
 | --- | --- | --- |
-| All builders stop marking | The guard's block-gap fallback allows execution through other builders. | Eligibility starts at the configured threshold **plus one block after the last marker**. This is not a transaction-inclusion deadline. |
-| A builder censors while markers continue | Another honest participating builder may include the transaction. Registry administration can schedule removal of the offending marking addresses. | Reporting and operator response have no contract-enforced time limit. Removal then waits the Registry delay, at least three days. If no markers remain, fallback follows its own block threshold. |
-| Phylax roles are misused | Honest builder operators may stop enforcing the affected assertion; protocol governance may use a tested guard exit. | Builder intervention is operational, not an automatic contract action or response-time guarantee. The proposed administration and upgrade delays provide notice for specific changes, subject to the limits below. |
-| Registry administration replaces honest builders | Protocol governance can exit during the public builder-change notice. A Registry guardian may cancel the queued change. | The Registry delay is at least three days. If the change executes without an effective exit, malicious builders can keep markers fresh and censor indefinitely. |
-| A Protocol Manager key is stolen | A guardian can revoke that manager and schedule removal of its restrictive assertions. Builders may stop enforcing those assertions sooner. | Revocation stops further manager actions but retains assertions. Removal waits the configured assertion block delay **after the removal transaction**, in addition to incident response time. |
-| Phylax roles and builders are misused together | Only an independently executable protocol recovery path may remain. | There is no general finite outage bound for guarded operations while markers continue. A recovery transaction subject to the same guard or assertion can also be excluded. |
+| All builders stop marking | Submit through another builder once the guard's fallback opens. | The block gap must exceed the configured threshold. Inclusion still depends on the network. |
+| A builder excludes legitimate operations | Use another participating builder and investigate with the operator. Registry administration can remove a marking address. | Builder removal waits the Registry delay, at least three days. |
+| A policy rejects legitimate activity | Review an authorized exception or schedule a policy change. | Assertion removal takes effect after its configured block delay. |
+| A Protocol Manager key is lost or stolen | Use guardian revocation and authorized replacement; review existing assertions separately. | Revocation is immediate. It retains assertions, whose removal follows the lifecycle delay. |
+| Registry administration proposes an unwanted builder change | Use the notice period to review the change and prepare an exit. A Registry guardian can cancel it. | The Registry delay is at least three days. |
+| Oracle administration or builders are compromised | Coordinate with unaffected operators and use the protocol's independently executable recovery path. | The available path depends on which authorities remain usable. |
 
-These are recovery opportunities, not a maximum-outage SLA. The honest party must have the authority, operational capability, and an available inclusion path to act. Agree and test builder contacts and alternate submission routes before an incident; a proposed operator intervention is not a promised platform button or permissionless bypass.
+A timeout is an eligibility condition, not a maximum outage duration. If markers continue and all available execution paths reject the recovery transaction, the contracts provide no universal deadline for restoring access. Testing an independent recovery route addresses this dependency before an incident.
 
 ## What the Proposed Notice Period Protects
 
-The next State Oracle version adds separate delays for administration and implementation upgrades. Each has a three-day floor, but the configured delays can be longer and are independent of the Registry and assertion lifecycle delays.
+The next State Oracle version adds separate administration and upgrade delays, each with a three-day floor. These give teams time to inspect scheduled changes and respond.
 
-**Administration changes.** Role and ownership changes, verifier registry changes, caller allowlisting, and assertion limits become queued operations. Removing a manager from the caller whitelist blocks registration and new additions; it does not block that manager's assertion removals or transfers. Lowering the assertion cap preserves existing assignments. These actions can freeze maintenance even when they do not directly introduce a rejecting assertion. Verifier registry changes do not cover every permission inside an individual verifier.
+Administration changes include roles, ownership, verifiers, caller allowlisting, and assertion limits. Removing a manager from the caller whitelist blocks registration and new additions while preserving its ability to remove assertions or transfer management. Lowering the assertion cap preserves existing assignments.
 
-**Manager revocation and replacement.** A guardian can still revoke immediately, retaining existing policies. Re-registration then waits the administration delay recorded at revocation. Registration must still pass the caller and verifier checks; expiry does not install a replacement. A newly registered manager's assertion additions then wait the separate activation delay. The cooldown gives governance time to react to a malicious replacement, but it can also lengthen legitimate key recovery. It does not delay a normal manager transfer or prevent a stolen current manager from adding assertions before revocation.
+After guardian revocation, the proposed recovery cooldown delays re-registration by the administration delay recorded at revocation. Registration still requires authorization. Normal manager transfers do not wait for this cooldown, and existing assertions remain until separately removed.
 
-**Implementation replacement.** A separate upgrade controller binds the scheduled proxy, implementation code hash, and migration payload. Notice provides an opportunity to inspect the replacement and exit before it executes. A malicious implementation installed afterward could change the oracle's reported policies or disable its recovery interfaces. The old implementation's guarantees do not survive arbitrary replacement code. The initial migration into this design is itself controlled by the existing upgrade authority; the proposed controller cannot enforce notice retroactively.
+The upgrade controller binds the proposed implementation and migration payload. Teams can review them during the notice period; an implementation replacement can change the oracle's behavior afterward. The initial migration into this design remains under the existing upgrade authority.
 
-The proposed administration and upgrade controllers have **no cancellation path**. A permanently reverting queued operation can block further changes to the same resource. This differs from the Registry controller, where a guardian can cancel. A three-day notice is useful only when monitoring, signer coordination, your own timelocks, policy removal, and actual transaction inclusion all fit within the available time.
+Unlike the Registry controller, the proposed administration and upgrade controllers have no cancellation path. A queued operation that permanently reverts can block further changes to the same resource. Exact methods, roles, and timing are in the [contract reference](./credible-layer-contracts#next-state-oracle-version).
 
 ## Restoring Access Can Reduce Protection
 
-| Recovery action | What changes |
-| --- | --- |
-| A builder skips one assertion | That builder no longer enforces that check. Other assertions can remain active, and other builders may still reject the transaction. |
-| The manager or guardian removes an assertion | After deactivation, that check no longer applies. Other assignments and native protocol checks remain. |
-| Markers stop and the guard fails open | Other builders may execute protected operations without assertion checks. Participating builders can continue enforcing them. |
-| A builder is removed | Remaining authorized builders can continue enforcement. Removing the last marking address eventually allows block-gap fallback. |
-| Governance removes or bypasses a guard | The affected paths no longer require a credible block. Participating builders may still enforce assertions, but other builders can execute without them. |
+Removing an assertion ends that check after deactivation; other assertions and native protocol checks remain. Opening or removing a guard lets other builders execute the affected paths without assertion enforcement. A builder that temporarily skips a check also changes the protection it provides.
 
-Removing an assertion does not itself impose a new rejection rule. It can remove a valuable protection. None of these actions reverses finalized transactions or guarantees restoration of the previous policy automatically.
+Choose the smallest change that restores the intended operation, record what protection it changes, and verify restoration afterward. Recovery does not reverse finalized transactions.
 
 ## Your Integration Determines the Exit
 
-The following describes the [reviewed guard sources](./credible-layer-contracts#source-and-integration-guides); deployed guards and protocol-specific overrides need separate verification.
+The [guard implementations](./credible-layer-contracts#source-and-integration-guides) have different recovery settings:
 
-- **Contract guard:** the default block-gap threshold is 10 blocks and inheriting contracts can override it. Bypass administration depends on the authorization your contract implements. Registry read failures revert rather than opening the guard.
-- **Credible Proxy:** only selected functions are gated. Its configuration admin can change selectors, bypasses, and the delegated implementation, so this role has upgrade-level consequences. The reviewed implementation uses the fixed 10-block default. The outer proxy's administration is a separate path.
-- **Safe guard:** the threshold is chosen at construction and is immutable. A 75-block threshold is an example of roughly 15 minutes on Ethereum, not a default or an exact wall-clock guarantee; fallback starts at a gap of 76 blocks. Owner transactions, including the Safe's own `setGuard(address(0))`, pass through the current guard and applicable assertions. Failed or malformed Registry reads fail open. Pre-existing module authorization is unsupported, not a recovery recommendation.
+- **Contract guard:** a 10-block default threshold that inheriting contracts can override. Bypass authority comes from your contract. Failed Registry reads revert.
+- **Credible Proxy:** gates selected functions and uses the fixed 10-block default. Its configuration admin can change selectors, bypasses, and the delegated implementation.
+- **Safe guard:** has a threshold chosen at construction. Failed or malformed Registry reads fail open. Owner transactions, including guard removal, still pass through the current guard and applicable assertions. Existing module authorization is unsupported.
 
-A very large threshold can make timeout recovery impractical. Changing an immutable Safe threshold requires replacing the guard, which itself needs a permitted execution path. A Safe that manages its own assertions, or two Safes managing each other, can create a circular recovery dependency.
+For example, a Safe configured for 75 blocks opens its block-gap fallback at a gap of 76 blocks. Replacing that immutable setting requires replacing the guard. Keep policy management and recovery independent where possible: a Safe managing its own restrictive assertions can create a circular dependency.
 
 ## Turn These Assumptions into an Integration Plan
 
-Your governance response budget is part of the security model. A policy-removal delay and your own upgrade timelock may leave less usable time than the advertised notice period. Access to an independent manager, verified contract interfaces, signers, and a working submission route matters as much as the nominal delay.
+Assign monitoring, response, and signing responsibilities. Allow time for your own governance process, policy removal, and transaction inclusion within any notice period. Then rehearse both a builder outage and a legitimate operation rejected while markers continue.
 
-Use [integration planning](./dapp-integration#test-availability-and-recovery) to assign monitoring and response owners, [recovery tests](./testing-strategy#5-rehearse-recovery) to exercise blocked paths, and [manager recovery](./recover-protocol-manager) for the transfer or lost-key procedure. Exact proposed methods and events belong in the [contract reference](./credible-layer-contracts#next-state-oracle-version).
+Use [integration planning](./dapp-integration#test-availability-and-recovery), [recovery tests](./testing-strategy#5-rehearse-recovery), and [manager recovery](./recover-protocol-manager) for the procedures.

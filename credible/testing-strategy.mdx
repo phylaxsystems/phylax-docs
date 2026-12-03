@@ -3,7 +3,7 @@ title: 'How to Plan Testing Before Your Protocol Opts Into Ethereum Enforcement'
 description: 'Plan the tests your protocol needs before opting into enforcement on Ethereum, from assertion behavior to guards, routing, and recovery.'
 ---
 
-If your protocol is considering opting into enforcement on Ethereum, use this guide to plan the tests you need before enabling it in production. Test your assertions, builder enforcement, contract guards, transaction routing, and recovery procedures. Alerting checks rule behavior but does not exercise every production dependency.
+If your protocol is considering opting into enforcement on Ethereum, use this guide to plan the tests you need before enabling it in production. Stress-test your policies, builder enforcement, contract guards, transaction routing, and recovery procedures. Use local tests and mainnet forks before the live integration checks. Alerting checks rule behavior but does not exercise every production dependency.
 
 ## Prerequisites
 
@@ -12,6 +12,8 @@ Identify the protected contracts and entry points, assertion specification, inte
 ## 1. Test Rules Locally
 
 Use [local assertion tests](./testing-assertions) for allowed actions and intended failures. Cover trigger matching, snapshot selection, boundary values, gas limits, and exceptional legitimate operations such as migrations and upgrades.
+
+A local mainnet fork lets you test deployed protocol code without moving production funds. For a shared testnet pilot, confirm the supported network, contracts, and submission endpoint with your FDE; the [deployment reference](./credible-layer-contracts#production-deployments) lists mainnet addresses, not a public testnet setup.
 
 Include a failure case that would pass if the assertion were absent. A test that only observes the protocol's existing revert does not demonstrate added assertion protection. Reuse protocol fixtures and add focused regression tests for findings from alerting or historical replay.
 
@@ -53,12 +55,12 @@ For a proxy guard, test guarded and unguarded selectors, selector collisions, an
 
 To exercise the real production path, use a separate test Safe with no production assets or authority, an independent Protocol Manager, and harmless calls. A mainnet pilot still uses real transactions and gas. Agree the environment and cleanup with your FDE first.
 
-1. Prepare and locally test a narrow policy that permits one harmless target/selector and rejects another call that would otherwise succeed. The [Safe policy configuration](https://github.com/phylaxsystems/credible-layer-contracts/blob/8f56c1cdb370e477640cf580d170c486d8bf4b8d/docs/SAFE_GUARD.md#required-clean-starting-state) describes `SafeTxShapeAssertion` and its separate batch controls. Specify any recovery calls explicitly; an allowlist that blocks its own removal can strand the test Safe.
+1. Prepare and locally test a narrow policy that permits one harmless target/selector and rejects another call that would otherwise succeed. The [Safe policy configuration](https://github.com/phylaxsystems/credible-layer-contracts/blob/aee1973c540f397a753a41ad5db7bfce10b902f2/docs/ethereum/SAFE_GUARD.md#required-clean-starting-state) describes `SafeTxShapeAssertion` and its separate batch controls. Specify any recovery calls explicitly; an allowlist that blocks its own removal can strand the test Safe.
 2. Verify that the test Safe meets the [supported guard requirements](./credible-layer-contracts#credible-safe-guard). Deploy the reviewed guard with the intended Registry, fallback threshold, and initial manager, then have the Safe execute its own `setGuard` transaction. Verify the installed address onchain.
 3. Have your FDE or developer prepare a release for the test Safe and the agreed environment. Review and deploy it using the Protocol Manager, then verify effective Production activation. Assertion registration follows the [release workflow](./deploy-assertions-dapp); deploying the assertion as an ordinary Ethereum contract is not that workflow.
 4. Configure the actual Safe transaction executor's submission route. Send the allowed call and verify its receipt and intended state change.
 5. Submit the disallowed candidate through the same route. Collect the matching assertion invalidation and check that the protected state did not change. Check for inclusion elsewhere; a timeout alone proves neither exclusion nor protection.
-6. Exercise the noncredible-block and fallback cases in the local guard harness, where the conditions can be controlled. Do not claim a live fallback test based only on the two calls above.
+6. Exercise the noncredible-block and fallback cases in the local guard harness, where the conditions can be controlled. Record these local fallback results separately from the live pilot.
 7. Rehearse the agreed policy removal and guard cleanup, including delays, while the independent manager remains available. Record the release, assertion IDs, transaction evidence, and results separately from local test results.
 
 ## 5. Rehearse Recovery
