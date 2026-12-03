@@ -115,6 +115,8 @@ The referenced Safe guard's immutable `initialProtocolManager` is an initializat
 
 Use the [manager recovery procedure](./recover-protocol-manager). Normal transfer needs the current manager and acceptance by the replacement. If the current manager cannot sign, guardian revocation and authorized re-registration may recover onchain management; they are not an automatic platform wallet reset. Existing assertions remain in place after revocation.
 
+The proposed next State Oracle version adds a cooldown before re-registration after revocation. Verify the deployed version and recorded deadline; this does not delay a normal transfer or remove a stolen manager's assertions.
+
 For suspected platform or infrastructure compromise, use the [compromise response steps](./recover-protocol-manager#if-you-suspect-phylax-was-compromised) to check which authority changed before choosing a recovery action.
 
 ### What can a compromised assertion manager do?
@@ -138,6 +140,14 @@ While the gate remains active, protected operations cannot succeed in noncredibl
 Fail-open relaxes the guard's block requirement. Existing protocol checks still apply, and participating builders can continue enforcing assertions, but transactions may also execute through builders that do not run them.
 
 A block-gap fallback does not resolve a restrictive rule when builders continue producing credible blocks. Use the recovery procedure agreed for your integration; see [Recovery Testing](./testing-strategy#5-rehearse-recovery).
+
+### Can Phylax or a builder lock us out, and is there a maximum outage?
+
+A restrictive assertion or censoring builder can deny protected operations while markers remain fresh. Other builders, a manager or guardian policy change, or your protocol's tested guard exit may restore access, depending on the failure. There is no universal finite outage bound: operator response and transaction inclusion are not contract-enforced deadlines, and combined authority misuse can leave guarded operations unavailable indefinitely. See [Availability and Denial-of-Service Risk](./availability-and-denial-of-service) for the scenarios and protection lost through each exit.
+
+### Do the proposed three-day State Oracle delays protect our current deployment?
+
+Do not assume so. The administration timelock, separate upgrade timelock, and manager recovery cooldown belong to the [next-version proposal](./credible-layer-contracts#next-state-oracle-version). The Registry's existing builder-change delay and the State Oracle's assertion block delay are separate mechanisms. A listed proxy address or an open PR does not establish that the new controls are deployed.
 
 ### Do all guards handle Registry failures the same way?
 

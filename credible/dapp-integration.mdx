@@ -103,6 +103,14 @@ A block-gap fallback may not resolve false positives if credible blocks continue
 
 Rehearse legitimate pauses, policy changes, and [upgrades under active protections](./upgrade-protected-contracts). If a rejected payout blocks settlement, test whether the protocol's native pause or token-disable path can stop payouts while allowing batch progress. This behavior depends on your contracts; the Credible Layer does not add it automatically.
 
+Use the [availability risk scenarios](./availability-and-denial-of-service) to prepare a response plan before enabling the guard:
+
+1. Assign an owner to monitor Registry builder changes, manager and assertion changes, and oracle implementation upgrades. Use the [version-specific signals](./credible-layer-contracts#monitoring-signals); do not assume project invalidation notifications cover governance changes.
+2. Record your effective guard threshold and every recovery delay. Budget detection, signer availability, policy removal, your own governance timelocks, and submission/inclusion time. Demonstrate that the complete exit can finish before the shortest relevant notice expires. The proposed three-day State Oracle floors are not established for a deployment merely because its address appears in the docs.
+3. Keep the manager usable independently of the protected contract. Record who can remove an assertion, change a guard, or grant a bypass, and which of those transactions an active policy can reject.
+4. Agree incident contacts and alternative submission routes with your FDE and builder operators. Test those routes and any agreed intervention; do not assume an automatic override or retry service.
+5. Record which protections each exit relaxes and who verifies their restoration. Keep verified addresses, interfaces, policy artifacts, and signing procedures accessible if the platform is unavailable.
+
 ## What Users Can Verify
 
 Users can inspect active policies and onchain state. Where public [Explorer views](./dapp-explorer) are available, they show selected protection details. Private transaction traces require project access.

@@ -3,7 +3,7 @@ title: 'Managing Policy Deployments'
 description: 'Control who can deploy, update, and remove policies for your Ethereum contracts.'
 ---
 
-Your Protocol Manager is the wallet responsible for signing releases that deploy, update, or remove assertions. Do not hold funds in this wallet.
+Your Protocol Manager is the wallet responsible for signing releases that deploy, update, or remove assertions. Its policy authority is separate from project membership, transaction submission, and protocol upgrade authority.
 
 ## Release Signing
 
@@ -31,4 +31,4 @@ A manager can make changes that affect availability and protection, subject to t
 
 For assertions protecting a Safe itself, the [current Safe integration requirements](https://github.com/phylaxsystems/credible-layer-contracts/blob/8f56c1cdb370e477640cf580d170c486d8bf4b8d/docs/SAFE_GUARD.md#recovery-precaution-for-assertion-protected-safes) require an independently usable manager. The protected Safe must not manage its own assertions. Two Safes managing each other's assertions can also create a circular recovery dependency. Verify the manager actually registered for those assertions; the guard's immutable `initialProtocolManager` field alone does not establish that relationship.
 
-See [Trust Model](./trust-model) for compromise and recovery considerations, [Integration Planning](./dapp-integration) for rollout requirements, and [How to Upgrade Protected Contracts](./upgrade-protected-contracts) for coordinating policy changes with protocol administration.
+See [Trust Model](./trust-model) for compromise and recovery considerations, [Transfer or Recover a Protocol Manager](./recover-protocol-manager) for authority changes, and [How to Upgrade Protected Contracts](./upgrade-protected-contracts) for coordinating policy changes with protocol administration. The [proposed recovery cooldown](./credible-layer-contracts#next-state-oracle-version) changes key-loss timing, so recovery depends on the deployed version.

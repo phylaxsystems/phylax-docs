@@ -31,7 +31,7 @@ We agree the delivery scope and operating plan with your team.
 
 Your team explains protocol behavior, identifies acceptable exceptions, and approves the policies and test results. Involve the people responsible for contract changes, transaction submission, governance, and incident response.
 
-Your team controls its policies and protocol. Our FDEs prepare and simulate changes. Your signers authorize and execute them. See [Managing Policy Deployments](./managing-policy-deployments) for deployment permissions.
+Our FDEs prepare and simulate changes; your signers authorize and execute them. Review your manager and protocol authorities alongside the deployed State Oracle and Registry's administrative powers. See [Managing Policy Deployments](./managing-policy-deployments) and [Authority Boundaries](./trust-model#authority-boundaries).
 
 ## Before you activate your first circuit breaker
 
@@ -41,6 +41,6 @@ The [testing strategy](./testing-strategy) covers guards and transaction routing
 
 ## Fallback paths and recovery
 
-We designed onchain recovery paths to work independently of us. Define who can use them and test them before activation.
+Define who can use each recovery path and test it before activation. Manager or protocol-governance actions may be available independently; guardian and builder interventions depend on the corresponding operators. Use the [availability risk analysis](./availability-and-denial-of-service) to identify those dependencies and safeguards that require the next State Oracle version.
 
 During fail-open periods, mandatory assertion protection is reduced. A restrictive assertion may still block legitimate activity. See the [Enforcement FAQ on recovery](./faq#availability-false-positives-and-recovery).

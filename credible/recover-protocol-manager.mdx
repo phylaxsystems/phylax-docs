@@ -12,6 +12,10 @@ Use this guide to change policy-management authority or respond to a lost or com
 - Identify who can sign for the current manager, the replacement manager, and the deployment's guardian. Keep the manager independent of the Safe it protects.
 - Confirm the deployed contract version and authorized admin verifier. The methods below describe the [referenced State Oracle source](https://github.com/phylaxsystems/credible-layer-contracts/blob/8f56c1cdb370e477640cf580d170c486d8bf4b8d/src/StateOracle.sol); verify compatibility before preparing transactions.
 
+<Warning>
+The [next State Oracle version](./credible-layer-contracts#next-state-oracle-version) proposes a recovery cooldown after guardian revocation. It is not part of the source revision above. Choose the recovery branch from the deployed implementation; an unchanged proxy address does not establish its version.
+</Warning>
+
 The Safe guard's immutable `initialProtocolManager` is an initialization hint. The State Oracle stores the current manager per adopter. Transferring that manager does not require changing the guard's constructor value.
 
 ## If the Current Manager Can Still Sign
@@ -27,8 +31,11 @@ If the project spans several active groups or the stored and onchain managers di
 1. Contact your FDE through your established support channel. Provide the public identifiers above, the intended replacement address, and whether the key is lost or compromised. Do not send key material. Arrange the deployment's guardian and registration authorization before starting.
 2. Verify that the replacement can register every affected adopter: the State Oracle must permit the caller, the admin verifier must be registered, and that verifier must authorize the replacement. Review whether a compromised old account could also re-register and address that authorization before proceeding.
 3. Have the authorized guardian call `revokeManager(adopter)` for each affected adopter. Confirm that the current and pending managers are cleared. Revocation keeps the existing assertions and their windows; it does not disable a restrictive rule.
-4. Have the authorized replacement call `registerAssertionAdopter(adopter, adminVerifier, data)` with the verifier and data required by that deployment. Confirm the new manager and preserved assertion assignments onchain.
-5. Reconcile the platform's stored manager before deploying or removing a release. Use the applicable route below; re-registration alone does not update project settings.
+4. If the deployed implementation includes the proposed cooldown, read `registrationAvailableAt(adopter)` and wait until that timestamp. Do not assume a fixed three days: the deadline uses the administration delay at revocation. An older implementation without this method has no such cooldown in the referenced source; confirm its actual registration conditions instead. Do not interpret a failed read as permission to proceed.
+5. After the applicable deadline and authorization checks, have the authorized replacement call `registerAssertionAdopter(adopter, adminVerifier, data)` with the verifier and data required by that deployment. Confirm the new manager and preserved assertion assignments onchain. Expiry alone does not register anyone.
+6. Reconcile the platform's stored manager before deploying or removing a release. Use the applicable route below; re-registration alone does not update project settings.
+
+If the stolen manager added a restrictive assertion, arrange its removal separately with the guardian and verify its deactivation block. Revoking the manager or waiting out the recovery cooldown does not remove that rule. Include the removal delay and any required builder intervention in the incident plan.
 
 | Project state | Reconciliation route |
 | --- | --- |

@@ -39,7 +39,7 @@ A Safe transaction guard covers its owner-authorized execution path; modules req
 
 Before activation, our FDEs run backtests and test a replica of your protocol on a fork of Ethereum, including legitimate activity, violations, guard behavior, and recovery. Your team reviews the evidence against the intended policies.
 
-We prepare releases on the [Ethereum platform](https://ethereum.phylax.systems) and simulate the activation transactions. Management of your policies and protocol remains entirely under your authority. Your signers authorize and execute the actions, and we verify the live protection. No other party can activate or change your rules without your authorization.
+We prepare releases on the [Ethereum platform](https://ethereum.phylax.systems) and simulate the activation transactions. Your signers authorize and execute policy releases and protocol changes, and we verify the live protection. The deployed State Oracle also defines administrative, guardian, and upgrade powers; these can affect your manager or policies. Review the [authority boundaries](./trust-model#authority-boundaries) alongside your own signing policy.
 
 The State Oracle records which assertions apply and when additions or removals take effect. Each registration publishes the assertion bytecode on Ethereum mainnet. Builders use that bytecode to populate their local Assertion Stores.
 
@@ -49,11 +49,13 @@ When a transaction touches several protected contracts, all applicable active Pr
 
 ## Availability and Recovery
 
-We designed onchain recovery paths to work independently of us. Your team defines who can use them, and we test them before activation.
+Recovery has several paths with different dependencies. Your own manager or governance may be able to act independently; guardian intervention and builder changes require the corresponding operators. Your team defines who can use each path, and we test it before activation.
 
 A guard can fail open after a configured gap in credible blocks. This restores access by allowing execution in blocks whose builders may not run assertions. Existing protocol checks remain in force, but mandatory assertion protection is reduced.
 
 Recovery from a restrictive rule or lost manager key needs its own tested procedure. Builders can keep producing credible blocks while a particular protocol's transactions fail, so a block-gap fallback does not solve every lockout.
+
+[Availability and Denial-of-Service Risk](./availability-and-denial-of-service) explains these failure cases and the proposed next-version State Oracle controls. Its new administration and upgrade notice periods must not be assumed for an existing deployment.
 
 ## Choose Your Next Step
 

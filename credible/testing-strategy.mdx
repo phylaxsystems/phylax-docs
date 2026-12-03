@@ -69,6 +69,13 @@ Test restrictive assertions while builders continue producing credible blocks. T
 
 Include [manager transfer and key-loss recovery](./recover-protocol-manager), checking both onchain authority and platform settings. Record any recovery case that requires support rather than a self-service action.
 
+Rehearse the [availability scenarios](./availability-and-denial-of-service) against the exact deployed or proposed version:
+
+- Stop markers and test the strict threshold boundary separately from continuous markers with every protected transaction excluded. Include Safe guard removal and protocol recovery calls in the latter case.
+- After manager revocation, verify that assertions remain active. Test guardian removal and its deactivation delay separately. For the proposed next version, test registration before and at `registrationAvailableAt(adopter)` and confirm authorization is still required after expiry.
+- Simulate an adverse builder change or proposed oracle upgrade notice. Measure the complete governance exit, including signer coordination and your own timelocks, against the available notice. A local time advance alone does not establish operational readiness.
+- Verify the reduced-protection state and restoration procedure after guard removal, bypass, or assertion removal. Distinguish local contract behavior from an agreed and tested builder intervention.
+
 ## 6. Review Production Readiness
 
 Resolve findings from the tests above before production. Record coverage gaps, activation delays, and conditions that reduce enforcement.

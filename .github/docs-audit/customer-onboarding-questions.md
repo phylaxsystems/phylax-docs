@@ -38,4 +38,6 @@ This review maps the supplied customer DM transcript (October–November 2026) t
 
 ## Page roles
 
-`faq.mdx` remains Reference. `policy-design.mdx` remains Explanation. Manager setup/recovery, platform usage, release deployment, upgrade maintenance, and testing strategy remain How-to pages. The new recovery page is discoverable in Manage Policy Releases, manager setup, the FAQ, and testing strategy. Existing routes and anchors are retained.
+`faq.mdx` remains an explanatory FAQ, consistent with `pages.csv`; it gives short answers and links to canonical procedures and reference facts. `policy-design.mdx` remains Explanation. Manager setup/recovery, platform usage, release deployment, upgrade maintenance, and testing strategy remain How-to pages. The new recovery page is discoverable in Manage Policy Releases, manager setup, the FAQ, and testing strategy. Existing routes and anchors are retained.
+
+The follow-up [availability and Diataxis review](./availability-and-diataxis-review.md) covers the supplied denial-of-service explainer, proposed State Oracle version, and end-to-end reader journeys across the full PR.
