@@ -1,0 +1,58 @@
+---
+title: 'How to Upgrade Protected Contracts'
+description: 'Coordinate policy releases, protocol upgrades, lifecycle delays, and restoration of protection.'
+---
+
+Use this guide when a planned protocol or Safe upgrade conflicts with an active assertion. The Protocol Manager authorizes policy changes; the protocol's existing administrators execute the upgrade.
+
+## Prerequisites
+
+- Record the network, proxy and implementation addresses, upgrade authority, installed guard, and current assertions.
+- Identify every policy that could reject the migration, including implementation locks, Safe configuration locks, and restrictions on targets, selectors, or delegatecalls.
+- Prepare the reviewed upgrade transaction, expected resulting state, rollback transaction, and restoration release. Test them against the deployed contract versions.
+- Confirm the deployed State Oracle's addition and removal delays and whether removed assertion IDs can be re-added. See the [contract reference](./credible-layer-contracts#state-oracle).
+- Assign a maintenance owner, transaction submitters, and signers for both policy and protocol changes. Confirm access to the configured submission route before maintenance starts.
+
+## 1. Determine What the Lock Checks
+
+Read the assertion code and constructor arguments. A lock may pin a configured implementation address, or it may reject any change relative to the transaction's starting state. Those policies require different restoration steps.
+
+For example, the repository's [Safe configuration lock](https://github.com/phylaxsystems/credible-layer-contracts/blob/8f56c1cdb370e477640cf580d170c486d8bf4b8d/docs/SAFE_GUARD.md#singleton-configuration-lock) rejects singleton changes while active, including a temporary change that is later restored. It has no singleton address parameter to preapprove. Its supported upgrade path requires a deliberate maintenance interval with the lock inactive.
+
+Use a policy that permits a specific upgrade destination only if its implementation and tests establish that behavior. Checking only the final implementation does not exclude an intermediate unauthorized implementation. Do not assume a proposed release authorizes an upgrade before its assertions take effect.
+
+## 2. Prepare and Authorize the Policy Change
+
+Use the [release workflow](./deploy-assertions-dapp) to prepare the smallest required removal or adjustment. Review the complete diff: affected contracts, assertion IDs, constructor arguments, additions, and removals. Keep unrelated protections in place.
+
+If the upgrade spans multiple projects or policy sets, prepare and track each required release. Adjust a transaction-shape policy as well if it would reject the migration's target or delegatecall; removing an implementation lock alone does not bypass other assertions.
+
+The Protocol Manager reviews and signs the policy change. Creating a release with `pcl apply`, logging into the platform, or collecting Safe signatures does not complete onchain deployment.
+
+## 3. Wait for the Policy Change to Take Effect
+
+After the deployment transaction confirms, verify the affected assertions' lifecycle state and activation windows. A release marked **Active** does not mean every addition or removal has taken effect. Wait for each required removal to become inactive and each required replacement to be enforced.
+
+Treat the interval from effective removal until restored activation as reduced protection. Record its start and limit activity accordingly. Existing protocol timelocks still apply; a policy change does not waive them, including during an urgent upgrade.
+
+## 4. Execute and Verify the Upgrade
+
+Have the protocol's authorized owners or administrators execute the reviewed transaction through the configured route. The onchain guard can remain installed during assertion maintenance; its own rules still apply.
+
+Read the resulting onchain state and compare it with the approved plan:
+
+- Implementation address and code, proxy administration, and relevant storage layout.
+- Safe owners, threshold, guard, fallback handler, and owner-only authorization requirements, where applicable.
+- Protected selectors, bypass permissions, and ordinary protocol operations.
+
+Do not treat transaction success alone as proof that the intended change occurred. In particular, a proxy configured for deferred calls can return success without executing the operation. See [Credible Proxy](./credible-layer-contracts#credible-proxy).
+
+## 5. Restore and Verify Protection
+
+Restore policies removed for maintenance using the release workflow. Review temporary adjustments and retain a destination-approval policy only if it is the intended post-upgrade protection. For an assertion that pins a specific address or configuration, update it to the reviewed post-upgrade values. For a transaction-start lock such as the Safe singleton lock above, the same assertion can be restored if the deployed lifecycle supports it; that lock does not certify the implementation installed during maintenance.
+
+Install or replace a guard before reactivating a policy that would block that installation. Verify the resulting configuration independently; do not redeploy an old release without reviewing its assumptions.
+
+Wait for each restored assertion to be enforced. Re-run a permitted operation and the relevant negative checks in your test environment, verify production guard configuration and routing, and record the end of the maintenance interval. Follow the [testing strategy](./testing-strategy) to distinguish local tests from live enforcement evidence.
+
+If the upgrade is abandoned or rolled back, restore policies for the actual resulting state and wait for activation again. Keep the maintenance owner engaged until protection is restored; neither rollback nor a builder fallback automatically reactivates a removed assertion.

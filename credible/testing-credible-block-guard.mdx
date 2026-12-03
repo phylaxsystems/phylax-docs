@@ -7,22 +7,23 @@ Test that a guarded operation succeeds after a marker in the same block, rejects
 
 ## Prerequisites
 
-- Access to [`credible-registry`](https://github.com/phylaxsystems/credible-registry), with its submodules checked out
-- `anvil`, `cast`, `forge`, and `jq` on your `PATH`
+- Access to [`credible-layer-contracts`](https://github.com/phylaxsystems/credible-layer-contracts), with its submodules checked out
+- Foundry **1.8.6** (`anvil`, `cast`, and `forge`) and `jq` on your `PATH`
 - A free local port `8545`, or another port selected with `RPC_PORT`
 
-The guard and test harness live in `credible-registry`, not `credible-std`. These commands use revision `8804c9e`:
+The guard and test harness are moving into the shared contracts repository in [PR #61](https://github.com/phylaxsystems/credible-layer-contracts/pull/61). These commands pin revision `8f56c1c` from that PR, which is awaiting merge. This is a source checkout, not a production deployment:
 
 ```shell
-git clone --recurse-submodules git@github.com:phylaxsystems/credible-registry.git
-cd credible-registry
-git checkout 8804c9ece0b9ed2580fee85eaaf8b17dafc1de71
+git clone https://github.com/phylaxsystems/credible-layer-contracts.git
+cd credible-layer-contracts
+git fetch origin pull/61/head
+git checkout 8f56c1cdb370e477640cf580d170c486d8bf4b8d
 git submodule update --init --recursive
 ```
 
 ## Run the Fixture
 
-From the Registry repository root, run:
+From the contracts repository root, run:
 
 ```shell
 ./examples/protocol-guard/script/test-protocol-guard.sh

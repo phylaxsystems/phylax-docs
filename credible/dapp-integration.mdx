@@ -51,16 +51,36 @@ Choose the integration path that fits the contract:
 | --- | --- |
 | You can change the implementation | Inherit [Credible Block Guard](./credible-layer-contracts#credible-block-guard) and guard the protected entry points. |
 | A compatible proxy can change its implementation target | Install [Credible Proxy](./credible-layer-contracts#credible-proxy) with the protected selectors. UUPS proxies are not supported. |
-| Operations use Safe owner transactions | Install [Credible Safe Guard](./credible-layer-contracts#credible-safe-guard). Review module paths separately. |
+| Operations use Safe owner transactions | Install [Credible Safe Guard](./credible-layer-contracts#credible-safe-guard) after verifying its owner-only starting-state requirements. Existing module authorization is unsupported. |
 | The protocol exposes an unavoidable hook | Call an [Assertion Adapter](./credible-layer-contracts#assertion-adapter) and attach assertions to it. |
 
 Include alternative entry points, internal dispatch, and wallet modules. A guarded selector does not protect another selector that reaches the same operation. Resolve unguarded paths before claiming coverage.
+
+Build a coverage table before choosing selectors. For each failure you want to prevent, record the affected asset or state, every execution path, its unavoidable guard, the assertion target, the top-level submitter, and the recovery owner. For a withdrawal system, the paths might include:
+
+| Path | Coverage question |
+| --- | --- |
+| Batch settlement pays withdrawals | Does every payout reach the guard, and can a rejected payout stall the ordered batch stream? |
+| A keeper processes queued withdrawals later | Does queue processing reach the same guard without relying on the original batch call? |
+| An owner retries deferred or emergency payouts | Does this separate function preserve the intended checks and limits? |
+| An approved spender calls the token's `transferFrom` | Can funds move without calling the vault at all? A guard on vault functions cannot intercept that path. |
+| An administrator upgrades the outer proxy | Does this path bypass the implementation's guard? A `CredibleProxy` hop does not intercept the outer proxy's administration. |
+
+Protecting an owner Safe covers its owner transaction path; it does not automatically cover a protocol's public withdrawals or keeper calls. Review the [contract source and integration guides](./credible-layer-contracts#source-and-integration-guides) for the chosen guard's boundaries.
 
 Assign responsibility for contract changes and review the deployed version. Include guard replacement, proxy configuration, and bypass permissions. These remain separate from the Protocol Manager wallet that signs policy releases.
 
 ## Configure Transaction Submission
 
 Configure the Credible RPC on each top-level submitter of protected transactions. This includes automated submitters and multisig executors. Off-chain signers and internally called contracts do not select the route.
+
+| Submission path | Configure the route on |
+| --- | --- |
+| Automated batch or withdrawal processing | The backend or keeper that broadcasts the outer transaction. |
+| Safe owner transaction | The wallet or relayer executing `execTransaction`; collecting signatures does not submit it. |
+| A timelock calls the protected Safe | The account broadcasting the timelock's execution transaction. Scheduling alone does not determine the execution route. |
+
+Switch and test these submitters before enabling the guard. If a configuration assertion locks the guard address or forbids `setGuard`, install the intended guard before activating that assertion.
 
 Ordinary reads and unprotected traffic can retain their existing providers. Test actual submission separately from RPC simulation. The Registry permits [zero-gas-price simulations](./credible-layer-contracts#zero-gas-price-calls), so simulation success does not establish that a paid transaction passes the guard or active assertions.
 
@@ -80,6 +100,8 @@ Confirm the Protocol Manager for each contract through [Managing Policy Deployme
 Follow the [testing strategy](./testing-strategy) and [guard tests](./testing-credible-block-guard). Include blocked recovery transactions and lost keys.
 
 A block-gap fallback may not resolve false positives if credible blocks continue. Define how submitters investigate exclusions and retry. Do not assume automatic resubmission.
+
+Rehearse legitimate pauses, policy changes, and [upgrades under active protections](./upgrade-protected-contracts). If a rejected payout blocks settlement, test whether the protocol's native pause or token-disable path can stop payouts while allowing batch progress. This behavior depends on your contracts; the Credible Layer does not add it automatically.
 
 ## What Users Can Verify
 

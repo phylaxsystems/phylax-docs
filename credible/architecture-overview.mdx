@@ -62,7 +62,7 @@ The [Trust Model](./trust-model) describes the builder, marker, Registry, and gu
 
 ### Guard Coverage and Routing
 
-Every protected path must reach a guard. A Safe transaction guard covers owner-authorized execution. Modules need separate controls or a downstream guard.
+Every protected path must reach a guard. The [Credible Safe Guard](./credible-layer-contracts#credible-safe-guard) covers owner-authorized execution and requires a verified owner-only starting state; installation with pre-existing module authorization is unsupported. Public protocol operations need their own coverage.
 
 Configure the Credible RPC on the top-level transaction submitter. Off-chain signers and internally called contracts do not select the route. See [Integration Planning](./dapp-integration).
 

@@ -1,0 +1,53 @@
+---
+title: 'Policy Design and Coverage'
+description: 'Understand how financial rules, observation boundaries, exceptions, and guard coverage shape useful assertions.'
+---
+
+A useful policy describes an outcome that must hold, the operations it covers, and the exceptions that remain valid. Assertions turn that specification into executable checks. Guards and transaction routing determine which paths require participating builders to evaluate those checks.
+
+## Independent Checks of Business Outcomes
+
+An assertion can compare a transaction's financial result with an independently defined rule. Repeating the protocol's own calculation may repeat the same mistake. The examples below are design sketches, not deployed policies or ready-to-use assertion implementations.
+
+| Operation | Candidate rule | Important boundary or exception |
+| --- | --- | --- |
+| Lending repayment | A reduction in borrower debt is covered by fresh repayment assets or an explicitly recognized loss. | New lender deposits must not mask a repayment shortfall. Account for fees, overpayments, and the protocol's declared loss treatment. |
+| Receipt redemption | The recipient receives the quoted asset amount for the receipt or shares consumed. | Compare the correct asset, units, recipient, and call boundary. Later legitimate spending by the recipient need not invalidate the redemption. |
+| Shared bridge withdrawals | Aggregate reserve outflow remains within the permitted window, or end-of-transaction reserves stay above a defined floor. | Specify whether incoming transfers offset outflow. A cumulative-flow limit and a reserve floor are different policies. |
+| Lender withdrawals | Assets paid respect lender entitlements, available reserves, and queue rules. | Valid settlements, repayments, and wind-down behavior need explicit treatment; a blanket outflow restriction can block them. |
+| Administrative changes | Only approved ownership, implementation, or configuration transitions are allowed. | Check every relevant write when temporary changes are forbidden; checking only final state can miss a change that is restored. |
+
+For example, if debt falls by 100 units but only 80 units of repayment arrive and no loss is recognized, the unexplained difference is 20 units. A simultaneous 20-unit lender deposit should not make that repayment valid. The assertion needs to distinguish those flows rather than compare only the pool's total balance.
+
+For a redemption promising 100 units, delivery of 99 units violates that quote even if the contract successfully burned the shares. Conversely, observing the recipient with fewer than 100 units at transaction end is insufficient if the recipient received the full amount and then spent it. The [execution model](./execution-model) and [call-frame context](./use-case-mappings/call-frame-context) explain the available observation boundaries.
+
+## Business Logic, Assertions, and Guards
+
+The protocol still calculates payouts, verifies proofs, manages queues, and applies its native authorization. Assertions check the agreed rules during candidate execution. A credible-block guard checks the Registry; it does not execute those assertions itself.
+
+These are separate coverage questions: whether the assertion observes the relevant state or call, and whether every protected path reaches an appropriate guard. A Safe guard on an upgrade administrator does not cover public withdrawal paths. A vault entry-point guard does not intercept an approved spender calling the token directly. See [integration planning](./dapp-integration#map-coverage-and-required-contract-changes).
+
+A policy can also depend on information that the observed transaction does not establish. Receiving the correct number of token units does not prove that the token retains its market value or external backing. Such risks require a separate specification and a trustworthy source of the required information.
+
+## Calibration and Evidence
+
+Thresholds balance permitted activity against the failure you want to contain. A historical replay without rejected transactions is useful evidence for that sample; it does not guarantee that future legitimate activity will pass.
+
+Keep these measurements separate:
+
+- A configured false-positive target is a calibration choice. Report the observed rate on labeled legitimate activity, with the time range and population tested.
+- An unlabeled historical flag rate counts flagged samples; it cannot establish that every flag was a false positive.
+- Detection rate requires labeled attacks or defined adversarial scenarios. Without them, normal-traffic replay does not establish attack detection.
+- A policy violation, an assertion execution error, and an incorrectly rejected legitimate operation need different investigation and remediation.
+
+A [cumulative-flow circuit breaker](../assertions-book/assertions/circuit-breakers) limits the configured flow over its rolling window. It does not impose a lifetime loss cap: repeated withdrawals can occur as the window advances, and replenishment can permit further outflow depending on the rule. Record the window, units, aggregation scope, and treatment of deposits in the specification.
+
+Compare the remaining permitted outflow with actual liquid reserves as well as total assets or lender supply. A limit that rarely flags historical activity can still permit most available cash to leave. If separate budgets cover different kinds of withdrawals, evaluate their combined allowance.
+
+## Recovery Is Part of the Policy
+
+Legitimate pauses, emergency payouts, upgrades, and wind-downs exercise the same checks as ordinary traffic. A policy that blocks the intended recovery transaction can extend an incident. A rejected withdrawal inside an ordered batch can also delay unrelated settlement unless the protocol provides a tested alternative.
+
+The block-gap fallback does not resolve a false positive while credible blocks continue. Recovery may require a deliberate policy change with its own authorization and delay. [Policy-management authority](./managing-policy-deployments), [upgrade maintenance](./upgrade-protected-contracts), and [positive and negative tests](./testing-strategy) belong in the integration design from the start.
+
+For concrete implementations and their evidence, use the [assertion catalog](../assertions-book/assertions/use-cases-index). For authoring steps, see [Writing Your Own Policies](./writing-your-own-policies).

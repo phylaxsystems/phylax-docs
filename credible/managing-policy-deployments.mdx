@@ -3,7 +3,7 @@ title: 'Managing Policy Deployments'
 description: 'Control who can deploy, update, and remove policies for your Ethereum contracts.'
 ---
 
-Your Protocol Manager is the wallet responsible for signing releases that deploy, update, or remove circuit breakers. Do not hold funds in this wallet.
+Your Protocol Manager is the wallet responsible for signing releases that deploy, update, or remove assertions. Do not hold funds in this wallet.
 
 ## Release Signing
 
@@ -19,6 +19,16 @@ Registration establishes assertion-management authority for the agreed contracts
 
 Platform project membership, Protocol Manager authority, and guard administration are distinct permissions. A wallet used by a backend to submit transactions need not control assertion policy.
 
+| Action | Required authority |
+| --- | --- |
+| Author assertions and prepare a release | Project access and the development workflow. Preparing a release does not activate it. |
+| Authorize assertion additions or removals | The registered Protocol Manager, subject to the State Oracle's authorization and timing rules. |
+| Upgrade protocol code or change a Safe's guard | The protocol's own administrator or Safe owners. Signing a policy release does not execute this action. |
+
+Separate wallets provide independent approval only if their signing credentials and recovery paths are also independent. A person or system that can satisfy both thresholds can change both the protocol and its protections. In a 2-of-3 multisig, any two owners can authorize a transaction; a particular owner or hardware signer is not mandatory unless the signing policy explicitly requires it. Platform login and transaction gas payment do not confer these onchain permissions.
+
 A manager can make changes that affect availability and protection, subject to the configured lifecycle. Secure this role with an appropriate signing policy and review how it can be recovered or transferred. Check the deployed authorization and timing rules rather than assuming a fixed delay.
 
-See [Trust Model](./trust-model) for compromise and recovery considerations, and [Integration Planning](./dapp-integration) for rollout requirements.
+For assertions protecting a Safe itself, the [current Safe integration requirements](https://github.com/phylaxsystems/credible-layer-contracts/blob/8f56c1cdb370e477640cf580d170c486d8bf4b8d/docs/SAFE_GUARD.md#recovery-precaution-for-assertion-protected-safes) require an independently usable manager. The protected Safe must not manage its own assertions. Two Safes managing each other's assertions can also create a circular recovery dependency. Verify the manager actually registered for those assertions; the guard's immutable `initialProtocolManager` field alone does not establish that relationship.
+
+See [Trust Model](./trust-model) for compromise and recovery considerations, [Integration Planning](./dapp-integration) for rollout requirements, and [How to Upgrade Protected Contracts](./upgrade-protected-contracts) for coordinating policy changes with protocol administration.
