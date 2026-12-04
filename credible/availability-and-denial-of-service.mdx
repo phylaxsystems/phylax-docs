@@ -16,11 +16,11 @@ Two situations need different responses:
 - **Builders stop marking credible blocks.** The guard's block-gap fallback can reopen the protected path after its configured threshold.
 - **Credible blocks continue, but an operation is excluded.** Investigate the assertion or builder decision and use the corresponding recovery path.
 
-The Registry marker describes the block, not successful activity for your protocol. Markers can remain fresh while a particular protocol's transactions are excluded. This is why a block-gap fallback alone does not resolve every false positive or denial-of-service scenario.
+A Registry marker records a credible block. Markers can remain fresh while a particular protocol's transactions are excluded. The block-gap fallback addresses missing markers; policy rejections need a response to the rule or builder decision.
 
 ## Who Can Restore Access
 
-State Oracle roles, Registry roles, builders, and your protocol's governance have different powers. The options below assume the people responsible for recovery still control their keys.
+State Oracle roles, Registry roles, builders, and your protocol's governance have different powers. These paths require the responsible roles and their signing keys.
 
 | Situation | Response | Timing |
 | --- | --- | --- |
@@ -31,7 +31,7 @@ State Oracle roles, Registry roles, builders, and your protocol's governance hav
 | Registry administration proposes an unwanted builder change | Use the notice period to review the change and prepare an exit. A Registry guardian can cancel it. | The Registry delay is at least three days. |
 | Oracle administration or builders are compromised | Coordinate with unaffected operators and use the protocol's independently executable recovery path. | The available path depends on which authorities remain usable. |
 
-A timeout is an eligibility condition, not a maximum outage duration. If markers continue and all available execution paths reject the recovery transaction, the contracts provide no universal deadline for restoring access. Testing an independent recovery route addresses this dependency before an incident.
+The fallback threshold determines when another builder becomes eligible to execute the operation. Restoration also takes submission and inclusion time. If markers continue and all available paths reject the recovery transaction, there is no universal restoration deadline. An independently executable recovery route gives the protocol another way to restore access.
 
 ## What the Proposed Notice Period Protects
 
@@ -43,7 +43,7 @@ After guardian revocation, the proposed recovery cooldown delays re-registration
 
 The upgrade controller binds the proposed implementation and migration payload. Teams can review them during the notice period; an implementation replacement can change the oracle's behavior afterward. The initial migration into this design remains under the existing upgrade authority.
 
-Unlike the Registry controller, the proposed administration and upgrade controllers have no cancellation path. A queued operation that permanently reverts can block further changes to the same resource. Exact methods, roles, and timing are in the [contract reference](./credible-layer-contracts#next-state-oracle-version).
+The proposed administration and upgrade controllers have no cancellation path. The Registry controller supports cancellation. A queued operation that permanently reverts can block further changes to the same resource. Exact methods, roles, and timing are in the [contract reference](./credible-layer-contracts#next-state-oracle-version).
 
 ## Restoring Access Can Reduce Protection
 
@@ -59,7 +59,7 @@ The [guard implementations](./credible-layer-contracts#source-and-integration-gu
 - **Credible Proxy:** gates selected functions and uses the fixed 10-block default. Its configuration admin can change selectors, bypasses, and the delegated implementation.
 - **Safe guard:** has a threshold chosen at construction. Failed or malformed Registry reads fail open. Owner transactions, including guard removal, still pass through the current guard and applicable assertions. Existing module authorization is unsupported.
 
-For example, a Safe configured for 75 blocks opens its block-gap fallback at a gap of 76 blocks. Replacing that immutable setting requires replacing the guard. Keep policy management and recovery independent where possible: a Safe managing its own restrictive assertions can create a circular dependency.
+For example, a Safe configured for 75 blocks opens its block-gap fallback at a gap of 76 blocks. Replacing that immutable setting requires replacing the guard. Use a manager that remains usable while the Safe is restricted. Otherwise, changing a rule can require a transaction that the same rule blocks.
 
 ## Turn These Assumptions into an Integration Plan
 

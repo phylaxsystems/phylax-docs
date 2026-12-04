@@ -9,64 +9,66 @@ The useful starting question is: **what evidence would distinguish an allowed op
 
 ## Transaction State, Calls, and Mappings
 
-Assertions can inspect transaction state, call inputs, logs, storage changes, and call-frame context through [PhEVM's data APIs](./use-case-mappings/intro-use-case-mapping). Use explicit snapshots to compare state before and after the transaction or around an individual call. This allows checks on effects that a frontend or an ordinary pre-signing simulation might miss.
+Assertions can inspect transaction state, call inputs, logs, storage changes, and call-frame context through [PhEVM's data APIs](./use-case-mappings/intro-use-case-mapping). Explicit snapshots allow comparisons before and after the transaction or around an individual call. This allows checks on effects that a frontend or an ordinary pre-signing simulation might miss.
 
-A wrapper or indirect call does not automatically evade an assertion: the trigger and observed contract determine what is checked. Solidity internal functions are not separate EVM calls, so call triggers belong on external entry points. Delegatecalls also require care about the address whose storage changes. See [Triggers](./triggers) and [Call Frame Context](./use-case-mappings/call-frame-context).
+The trigger and observed contract determine coverage for a wrapper or indirect call. Solidity internal functions are not separate EVM calls, so call triggers belong on external entry points. Delegatecalls also require care about the address whose storage changes. See [Triggers](./triggers) and [Call Frame Context](./use-case-mappings/call-frame-context).
 
-For mappings, read known keys or use [Modified Keys](./use-case-mappings/modified-keys) to inspect keys touched by the transaction. A mapping is not an enumerable list of every account. Bound the work to the state relevant to the rule.
+Assertions can read known mapping keys or use [Modified Keys](./use-case-mappings/modified-keys) to inspect keys touched by the transaction. Solidity mappings do not expose a list of every account, so these checks operate on known or modified keys.
 
 ## External APIs, Oracles, and Risk Feeds
 
-An assertion does not make an arbitrary HTTP request to an API during execution. Its inputs must be available through the supported execution environment, for example as onchain oracle state, an allowlist, or authenticated data supplied to a contract. An external service can update that data; the assertion checks the resulting value and its validity conditions.
+External data reaches assertions through supported execution inputs, such as onchain oracle state, an allowlist, or authenticated data supplied to a contract. Assertions cannot make arbitrary HTTP requests during execution. An external service can update that data; the assertion checks the resulting value and its validity conditions.
 
-For a price feed, KYC list, address-risk score, or proof-verification result, define:
+A price feed, KYC list, address-risk score, or proof-verification result has four properties that affect the policy:
 
 - **Authority:** who publishes or signs the input, and who can change that authority.
 - **Freshness:** which timestamp or sequence number is accepted and how stale data is handled.
 - **Meaning:** what the value establishes, including units, decimals, and confidence or expiry where relevant.
 - **Correction:** who investigates an incorrect value and how legitimate users regain access.
 
-A correctly executed assertion can still make the wrong decision from incorrect data. Risk providers decide how they classify addresses; Phylax enforces the rule your protocol chooses. Keep the reason for a restriction available to the people handling appeals or false positives.
+A correctly executed assertion can still make the wrong decision from incorrect data. Risk providers decide how they classify addresses; Phylax enforces the rule your protocol chooses. The reason for a restriction helps the team resolve appeals and false positives.
 
-Onchain allowlists can be updated programmatically through their own authorized contracts. Changing assertion code or constructor parameters follows the [policy release lifecycle](./managing-policy-deployments). Those are different kinds of updates.
+### Updating an Allowlist
+
+An allowlist update changes the input data read by the assertion. Onchain allowlists can be updated programmatically through their own authorized contracts. Changing assertion code or constructor parameters follows the [policy release lifecycle](./managing-policy-deployments). Those are different kinds of updates.
 
 <span id="cross-chain-and-offchain-assets" />
 
 ## Cross-Chain Assets and Global Solvency
 
-An assertion observes the execution state supplied by its network integration. It does not automatically see another chain, a custodian's books, or a centralized exchange account. A global solvency rule needs an authenticated representation of those positions, with explicit freshness and reconciliation rules.
+An assertion observes the execution state supplied by its network integration. Positions on another chain, in a custodian's books, or in a centralized exchange account need an authenticated representation in that state. A global solvency rule depends on how that representation stays current and reconciles with the original positions.
 
-The same distinction applies to contagion protection. A rule can restrict exposure to another protocol when an observable condition changes, such as a price deviation or a published risk signal. It needs that signal in time to affect the candidate transaction. Receiving the expected number of tokens alone does not establish their backing or market value.
+The same distinction applies to contagion protection. A rule can restrict exposure to another protocol when an observable condition changes, such as a price deviation or a published risk signal. It needs that signal in time to affect the candidate transaction. Token quantity, backing, and market value are separate inputs to that assessment.
 
-Once funds leave the covered contracts for an EOA or offchain custodian, the original integration cannot control every later movement. Define the custody boundary and any additional contract or issuer controls needed beyond it. Each chain also needs its own [enforcement integration](./l2-integrations/overview).
+Coverage follows the protected contracts. Transfers to an EOA or offchain custodian move funds beyond that boundary; later movements need their own contract or issuer controls. Each chain also needs its own [enforcement integration](./l2-integrations/overview).
 
 ## Private State, TEEs, and Relayers
 
-Checks can use information visible to the execution environment. Encrypted balances or private positions need an approved disclosure or verifiable representation before a policy can reason about them. A zero-knowledge proof can establish its specified statement through a verifier; it does not make all underlying private data visible.
+Checks can use information visible to the execution environment. Encrypted balances or private positions need an approved disclosure or verifiable representation before a policy can reason about them. A zero-knowledge proof exposes its specified statement through a verifier while keeping the underlying data private.
 
 A signature from an approved key proves use of that key. To distinguish an approved TEE or trading agent from an attacker holding the same key, the protocol needs additional evidence, such as verified attestation bound to the action and current authorization.
 
-For relayers, smart accounts, and privacy systems, the transaction sender may differ from the user or asset owner. Bind an identity rule to the appropriate authenticated participant, rather than treating every relayer as the end user. These integrations need a policy tailored to the data they expose.
+For relayers, smart accounts, and privacy systems, the transaction sender may differ from the user or asset owner. An identity rule therefore needs the authenticated participant associated with the operation. These integrations need a policy tailored to the data they expose.
 
-Assertion confidentiality is separate from transaction privacy. Ethereum assertion creation data is published in registration events; see [Assertion Data Availability](./assertion-da). Private project access does not make that onchain code private.
+Assertion confidentiality is separate from transaction privacy. Ethereum assertion creation data is published in registration events; see [Assertion Data Availability](./assertion-da). Project access controls govern platform information; the registered code is public onchain.
 
 ## Cumulative Limits and Split Transactions
 
 A per-transaction limit can allow an attacker to split an operation into smaller transfers. A [cumulative-flow circuit breaker](../assertions-book/assertions/circuit-breakers) instead accounts for activity across its configured rolling window. It needs the history and accounting supported by that pattern; ordinary local variables in an assertion are not a persistent counter across transactions.
 
-Choose aggregation scope deliberately: per account, asset, vault, or protocol. A factory that permits anyone to create a pool should not let an unrelated pool consume another vault's budget. Test maliciously created contracts, repeated small transfers, window boundaries, and batches alongside normal activity. [Policy Design](./policy-design) explains thresholds and exception accounting.
+Aggregation can apply per account, asset, vault, or protocol. That choice determines which operations share a budget. For example, a factory with permissionless pool creation needs a way to keep an unrelated pool from consuming another vault's allowance. [Policy Design](./policy-design) covers this scope, thresholds, and exception accounting; [Testing Assertions](./testing-assertions) covers repeated transfers, boundaries, and batches.
 
 ## Numeric Tolerances and Legitimate Activity
 
-Interest accrual, rounding, fees, and share conversions can produce small differences between mathematically equivalent quantities. Specify the units, rounding direction, and tolerance for the actual protocol calculation. Test boundary amounts and low-liquidity conditions, especially liquidations and emergency withdrawals.
+Interest accrual, rounding, fees, and share conversions can produce small differences between mathematically equivalent quantities. The policy's units, rounding direction, and tolerance need to match the protocol calculation. Boundary amounts and low liquidity are particularly relevant to liquidations and emergency withdrawals.
 
-A tolerance should account for expected arithmetic behavior without making the rule ineffective. Compare the implementation with an independent calculation in the test harness, then exercise both allowed and violating cases. See [Testing Assertions](./testing-assertions) and [Backtesting](./backtesting).
+A useful tolerance accommodates expected arithmetic differences while preserving the rule's intended limit. [Testing Assertions](./testing-assertions) and [Backtesting](./backtesting) show how to compare calculations and exercise allowed and violating cases.
 
 ## Existing Controls and Policy Composition
 
-Assertions complement native checks, allowlists, audits, monitors, and governance timelocks. They can reject an otherwise valid transaction when its effects violate a separate rule. Monitoring remains useful for investigation and response; audits and formal verification examine different properties of the code. Adopting Phylax does not certify that a protocol is free of vulnerabilities.
+Assertions complement native checks, allowlists, audits, monitors, and governance timelocks. They can reject an otherwise valid transaction when its effects violate a separate rule. Monitoring remains useful for investigation and response; audits and formal verification examine different properties of the code. Coverage is specific to the active policies and protected execution paths.
 
-An assertion filters a candidate transaction. It does not rewrite it, partially settle it, send a compensating transaction, or automatically unwind a position. Existing pause and settlement procedures remain separate controls. Replacing a settlement delay requires its own design review.
+An assertion accepts or rejects a candidate transaction as a whole. Rewriting transactions, partial settlement, compensating transactions, and position unwinds require separate protocol logic. Existing pause and settlement procedures remain separate controls, and replacing a settlement delay requires its own design review.
 
 When a transaction touches several protected applications, it must satisfy all applicable active Production assertions. Chain-specific rules also apply. One failed rule excludes that candidate, including its batched operations; unrelated candidates can still proceed. See [Transaction Outcomes](./transaction-experience) for queues and retries.
 
@@ -74,7 +76,7 @@ When a transaction touches several protected applications, it must satisfy all a
 
 A trading policy can check execution conditions such as received assets, position limits, allowed venues, or deviation from an oracle price. **Slippage** compares execution with the user's quoted or minimum acceptable outcome. **Price impact** is the price movement caused by the trade itself. A sandwich is an ordering strategy that can worsen execution. A price or output bound can limit its effect, but it does not identify every form of MEV or provide a private order-flow service.
 
-Define whose outcome the rule protects and the source of its reference price. Test legitimate large trades and volatile markets as well as hostile ordering. For examples, see [Oracle Validation](../assertions-book/assertions/ass10-oracle-validation) and [Price Within Ticks](../assertions-book/assertions/ass15-price-within-ticks).
+The protected participant and reference-price source determine the rule's purpose. Legitimate large trades, volatile markets, and hostile ordering all affect how a price bound behaves. For examples, see [Oracle Validation](../assertions-book/assertions/ass10-oracle-validation) and [Price Within Ticks](../assertions-book/assertions/ass15-price-within-ticks).
 
 On Ethereum, `block.coinbase` is the execution block's fee-recipient address. It is not a reliable identity for the consensus proposer or the end user. A rule about validator identity needs an authenticated source for that identity; the [Credible Registry](./credible-layer-contracts#credible-registry) instead identifies authorized marking addresses.
 
@@ -82,7 +84,9 @@ On Ethereum, `block.coinbase` is the execution block's fee-recipient address. It
 
 The documented authoring workflow uses Solidity and [credible-std](./credible-std-overview), compiled for PhEVM. The protected protocol can use another EVM language, such as Vyper; its assertion still needs the correct ABI and storage layout. TypeScript, Rust, Python, or an ML model can help generate inputs or test expected results, but they are not interchangeable assertion runtimes in this workflow.
 
-Reuse an assertion across contracts when its assumptions, triggers, and parameters fit each adopter. Update constructor arguments and addresses, then test each assignment. A new pair with different token decimals or a different storage layout may require more than an address substitution. [Prepare a Policy Release](./apply-assertions) shows how to configure multiple assignments.
+### Reusing Assertions on New Contracts
+
+An assertion can be reused on new contracts that share its assumptions, triggers, and parameters. Each assignment still needs its own constructor arguments, addresses, and tests. Different token decimals or storage layouts can require changes to the logic. [Prepare a Policy Release](./apply-assertions) shows how to configure multiple assignments.
 
 ## Next Steps
 

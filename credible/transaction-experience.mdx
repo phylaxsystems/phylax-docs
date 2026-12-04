@@ -9,7 +9,7 @@ A protected transaction still follows the familiar path: a wallet signs it, an R
 
 A successful `eth_call` or gas estimate checks execution in the simulated environment. It may account for the guard's credible-block marker without running the full production assertion set. Even a simulation that runs assertions uses a particular state and ordering; prices, interest, policy activation, and earlier transactions can change before inclusion.
 
-Use simulation to catch problems before signing, and use the actual receipt and invalidation evidence to determine the submitted transaction's outcome. A preflight pass is not a reservation for inclusion.
+Use simulation to catch problems before signing, and use the actual receipt and invalidation evidence to determine the submitted transaction's outcome. Inclusion depends on the state and ordering at block-building time.
 
 ## Pending, Excluded, and Reverted
 
@@ -21,15 +21,17 @@ Use simulation to catch problems before signing, and use the actual receipt and 
 | It passed checks but has not been selected for a block | No receipt yet | Check nonce, fees, routing, and builder availability. |
 | It was included successfully | A successful receipt | Show the confirmation state appropriate for your application. |
 
-A timeout by itself does not identify a policy rejection. Rejection by one builder also does not determine the transaction's outcome everywhere else. Correlate reports with the chain, transaction hash, adopter, assertion, and environment. **Alerting** findings describe observed violations without production exclusion.
+A timeout leaves the outcome unresolved. An invalidation report records a particular builder's decision; the transaction may still reach another builder. Correlate reports with the chain, transaction hash, adopter, assertion, and environment. **Alerting** findings describe observed violations without production exclusion.
 
-For a rejected candidate, there is no onchain assertion revert for a block explorer to display. The authorized team can inspect the assertion reason and trace in [Investigate a Rejected Transaction](./investigate-rejected-transaction). Builder exclusion itself consumes no onchain execution gas. An included guard revert does.
+Assertion rejection happens before inclusion, so its reason and trace live in the platform rather than an onchain receipt. The authorized team can inspect them in [Investigate a Rejected Transaction](./investigate-rejected-transaction). Builder exclusion itself consumes no onchain execution gas. An included guard revert does.
 
-Assertions execute offchain, so adding a more expensive assertion does not add that execution cost to the user's onchain gas. Guards, block markers, and policy-management transactions do use gas. The overhead depends on the guard and call path; compare the same allowed operation with and without the guard in your integration tests, and measure registration or policy changes separately.
+Assertions execute offchain, so their execution cost is separate from the user's onchain gas. Guards, block markers, and policy-management transactions do use gas. The overhead depends on the guard and call path; compare the same allowed operation with and without the guard in your integration tests, and measure registration or policy changes separately.
 
 ## Withdrawal Queues, Batches, and Retries
 
-Exclusion does not create an onchain retry queue. The submitting wallet, keeper, relayer, or settlement service decides whether to resubmit. An ordered withdrawal queue can stall if its next batch repeatedly includes a prohibited operation; the protocol needs a permitted way to handle that item or change the policy.
+Assertions accept or reject a whole candidate. Rewriting a transaction or partially settling a batch requires [separate protocol logic](./policy-inputs-and-coverage#existing-controls-and-policy-composition).
+
+The submitting wallet, keeper, relayer, or settlement service owns resubmission; assertion exclusion creates no onchain retry queue. An ordered withdrawal queue can stall if its next batch repeatedly includes a prohibited operation; the protocol needs a permitted way to handle that item or change the policy.
 
 Before retrying, recheck nonce, expiry, slippage, current state, and the user's intent. A time-sensitive swap should not run later merely because a policy changed. Ask the user to confirm a new quote when the original authorization no longer covers the intended action.
 
@@ -37,7 +39,7 @@ For a false positive, the authorized team reviews the evidence and follows the [
 
 ## Routing, Latency, and Privacy
 
-The Credible RPC routes transactions to participating builders. It does not give them universal priority or promise that a participating builder wins the next block. Measure submission-to-inclusion time separately from assertion execution time; both matter to the user.
+The Credible RPC routes transactions to participating builders. Inclusion still depends on fees, ordering, and a participating builder winning a block. Measure submission-to-inclusion time separately from assertion execution time; both matter to the user.
 
 Public mempool transactions and private bundles are not automatically rerouted through this endpoint. Configure the actual executors, including Safe services, solvers, Permit2 integrations, and relayers. An opt-in flag in calldata or an event only has an effect if the integration explicitly implements it. See [Configure Transaction Submission](./dapp-integration#configure-transaction-submission).
 
@@ -47,4 +49,4 @@ Privacy depends on the route's forwarding, logging, and retention settings. Agre
 
 The protocol team decides whether an operation is legitimate and authorizes policy changes. Builders or sequencer operators investigate enforcement, routing, and infrastructure failures. Phylax supports investigation and integration work under the operating arrangement agreed with your team.
 
-Before launch, name the contact for each role and the person responsible for user updates. On an L2, a forced-inclusion delay provides time to respond only within that network's rules; it does not automatically assign incident response to Phylax. Use [Work with Phylax](./work-with-phylax#who-does-what) to establish ownership and [Availability and Recovery](./availability-and-denial-of-service) to choose the appropriate response.
+Before launch, name the contact for each role and the person responsible for user updates. On an L2, the network's forced-inclusion rules determine the available response time. Incident ownership follows the team's operating agreement. Use [Work with Phylax](./work-with-phylax#who-does-what) to establish ownership and [Availability and Recovery](./availability-and-denial-of-service) to choose the appropriate response.

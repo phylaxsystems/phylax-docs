@@ -39,6 +39,34 @@ Builder operators can start with [Ethereum builder integration](./ethereum-build
 
 ## Getting Started and Policy Scope
 
+### Do we need to define all our invariants first?
+
+No. Bring the operations and failure scenarios you want to address. Your FDE helps turn them into policies, including the legitimate exceptions they need to allow. See [Prepare for Your Integration](./evaluate-credible-layer).
+
+### What materials and access should we share?
+
+Bring available contract addresses, source code, architecture, tests, and audits, plus constraints on upgrades and transaction routing. Share proprietary material through the agreed private channel. Scoping requires no credentials or signing keys. The [preparation guide](./evaluate-credible-layer#2-gather-technical-context) lists the details.
+
+### What evidence should we review before going live?
+
+Review the target contracts, assertion code, allowed and rejected test cases, backtest findings, and recovery results. Match that evidence to the release you will authorize. [Release review checks](./deploy-assertions-dapp#step-4-review-release-checks) shows where to find it.
+
+### How long should we run policies in Alerting mode?
+
+Agree the observation period with your FDE based on the scenarios that need coverage. Review findings and resolve false positives before Production activation. The [test plan](./testing-strategy) combines Alerting with local tests, backtesting, and recovery exercises.
+
+### What are we approving when we sign?
+
+Review the network, target contracts, assertion additions and removals, environment, and release checks. The Protocol Manager authorizes policy lifecycle changes; guard installation and routing have their own setup steps. Follow [production authorization](./use-the-platform#4-authorize-production-and-verify-protection).
+
+### Does signing make protection active immediately?
+
+No. Execute any required Safe proposal and wait for the State Oracle's activation delay. Then verify effective Production assertions, guard coverage, and the actual submission route using the [enforcement checks](./deploy-assertions-dapp#verify-ethereum-enforcement).
+
+### Who responds to alerts and keeps policies current?
+
+Agree those responsibilities during setup. Your team decides whether activity is legitimate and authorizes policy changes; Phylax supports investigation and maintenance under the agreed operating plan. [Who does what](./work-with-phylax#who-does-what) explains the roles.
+
 ### Do I need the CLI to review or deploy a prepared release?
 
 No. Your FDE or developer prepares the assertions and release. You can review checks and authorize that release in the platform with your Protocol Manager wallet. Installing `pcl` is required for the documented authoring and release-preparation workflow, not for reviewing a prepared release. Start with [Use the Platform](./use-the-platform).
@@ -67,7 +95,7 @@ You can authorize prepared maintenance and restoration releases through the plat
 
 Participating builders run the [Assertion Enforcer](./assertion-enforcer) while building a block. Candidate transactions execute against working state, and PhEVM evaluates applicable assertions against their effects before inclusion. Builders exclude candidates that violate active production rules.
 
-Passing the checks makes a transaction eligible for inclusion; it does not guarantee selection, ordering, or finality. See [Ethereum Architecture](./architecture-overview).
+Passing the checks makes a transaction eligible for inclusion. Selection, ordering, and finality follow the builder and network rules. See [Ethereum Architecture](./architecture-overview).
 
 ### How does enforcement work when not every builder participates?
 
@@ -77,7 +105,7 @@ The Credible RPC routes transactions to participating builders. Configure the [a
 
 ### Is a credible-block marker proof that all assertions passed?
 
-No. The marker records an authorized builder's attestation. It is not a cryptographic proof of assertion execution. The guard checks the marker; it does not execute assertions itself.
+No. The marker is an authorized builder's attestation, rather than a cryptographic proof of assertion execution. Builders execute the assertions; the guard checks their block marker.
 
 The model relies on authorized builders checking the applicable rules and binding the marker to the block they build. See the [Trust Model](./trust-model#decentralized-builders).
 
@@ -89,7 +117,7 @@ The **Credible Registry** records credible-block markers and controls which buil
 
 ### What happens if a transaction calls several protocols or batches operations?
 
-A candidate must pass all applicable active Production assertions at the participating builder. One failure excludes the entire candidate transaction, including other operations in the same batch. It does not automatically exclude unrelated transactions or invalidate the whole block. Alerting results do not exclude live transactions.
+A candidate must pass all applicable active Production assertions at the participating builder. One failure excludes the entire candidate transaction, including other operations in the same batch. Other candidates remain eligible if they pass their checks. In Alerting mode, failures are reported without excluding live transactions.
 
 An onchain guard revert is different: a caller may catch a failed subcall and continue, depending on its code. Account for that behavior in batching, settlement, and retry logic.
 
@@ -133,7 +161,7 @@ L2 system transactions and forced-inclusion queues have separate network rules. 
 
 ### Does protection on one chain cover the same protocol on other chains?
 
-No. Each chain needs its own supported integration, assertion deployment, and enforcement path. Deploying an assertion for one contract does not automatically protect its counterparts elsewhere. See [L2 and Sequencer Integrations](./l2-integrations/overview) for the separate network model.
+No. Each chain needs its own supported integration, assertion deployment, and enforcement path for the contracts you want to protect. See [L2 and Sequencer Integrations](./l2-integrations/overview) for the separate network model.
 
 ### Can blob-carrying batch transactions use the guarded path?
 
@@ -149,7 +177,7 @@ The referenced Safe guard's immutable `initialProtocolManager` is an initializat
 
 ### What if I lose the manager key or suspect it is compromised?
 
-Use the [manager recovery procedure](./recover-protocol-manager). Normal transfer needs the current manager and acceptance by the replacement. If the current manager cannot sign, guardian revocation and authorized re-registration may recover onchain management; they are not an automatic platform wallet reset. Existing assertions remain in place after revocation.
+Use the [manager recovery procedure](./recover-protocol-manager). Normal transfer needs the current manager and acceptance by the replacement. If the current manager cannot sign, use guardian revocation and authorized re-registration to recover onchain management, then reconcile the platform wallet. These actions require the deployment's authorization checks. Existing assertions remain in place after revocation.
 
 The proposed next State Oracle version adds a cooldown before re-registration after revocation. Verify the deployed version and recorded deadline; this does not delay a normal transfer or remove a stolen manager's assertions.
 
@@ -211,6 +239,6 @@ An alert, project membership, or passkey login does not itself grant policy auth
 
 ### Will a rejected transaction automatically run after we fix the rule?
 
-No. Exclusion does not put a transaction in an onchain queue. The submitting wallet, relayer, or service determines whether to retry.
+No. The submitting wallet, relayer, or service determines whether to retry; assertion exclusion creates no onchain queue.
 
 Before retrying, recheck nonce, expiry, state, slippage, and whether the action is still appropriate. See [Managing Your Circuit Breakers](./managing-your-circuit-breakers#investigate-a-rejected-transaction) for investigating the rejection.
