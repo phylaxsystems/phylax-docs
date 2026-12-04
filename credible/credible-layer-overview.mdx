@@ -1,9 +1,9 @@
 ---
 title: 'How Ethereum Enforcement Works'
-description: 'How Phylax circuit breakers protect Ethereum operations through assertions, participating builders, and onchain guards.'
+description: 'How Phylax policies protect Ethereum operations through assertions, participating builders, and onchain guards.'
 ---
 
-Phylax circuit breakers enforce the security policies your team defines and approves. The rules are implemented as Solidity assertions and evaluated before settlement by builders that run the [Assertion Enforcer](./assertion-enforcer).
+Phylax enforces the security policies your team defines and approves. The rules are implemented as Solidity assertions and evaluated before settlement by builders that run the [Assertion Enforcer](./assertion-enforcer).
 
 An onchain guard checks that protected functions execute in a credible block. While its enforcement gate is active, calls in a non-participating builder's block revert. This ties successful execution to builders evaluating the transaction against your rules.
 
@@ -63,5 +63,5 @@ Recovery from a restrictive rule or lost manager key needs its own tested proced
 - [Work with Phylax](./work-with-phylax): policy development, responsibilities, and the integration process.
 - [Integration Planning](./dapp-integration): protocol changes, routing, authority, and recovery.
 - [Run an Example Policy Locally](./pcl-quickstart): an optional learning exercise.
-- [Enforcement FAQ](./faq): technical questions about builders, guards, routing, and recovery.
+- [Common Questions](./faq): technical questions about builders, guards, routing, and recovery.
 - [L2 and Sequencer Integrations](./l2-integrations/overview): the sequencer-based model and policy-management workflows.

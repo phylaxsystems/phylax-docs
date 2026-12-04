@@ -49,7 +49,11 @@ Builder outages can trigger a protocol guard's configured fail-open condition. T
 
 The [Assertion Enforcer](./assertion-enforcer#integration-architecture) can run as an embedded library or a separate service, depending on the client integration. PhEVM's assertion APIs run in that environment; adopting them does not add precompiles to Ethereum consensus or require every Ethereum validator to run Phylax. A new L2 integration still needs qualification against its execution client and transaction types.
 
+### Network and API Dependencies
+
 Operators run enforcement alongside their block-building infrastructure. Prepare a network-access list for chain data, assertion artifacts, submission routes, and any enabled reporting service. On Ethereum, builders obtain assertion creation data from State Oracle events and evaluate cached assertions locally. The platform is not an approval API called for every transaction. Other deployments can have different artifact dependencies; see [Assertion Data Availability](./assertion-da).
+
+### Software and Policy Updates
 
 Treat software upgrades and policy updates separately. Pin and test an approved binary or library release, including rollback and state compatibility. Policy changes arrive through the State Oracle lifecycle and must take effect at the recorded block boundaries. Confirm the supported client, release, resource budget, and deployment runbook during onboarding; the [source repositories](https://github.com/phylaxsystems) provide code for review, not a guarantee that every client combination is supported.
 

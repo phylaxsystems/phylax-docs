@@ -1,22 +1,41 @@
 ---
-title: 'Enforcement FAQ'
+title: 'Common Questions'
 description: 'Answers about onboarding, policy scope, Ethereum guards, routing, transaction rejection, and recovery.'
 ---
 
-Find answers about how Ethereum policies are enforced and what happens when transactions are rejected or enforcement is interrupted. Exact behavior depends on the deployed contracts and configuration.
+<span id="enforcement-faq" />
 
-For integration fit, FDE support, testing, and signer setup, see [Should you use Phylax?](./should-you-use-phylax).
+Find answers about getting started, Safe integration, policy approvals, transaction outcomes, and recovery. Each answer links to the guide or reference you need for the next step.
 
 ## Find an Answer
 
+### Plan and Try an Integration
+
 | Your question | Start here |
 | --- | --- |
-| Can policies use external APIs, KYC lists, private data, or cross-chain state? | [What Policies Can Check](./policy-inputs-and-coverage) |
-| Will gas estimation catch a failure, and what should users see when a transaction is pending? | [Transaction Outcomes and Retries](./transaction-experience) |
-| How can an LP verify active protection or interpret a project badge? | [Check a Protocol’s Protection](./verify-protection) |
-| Who runs the enforcer, what data leaves it, and how is it updated? | [For Ethereum Builders](./ethereum-builder-integration) |
-| How does Phylax fit alongside audits, monitoring, allowlists, and pauses? | [Existing Controls and Policy Composition](./policy-inputs-and-coverage#existing-controls-and-policy-composition) |
-| How do I resolve wallet, project setup, or deployment-status problems? | [Platform Troubleshooting](./troubleshooting#platform-and-wallet-setup) |
+| Is Phylax a fit for our contracts, and what work does our team need to do? | [Integration fit and responsibilities](./should-you-use-phylax) |
+| How do guards, builders, and the RPC work together? | [Ethereum enforcement](./credible-layer-overview) |
+| Can policies use external APIs, private data, or cross-chain state? | [What policies can check](./policy-inputs-and-coverage) |
+| Can we try one allowed and one rejected transaction on a separate Safe? | [Run a Safe pilot](./test-safe-integration) |
+| What changes and tests do we need before launch? | [Plan an integration](./dapp-integration) and [plan testing](./testing-strategy) |
+
+### Review and Operate Protection
+
+| Your question | Start here |
+| --- | --- |
+| Do signers need the CLI, and what does wallet verification authorize? | [Prepared releases and wallet verification](#getting-started-and-policy-scope) |
+| How do we inspect and approve a legitimate transaction that was blocked? | [Investigate a rejection and choose a response](./investigate-rejected-transaction#5-review-the-outcome) |
+| How do we upgrade contracts or temporarily remove an upgrade lock? | [Upgrade protected contracts](./upgrade-protected-contracts) |
+| What happens if a manager key is lost, or builders stop responding? | [Manager recovery](./recover-protocol-manager) and [availability and recovery](./availability-and-denial-of-service) |
+| What should users see while a transaction is pending, and who pays gas? | [Transaction outcomes and retries](./transaction-experience) |
+| How can an LP check active protection or interpret a project badge? | [Check a protocol’s protection](./verify-protection) |
+| Why is a release still Activating, or a Safe signature showing an error? | [Platform troubleshooting](./troubleshooting#platform-and-wallet-setup) |
+
+### Understand the System
+
+Read the answers below on [block building and Safe coverage](#enforcement-and-block-building), [routing and transaction outcomes](#routing-and-transaction-outcomes), [authority and rule changes](#authority-and-rule-changes), or [false positives and recovery](#availability-false-positives-and-recovery).
+
+Builder operators can start with [Ethereum builder integration](./ethereum-builder-integration). For addresses, source code, and the distinction between deployed contracts and proposed changes, use the [contract reference](./credible-layer-contracts).
 
 ## Getting Started and Policy Scope
 

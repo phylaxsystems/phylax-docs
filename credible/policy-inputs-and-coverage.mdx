@@ -30,7 +30,9 @@ A correctly executed assertion can still make the wrong decision from incorrect 
 
 Onchain allowlists can be updated programmatically through their own authorized contracts. Changing assertion code or constructor parameters follows the [policy release lifecycle](./managing-policy-deployments). Those are different kinds of updates.
 
-## Cross-Chain and Offchain Assets
+<span id="cross-chain-and-offchain-assets" />
+
+## Cross-Chain Assets and Global Solvency
 
 An assertion observes the execution state supplied by its network integration. It does not automatically see another chain, a custodian's books, or a centralized exchange account. A global solvency rule needs an authenticated representation of those positions, with explicit freshness and reconciliation rules.
 
@@ -68,8 +70,6 @@ An assertion filters a candidate transaction. It does not rewrite it, partially 
 
 When a transaction touches several protected applications, it must satisfy all applicable active Production assertions. Chain-specific rules also apply. One failed rule excludes that candidate, including its batched operations; unrelated candidates can still proceed. See [Transaction Outcomes](./transaction-experience) for queues and retries.
 
-For a concrete policy, start with the [Use Cases Book](../assertions-book/assertions/use-cases-index), then follow [Writing Your Own Policies](./writing-your-own-policies).
-
 ## Trading, Slippage, and MEV
 
 A trading policy can check execution conditions such as received assets, position limits, allowed venues, or deviation from an oracle price. **Slippage** compares execution with the user's quoted or minimum acceptable outcome. **Price impact** is the price movement caused by the trade itself. A sandwich is an ordering strategy that can worsen execution. A price or output bound can limit its effect, but it does not identify every form of MEV or provide a private order-flow service.
@@ -83,3 +83,7 @@ On Ethereum, `block.coinbase` is the execution block's fee-recipient address. It
 The documented authoring workflow uses Solidity and [credible-std](./credible-std-overview), compiled for PhEVM. The protected protocol can use another EVM language, such as Vyper; its assertion still needs the correct ABI and storage layout. TypeScript, Rust, Python, or an ML model can help generate inputs or test expected results, but they are not interchangeable assertion runtimes in this workflow.
 
 Reuse an assertion across contracts when its assumptions, triggers, and parameters fit each adopter. Update constructor arguments and addresses, then test each assignment. A new pair with different token decimals or a different storage layout may require more than an address substitution. [Prepare a Policy Release](./apply-assertions) shows how to configure multiple assignments.
+
+## Next Steps
+
+For a concrete policy, start with the [Use Cases Book](../assertions-book/assertions/use-cases-index), then follow [Writing Your Own Policies](./writing-your-own-policies). Use [integration planning](./dapp-integration) to connect those checks to the operations you want to protect.

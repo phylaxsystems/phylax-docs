@@ -55,6 +55,12 @@ Inspect **Matched Incident Payload** to map the revert data to the assertion fun
 
 Return to the [remaining release checks](./deploy-assertions-dapp#step-4-review-release-checks) before authorizing deployment. For an Alerting release, then [verify observation](./deploy-assertions-dapp#verify-alerting-observation) and follow the agreed test plan.
 
+## Backtesting Before a Network Integration
+
+Historical testing and live enforcement are separate capabilities. A historical replay needs the chain's execution data, the relevant contract state, and a compatible assertion runtime. Live protection additionally needs the network's enforcement integration.
+
+For a chain not offered by the platform backtester, use a supported local fork workflow to test representative transactions and agree on any full-history replay work with your FDE. Record the chain, block range, contract versions, and data source. Results from one chain do not establish coverage on another, even when the protocol code is similar.
+
 ## Next steps
 
 <CardGroup cols={2}>
@@ -68,9 +74,3 @@ Return to the [remaining release checks](./deploy-assertions-dapp#step-4-review-
     Review release checks and authorize deployment.
   </Card>
 </CardGroup>
-
-## Backtesting Before a Network Integration
-
-Historical testing and live enforcement are separate capabilities. A historical replay needs the chain's execution data, the relevant contract state, and a compatible assertion runtime. Live protection additionally needs the network's enforcement integration.
-
-For a chain not offered by the platform backtester, use a supported local fork workflow to test representative transactions and agree on any full-history replay work with your FDE. Record the chain, block range, contract versions, and data source. Results from one chain do not establish coverage on another, even when the protocol code is similar.
