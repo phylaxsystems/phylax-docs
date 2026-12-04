@@ -3,7 +3,7 @@ title: 'How to Plan Testing Before Your Protocol Opts Into Ethereum Enforcement'
 description: 'Plan the tests your protocol needs before opting into enforcement on Ethereum, from assertion behavior to guards, routing, and recovery.'
 ---
 
-If your protocol is considering opting into enforcement on Ethereum, use this guide to plan the tests you need before enabling it in production. Test your assertions, builder enforcement, contract guards, transaction routing, and recovery procedures. Alerting checks rule behavior but does not exercise every production dependency.
+If your protocol is considering opting into enforcement on Ethereum, use this guide to plan the tests you need before enabling it in production. Test your policies, builder enforcement, contract guards, transaction routing, and recovery procedures. Use local tests and mainnet forks before the live integration checks. Alerting checks rule behavior but does not exercise every production dependency.
 
 ## Prerequisites
 
@@ -12,6 +12,8 @@ Identify the protected contracts and entry points, assertion specification, inte
 ## 1. Test Rules Locally
 
 Use [local assertion tests](./testing-assertions) for allowed actions and intended failures. Cover trigger matching, snapshot selection, boundary values, gas limits, and exceptional legitimate operations such as migrations and upgrades.
+
+A local mainnet fork lets you test deployed protocol code without moving production funds. For a shared testnet pilot, confirm the supported network, contracts, and submission endpoint with your FDE; the [deployment reference](./credible-layer-contracts#production-deployments) lists mainnet addresses, not a public testnet setup.
 
 Include a failure case that would pass if the assertion were absent. A test that only observes the protocol's existing revert does not demonstrate added assertion protection. Reuse protocol fixtures and add focused regression tests for findings from alerting or historical replay.
 
@@ -49,11 +51,24 @@ See [Guard Testing](./testing-credible-block-guard) for the local harness. Its f
 
 For a proxy guard, test guarded and unguarded selectors, selector collisions, and internal routes to protected operations. For a hook adapter, verify that every covered operation reaches `check(true)` through the authorized caller. If proxy queue mode is enabled, verify the event, unchanged state, retry identity, and caller behavior after a successful return with no effect.
 
+### Run an Isolated Safe Pilot
+
+Use [How to Test a Safe Integration](./test-safe-integration) to run an allowed call and a policy-rejected candidate through a separate Safe. The guide covers the independent manager, routing before guard installation, activation checks, evidence, and cleanup. Keep live pilot results separate from local fallback tests.
+
 ## 5. Rehearse Recovery
 
 Test the configured fail-open boundary, Registry-read failures, authorized bypasses, assertion changes, and manager recovery. Use the exact guard implementation: Safe and generic contract guards do not handle Registry failures identically.
 
 Test restrictive assertions while builders continue producing credible blocks. This scenario may never trigger a block-gap fallback. Verify that recovery remains authorized and executable, then test safe resubmission or reconciliation of excluded operations.
+
+Include [manager transfer and key-loss recovery](./recover-protocol-manager), checking both onchain authority and platform settings. Record any recovery case that requires support rather than a self-service action.
+
+Rehearse the [availability scenarios](./availability-and-denial-of-service) against the exact deployed or proposed version:
+
+- Stop markers and test the strict threshold boundary separately from continuous markers with every protected transaction excluded. Include Safe guard removal and protocol recovery calls in the latter case.
+- After manager revocation, verify that assertions remain active. Test guardian removal and its deactivation delay separately. For the proposed next version, test registration before and at `registrationAvailableAt(adopter)` and confirm authorization is still required after expiry.
+- Simulate an adverse builder change or proposed oracle upgrade notice. Measure the complete governance exit, including signer coordination and your own timelocks, against the available notice. A local time advance alone does not establish operational readiness.
+- Verify the reduced-protection state and restoration procedure after guard removal, bypass, or assertion removal. Distinguish local contract behavior from an agreed and tested builder intervention.
 
 ## 6. Review Production Readiness
 

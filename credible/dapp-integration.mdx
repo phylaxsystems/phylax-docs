@@ -51,24 +51,50 @@ Choose the integration path that fits the contract:
 | --- | --- |
 | You can change the implementation | Inherit [Credible Block Guard](./credible-layer-contracts#credible-block-guard) and guard the protected entry points. |
 | A compatible proxy can change its implementation target | Install [Credible Proxy](./credible-layer-contracts#credible-proxy) with the protected selectors. UUPS proxies are not supported. |
-| Operations use Safe owner transactions | Install [Credible Safe Guard](./credible-layer-contracts#credible-safe-guard). Review module paths separately. |
+| Operations use Safe owner transactions | Install [Credible Safe Guard](./credible-layer-contracts#credible-safe-guard) after verifying its owner-only starting-state requirements. Existing module authorization is unsupported. |
 | The protocol exposes an unavoidable hook | Call an [Assertion Adapter](./credible-layer-contracts#assertion-adapter) and attach assertions to it. |
 
 Include alternative entry points, internal dispatch, and wallet modules. A guarded selector does not protect another selector that reaches the same operation. Resolve unguarded paths before claiming coverage.
 
+Build a coverage table before choosing selectors. For each failure you want to prevent, record the affected asset or state, every execution path, its unavoidable guard, the assertion target, the top-level submitter, and the recovery owner. For a withdrawal system, the paths might include:
+
+| Path | Coverage question |
+| --- | --- |
+| Batch settlement pays withdrawals | Does every payout reach the guard, and can a rejected payout stall the ordered batch stream? |
+| A keeper processes queued withdrawals later | Does queue processing reach the same guard without relying on the original batch call? |
+| An owner retries deferred or emergency payouts | Does this separate function preserve the intended checks and limits? |
+| An approved spender calls the token's `transferFrom` | Can funds move without calling the vault at all? A guard on vault functions cannot intercept that path. |
+| An administrator upgrades the outer proxy | Does this path bypass the implementation's guard? A `CredibleProxy` hop does not intercept the outer proxy's administration. |
+
+Protecting an owner Safe covers its owner transaction path; it does not automatically cover a protocol's public withdrawals or keeper calls. Review the [contract source and integration guides](./credible-layer-contracts#source-and-integration-guides) for the chosen guard's boundaries.
+
 Assign responsibility for contract changes and review the deployed version. Include guard replacement, proxy configuration, and bypass permissions. These remain separate from the Protocol Manager wallet that signs policy releases.
+
+### Bridge Deposits and Withdrawals
+
+Review each direction separately. A guarded withdrawal or settlement call does not automatically cover deposits, message acceptance, or a relayer on another chain. For each direction, identify the contract that changes state, its caller, the guard, and the assertion inputs. A privileged L2 deposit or system transaction may follow a different execution path; use the [transaction source review](./l2-integrations/network-integration#transaction-source-coverage) for that network.
+
+## Authorization Requirements
+
+Confirm the Protocol Manager for each contract through [Managing Policy Deployments](./managing-policy-deployments). Record the signing policy, recovery path, and deployed delays for each privileged role.
 
 ## Configure Transaction Submission
 
 Configure the Credible RPC on each top-level submitter of protected transactions. This includes automated submitters and multisig executors. Off-chain signers and internally called contracts do not select the route.
 
+| Submission path | Configure the route on |
+| --- | --- |
+| Automated batch or withdrawal processing | The backend or keeper that broadcasts the outer transaction. |
+| Safe owner transaction | The wallet or relayer executing `execTransaction`; collecting signatures does not submit it. |
+| A timelock calls the protected Safe | The account broadcasting the timelock's execution transaction. Scheduling alone does not determine the execution route. |
+
+Switch and test these submitters before enabling the guard. If a configuration assertion locks the guard address or forbids `setGuard`, install the intended guard before activating that assertion.
+
 Ordinary reads and unprotected traffic can retain their existing providers. Test actual submission separately from RPC simulation. The Registry permits [zero-gas-price simulations](./credible-layer-contracts#zero-gas-price-calls), so simulation success does not establish that a paid transaction passes the guard or active assertions.
 
+For RPC compatibility and throughput, test the endpoint with your actual transaction types, methods, concurrency, and peak submission rate. Agree rate limits and retry behavior with the operator; measure them separately from assertion execution cost.
+
 For L2 queues and forced inclusion, see [L2 Integration Planning](./l2-integrations/network-integration#transaction-source-coverage).
-
-## Authorization Requirements
-
-Confirm the Protocol Manager for each contract through [Managing Policy Deployments](./managing-policy-deployments). Record the signing policy, recovery path, and deployed delays for each privileged role.
 
 ## Deployment Modes
 
@@ -81,13 +107,31 @@ Follow the [testing strategy](./testing-strategy) and [guard tests](./testing-cr
 
 A block-gap fallback may not resolve false positives if credible blocks continue. Define how submitters investigate exclusions and retry. Do not assume automatic resubmission.
 
+Rehearse legitimate pauses, policy changes, and [upgrades under active protections](./upgrade-protected-contracts). If a rejected payout blocks settlement, test whether the protocol's native pause or token-disable path can stop payouts while allowing batch progress. This behavior depends on your contracts; the Credible Layer does not add it automatically.
+
+Use the [availability risk scenarios](./availability-and-denial-of-service) to prepare a response plan before enabling the guard:
+
+1. Assign an owner to monitor Registry builder changes, manager and assertion changes, and oracle implementation upgrades. Use the [version-specific signals](./credible-layer-contracts#monitoring-signals); do not assume project invalidation notifications cover governance changes.
+2. Record your effective guard threshold and every recovery delay. Budget detection, signer availability, policy removal, your own governance timelocks, and submission/inclusion time. Demonstrate that the complete exit can finish before the shortest relevant notice expires. The proposed three-day State Oracle floors are not established for a deployment merely because its address appears in the docs.
+3. Keep the manager usable independently of the protected contract. Record who can remove an assertion, change a guard, or grant a bypass, and which of those transactions an active policy can reject.
+4. Agree incident contacts and alternative submission routes with your FDE and builder operators. Test those routes and any agreed intervention; do not assume an automatic override or retry service.
+5. Record which protections each exit relaxes and who verifies their restoration. Keep verified addresses, interfaces, policy artifacts, and signing procedures accessible if the platform is unavailable.
+
 ## What Users Can Verify
 
 Users can inspect active policies and onchain state. Where public [Explorer views](./dapp-explorer) are available, they show selected protection details. Private transaction traces require project access.
 
 ## What Successful Rollout Looks Like
 
-Activate production after policy, guard, routing, and recovery tests pass. Assign responsibility for alerts, policy changes, and periods of reduced enforcement.
+Before relying on production protection, confirm:
+
+- Every intended operation has a documented assertion and unavoidable guard path.
+- The actual submitters use the tested route, including keepers and Safe executors.
+- The reviewed assertions are effective in Production; deployment confirmation and Alerting are separate checkpoints.
+- Allowed and violating test cases produced the expected outcomes, with evidence of the resulting state.
+- Recovery signers and incident owners can execute the rehearsed response, including during reduced enforcement.
+
+Use [Check a Protocol’s Protection](./verify-protection) to verify and record that scope. For a separate Safe trial before rollout, follow [How to Test a Safe Integration](./test-safe-integration).
 
 ## Next Steps
 

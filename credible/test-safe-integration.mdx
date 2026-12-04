@@ -1,0 +1,58 @@
+---
+title: 'How to Test a Safe Integration'
+description: 'Run an isolated Safe pilot with an allowed call, a policy-rejected candidate, and verified cleanup.'
+---
+
+Use a separate test Safe to exercise the production enforcement path before protecting your operational Safe. Run an allowed call and a policy-rejected candidate, collect their results, then clean up the pilot.
+
+## Before You Start
+
+- Agree the supported network, submission endpoint, release environment, and cleanup with your FDE. The [deployment reference](./credible-layer-contracts#production-deployments) lists mainnet addresses. A mainnet pilot uses real transactions and gas; confirm testnet availability separately.
+- Use a test Safe with no production assets or authority. Verify the [owner-only starting-state requirements](./credible-layer-contracts#credible-safe-guard), including no existing module authorization.
+- Use an independently usable [Protocol Manager](./assign-protocol-manager). The protected Safe must not manage its own assertions.
+- Have the Safe owners, manager signers, actual transaction executor, and enough gas available for setup, testing, and cleanup.
+- Confirm access to the project’s invalidation details and a way to inspect transaction receipts and Safe state.
+
+## 1. Prepare the Policy and Cleanup
+
+Prepare and locally test a narrow policy that permits one harmless target and selector and rejects another call that would otherwise succeed. The [Safe policy configuration](https://github.com/phylaxsystems/credible-layer-contracts/blob/aee1973c540f397a753a41ad5db7bfce10b902f2/docs/ethereum/SAFE_GUARD.md#required-clean-starting-state) describes `SafeTxShapeAssertion` and its separate batch controls.
+
+Specify recovery calls explicitly. The allowlist must permit the calls needed for cleanup. Record who will remove the policy and guard, the applicable delays, and the intended final Safe configuration.
+
+Have your FDE or developer prepare a release for the test Safe and agreed environment. Review its target addresses, assertions, parameters, and checks using the [release review guide](./deploy-assertions-dapp#step-4-review-release-checks).
+
+## 2. Configure the Executor’s Route
+
+Configure and test the Credible RPC on the wallet or relayer that broadcasts the outer Safe transaction **before enabling the guard**. Confirm which wallet or relayer broadcasts the transaction after the owners sign it. Follow [transaction submission setup](./dapp-integration#configure-transaction-submission).
+
+Identify the broadcaster of the outer `execTransaction` and submit a harmless transaction through the agreed endpoint. Use actual submissions to test the guard and assertions; an RPC read or simulation does not verify the submission route.
+
+## 3. Install the Guard and Activate the Release
+
+Confirm the Registry and initial manager addresses are nonzero and the fallback threshold is greater than zero, as required by the Safe guard’s constructor. Use the reviewed deployment procedure’s `validateRegistry` check to confirm that the Registry contains code and returns well-formed responses, then deploy the Safe guard with those values. Have the Safe execute its own `setGuard` transaction through the configured route, then verify the installed address onchain. Use the [Safe integration source guide](https://github.com/phylaxsystems/credible-layer-contracts/blob/aee1973c540f397a753a41ad5db7bfce10b902f2/docs/ethereum/SAFE_GUARD.md) for the contract requirements.
+
+Install the guard before activating an assertion that locks its address or forbids `setGuard`. Have the Protocol Manager [authorize the prepared release](./deploy-assertions-dapp#step-5-authorize-deployment), wait for the activation delay, then verify each assertion's effective **Production** activation before testing rejection. [Assertion registration](./deploy-assertions-dapp) is separate from deploying an ordinary Ethereum contract. **Alerting** reports findings without blocking candidates; use **Production** for the rejection test.
+
+## 4. Submit the Allowed and Disallowed Calls
+
+1. Send the allowed call through the configured executor. Verify its receipt, the expected state change, and the installed guard configuration.
+2. Submit the disallowed candidate through the same route. Collect the matching assertion invalidation and verify that the protected state did not change. Check for inclusion elsewhere. If the result is only a timeout, keep investigating until you can identify the outcome.
+3. Compare the observed rejection with the policy and the local test that shows the call would otherwise succeed. This control case distinguishes assertion enforcement from an ordinary protocol revert.
+
+Distinguish [exclusion before inclusion from an included transaction that reverts](./transaction-experience#pending-excluded-and-reverted): an excluded candidate has no onchain receipt for that attempt, while an included guard or protocol revert has a failed receipt and consumes gas. Use [Investigate a Rejected Transaction](./investigate-rejected-transaction) to read the assertion result and trace. Record the network, release, assertion IDs, transaction evidence, and observed state for both cases.
+
+## 5. Test Fallback Locally and Clean Up the Pilot
+
+Exercise marked-block, unmarked-block, and fallback cases in the [local guard harness](./testing-credible-block-guard), where you can control the conditions. Record these local results separately from live pilot evidence. Include restrictive assertions while credible blocks continue in your [recovery tests](./testing-strategy#5-rehearse-recovery).
+
+Carry out cleanup while the independent manager remains available:
+
+1. Have the manager [remove the pilot release](./managing-your-circuit-breakers#replace-or-remove-a-release) and wait for its assertion removals to take effect. This also frees the cleanup path if the policy forbids `setGuard`.
+2. Have the Safe owners approve a Safe transaction calling its own `setGuard(address(0))`, then submit it through the configured executor. The installed guard still applies until this transaction succeeds.
+3. Verify effective assertion removal and the final Safe guard configuration against the cleanup plan. Record which protections have ended.
+
+If cleanup is blocked, stop submitting test transactions and use [availability and recovery](./availability-and-denial-of-service#who-can-restore-access) to identify the response and authorized owner. If the manager’s key is unavailable, follow [Protocol Manager recovery](./recover-protocol-manager).
+
+## What the Results Establish
+
+The pilot demonstrates the tested policy, Safe, route, and environment. Extend testing to your operational Safe's other targets, batches, and protocol entry points through the [production test plan](./testing-strategy), then [verify the full integration](./verify-protection).

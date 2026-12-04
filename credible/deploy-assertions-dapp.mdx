@@ -5,6 +5,8 @@ description: 'Review release verification and backtests, then authorize your pol
 
 Prepare a release, review its checks, and authorize deployment in the [Phylax platform](https://ethereum.phylax.systems). A release contains the complete intended policy set. To change or remove individual assertions, deploy a replacement release.
 
+For a protocol or Safe upgrade that conflicts with active policies, follow [How to Upgrade Protected Contracts](./upgrade-protected-contracts) to coordinate the policy release, administrative transaction, and restoration of protection.
+
 ## Before You Start
 
 You need:
@@ -47,6 +49,20 @@ Follow [How to Prepare a Policy Release](./apply-assertions) to configure `credi
 ## Step 4: Review Release Checks
 
 Open the release under **Releases → Needs your review**. Compare its target contracts, environment, and policy additions and removals with the approved changes. **All passed** does not mean the release is deployed. Review all three checks below before authorizing deployment.
+
+### Confirm the release scope
+
+For each listed contract, record the following from the assertion code and release details. A contract name or an **Alerting** label does not describe the protected operations.
+
+| Check | What to confirm |
+| --- | --- |
+| Contract and role | Chain, address, and whether it is a Safe, proxy, implementation, or upgrade coordinator. |
+| Assertion and trigger | Assertion ID, function, trigger type, and watched selector or state. |
+| Restricted behavior | The exact change that fails, such as an implementation write; distinguish it from unrelated governor calls or withdrawals. |
+| Exceptions | Intended upgrades, batches, large withdrawals, and recovery actions that must remain possible. |
+| Enforcement path | The installed guard and submitter for that operation; identify paths outside its coverage. |
+
+If the intended scope is upgrades only, check that the release does not also introduce a broader call allowlist or treasury-flow restriction. Include every contract involved in the upgrade lifecycle and test the complete transaction.
 
 ### Assertion verification
 
@@ -99,9 +115,16 @@ Test a protected call in a noncredible block while the guard is active. Include 
 
 ## Step 6: Monitor Your Policies
 
-Use [Check Active Policies](./managing-your-circuit-breakers#check-active-policies) to check active policies and [Investigate an Invalidation](./investigate-rejected-transaction) to inspect assertion failures. To change the policy set or stop a release, follow [Replace or Remove a Release](./managing-your-circuit-breakers#replace-or-remove-a-release).
+Use [Check Active Policies](./managing-your-circuit-breakers#check-active-policies) to check active policies and [Investigate a Rejected Transaction](./investigate-rejected-transaction) to inspect assertion failures. To change the policy set or stop a release, follow [Replace or Remove a Release](./managing-your-circuit-breakers#replace-or-remove-a-release).
 
 ## Troubleshooting
+
+### A wallet action succeeded but the page shows an error or Activating
+
+1. Check the wallet or Safe first. Distinguish a message signature, a pending Safe proposal, an executed transaction, and a confirmed receipt. Record the chain and execution transaction hash.
+2. Read the receipt and State Oracle's assignment windows. A successful receipt can schedule a future activation; wait for its block rather than submitting again.
+3. Refresh the release and its checks. An HTTP error does not prove that the onchain transaction failed. If the release is already active, compare the effective assertions with the intended set before taking further action.
+4. If the platform and chain still disagree, share the project/release identifiers, wallet type, transaction hash, and exact error with your FDE. Resolve the mismatch before another deployment. Never send a seed phrase or private key.
 
 | Error | Solution |
 | --- | --- |

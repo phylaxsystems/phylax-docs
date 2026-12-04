@@ -44,3 +44,31 @@ Ethereum bridge or relayer activity is submitted as Ethereum transactions and mu
 Monitor marker production, gaps in credible blocks, enforcement latency, artifact readiness, routing failures, and invalidations. Define incident contacts, authorization changes, software upgrades, and recovery responsibilities with protocol teams.
 
 Builder outages can trigger a protocol guard's configured fail-open condition. That restores access by relaxing mandatory credible-block execution; it is not continued protection from nonparticipating builders. Review [System Requirements](./system-requirements) and [Trust Model](./trust-model) before rollout.
+
+## Software, Network Access, and Updates
+
+The [Assertion Enforcer](./assertion-enforcer#integration-architecture) can run as an embedded library or a separate service, depending on the client integration. PhEVM's assertion APIs run in that environment; adopting them does not add precompiles to Ethereum consensus or require every Ethereum validator to run Phylax. A new L2 integration still needs qualification against its execution client and transaction types.
+
+### Network and API Dependencies
+
+Operators run enforcement alongside their block-building infrastructure. Prepare a network-access list for chain data, assertion artifacts, submission routes, and any enabled reporting service. On Ethereum, builders obtain assertion creation data from State Oracle events and evaluate cached assertions locally. The platform is not an approval API called for every transaction. Other deployments can have different artifact dependencies; see [Assertion Data Availability](./assertion-da).
+
+### Software and Policy Updates
+
+Treat software upgrades and policy updates separately. Pin and test an approved binary or library release, including rollback and state compatibility. Policy changes arrive through the State Oracle lifecycle and must take effect at the recorded block boundaries. Confirm the supported client, release, resource budget, and deployment runbook during onboarding; the [source repositories](https://github.com/phylaxsystems) provide code for review, not a guarantee that every client combination is supported.
+
+### Reporting and Transaction Privacy
+
+Agree which invalidation reports and traces leave the operator's infrastructure, where they are sent, who can access them, and how long they are retained. The platform uses project permissions for private invalidation details; public Explorer information is a separate publishing choice. Review the [public project view](./dapp-explorer) before publishing it. On-premises execution alone does not describe the privacy of enabled telemetry or RPC forwarding.
+
+### Performance and Failure Handling
+
+Measure execution time, tail latency, memory, worker backlog, and submission-to-inclusion time using representative transactions. Include large batches, expensive assertions, and hostile inputs. Assertions can run concurrently where the integration supports it, but each must use the correct candidate state and transaction ordering. Agree how the operator handles a timeout or missing artifact before rollout. The [resource controls](./assertion-enforcer#production-admission-and-resource-limits) explain admission and execution limits.
+
+## Ethereum Changes and Forced Inclusion
+
+[FOCIL (EIP-7805)](https://eips.ethereum.org/EIPS/eip-7805) proposes inclusion-list requirements, and [ePBS (EIP-7732)](https://eips.ethereum.org/EIPS/eip-7732) changes proposer-builder responsibilities. These require integration review as their specifications and client implementations evolve.
+
+An onchain guard still applies its contract conditions to an included call. Builder-side exclusion is a separate decision and must be reconciled with any mandatory inclusion rule, including marker ordering. Evaluate the actual fork and client behavior before declaring compatibility. A credible-block marker is not a slashing proof or collateral-backed guarantee of correct assertion execution.
+
+For L2 deposits, system transactions, forced-inclusion queues, and ordering schemes such as Timeboost, use the network's [transaction source coverage](./l2-integrations/network-integration#transaction-source-coverage) review. A normal user-transaction test does not qualify those paths.

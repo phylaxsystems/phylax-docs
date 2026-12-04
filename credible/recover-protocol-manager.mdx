@@ -1,0 +1,68 @@
+---
+title: 'How to Transfer or Recover a Protocol Manager'
+description: 'Transfer policy authority, recover a lost manager, and reconcile platform settings with onchain state.'
+---
+
+Use this guide to change policy-management authority or respond to a lost or compromised manager key. Verify both the onchain manager and the platform's stored manager. Each needs to reflect the recovered authority.
+
+Choose the situation that applies:
+
+- [The current manager can still sign](#if-the-current-manager-can-still-sign): transfer authority and have the replacement accept.
+- [The key is lost or compromised](#if-the-current-manager-cannot-sign): arrange guardian recovery and reconcile the platform settings.
+- [You suspect Phylax or the platform was compromised](#if-you-suspect-phylax-was-compromised): identify the affected authority before choosing a response.
+
+For a legitimate transaction blocked by a policy while your manager still works, start with [investigating the rejection](./investigate-rejected-transaction).
+
+## Before You Start
+
+- Record the project, chain, environment, State Oracle, and every affected adopter address.
+- Read each adopter's current and pending manager and assertion windows from the deployed State Oracle. Compare them with **Settings → Protocol Manager**.
+- Identify who can sign for the current manager, the replacement manager, and the deployment's guardian. Keep the manager independent of the Safe it protects.
+- Confirm the deployed contract version and authorized admin verifier. The methods below describe the [referenced State Oracle source](https://github.com/phylaxsystems/credible-layer-contracts/blob/aee1973c540f397a753a41ad5db7bfce10b902f2/src/StateOracle.sol); verify compatibility before preparing transactions.
+
+<Info>
+The [next State Oracle version](./credible-layer-contracts#next-state-oracle-version) proposes a recovery cooldown after guardian revocation. It is not part of the source revision above. Choose the recovery branch from the deployed implementation; the proxy's current implementation determines its version.
+</Info>
+
+The Safe guard's immutable `initialProtocolManager` is an initialization hint. The State Oracle stores the current manager per adopter. Transferring that manager does not require changing the guard's constructor value.
+
+## If the Current Manager Can Still Sign
+
+For a supported project with one active chain/environment/State Oracle group, use **Settings → Protocol Manager** to initiate the transfer and have the replacement **Accept manager transfer**. See [Assign a Protocol Manager](./assign-protocol-manager#change-an-existing-manager).
+
+At the contract level, the current manager calls `transferManager(adopter, newManager)`, then the new manager calls `acceptManagerTransfer(adopter)`. Repeat for every affected adopter and verify the resulting manager after acceptance.
+
+If the project spans several active groups or the stored and onchain managers disagree, resolve that mismatch with your FDE before using the UI. The settings flow does not transfer all groups in one operation. Where the stored wallet remains available, each onchain manager can transfer its adopters to that wallet, which must accept.
+
+## If the Current Manager Cannot Sign
+
+1. Contact your FDE through your established support channel. Provide the public identifiers above, the intended replacement address, and whether the key is lost or compromised. Do not send key material. Arrange the deployment's guardian and registration authorization before starting.
+2. Verify that the replacement can register every affected adopter: the State Oracle must permit the caller, the admin verifier must be registered, and that verifier must authorize the replacement. Review whether a compromised old account could also re-register and address that authorization before proceeding.
+3. Have the authorized guardian call `revokeManager(adopter)` for each affected adopter. Confirm that the current and pending managers are cleared. Revocation keeps the existing assertions and their windows. Arrange removal separately for any restrictive rule.
+4. If the deployed implementation includes the proposed cooldown, read `registrationAvailableAt(adopter)` and wait until that timestamp. The deadline uses the administration delay recorded at revocation, with a three-day minimum in the proposal. An older implementation without this method has no such cooldown in the referenced source; confirm its actual registration conditions instead. Resolve a failed read before proceeding.
+5. After the applicable deadline and authorization checks, have the authorized replacement call `registerAssertionAdopter(adopter, adminVerifier, data)` with the verifier and data required by that deployment. Confirm the new manager and preserved assertion assignments onchain.
+6. Reconcile the platform's stored manager before deploying or removing a release. Use the applicable route below to update project settings after onchain re-registration.
+
+If the stolen manager added a restrictive assertion, arrange its removal separately with the guardian and verify its deactivation block. Revoking the manager or waiting out the recovery cooldown does not remove that rule. Include the removal delay and any required builder intervention in the incident plan.
+
+| Project state | Reconciliation route |
+| --- | --- |
+| Stored wallet is still available | Restore each adopter's onchain manager to that wallet, then verify the project and chain agree. |
+| Stored wallet is lost; exactly one active group with one recovered onchain manager | Use the settings transfer-and-accept flow from that recovered manager to the intended destination. This must be a real transfer. If the recovered manager is already the final destination, coordinate an authorized intermediate wallet and transfer with your FDE. |
+| Stored wallet is lost; no active release or several active groups | The current platform has no general self-service recovery for this state. Arrange a separately verified recovery with support before proceeding. |
+
+The replacement needs State Oracle authorization to register. Platform project permissions and onchain management authority are separate.
+
+## If You Suspect Phylax Was Compromised
+
+Stop signing new requests until you have independently checked the destination and calldata. Identify the affected authority: a project account, the platform, a State Oracle role, or a Registry role can have different consequences. Check the current managers, pending transfers, assertion windows, and installed guard against known-good records. Use a previously established support channel for recovery coordination.
+
+Keep the deployed addresses, verified interfaces, policy artifacts, and signer procedures available for authorized onchain recovery. A guardian's delayed assertion removal, manager re-registration, or a new Registry deployment each has separate prerequisites. A replacement Registry does not automatically update existing guards or builder configuration. See [Authority Boundaries](./trust-model#authority-boundaries).
+
+Authority recovery affects future operations; it cannot reverse finalized transactions or recover assets already lost. Participating builders can continue enforcing existing policies during a platform outage.
+
+## Verify Recovery
+
+For every affected adopter, confirm the expected manager, no unintended pending transfer, and the intended active and scheduled assertions. Confirm that the platform agrees, then review and authorize any necessary replacement release through the recovered manager. Wait for effective lifecycle changes before retrying excluded operations.
+
+Rehearse the permitted operation, intended rejection, and recovery path in your [test plan](./testing-strategy#5-rehearse-recovery). Record who can initiate each recovery action and its authorization and delay. Test recovery while credible blocks continue, because a restrictive assertion may still block the recovery transaction.
