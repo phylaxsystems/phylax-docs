@@ -39,7 +39,9 @@ The next State Oracle version adds separate administration and upgrade delays, e
 
 Administration changes include roles, ownership, verifiers, caller allowlisting, and assertion limits. Removing a manager from the caller whitelist blocks registration and new additions while preserving its ability to remove assertions or transfer management. Lowering the assertion cap preserves existing assignments.
 
-After guardian revocation, the proposed recovery cooldown delays re-registration by the administration delay recorded at revocation. Registration still requires authorization. Normal manager transfers do not wait for this cooldown, and existing assertions remain until separately removed.
+After guardian revocation, the proposed recovery cooldown delays re-registration by the administration delay recorded at revocation. Registration still requires authorization.
+
+Normal manager transfers do not wait for this cooldown, and existing assertions remain until separately removed.
 
 The upgrade controller binds the proposed implementation and migration payload. Teams can review them during the notice period; an implementation replacement can change the oracle's behavior afterward. The initial migration into this design remains under the existing upgrade authority.
 

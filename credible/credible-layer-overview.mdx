@@ -21,7 +21,7 @@ The guard checks an authorized builder’s attestation of enforcement. The [Trus
 
 Assertions can check administrative changes, asset flows, collateralization, oracle deviations, and relationships between balances or positions. The useful rule describes a harmful effect rather than attempting to enumerate every way it could arise.
 
-For example, an assertion can detect an unexpected change in a pool's state across a transaction. The [Balancer V2 case study](../assertions-book/previous-hacks/balancer-v2-stable-rate-exploit) discusses a candidate policy using that approach. A pinned Phylax exploit replay remains to be demonstrated. Production protection also requires active rules, matching triggers, and the guarded execution path.
+For example, an assertion can detect an unexpected change in a pool's state across a transaction. The [Balancer V2 case study](../assertions-book/previous-hacks/balancer-v2-stable-rate-exploit) discusses a candidate policy using that approach. The policy still needs a Phylax exploit replay. Production protection also requires active rules, matching triggers, and the guarded execution path.
 
 An assertion can fail because of a policy violation, missing context for a legitimate action, or a runtime error. Inspect the rejection reason and test legitimate migrations, withdrawals, and upgrades alongside known failure cases.
 

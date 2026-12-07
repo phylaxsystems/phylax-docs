@@ -29,7 +29,7 @@ Open the transaction replay. In **Replay overview**, check the transaction, affe
   <img src="/images/platform/invalidation-replay.png" alt="Replay overview showing a withdrawal rejected by TradingVaultOutflowAssertion because the outflow limit was exceeded" />
 </Frame>
 
-This **Alert-only** event reports a rejection in replay; the live transaction was unaffected. Check the receipt separately for an onchain guard revert.
+This **Alert-only** event reports a rejection in replay. Alerting leaves live execution unchanged.
 
 ## 3. Compare Execution Evidence
 
@@ -57,7 +57,7 @@ Compare the rejection with the approved policy. Distinguish a policy condition f
 
 ### If the Transaction Was Legitimate
 
-Use transaction approval for a confirmed Production rejection. For Alerting or simulation, review the policy and test findings.
+For a confirmed Production rejection, choose an exception or policy change below. For Alerting or simulation, review the policy and test findings.
 
 | Finding | Next action |
 | --- | --- |

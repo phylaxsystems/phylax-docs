@@ -31,11 +31,9 @@ Your FDE or developer prepares a release with [`pcl apply`](./apply-assertions).
 
 Check the proposed policies against your requirements. Review the [release checks](./deploy-assertions-dapp#step-4-review-release-checks) and [backtesting results](./backtesting) with your FDE.
 
-When review is complete, [authorize deployment](./deploy-assertions-dapp#step-5-authorize-deployment). Activation follows authorization and the State Oracle delay.
-
 ## 3. Deploy to Alerting and Observe
 
-Authorize the release targeting **Alerting** through your signing process. Wait for its activation delay, then [verify Alerting observation](./deploy-assertions-dapp#verify-alerting-observation).
+[Authorize the release](./deploy-assertions-dapp#step-5-authorize-deployment) targeting **Alerting** through your signing process. Wait for its activation delay, then [verify Alerting observation](./deploy-assertions-dapp#verify-alerting-observation).
 
 Review **Invalidations → Alert-only** with your FDE. Exercise the operations in your [test plan](./testing-strategy). Investigate false positives and retest policy changes.
 
@@ -43,7 +41,7 @@ Alerting records violations without blocking live transactions. Production requi
 
 ## 4. Authorize Production and Verify Protection
 
-Complete the integration tests and recovery rehearsal with your FDE. Have your FDE or developer [prepare a separate Production release](./apply-assertions#step-2-configure-credible-toml), then [review its checks and authorize deployment](./deploy-assertions-dapp#step-4-review-release-checks).
+Complete the integration tests and recovery rehearsal with your FDE. Have your FDE or developer [prepare a separate Production release](./apply-assertions#step-2-configure-credible-toml), then [review its checks](./deploy-assertions-dapp#step-4-review-release-checks) and [authorize deployment](./deploy-assertions-dapp#step-5-authorize-deployment).
 
 After the activation delay, [verify live enforcement](./deploy-assertions-dapp#verify-ethereum-enforcement) with your FDE. Check the active policies, guard coverage, and transaction routes.
 
