@@ -9,37 +9,13 @@ Plan guard coverage, transaction routing, and recovery with your [FDE](./work-wi
 
 Agree on the policy scope and review responsibilities. Identify the protected contracts, policy signers, and transaction submitters. Confirm the network, supported assertion specification, and test environment.
 
-## Adoption Workflow
+<span id="adoption-workflow" />
+<span id="end-to-end-flow" />
+<span id="what-you-control" />
 
-Your team approves the policies and exceptions. Engineers implement and test assertions, then prepare a release with `pcl apply`. Your signers authorize activation.
+Your team approves policies and exceptions. Engineers implement and test the assertions, then prepare a release with `pcl apply`. Your signers authorize activation. [Work with Phylax](./work-with-phylax#the-integration-process) describes responsibilities. [Ethereum Architecture](./architecture-overview#transaction-flow) explains the enforcement flow.
 
-See [Work with Phylax](./work-with-phylax#the-integration-process) for the delivery process.
-
-## End-to-End Flow
-
-```mermaid
----
-title: Protocol Adoption Flow
----
-flowchart LR
-  Dev[Protocol Team] --> Scope[Agreed Policy Requirements]
-  SE[Phylax Sales Engineering] -. Recommended support .-> Scope
-  Scope --> Assertion[Implement and Test Assertions]
-  Assertion --> Platform[Phylax Platform]
-  Platform --> Review[Release Review]
-  Review --> Manager[Authorized Protocol Manager]
-  Manager -->|Signed deployment| StateOracle[State Oracle]
-  StateOracle -->|L1 registration event with bytecode| Enforcer[Assertion Enforcer]
-  Enforcer --> Builder[Participating Ethereum Builder]
-  Builder --> Outcome[Candidate Inclusion Decision]
-  Dev --> Guard[Guard Coverage + RPC Routing]
-  Guard --> Execution[Protected Contract Execution]
-  Outcome --> Execution
-```
-
-## What You Control
-
-Your team controls policy assignments, deployment environments, and notification settings. Deployment authority remains separate from project membership and protocol administration.
+Use the sections below to record contract coverage, authorization, submission routes, and recovery. Policy deployment authority is separate from project membership and protocol administration.
 
 ## Map Coverage and Required Contract Changes
 
@@ -117,9 +93,7 @@ Use the [availability risk scenarios](./availability-and-denial-of-service) to p
 4. Agree incident contacts and alternative submission routes with your FDE and builder operators. Test those routes and any agreed intervention; do not assume an automatic override or retry service.
 5. Record which protections each exit relaxes and who verifies their restoration. Keep verified addresses, interfaces, policy artifacts, and signing procedures accessible if the platform is unavailable.
 
-## What Users Can Verify
-
-Users can inspect active policies and onchain state. Where public [Explorer views](./dapp-explorer) are available, they show selected protection details. Private transaction traces require project access.
+<span id="what-users-can-verify" />
 
 ## What Successful Rollout Looks Like
 
@@ -131,7 +105,7 @@ Before relying on production protection, confirm:
 - Allowed and violating test cases produced the expected outcomes, with evidence of the resulting state.
 - Recovery signers and incident owners can execute the rehearsed response, including during reduced enforcement.
 
-Use [Check a Protocol’s Protection](./verify-protection) to verify and record that scope. For a separate Safe trial before rollout, follow [How to Test a Safe Integration](./test-safe-integration).
+Use [Check a Protocol’s Protection](./verify-protection) to verify and record that scope. Where public [Explorer views](./dapp-explorer) are available, users can inspect selected protection details; private transaction traces require project access. For a separate Safe trial before rollout, follow [How to Test a Safe Integration](./test-safe-integration).
 
 ## Next Steps
 

@@ -7,7 +7,7 @@ We often hear a version of the same concern:
 
 > “We want protection against drains and unexpected asset loss, but our engineers are busy and legitimate withdrawals need to keep working.”
 
-This guide explains the protection Phylax can add, the work involved, and the operational tradeoffs, so you can decide when to opt into runtime enforcement. It’s always a good time to think through additional safeguards for your protocol.
+This page explains the protection Phylax can add, the work involved, and your team's responsibilities before and after activation.
 
 ## How much time does it take?
 
@@ -147,7 +147,7 @@ Our FDEs run backtests, fork tests, and custom stress scenarios before you go li
     It depends on your protocol and the policies being tested, but we typically spend one week running through various scenarios in alerting mode. We review flagged activity with you and tune the policies before enabling production enforcement.
   </Accordion>
   <Accordion title="Can we green-light a transaction that is proven benign?">
-    Yes. We support green-lighting specific transactions after review confirms they are benign. Approval follows your protocol's authorization process and applies to the reviewed transaction.
+    Yes, where your integration has an approval backend configured. Your authorized manager can approve the reviewed transaction. If approval is unavailable or the rule needs correcting, use a reviewed policy change with your FDE. See the [approval options](./faq#can-i-greenlight-a-false-positive-with-one-click-slack-or-a-passkey).
   </Accordion>
 </AccordionGroup>
 
@@ -165,7 +165,7 @@ After activation, our FDEs verify live protection with you. The active rules, co
 
 <AccordionGroup>
   <Accordion title="What proves we are protected?">
-    The Phylax platform shows when your policies are live and enforcing against your protocol.
+    The platform shows your policy release status. Confirm the effective Production assertions, guard coverage, and transaction routes to establish which operations are protected. [Check a Protocol’s Protection](./verify-protection) walks through that review.
   </Accordion>
 </AccordionGroup>
 
