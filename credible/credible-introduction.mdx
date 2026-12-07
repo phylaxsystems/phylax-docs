@@ -3,7 +3,11 @@ title: 'Credible Layer Overview'
 description: 'Understand Phylax, plan an integration, try a policy, and find the guides for operating protection.'
 ---
 
-Phylax helps DeFi protocols reject transactions that violate their security policies before settlement. Your team chooses the operations to protect and approves the rules.
+Phylax helps DeFi protocols enforce custom security policies before settlement. Policies are implemented as Solidity assertions, checked by participating builders, and paired with guards on protected operations. These docs explain the Ethereum enforcement model; [L2 integration planning](./l2-integrations/overview) describes deployment-specific requirements.
+
+In these docs, a **policy** is the intended rule and an **assertion** is its executable check. A **circuit breaker** is one policy pattern: it limits cumulative inflow or outflow over a rolling window. See the [terminology reference](./glossary#terminology-across-the-docs) for the related component and lifecycle names.
+
+You can write assertions yourself or work with **Phylax sales engineering** to select policies and plan integration. Agree the support scope with your team. Bring existing assertion code or start with a discussion of your protection needs.
 
 ## Choose Your Starting Point
 
@@ -32,15 +36,11 @@ Phylax is an opt-in integration for protocol teams and asset managers who can au
 
 ## What You Can Protect
 
-A **policy** is the intended rule; an **assertion** is its executable Solidity check. A **circuit breaker** is one policy pattern: it limits cumulative inflow or outflow over a rolling window. The [glossary](./glossary#terminology-across-the-docs) explains the component and lifecycle names used in these docs.
-
 Policies can constrain asset outflows, administrative changes, collateralization, oracle deviations, and relationships between balances or positions. The appropriate rules depend on your protocol and its normal operations.
 
 For example, a rule that rejects every ownership change would also reject a planned transfer to a new governance contract. Policy design must account for legitimate exceptions as well as harmful behavior. The [Use Cases Book](../assertions-book/assertions-book-intro) describes patterns and their limits.
 
 ## How Ethereum Enforcement Works
-
-On Ethereum, participating builders check assertions and onchain guards restrict protected operations. [L2 integrations](./l2-integrations/overview) use a separate enforcement model.
 
 Builders that agree to run the [Assertion Enforcer](./assertion-enforcer) evaluate candidate transactions against your active assertions and exclude violating transactions from the blocks they build. Your team defines and approves the rules through the configured Protocol Manager and signer set. The deployed contracts also define governance, operator, and guardian powers, including manager revocation or assertion removal; review those [administrative boundaries](./credible-layer-contracts#state-oracle-administration) before activation.
 
@@ -48,13 +48,17 @@ For covered operations, an onchain guard checks that each protected call execute
 
 Protection depends on the agreed policies, covered execution paths, deployed guards, and operational configuration. The [trust model](./trust-model) explains these dependencies.
 
-[Integration planning](./dapp-integration) turns this model into contract, routing, and recovery requirements. The [test plan](./testing-strategy) covers the evidence to review before activation, including an [isolated Safe pilot](./test-safe-integration).
+For a first technical review:
+
+1. Read [how Ethereum enforcement works](./credible-layer-overview).
+2. [Map the integration](./dapp-integration) to your contracts and transaction submitters.
+3. Choose a [test plan](./testing-strategy), including an [isolated Safe pilot](./test-safe-integration) if you use a Safe.
 
 [Availability and recovery](./availability-and-denial-of-service) explains recovery options and labels safeguards proposed for the next State Oracle version. The [contract reference](./credible-layer-contracts) identifies source revisions and deployment addresses.
 
 ## From Evaluation to Operation
 
-You can write assertions yourself or work with Phylax on the integration. Our forward deployed engineers (FDEs) are the engineers working with your team on the integration. They help define, implement, and test policies, then prepare the contract, routing, and recovery procedures around them.
+Our forward deployed engineers (FDEs) are the engineers working with your team on the integration. They help define, implement, and test policies, then prepare the contract, routing, and recovery procedures around them.
 
 Your team reviews the policies and test results, approves protocol changes, and controls production signing. We prepare activation with your signers and verify live protection together. Monitoring, incident response, and policy maintenance follow the operating plan agreed with your team.
 
