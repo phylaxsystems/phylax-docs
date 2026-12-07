@@ -28,6 +28,14 @@ A price feed, KYC list, address-risk score, or proof-verification result has fou
 
 A correctly executed assertion can still make the wrong decision from incorrect data. Risk providers decide how they classify addresses; Phylax enforces the rule your protocol chooses. The reason for a restriction helps the team resolve appeals and false positives.
 
+### Unavailable or Invalid Inputs
+
+A failed calculator call, stale oracle value, or missing required input needs an explicit policy outcome. Depending on the assertion's implementation, it may invalidate the candidate or use a specified alternative. An assertion execution error is not evidence that the underlying operation violated the intended financial rule.
+
+Rejecting candidates with unavailable inputs protects against decisions made without the required evidence, but can interrupt legitimate operations. Using a fallback value or allowing execution reduces that interruption at the cost of the missing check. The policy specification needs to identify the accepted input, failure behavior, any fallback's validity limits, and who can authorize recovery.
+
+This is separate from a guard's Registry-read failure or block-gap fallback. If credible blocks continue, a failed policy input can keep operations excluded without triggering that fallback. [Recovery tests](./testing-strategy#5-rehearse-recovery) need to cover this case and restoration of the original protection after the input recovers.
+
 ### Updating an Allowlist
 
 An allowlist update changes the input data read by the assertion. Onchain allowlists can be updated programmatically through their own authorized contracts. Changing assertion code or constructor parameters follows the [policy release lifecycle](./managing-policy-deployments). Those are different kinds of updates.
@@ -63,6 +71,18 @@ Aggregation can apply per account, asset, vault, or protocol. That choice determ
 Interest accrual, rounding, fees, and share conversions can produce small differences between mathematically equivalent quantities. The policy's units, rounding direction, and tolerance need to match the protocol calculation. Boundary amounts and low liquidity are particularly relevant to liquidations and emergency withdrawals.
 
 A useful tolerance accommodates expected arithmetic differences while preserving the rule's intended limit. [Testing Assertions](./testing-assertions) and [Backtesting](./backtesting) show how to compare calculations and exercise allowed and violating cases.
+
+For a settlement-price check against net asset value (NAV), the specification needs to resolve:
+
+| Choice | Why it matters |
+| --- | --- |
+| Reference value | Total fund NAV and NAV per share are different quantities. Define assets, liabilities, share supply, decimals, and the conversion to settlement-price units. |
+| Observation time | Pre-operation, post-operation, and per-call values can differ during deposits, redemptions, fee accrual, and batched settlement. |
+| Tolerance | Define an absolute or relative bound, the denominator, inclusive or exclusive boundaries, rounding, and zero-value behavior. A proposed 10 bps tolerance is 0.1%, not a universal default. |
+| Fees and batches | Define whether the price includes fees, whether requests are checked individually or in aggregate, and how rounding accumulates across a batch. |
+| Data coverage | A single-chain calculator does not establish a multi-chain fund's NAV without the required representation of other positions. Missing, stale, or failed reads need specified behavior. |
+
+Boundary tests should include values just inside, exactly at, and just outside the permitted difference, as well as legitimate fees, rounding, and batches. The accepted tolerance is a policy decision supported by those results.
 
 ## Existing Controls and Policy Composition
 
