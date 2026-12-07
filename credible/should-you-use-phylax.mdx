@@ -15,7 +15,7 @@ The timeline depends on the complexity of your protocol, but the policies themse
 
 <AccordionGroup>
   <Accordion title="Do we have to build this ourselves?">
-    You can write your own assertions, but you do not need to arrive with code. Our FDEs help define policies, write assertions, and prepare and test the agreed integration. Your team contributes protocol knowledge, reviews the work, and controls production signing.
+    Start with your own assertions or work with our FDEs to define policies, write assertions, and prepare and test the integration. Your team contributes protocol knowledge, reviews the work, and controls production signing.
   </Accordion>
   <Accordion title="How much time will you need from our engineers?">
     Our FDEs handle implementation and testing. We need your engineers for the initial protocol walkthrough, review of our changes and test results, and launch approval. We agree on your team's expected time commitment during scoping.
@@ -56,13 +56,13 @@ Yes. You can add Phylax policies to contracts that are already deployed. This ca
   <Accordion title="What if our contracts are immutable?">
     Immutable contracts can be supported when their existing architecture provides a suitable integration point.
 
-    For a hook or dependency to be suitable, protected operations must pass through its guard and must not be able to complete if the guard rejects them. Our FDEs check alternative entry points and other paths that could bypass enforcement.
+    A suitable hook or dependency sends protected operations through its guard and prevents completion when the guard rejects them. Our FDEs check alternative entry points and other paths that could bypass enforcement.
   </Accordion>
   <Accordion title="Will our users, keepers, and integrations still work?">
     The actual submitters of protected transactions need a route to participating builders. Review wallets, multisig executors, keepers, bots, and relayers. A protected call included in a noncredible block reverts while the gate is active. Ordinary reads and unprotected operations can keep their existing providers.
   </Accordion>
   <Accordion title="What new trust assumptions are we accepting?">
-    Ethereum protection relies on authorized builders checking the rules, the Registry and guard behaving as intended, and complete coverage of the protected paths. A credible-block marker is a builder attestation, not a cryptographic proof. Availability and recovery settings also affect when protection applies.
+    Ethereum protection relies on authorized builders checking the rules, the Registry and guard behaving as intended, and complete coverage of the protected paths. The guard relies on a credible-block marker attesting that the builder ran the rules. Availability and recovery settings also affect when protection applies.
   </Accordion>
 </AccordionGroup>
 

@@ -29,7 +29,7 @@ Open the transaction replay. In **Replay overview**, check the transaction, affe
   <img src="/images/platform/invalidation-replay.png" alt="Replay overview showing a withdrawal rejected by TradingVaultOutflowAssertion because the outflow limit was exceeded" />
 </Frame>
 
-This event is **Alert-only**. The **Transaction rejected** badge describes the replay result, not a live transaction being blocked. An onchain guard revert is a separate event from an assertion rejection.
+This **Alert-only** event reports a rejection in replay; the live transaction was unaffected. Check the receipt separately for an onchain guard revert.
 
 ## 3. Compare Execution Evidence
 
@@ -57,16 +57,16 @@ Compare the rejection with the approved policy. Distinguish a policy condition f
 
 ### If the Transaction Was Legitimate
 
-First confirm whether it was actually blocked in Production. An Alerting or simulated rejection does not need approval to release a live transaction.
+Use transaction approval for a confirmed Production rejection. For Alerting or simulation, review the policy and test findings.
 
 | Finding | Next action |
 | --- | --- |
 | A legitimate operation needs a one-off exception | If an approval backend is configured, have the authorized manager review and submit the approval. Check its effective status and the original transaction's receipt. |
 | The platform says **Bypass is not available for this contract**, or the rule needs correcting | Prepare and review a [replacement release](./managing-your-circuit-breakers#replace-or-remove-a-release) with your FDE. Wait for the required additions and removals to take effect. |
-| The assertion failed to execute correctly | Investigate the execution error and test the fix before replacing the release. Do not treat an unexplained error as an attack. |
+| The assertion failed to execute correctly | Identify the execution error and test the fix before replacing the release. |
 | There is no matching assertion invalidation | Check the actual submission route and receipt. A pending transaction or onchain guard revert needs a different investigation from an assertion failure. |
 
-Approval does not automatically resubmit an excluded transaction or remove it from rolling-limit accounting. Confirm how the configured exception affects the policy, then [check nonce, expiry, state, and receipt before retrying](./transaction-experience#withdrawal-queues-batches-and-retries). Project membership, a Slack alert, and passkey login do not grant approval authority; see [transaction approval requirements](./faq#can-i-greenlight-a-false-positive-with-one-click-slack-or-a-passkey).
+Approval leaves retries to the submitter. Confirm whether the approved operation still counts toward the rolling limit, then [check nonce, expiry, state, and receipt before retrying](./transaction-experience#withdrawal-queues-batches-and-retries). Only the authorized manager can approve; see [transaction approval requirements](./faq#can-i-greenlight-a-false-positive-with-one-click-slack-or-a-passkey).
 
 If legitimate operations remain blocked, use [availability and recovery](./availability-and-denial-of-service#who-can-restore-access) to identify the available response and its authorized owner.
 

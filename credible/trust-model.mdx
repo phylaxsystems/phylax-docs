@@ -3,23 +3,23 @@ title: 'Trust Model & Guarantees'
 description: 'Enforcement scope, builder and guard assumptions, authorization, and recovery tradeoffs.'
 ---
 
-Ethereum enforcement depends on participating builders, valid block markers, and complete guard coverage. This page defines those assumptions and the recovery tradeoffs.
+Ethereum enforcement depends on participating builders, valid block markers, and complete guard coverage. This page describes the assumptions and recovery choices that shape an integration.
 
 ## Enforcement Scope
 
 - **Deterministic checks**: the same assertion, execution context, and state produce the same result.
 - **Enforcement before inclusion**: the enforcer reports failures before inclusion; the enforcing integration excludes those candidate transactions.
-- **Assertion-defined coverage**: rules protect only the behavior their logic and triggers capture. Passing a rule is not proof of safety against other failures.
+- **Assertion-defined coverage**: rules protect the behavior their logic and triggers capture. Other failures require their own controls.
 - **Configured lifecycle**: the State Oracle determines assertion assignments and activation or removal times.
 - **Execution-path coverage**: every protected Ethereum operation must reach the guard, regardless of its submitter or entry point.
 
-Assertions do not replace ordinary chain validity, protocol checks, or finality rules. Their execution is subject to resource limits and the integration's timeout and error policies.
+Ordinary chain validity, protocol checks, and finality rules still apply. Assertion execution is subject to resource limits and the integration's timeout and error policies.
 
 For the separate sequencer inclusion boundary, see [L2 and Sequencer Integrations](./l2-integrations/overview).
 
 ## Decentralized Builders
 
-Assertion enforcement is not an Ethereum consensus rule. Protected operations need an unavoidable guard. The Credible RPC routes transactions to participating builders but cannot prevent inclusion by other builders.
+Participating builders enforce assertions while Ethereum's consensus rules remain unchanged. The Credible RPC routes transactions to those builders. Other builders can still include a transaction, so protected operations need an unavoidable guard to restrict execution.
 
 The model relies on:
 
@@ -29,7 +29,7 @@ The model relies on:
 - **Complete guard coverage**: protected entry points, internal paths, modules, and alternative execution routes must not bypass the intended gate.
 - **Correct guard behavior** for credible blocks, noncredible blocks, Registry errors, fail-open conditions, and authorized bypasses.
 
-A marker is an authorized attestation, not a cryptographic proof that assertions ran. A guard checks the marker rather than independently executing the rules. See [Architecture](./architecture-overview#decentralized-block-building).
+The guard trusts the authorized builder’s marker as an attestation of enforcement. It checks no cryptographic proof of assertion execution. See [Architecture](./architecture-overview#decentralized-block-building).
 
 ## Authority Boundaries
 
@@ -42,17 +42,17 @@ A marker is an authorized attestation, not a cryptographic proof that assertions
 | State Oracle governance, operators, guardians, and upgrade authority | Control verifier configuration, registration permissions, lifecycle limits, manager revocation, guardian assertion removal, or implementation replacement according to their roles. Their powers and delays depend on the deployed version. |
 | Transaction submitters | Deliver transactions through the intended route. Submission access does not itself confer assertion-management authority. |
 
-Assertion timelocks provide time to observe and respond to changes. They do not necessarily constrain separate guard, protocol-upgrade, Registry-admin, or guardian powers. Lost keys and compromised roles need a recovery design that remains executable under the active policy.
+Assertion timelocks provide time to observe and respond to changes. Guard, protocol-upgrade, Registry-admin, and guardian powers follow their own controls. Lost keys and compromised roles need a recovery design that remains executable under the active policy.
 
 ## Availability and Recovery
 
 A guard can trade mandatory enforcement for availability by failing open after a configured gap in credible blocks. The block-gap condition opens when the gap is strictly greater than the threshold. During fail-open, protected operations can execute in blocks whose builders do not enforce assertions. Existing protocol checks remain in force, and participating builders can continue enforcing assertions.
 
-The Registry also permits [zero-gas-price calls](./credible-layer-contracts#zero-gas-price-calls) without a marker. This supports simulation but also applies to real zero-price transactions where a chain permits them. Simulation success alone is not evidence of enforcement.
+The Registry also permits [zero-gas-price calls](./credible-layer-contracts#zero-gas-price-calls) without a marker. This supports simulation and, where the chain permits them, real zero-price transactions. Treat simulation success separately from enforcement evidence.
 
 Registry-error behavior is implementation-specific. The Safe guard includes fail-open handling for failed or malformed Registry responses; the generic contract guard can propagate a failed Registry read as a revert. Overrides and authorized bypasses can further change behavior.
 
-A block-gap fallback does not necessarily resolve false positives. Builders may keep producing credible blocks while a restrictive assertion rejects a protocol's transactions. Rule updates, removal, or separately authorized recovery may be needed, with their own delays and permissions.
+A block-gap fallback cannot resolve a false positive while builders keep producing credible blocks. Rule updates, removal, or separately authorized recovery may be needed, with their own delays and permissions.
 
 [Availability and Recovery](./availability-and-denial-of-service) explains the response to builder outages, restrictive policies, and compromised roles. It also describes the notice periods proposed for the next State Oracle version and how to plan an independent recovery route.
 
@@ -66,7 +66,7 @@ Each integration should define:
 
 ## Evidence and Assurance
 
-Review deployed contract paths, active policies, and administrative powers to assess coverage. Public code and registry state alone do not establish it. Project permissions control access to private invalidation data.
+Assess coverage from deployed contract paths, active policies, administrative powers, and integration tests. Project permissions control access to private invalidation data.
 
 Ethereum builders can check the creation data in each State Oracle registration event against its assertion ID. Enforcement during block building reads prepared assertions from the builder's local Assertion Store. Each integration needs a policy for missing or unreadable artifacts.
 
