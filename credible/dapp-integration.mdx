@@ -56,7 +56,7 @@ Choose the integration path that fits the contract:
 
 Include alternative entry points, internal dispatch, and wallet modules. A guarded selector does not protect another selector that reaches the same operation. Resolve unguarded paths before claiming coverage.
 
-Build a coverage table before choosing selectors. For each failure you want to prevent, record the affected asset or state, every execution path, its unavoidable guard, the assertion target, the top-level submitter, and the recovery owner. For a withdrawal system, the paths might include:
+For each failure you want to prevent, record the affected asset or state, every execution path, its unavoidable guard, the assertion target, the top-level submitter, and the recovery owner. For a withdrawal system, the paths might include:
 
 | Path | Coverage question |
 | --- | --- |
@@ -72,7 +72,7 @@ Assign responsibility for contract changes and review the deployed version. Incl
 
 ### Bridge Deposits and Withdrawals
 
-Review each direction separately. A guarded withdrawal or settlement call does not automatically cover deposits, message acceptance, or a relayer on another chain. For each direction, identify the contract that changes state, its caller, the guard, and the assertion inputs. A privileged L2 deposit or system transaction may follow a different execution path; use the [transaction source review](./l2-integrations/network-integration#transaction-source-coverage) for that network.
+A guarded withdrawal or settlement call does not automatically cover deposits, message acceptance, or a relayer on another chain. For each direction, identify the contract that changes state, its caller, the guard, and the assertion inputs. A privileged L2 deposit or system transaction may follow a different execution path; use the [transaction source review](./l2-integrations/network-integration#transaction-source-coverage) for that network.
 
 ## Authorization Requirements
 

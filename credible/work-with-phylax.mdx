@@ -41,6 +41,6 @@ The [testing strategy](./testing-strategy) covers guards and transaction routing
 
 ## Fallback paths and recovery
 
-Define who can use each recovery path and test it before activation. Manager or protocol-governance actions may be available independently; guardian and builder interventions depend on the corresponding operators. Use the [availability risk analysis](./availability-and-denial-of-service) to identify those dependencies and safeguards that require the next State Oracle version.
+We designed onchain recovery paths to work independently of us. Define who can use them and test them before activation. Use the [availability risk analysis](./availability-and-denial-of-service) to identify dependencies on guardians and builders, and safeguards that require the next State Oracle version.
 
 During fail-open periods, mandatory assertion protection is reduced. A restrictive assertion may still block legitimate activity. See the [Enforcement FAQ on recovery](./faq#availability-false-positives-and-recovery).

@@ -7,11 +7,11 @@ We often hear a version of the same concern:
 
 > “We want protection against drains and unexpected asset loss, but our engineers are busy and legitimate withdrawals need to keep working.”
 
-This guide explains the protection Phylax can add, the work involved, and the operational tradeoffs, so you can decide when to opt into runtime enforcement.
+This guide explains the protection Phylax can add, the work involved, and the operational tradeoffs, so you can decide when to opt into runtime enforcement. It’s always a good time to think through additional safeguards for your protocol.
 
 ## How much time does it take?
 
-The work depends on the operations you want to protect, the required contract changes, and your review process. Phylax's forward deployed engineers (FDEs) agree the scope and rollout schedule with your team before implementation.
+The timeline depends on the complexity of your protocol, but the policies themselves can be simple and highly effective. With Phylax's forward deployed engineers (FDEs), you can go from onboarding to a live integration in a few days to a few weeks.
 
 <AccordionGroup>
   <Accordion title="Do we have to build this ourselves?">
@@ -135,9 +135,21 @@ See [Who Does What](./work-with-phylax#who-does-what) and [Managing Policy Deplo
 
 ## How do we know it works before going live?
 
-We test normal activity, the failures the policy should stop, and legitimate exceptions such as upgrades or large withdrawals. Backtests show how a policy treats recorded activity; fork tests and Alerting help investigate its behavior before Production enforcement.
+Our FDEs run backtests, fork tests, and custom stress scenarios before you go live.
 
-Your team reviews the results and any false positives with the FDE. The review period depends on the scenarios that need coverage. [Testing Strategy](./testing-strategy) describes the evidence, and [Review a Release](./use-the-platform#2-review-a-release) shows where to find it.
+<AccordionGroup>
+  <Accordion title="What evidence should we review?">
+    Your forward-deployed engineer will take you through various scenarios so that you get comfortable reading different types of transaction rejections. We keep the protections on a replica of your protocol on a live fork of Ethereum so that you can tune your policies to catch bad behaviour while allowing intended behaviour to continue as normal.
+
+    Before signing, confirm that the release targets the intended contracts and contains the code you tested. Investigate each backtest finding, particularly any legitimate transaction the policy would reject. See [Release Review Checks](./release-review-checks) for the platform's verification results.
+  </Accordion>
+  <Accordion title="How long do you recommend running my policies and protocol in alerting mode?">
+    It depends on your protocol and the policies being tested, but we typically spend one week running through various scenarios in alerting mode. We review flagged activity with you and tune the policies before enabling production enforcement.
+  </Accordion>
+  <Accordion title="Can we green-light a transaction that is proven benign?">
+    Yes. We support green-lighting specific transactions after review confirms they are benign. Approval follows your protocol's authorization process and applies to the reviewed transaction.
+  </Accordion>
+</AccordionGroup>
 
 For an isolated live exercise, [test a Safe integration](./test-safe-integration). For legitimate activity rejected by a rule, see [approval and policy-change options](./faq#can-i-greenlight-a-false-positive-with-one-click-slack-or-a-passkey).
 
@@ -149,8 +161,14 @@ Your signers authorize the reviewed production actions. Phylax prepares and simu
 
 ## How do we know we are live, and who looks after it?
 
-After activation, our FDEs verify the active rules, covered contract paths, guard, and transaction route with you. [Check a Protocol’s Protection](./verify-protection) explains how to review that scope.
+After activation, our FDEs verify live protection with you. The active rules, covered contract paths, transaction routes, and monitoring must match the integration you approved.
 
-Monitoring, incident response, and policy maintenance follow the operating plan agreed with your team. Define those responsibilities during setup; [Work with Phylax](./work-with-phylax#who-does-what) explains the roles.
+<AccordionGroup>
+  <Accordion title="What proves we are protected?">
+    The Phylax platform shows when your policies are live and enforcing against your protocol.
+  </Accordion>
+</AccordionGroup>
+
+[Check a Protocol’s Protection](./verify-protection) explains how to review that scope.
 
 Ready to discuss your protocol? [Start a conversation](./work-with-phylax#start-a-conversation).

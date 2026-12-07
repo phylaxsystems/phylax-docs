@@ -67,8 +67,27 @@ Measure execution time, tail latency, memory, worker backlog, and submission-to-
 
 ## Ethereum Changes and Forced Inclusion
 
-[FOCIL (EIP-7805)](https://eips.ethereum.org/EIPS/eip-7805) proposes inclusion-list requirements, and [ePBS (EIP-7732)](https://eips.ethereum.org/EIPS/eip-7732) changes proposer-builder responsibilities. These require integration review as their specifications and client implementations evolve.
+### Why the Guard and Builder Checks Are Separate
 
-An onchain guard still applies its contract conditions to an included call. Builder-side exclusion is a separate decision and must be reconciled with any mandatory inclusion rule, including marker ordering. Evaluate the actual fork and client behavior before declaring compatibility. A credible-block marker is not a slashing proof or collateral-backed guarantee of correct assertion execution.
+Builder-side enforcement evaluates assertions against a candidate transaction's effects and excludes it if a production assertion fails. The onchain [Credible Block Guard](./credible-layer-contracts#credible-block-guard) checks whether the operation is allowed in the current block. It does not execute those assertions or receive a per-transaction pass/fail result.
+
+Both checks are needed: builder exclusion keeps policy violations out of credible execution, and the guard prevents someone from bypassing that enforcement by submitting a protected call to another builder. For ordinary paid calls, the guard requires a marker earlier in the same block while the gate is active. Configured bypasses and fail-open behavior are covered in the [guard reference](./credible-layer-contracts#credible-block-guard).
+
+### How FOCIL Affects Integration
+
+[FOCIL (EIP-7805)](https://eips.ethereum.org/EIPS/eip-7805#execution-layer) proposes mandatory transaction inclusion. Its current draft checks whether an omitted inclusion-list transaction could be appended using Ethereum's transaction validity and capacity rules. A failed Phylax assertion is not one of those rules. A transaction can also be included and revert: inclusion does not guarantee a successful contract call.
+
+For a paid call that reaches the guard, with no bypass or fail-open condition, the contract behavior is:
+
+| Position in the payload | Guard behavior |
+| --- | --- |
+| Before a credible-block marker, or in a block with no marker | The guarded call reverts with `NonCredibleBlock()`. Inclusion does not make the protected operation succeed. |
+| After a credible-block marker | The guard permits the call. The builder remains responsible for checking its assertions; the marker does not identify which transactions passed. |
+
+This means a builder cannot simply mark the block, exclude a policy-violating transaction, and assume FOCIL will accept the payload. If inclusion is required, the builder must reconcile that requirement with the guard's execution order.
+
+One integration approach to evaluate is placing a required policy-violating transaction before the marker, where its guarded call reverts, then marking the block before successful protected operations. This proposed integration approach needs testing against the target FOCIL client. Re-execute and check the whole payload in its final order, including any effects outside the reverted call. Exercise legitimate included calls, violations, nested calls that catch a revert, and fail-open conditions against the target client.
+
+[ePBS (EIP-7732)](https://eips.ethereum.org/EIPS/eip-7732) also changes proposer-builder responsibilities. Qualify marker handling and payload construction against the actual fork and client implementation before rollout. A credible-block marker remains a builder attestation; it is not a slashing proof or collateral-backed guarantee of assertion execution.
 
 For L2 deposits, system transactions, forced-inclusion queues, and ordering schemes such as Timeboost, use the network's [transaction source coverage](./l2-integrations/network-integration#transaction-source-coverage) review. A normal user-transaction test does not qualify those paths.
