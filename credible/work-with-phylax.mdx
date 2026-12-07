@@ -3,7 +3,7 @@ title: 'Work with Phylax'
 description: 'Work with our engineers to scope, review, test, and activate your protocol protection.'
 ---
 
-Our forward deployed engineers (FDEs) help define, implement, and test your circuit breakers. Sales engineering is included in your Phylax subscription. You can also [write your own policies](./writing-your-own-policies).
+Our forward deployed engineers (FDEs) help define, implement, and test your circuit breakers. You can also [write your own policies](./writing-your-own-policies).
 
 For product fit, see [Should you use Phylax?](./should-you-use-phylax).
 
@@ -12,6 +12,21 @@ For product fit, see [Should you use Phylax?](./should-you-use-phylax).
 [Contact us through our website](https://phylax.systems) or your Phylax contact. Our first meeting covers your protocol, the scenarios that concern you, and existing mitigations.
 
 Use the [preparation guide](./evaluate-credible-layer) to gather the context.
+
+## Agree Technical Scope
+
+Choose the first protection together, including the contracts, assets, networks, and operations it covers. Compare it with controls your team already has or is building; a demonstration policy does not commit you to that policy as the first production deployment.
+
+Before scheduling implementation, record:
+
+| Decision | What to agree |
+| --- | --- |
+| Initial protection | The first policy, target contracts and networks, expected outcome, and explicit exclusions. |
+| Technical approval | Who approves the policy and integration, which reviews remain, and an owner and due date for each open condition. |
+| Delivery responsibilities | Who writes and reviews assertions, changes contracts and submitters, signs transactions, and handles incidents. |
+| Rollout and timing | Target dates for implementation, observation, and enforcement, with dependencies on audits, governance delays, builder support, and both teams' availability. |
+
+Treat target dates as conditional until those dependencies are resolved. See [Development Effort](./development-effort) for the work to include in the estimate.
 
 ## The Integration Process
 
@@ -26,6 +41,8 @@ When you work with our forward deployed engineers, here's what you get.
 | Activate and operate | Prepare and simulate activation transactions, verify live protection, and set up the agreed monitoring and response process. | Production authorization and execution by your signers, plus the operating plan. |
 
 We agree the delivery scope and operating plan with your team.
+
+If the rollout includes Alerting, agree its scope, review owner, and exit criteria before it starts. Alerting observes assertion behavior without blocking live transactions and can precede production guard changes. Advance to Production only after reviewing the evidence and completing the [guard, routing, and recovery checks](./testing-strategy); an observation period alone does not establish readiness.
 
 ## Who Does What
 

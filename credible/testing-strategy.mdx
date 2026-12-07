@@ -23,6 +23,14 @@ Creating a release with `pcl apply` starts the platform's verification, source-c
 
 A clean backtest applies only to the tested history and replay conditions. See [Backtesting](./backtesting) and [Review and Deploy Policies](./deploy-assertions-dapp#step-4-review-release-checks).
 
+### Separate Demonstration Evidence from Production Evidence
+
+Record what each result actually exercised: network and block or replay range, contract addresses and versions, assertion release and parameters, data sources, and transaction submission path. A separate demo contract or simplified calculator demonstrates only that setup. Running it on mainnet does not establish coverage of your production contracts.
+
+List differences from the intended deployment and retest them against the actual contract code and configuration. Include legitimate activity, deliberately violating candidates, boundary values, and recovery operations. Measure assertion execution cost with the real inputs and confirm the supported budget; a staging configuration or proposed optimization does not establish production capacity.
+
+Keep the evidence and remaining gaps with the release review so the technical approver can distinguish local tests, historical replay, Alerting observation, and live enforcement.
+
 ## 3. Observe Alerting Behavior
 
 Deploy the reviewed release to alerting on the [Ethereum platform](https://ethereum.phylax.systems). Wait for the configured activation time and monitor matching activity and invalidations.
@@ -58,6 +66,8 @@ Use [How to Test a Safe Integration](./test-safe-integration) to run an allowed 
 ## 5. Rehearse Recovery
 
 Test the configured fail-open boundary, Registry-read failures, authorized bypasses, assertion changes, and manager recovery. Use the exact guard implementation: Safe and generic contract guards do not handle Registry failures identically.
+
+Test policy-input failures separately from Registry failures: a valuation calculator that reverts, a stale price, or an unavailable required input is not the same as a missing credible-block marker. Verify the assertion's specified outcome, its diagnostic evidence, and the authorized recovery path while credible blocks continue. See [input failure behavior](./policy-inputs-and-coverage#unavailable-or-invalid-inputs).
 
 Test restrictive assertions while builders continue producing credible blocks. This scenario may never trigger a block-gap fallback. Verify that recovery remains authorized and executable, then test safe resubmission or reconciliation of excluded operations.
 
