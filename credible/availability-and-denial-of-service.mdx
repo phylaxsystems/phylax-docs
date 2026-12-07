@@ -1,0 +1,68 @@
+---
+title: 'Availability and Recovery'
+description: 'How protected operations recover from builder outages, restrictive policies, and authority changes.'
+---
+
+A credible-block guard connects protected operations to participating builders. Your integration should also provide a way to restore access when a builder is unavailable or a policy rejects a legitimate operation. The right response depends on what stopped working.
+
+<Info>
+**Next protocol version:** the State Oracle administration and upgrade timelocks and manager recovery cooldown below are proposed in [contracts PRs #55–#60](https://github.com/phylaxsystems/credible-layer-contracts/pull/60). They are not yet established features of the listed deployments. The [version reference](./credible-layer-contracts#next-state-oracle-version) separates them from the Registry's existing delay and the assertion lifecycle.
+</Info>
+
+## Why a Protected Operation Can Become Unavailable
+
+Two situations need different responses:
+
+- **Builders stop marking credible blocks.** The guard's block-gap fallback can reopen the protected path after its configured threshold.
+- **Credible blocks continue, but an operation is excluded.** Investigate the assertion or builder decision and use the corresponding recovery path.
+
+A Registry marker records a credible block. Markers can remain fresh while a particular protocol's transactions are excluded. The block-gap fallback addresses missing markers; policy rejections need a response to the rule or builder decision.
+
+## Who Can Restore Access
+
+State Oracle roles, Registry roles, builders, and your protocol's governance have different powers. These paths require the responsible roles and their signing keys.
+
+| Situation | Response | Timing |
+| --- | --- | --- |
+| All builders stop marking | Submit through another builder once the guard's fallback opens. | The block gap must exceed the configured threshold. Inclusion still depends on the network. |
+| A builder excludes legitimate operations | Use another participating builder and investigate with the operator. Registry administration can remove a marking address. | Builder removal waits the Registry delay, at least three days. |
+| A policy rejects legitimate activity | Review an authorized exception or schedule a policy change. | Assertion removal takes effect after its configured block delay. |
+| A Protocol Manager key is lost or stolen | Use guardian revocation and authorized replacement; review existing assertions separately. | Revocation is immediate. It retains assertions, whose removal follows the lifecycle delay. |
+| Registry administration proposes an unwanted builder change | Use the notice period to review the change and prepare an exit. A Registry guardian can cancel it. | The Registry delay is at least three days. |
+| Oracle administration or builders are compromised | Coordinate with unaffected operators and use the protocol's independently executable recovery path. | The available path depends on which authorities remain usable. |
+
+The fallback threshold determines when another builder becomes eligible to execute the operation. Restoration also takes submission and inclusion time. If markers continue and all available paths reject the recovery transaction, there is no universal restoration deadline. An independently executable recovery route gives the protocol another way to restore access.
+
+## What the Proposed Notice Period Protects
+
+The next State Oracle version adds separate administration and upgrade delays, each with a three-day floor. These give teams time to inspect scheduled changes and respond.
+
+Administration changes include roles, ownership, verifiers, caller allowlisting, and assertion limits. Removing a manager from the caller whitelist blocks registration and new additions while preserving its ability to remove assertions or transfer management. Lowering the assertion cap preserves existing assignments.
+
+After guardian revocation, the proposed recovery cooldown delays re-registration by the administration delay recorded at revocation. Registration still requires authorization. Normal manager transfers do not wait for this cooldown, and existing assertions remain until separately removed.
+
+The upgrade controller binds the proposed implementation and migration payload. Teams can review them during the notice period; an implementation replacement can change the oracle's behavior afterward. The initial migration into this design remains under the existing upgrade authority.
+
+The proposed administration and upgrade controllers have no cancellation path. The Registry controller supports cancellation. A queued operation that permanently reverts can block further changes to the same resource. Exact methods, roles, and timing are in the [contract reference](./credible-layer-contracts#next-state-oracle-version).
+
+## Restoring Access Can Reduce Protection
+
+Removing an assertion ends that check after deactivation; other assertions and native protocol checks remain. Opening or removing a guard lets other builders execute the affected paths without assertion enforcement. A builder that temporarily skips a check also changes the protection it provides.
+
+Choose the smallest change that restores the intended operation, record what protection it changes, and verify restoration afterward. Recovery does not reverse finalized transactions.
+
+## Your Integration Determines the Exit
+
+The [guard implementations](./credible-layer-contracts#source-and-integration-guides) have different recovery settings:
+
+- **Contract guard:** a 10-block default threshold that inheriting contracts can override. Bypass authority comes from your contract. Failed Registry reads revert.
+- **Credible Proxy:** gates selected functions and uses the fixed 10-block default. Its configuration admin can change selectors, bypasses, and the delegated implementation.
+- **Safe guard:** has a threshold chosen at construction. Failed or malformed Registry reads fail open. Owner transactions, including guard removal, still pass through the current guard and applicable assertions. Existing module authorization is unsupported.
+
+For example, a Safe configured for 75 blocks opens its block-gap fallback at a gap of 76 blocks. Replacing that immutable setting requires replacing the guard. Use a manager that remains usable while the Safe is restricted. Otherwise, changing a rule can require a transaction that the same rule blocks.
+
+## Turn These Assumptions into an Integration Plan
+
+A usable recovery path depends on the people who can authorize it, the time their governance process needs, and whether its transactions remain executable. Both missing markers and restrictive rules belong in the integration plan because they exercise different recovery paths.
+
+Use [integration planning](./dapp-integration#test-availability-and-recovery), [recovery tests](./testing-strategy#5-rehearse-recovery), and [manager recovery](./recover-protocol-manager) for the procedures.

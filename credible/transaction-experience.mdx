@@ -1,0 +1,52 @@
+---
+title: 'Transaction Outcomes and Retries'
+description: 'What users see when a transaction is checked, excluded, reverted, or waiting for inclusion, and how applications should handle retries.'
+---
+
+A protected transaction still follows the familiar path: a wallet signs it, an RPC submits it, and a builder considers it for a block. Participating builders also check applicable assertions before inclusion. Understanding each outcome helps your frontend explain what happened and your operators choose the next step.
+
+## Simulation and Gas Estimation
+
+A successful `eth_call` or gas estimate checks execution in the simulated environment. It may account for the guard's credible-block marker without running the full production assertion set. Even a simulation that runs assertions uses a particular state and ordering; prices, interest, policy activation, and earlier transactions can change before inclusion.
+
+Use simulation to catch problems before signing, and use the actual receipt and invalidation evidence to determine the submitted transaction's outcome. Inclusion depends on the state and ordering at block-building time.
+
+## Pending, Excluded, and Reverted
+
+| What happened | What the user can observe | Application response |
+| --- | --- | --- |
+| The RPC accepted the transaction | A transaction hash, but no receipt yet | Show **Pending** and keep checking status. |
+| A participating builder rejected it because an assertion failed | An invalidation report; there may be no onchain receipt | Explain the policy rejection when you have matching evidence and link to support or the project's investigation view. |
+| It was included and reverted at a guard or native contract check | A failed onchain receipt and gas spent | Show **Failed** and inspect the execution trace. |
+| It passed checks but has not been selected for a block | No receipt yet | Check nonce, fees, routing, and builder availability. |
+| It was included successfully | A successful receipt | Show the confirmation state appropriate for your application. |
+
+A timeout leaves the outcome unresolved. An invalidation report records a particular builder's decision; the transaction may still reach another builder. Correlate reports with the chain, transaction hash, adopter, assertion, and environment. **Alerting** findings describe observed violations without production exclusion.
+
+Assertion rejection happens before inclusion, so its reason and trace live in the platform rather than an onchain receipt. The authorized team can inspect them in [Investigate a Rejected Transaction](./investigate-rejected-transaction). Builder exclusion itself consumes no onchain execution gas. An included guard revert does.
+
+Assertions execute offchain, so their execution cost is separate from the user's onchain gas. Guards, block markers, and policy-management transactions do use gas. The overhead depends on the guard and call path; compare the same allowed operation with and without the guard in your integration tests, and measure registration or policy changes separately.
+
+## Withdrawal Queues, Batches, and Retries
+
+Assertions accept or reject a whole candidate. Rewriting a transaction or partially settling a batch requires [separate protocol logic](./policy-inputs-and-coverage#existing-controls-and-policy-composition).
+
+The submitting wallet, keeper, relayer, or settlement service owns resubmission; assertion exclusion creates no onchain retry queue. An ordered withdrawal queue can stall if its next batch repeatedly includes a prohibited operation; the protocol needs a permitted way to handle that item or change the policy.
+
+Before retrying, recheck nonce, expiry, slippage, current state, and the user's intent. A time-sensitive swap should not run later merely because a policy changed. Ask the user to confirm a new quote when the original authorization no longer covers the intended action.
+
+For a false positive, the authorized team reviews the evidence and follows the [policy-change or exception process](./faq#can-i-greenlight-a-false-positive-with-one-click-slack-or-a-passkey). Raising a limit changes other transactions' allowance too. Confirm that the change is effective before resubmitting.
+
+## Routing, Latency, and Privacy
+
+The Credible RPC routes transactions to participating builders. Inclusion still depends on fees, ordering, and a participating builder winning a block. Measure submission-to-inclusion time separately from assertion execution time; both matter to the user.
+
+Public mempool transactions and private bundles are not automatically rerouted through this endpoint. Configure the actual executors, including Safe services, solvers, Permit2 integrations, and relayers. An opt-in flag in calldata or an event only has an effect if the integration explicitly implements it. See [Configure Transaction Submission](./dapp-integration#configure-transaction-submission).
+
+Privacy depends on the route's forwarding, logging, and retention settings. Agree on those settings for sensitive order flow. A private platform report and a private transaction submission are separate features.
+
+## Incident Response Ownership
+
+The protocol team decides whether an operation is legitimate and authorizes policy changes. Builders or sequencer operators investigate enforcement, routing, and infrastructure failures. Phylax supports investigation and integration work under the operating arrangement agreed with your team.
+
+Before launch, name the contact for each role and the person responsible for user updates. On an L2, the network's forced-inclusion rules determine the available response time. Incident ownership follows the team's operating agreement. Use [Work with Phylax](./work-with-phylax#who-does-what) to establish ownership and [Availability and Recovery](./availability-and-denial-of-service) to choose the appropriate response.

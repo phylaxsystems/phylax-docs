@@ -33,14 +33,14 @@ From the repository root, run:
 pcl test --match-contract TestOwnableAssertion
 ```
 
-The command compiles the project and runs the two ownership tests. Both passed with PCL 1.9.0 on Linux ARM64. The full starter suite at this revision has an unrelated failing PhyLock test; it is not the expected result of this lesson. The output includes these two Ownable cases; gas values and timing vary:
+The command compiles the project and runs the two ownership tests. Both passed with PCL 1.9.0 on Linux ARM64. Look for these two passing cases; gas values and timing vary:
 
 ```text
 [PASS] test_assertionOwnershipChanged()
 [PASS] test_assertionOwnershipNotChanged()
 ```
 
-A passing ownership-change test means the test correctly observed the expected assertion rejection. It does not mean the rule permits ownership changes.
+The ownership-change test passes because it observes the expected assertion rejection. The other test passes because the owner stays unchanged.
 
 ## 3. Inspect the Rule and Its Tests
 
@@ -55,6 +55,10 @@ This rule rejects legitimate ownership transfers too. For a real protocol, defin
 The tests check ownership changes in the local harness. The starter contract has no Ethereum guard, so these tests do not establish production protection.
 
 Use the current [Ethereum integration guide](./dapp-integration) instead of the starter's earlier deployment instructions.
+
+<Note>
+If you run the full starter suite at this pinned revision, you will also encounter an unrelated failing PhyLock test. This lesson uses the focused Ownable command above.
+</Note>
 
 ## Continue Exploring
 

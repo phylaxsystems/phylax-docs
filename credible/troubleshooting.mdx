@@ -1,9 +1,13 @@
 ---
 title: 'Troubleshooting'
-description: 'Common errors and solutions when writing and testing assertions'
+description: 'Resolve platform, wallet, activation, transaction submission, and local assertion-testing problems.'
 ---
 
-Find the error below, then check its cause and solution.
+Choose the area that matches your problem, then find the symptom below:
+
+- [Platform and wallet setup](#platform-and-wallet-setup): Safe signature errors, releases still Activating, missing drafts, and importing contracts.
+- [Transaction submission and enforcement](#ethereum-submission-and-enforcement): pending transactions, guard reverts, simulation differences, and blocked legitimate activity.
+- [Local assertion tests](#quick-reference): checks that did not run, gas limits, triggers, and cheatcodes.
 
 ## Quick Reference
 
@@ -404,3 +408,27 @@ If you've tried the solutions above and still can't resolve your issue:
 - [Testing Assertions](./testing-assertions) - Testing best practices
 - [pcl Reference](./cli-reference) - Command-line tool documentation
 - [Cheatcodes Reference](./cheatcodes-reference) - Available Phylax cheatcodes
+
+## Platform and Wallet Setup
+
+### A Safe signature succeeded but the platform shows an error
+
+Check which action you signed: login, manager verification, a Safe proposal, or an executed transaction. These have different completion conditions. Confirm the connected account and chain match the intended Protocol Manager. Project membership and a wallet connection alone do not authorize deployment.
+
+For an onchain action, inspect the Safe proposal and transaction receipt before retrying. If it executed successfully, check the State Oracle assignment and the platform's indexed status. Record the project, network, transaction hash, and visible error for your FDE; never share a signing key. See [Assign a Protocol Manager](./assign-protocol-manager).
+
+### A release is missing or still Activating
+
+Open the correct project and environment. Confirm that `pcl apply` completed and returned a release, or that the deployment transaction was actually executed rather than only proposed in a Safe. Compare its receipt and the assertion's effective block with the current chain height.
+
+If the onchain action succeeded but the UI has not caught up, refresh the project and ask your FDE to investigate indexing with the transaction hash. Repeating a successful action can create confusing duplicate attempts. Follow the [deployment status checks](./deploy-assertions-dapp#troubleshooting).
+
+### An unfinished draft disappeared on another computer
+
+Finish creating the project or release and confirm that it appears in the platform before switching devices. Unsaved form entries are not a shared project record. Keep assertion source and `credible.toml` in your team's repository; local files do not move with your platform login.
+
+If a saved item is missing, verify the account, project membership, network, and environment before recreating it.
+
+### Importing many contract addresses
+
+Use the named contract entries in [`credible.toml`](./cli-reference#credible-toml-configuration) to prepare multiple assignments in a release. Include each address once and review its assertions and parameters. The documented workflow uses this configuration and `pcl apply`; it does not require a CSV importer. For a large existing address list, convert it into the configuration with your FDE and review the resulting scope before signing.
