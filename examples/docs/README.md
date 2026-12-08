@@ -43,3 +43,20 @@ exploit replay are outside these synthetic tests. Bunni and GMX V2 examples
 require readers adapted to the actual protocol; the fixtures do not supply those
 integrations. A successful fixture does not independently verify a deployed
 contract's ABI, storage layout, or economics.
+
+## Anomaly trigger example
+
+`src/AnomalyImplementation.a.sol` is the complete example displayed in
+[Anomaly-Gated Policies](../../assertions-book/assertions/anomaly-gated-policies.mdx).
+The Node provenance check keeps the page and compiled source identical.
+
+`AnomalyImplementation.t.sol` checks the `watchAnomaly` registration arguments,
+rejects a zero proxy address, and exercises unchanged, changed, and restored
+implementation addresses. PCL 1.9.0 passed all five tests with Solidity 0.8.29.
+The three snapshot tests use a transaction-end harness because this PCL release
+has no anomaly dispatch. These tests establish registration and assertion-body
+behavior; they do not exercise a model or anomaly-based transaction selection.
+
+```bash
+pcl test --match-contract 'Anomaly(Implementation|Registration)Test'
+```
