@@ -94,32 +94,32 @@ forge-std/=lib/forge-std/src/
 
 ### Basic Assertion Structure
 
+This example assumes the protected value occupies all of storage slot zero.
+
 ```solidity
 // SPDX-License-Identifier: MIT
 pragma solidity ^0.8.13;
 
 import {Assertion} from "credible-std/Assertion.sol";
 import {AssertionSpec} from "credible-std/SpecRecorder.sol";
-import {PhEvm} from "credible-std/PhEvm.sol";
 
 contract ProtocolAssertion is Assertion {
+    bytes32 internal constant VALUE_SLOT = bytes32(uint256(0));
+
     constructor() {
         registerAssertionSpec(AssertionSpec.Reshiram);
     }
 
     // Required: Register triggers for assertion functions
     function triggers() external view override {
-        registerFnCallTrigger(this.assertionFunction.selector, Protocol.functionToMonitor.selector);
+        registerTxEndTrigger(this.assertionFunction.selector);
     }
 
     // Assertion function - must be public/external
     function assertionFunction() external view {
-        // Get protocol instance
-        Protocol protocol = Protocol(ph.getAssertionAdopter());
-
-        // State comparison logic with explicit Reshiram snapshots
-        uint256 preValue = uint256(ph.loadStateAt(address(protocol), SOME_VALUE_SLOT, _preTx()));
-        uint256 postValue = uint256(ph.loadStateAt(address(protocol), SOME_VALUE_SLOT, _postTx()));
+        address adopter = ph.getAssertionAdopter();
+        uint256 preValue = uint256(ph.loadStateAt(adopter, VALUE_SLOT, _preTx()));
+        uint256 postValue = uint256(ph.loadStateAt(adopter, VALUE_SLOT, _postTx()));
 
         // Require statements for invariants
         require(postValue >= preValue, "Descriptive error message");
@@ -133,8 +133,8 @@ contract ProtocolAssertion is Assertion {
 
 - `_preTx()` - Snapshot ID for state before the transaction
 - `_postTx()` - Snapshot ID for state after the transaction
-- `PhEvm.ForkId({forkType: 2, callIndex: callId})` - Snapshot ID for state before a specific call
-- `PhEvm.ForkId({forkType: 3, callIndex: callId})` - Snapshot ID for state after a specific call
+- `_preCall(callId)` - Snapshot ID for state before a specific call
+- `_postCall(callId)` - Snapshot ID for state after a specific call
 - `ph.loadStateAt(target, slot, fork)` - Read storage at a snapshot
 
 #### Call Input Tracking
@@ -147,9 +147,11 @@ contract ProtocolAssertion is Assertion {
 
 #### State Change Tracking
 
-- `ph.getStateChangesUint(target, slot)` - Track uint state changes
-- `ph.getStateChangesAddress(target, slot)` - Track address state changes
-- `ph.getStateChangesBytes32(target, slot)` - Track bytes32 state changes
+Use these helpers inherited from `Assertion`:
+
+- `getStateChangesUint(target, slot)` - Track uint state changes
+- `getStateChangesAddress(target, slot)` - Track address state changes
+- `getStateChangesBytes32(target, slot)` - Track bytes32 state changes
 
 #### Protocol Access
 
@@ -163,7 +165,7 @@ contract ProtocolAssertion is Assertion {
 
 #### Console Logs
 
-- `import { console } from "credible-std/console.sol";` - Import the console library
+- `import {console} from "credible-std/Console.sol";` - Import the console library
 - `console.log(string memory message)` - Log a string to the console
 - You can use a string concatenation library like `Strings.toString` to log complex values
 
@@ -293,7 +295,7 @@ function assertionIntraTxOracleDeviation() external view {
         uint256 intermediatePrice = uint256(ph.loadStateAt(
             address(oracle),
             PRICE_SLOT,
-            PhEvm.ForkId({forkType: 3, callIndex: priceUpdates[i].id})
+            _postCall(priceUpdates[i].id)
         ));
         require(
             intermediatePrice >= minAllowedPrice && intermediatePrice <= maxAllowedPrice,

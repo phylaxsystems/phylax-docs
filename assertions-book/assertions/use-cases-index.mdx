@@ -26,7 +26,7 @@ This edition is reviewed against [credible-std at `fe49de6`](https://github.com/
 | [Cumulative outflow](./ass20-erc20-drain) | Net ERC-20 outflow as a fraction of the window's balance baseline |
 | [Cumulative inflow](./ass22-erc20-inflow-breaker) | Net ERC-20 inflow against that baseline |
 | [Flow rates](./rate-of-change-circuit-breakers) | Peak, latest, and mean rate context during cumulative dispatch |
-| [Native ETH outflow](./ass21-ether-drain) | Legacy example needs snapshot correction; not an active ETH-loss guarantee |
+| [Native ETH outflow](./ass21-ether-drain) | Intended ETH loss limit requires a snapshot-aware balance read |
 
 [Flow-limit semantics](./circuit-breakers) explains netting, block buckets, and history reconstruction. Thresholds in these examples illustrate behavior; choose production limits from your protocol's activity and response requirements.
 
@@ -60,23 +60,23 @@ This edition is reviewed against [credible-std at `fe49de6`](https://github.com/
 
 | Pattern | Measured property |
 | --- | --- |
-| [Lending health factor](./ass07-lending-health-factor) | Selected account's post-call health exceeds a floor; legacy caller selection needs adaptation |
-| [Liquidation health improvement](./ass16-liquidation-health-factor) | Health before and after liquidation; legacy snapshots need correction |
+| [Lending health factor](./ass07-lending-health-factor) | Selected account's post-call health exceeds a floor; account selection needs adaptation |
+| [Liquidation health improvement](./ass16-liquidation-health-factor) | Health before and after liquidation; snapshot reads need correction |
 
 ## Oracle and Valuation
 
 | Pattern | Measured property |
 | --- | --- |
-| [Oracle freshness](./ass10-oracle-validation) | Age of the oracle update; legacy snapshot reads need adaptation |
+| [Oracle freshness](./ass10-oracle-validation) | Age of the oracle update; snapshot reads need adaptation |
 | [TWAP deviation](./ass11-twap-deviation) | Distance from a time-weighted price; snapshot reads and scaling need correction |
-| [Tick bounds and spacing](./ass15-price-within-ticks) | Pool tick bounds and initialized-tick spacing; legacy predicate needs correction |
+| [Tick bounds and spacing](./ass15-price-within-ticks) | Pool tick bounds and initialized-tick spacing; spacing check needs correction |
 | [In-transaction oracle changes](./ass28-intra-tx-oracle-deviation) | Change across each covered update in a tested synthetic fixture; not a historical exploit replay |
 
 <span id="legacy-examples-requiring-adaptation" />
 
 ## Examples requiring corrections
 
-These pages identify specific source limitations beyond configuring a template for your protocol. They retain the source for comparison and explain the required correction. They are not deployment-ready policies.
+These pages identify specific source limitations beyond configuring a template for your protocol. The upstream examples register Reshiram and remain available for comparison with the corrections. They are not deployment-ready policies.
 
 | Example | Required correction |
 | --- | --- |

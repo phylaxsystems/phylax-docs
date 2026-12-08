@@ -5,11 +5,18 @@ description: 'Ethereum assertion lifecycle, builder authorization, credible-bloc
 
 The State Oracle records assertion policy. The Credible Registry records authorized builders and credible blocks. Guards check the Registry before protected operations execute.
 
-Registering an assertion does not install a guard or configure transaction routing. See [Ethereum Architecture](./architecture-overview) for the complete execution path.
+Assertion registration, guard installation, and transaction routing are separate integration steps. See [Ethereum Architecture](./architecture-overview) for the complete execution path.
+
+| Looking for | Section |
+| --- | --- |
+| Deployed contract addresses by network | [Production deployments](#production-deployments) |
+| Registry and guard source or integration examples | [Source and integration guides](#source-and-integration-guides) |
+| Proposed administration, upgrade, and recovery controls | [Next State Oracle version](#next-state-oracle-version) |
+| Methods, behavior, and guard compatibility | [Components](#components) |
 
 ## Source and integration guides
 
-[`credible-layer-contracts` PR #61](https://github.com/phylaxsystems/credible-layer-contracts/pull/61) brings the Registry, guards, proxy, adapter, and their examples into the shared contracts repository. The source links below pin the reviewed revision [`aee1973`](https://github.com/phylaxsystems/credible-layer-contracts/tree/aee1973c540f397a753a41ad5db7bfce10b902f2); the migration is awaiting merge. A source revision does not establish which implementation is deployed at an address.
+[`credible-layer-contracts` PR #61](https://github.com/phylaxsystems/credible-layer-contracts/pull/61) merged the Registry, guards, proxy, adapter, and their examples into the shared contracts repository on 7 December 2026. The source links below pin the reviewed revision [`aee1973`](https://github.com/phylaxsystems/credible-layer-contracts/tree/aee1973c540f397a753a41ad5db7bfce10b902f2).
 
 Use the [local guard harness](./testing-credible-block-guard) to test your integration. The repository also contains [Safe installation and compatibility details](https://github.com/phylaxsystems/credible-layer-contracts/blob/aee1973c540f397a753a41ad5db7bfce10b902f2/docs/ethereum/SAFE_GUARD.md), [proxy configuration](https://github.com/phylaxsystems/credible-layer-contracts/blob/aee1973c540f397a753a41ad5db7bfce10b902f2/docs/ethereum/CREDIBLE_PROXY.md), and [adapter configuration](https://github.com/phylaxsystems/credible-layer-contracts/blob/aee1973c540f397a753a41ad5db7bfce10b902f2/docs/ethereum/ASSERTION_ADOPTER.md).
 
@@ -25,7 +32,7 @@ Use the State Oracle proxy address when configuring an application. The Ethereum
 
 The Ethereum Credible Registry was [deployed at block 26,342,900](https://etherscan.io/tx/0x4f4e92bea1994cf6e72c9f30193127a64457a241410a551ee2c65e8a8b38a6a1).
 
-A proxy address does not identify its current implementation. Check the explorer's implementation and verified source, proxy admin and its owner, and effective configuration when reviewing a deployment. The proposed changes below are not established by this address list.
+To identify a deployed version, check the explorer's current implementation and verified source, proxy admin and owner, and effective configuration. The next-version controls below require the corresponding implementation and controller setup.
 
 ## Next State Oracle Version
 
@@ -53,7 +60,7 @@ The migration must initialize the administration controller and hand ProxyAdmin 
 
 ### Monitoring Signals
 
-These are onchain signals, not a claim that the platform automatically alerts on each one. Methods and event signatures must match the installed version.
+Configure monitoring for the signals you need, using methods and event signatures from the installed version. Confirm which alerts your platform integration provides.
 
 | Surface | Relevant state or events |
 | --- | --- |
@@ -62,7 +69,7 @@ These are onchain signals, not a claim that the platform automatically alerts on
 | **Next-version** administration | `AdministrationScheduled`, the stored payload and `readyAt`, `AdministrationExecuted`, `ManagerRevoked`, and `registrationAvailableAt(adopter)`. |
 | **Next-version** upgrade controller | `CallScheduled`, operation deadline and execution status, and the proxy's `Upgraded` event. Compare implementation code and migration calldata before execution. |
 
-Repeated exclusions or `NonCredibleBlock` reverts alongside recent markers need investigation; a healthy global marker does not establish availability for a particular protocol. See [integration monitoring and response planning](./dapp-integration#test-availability-and-recovery).
+Investigate repeated exclusions or `NonCredibleBlock` reverts even when credible-block markers are current. See [integration monitoring and response planning](./dapp-integration#test-availability-and-recovery).
 
 ## Components
 
@@ -85,7 +92,7 @@ In the pinned [State Oracle implementation](https://github.com/phylaxsystems/cre
 
 ### Protocol Admin Verification
 
-The Protocol Manager wallet signs releases for registered contracts. An approved verifier establishes its authority during registration. Platform membership alone does not grant onchain manager authority. See [Managing Policy Deployments](./managing-policy-deployments).
+The Protocol Manager wallet signs releases for registered contracts. An approved verifier establishes its onchain authority during registration, separately from platform access. See [Managing Policy Deployments](./managing-policy-deployments).
 
 ### Data Availability Verification
 
@@ -93,13 +100,13 @@ On Ethereum mainnet, `addAssertion` passes the assertion ID and the `proof` byte
 
 ### State Oracle Administration
 
-The public implementation separates governance, operator, and guardian permissions. These control verifier configuration, registration allowlisting, and manager revocation or assertion removal. Guardian removal uses the configured removal delay; it is not an immediate universal off switch.
+The public implementation separates governance, operator, and guardian permissions. These control verifier configuration, registration allowlisting, and manager revocation or assertion removal. Guardian assertion removal takes effect after the configured removal delay.
 
 Review the deployed roles and timing alongside the [Trust Model](./trust-model). These permissions are separate from Credible Registry administration.
 
 ### Credible Registry
 
-The shared Ethereum Registry serves the guards configured to read it; it is not a separate registry for each protocol. Deploying your own Registry is a distinct integration: configure its marking authorities, governance, guards, and participating builders together. Existing guards and routes do not automatically migrate to a new address.
+The Ethereum Registry is shared by the guards configured to read it. To use your own Registry, configure its marking authorities, governance, guards, and participating builders, and migrate existing guards and routes to the new address.
 
 The table describes the [deployed Ethereum mainnet Registry](#production-deployments). Guard descriptions use the [pinned contracts revision](#source-and-integration-guides); verify the source and configuration of your installed guard separately.
 

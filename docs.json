@@ -95,47 +95,66 @@
               "credible/credible-introduction",
               "credible/should-you-use-phylax",
               "credible/credible-layer-overview",
-              "credible/faq"
+              "credible/faq",
+              {
+                "group": "Try a Policy",
+                "pages": [
+                  "credible/pcl-quickstart",
+                  "credible/test-policy-behavior"
+                ]
+              }
             ]
           },
           {
-            "group": "Tutorials",
-            "pages": [
-              "credible/pcl-quickstart",
-              "credible/test-policy-behavior"
-            ]
-          },
-          {
-            "group": "How-to Guides",
+            "group": "Integrate and Operate",
             "pages": [
               {
-                "group": "Work with Phylax",
+                "group": "Plan an Integration",
                 "root": "credible/work-with-phylax",
                 "pages": [
                   "credible/evaluate-credible-layer",
-                  "credible/use-the-platform"
+                  "credible/dapp-integration",
+                  "credible/testing-strategy",
+                  "credible/test-safe-integration",
+                  "credible/testing-credible-block-guard"
                 ]
               },
               {
-                "group": "Manage Policy Releases",
+                "group": "Deploy and Manage Policies",
+                "root": "credible/dapp-overview",
                 "pages": [
+                  "credible/use-the-platform",
                   "credible/assign-protocol-manager",
-                  "credible/recover-protocol-manager",
-                  "credible/deploy-assertions-dapp",
                   "credible/backtesting",
+                  "credible/deploy-assertions-dapp",
                   "credible/managing-your-circuit-breakers",
-                  "credible/investigate-rejected-transaction",
-                  "credible/setting-up-alerting",
-                  "credible/dapp-explorer",
-                  "credible/verify-protection"
-                ],
-                "root": "credible/dapp-overview"
+                  "credible/upgrade-protected-contracts"
+                ]
               },
               {
-                "group": "Author Policies",
+                "group": "Monitor and Recover",
+                "pages": [
+                  "credible/verify-protection",
+                  "credible/dapp-explorer",
+                  "credible/setting-up-alerting",
+                  "credible/investigate-rejected-transaction",
+                  "credible/recover-protocol-manager",
+                  "credible/troubleshooting"
+                ]
+              }
+            ]
+          },
+          {
+            "group": "Develop Policies",
+            "pages": [
+              {
+                "group": "Write and Test Policies",
                 "root": "credible/writing-your-own-policies",
                 "pages": [
                   "credible/credible-install",
+                  "credible/testing-assertions",
+                  "credible/fuzz-testing",
+                  "credible/ci-cd-integration",
                   "credible/apply-assertions"
                 ]
               },
@@ -146,30 +165,11 @@
                   "credible/agentic-pcl-deploy"
                 ],
                 "root": "credible/agentic-pcl"
-              },
-              {
-                "group": "Test Policies",
-                "pages": [
-                  "credible/testing-assertions",
-                  "credible/fuzz-testing",
-                  "credible/ci-cd-integration",
-                  "credible/troubleshooting"
-                ]
-              },
-              {
-                "group": "Ethereum Integration",
-                "pages": [
-                  "credible/dapp-integration",
-                  "credible/upgrade-protected-contracts",
-                  "credible/testing-credible-block-guard",
-                  "credible/testing-strategy",
-                  "credible/test-safe-integration"
-                ]
               }
             ]
           },
           {
-            "group": "Explanation",
+            "group": "How It Works",
             "pages": [
               {
                 "group": "Architecture and Principles",
@@ -207,26 +207,16 @@
           {
             "group": "Reference",
             "pages": [
+              "credible/credible-layer-contracts",
+              "credible/glossary",
               {
                 "group": "CLI and Assertion SDK",
                 "pages": [
+                  "credible/system-requirements",
                   "credible/cli-reference",
                   "credible/cheatcodes-reference",
                   "credible/credible-std-overview",
                   "credible/triggers"
-                ]
-              },
-              {
-                "group": "Contract Reference",
-                "pages": [
-                  "credible/credible-layer-contracts"
-                ]
-              },
-              {
-                "group": "Operational Reference",
-                "pages": [
-                  "credible/system-requirements",
-                  "credible/glossary"
                 ]
               },
               {
@@ -244,20 +234,15 @@
             ]
           },
           {
-            "group": "Builder Operations",
+            "group": "For Network Operators",
             "pages": [
-              "credible/ethereum-builder-integration"
-            ]
-          },
-          {
-            "group": "L2 and Sequencer Integrations",
-            "pages": [
-              "credible/l2-integrations/overview",
-              "credible/l2-integrations/network-integration",
-              "credible/l2-integrations/validation-pipeline",
+              "credible/ethereum-builder-integration",
               {
-                "group": "How Policy Management Works on L2s",
+                "group": "L2 and Sequencer Integrations",
+                "root": "credible/l2-integrations/overview",
                 "pages": [
+                  "credible/l2-integrations/network-integration",
+                  "credible/l2-integrations/validation-pipeline",
                   "credible/l2-integrations/architecture-linea",
                   "credible/l2-integrations/platform-and-compatibility",
                   "credible/l2-integrations/manual-verification"
@@ -274,73 +259,13 @@
           {
             "group": "Start Here",
             "pages": [
-              "assertions-book/assertions-book-intro"
+              "assertions-book/assertions-book-intro",
+              "assertions-book/assertions/run-an-example",
+              "assertions-book/assertions/circuit-breakers"
             ]
           },
           {
-            "group": "Tutorials",
-            "pages": [
-              "assertions-book/assertions/run-an-example"
-            ]
-          },
-          {
-            "group": "Explanation",
-            "pages": [
-              "assertions-book/assertions/circuit-breakers",
-              {
-                "group": "Hack Case Studies",
-                "pages": [
-                  {
-                    "group": "Cross-chain Verification",
-                    "pages": [
-                      "assertions-book/previous-hacks/kelpdao-rseth-layerzero-configuration"
-                    ]
-                  },
-                  {
-                    "group": "Authority and Configuration",
-                    "pages": [
-                      "assertions-book/previous-hacks/drift-security-council-takeover",
-                      "assertions-book/previous-hacks/bybit-safe-ui",
-                      "assertions-book/previous-hacks/hack1-radiant-capital",
-                      "assertions-book/previous-hacks/uxlink-multisig-hack"
-                    ]
-                  },
-                  {
-                    "group": "Accounting and Rounding",
-                    "pages": [
-                      "assertions-book/previous-hacks/balancer-v2-stable-rate-exploit",
-                      "assertions-book/previous-hacks/bunni-xyz-rounding-error",
-                      "assertions-book/previous-hacks/abracadabra-rounding-error",
-                      "assertions-book/previous-hacks/hack2-vestra-dao",
-                      "assertions-book/previous-hacks/compound-upgrade-bug",
-                      "assertions-book/previous-hacks/abracadabra-gmx-v2-exploit",
-                      "assertions-book/previous-hacks/first-depositor"
-                    ]
-                  },
-                  {
-                    "group": "Oracle and Valuation",
-                    "pages": [
-                      "assertions-book/previous-hacks/gma-aum-jul25-hack",
-                      "assertions-book/previous-hacks/kiloex-price-manipulation-hack",
-                      "assertions-book/previous-hacks/vicuna-finance-hack",
-                      "assertions-book/previous-hacks/cream-finance-2"
-                    ]
-                  },
-                  {
-                    "group": "Solvency and Operation Results",
-                    "pages": [
-                      "assertions-book/previous-hacks/abracadabra-hack-3",
-                      "assertions-book/previous-hacks/euler-finance-donation-hack",
-                      "assertions-book/previous-hacks/visor-finance-unrestricted-mint"
-                    ]
-                  }
-                ],
-                "root": "assertions-book/previous-hacks/prev-hacks-index"
-              }
-            ]
-          },
-          {
-            "group": "Patterns",
+            "group": "Policy Patterns",
             "pages": [
               "assertions-book/assertions/reusable-patterns",
               "assertions-book/assertions/anomaly-gated-policies",
@@ -402,6 +327,56 @@
               "assertions-book/assertions/aave-v3-suite",
               "assertions-book/assertions/optimism-fma-suite"
             ]
+          },
+          {
+            "group": "Attack Case Studies",
+            "pages": [
+              {
+                "group": "Cross-chain Verification",
+                "pages": [
+                  "assertions-book/previous-hacks/kelpdao-rseth-layerzero-configuration"
+                ]
+              },
+              {
+                "group": "Authority and Configuration",
+                "pages": [
+                  "assertions-book/previous-hacks/drift-security-council-takeover",
+                  "assertions-book/previous-hacks/bybit-safe-ui",
+                  "assertions-book/previous-hacks/hack1-radiant-capital",
+                  "assertions-book/previous-hacks/uxlink-multisig-hack"
+                ]
+              },
+              {
+                "group": "Accounting and Rounding",
+                "pages": [
+                  "assertions-book/previous-hacks/balancer-v2-stable-rate-exploit",
+                  "assertions-book/previous-hacks/bunni-xyz-rounding-error",
+                  "assertions-book/previous-hacks/abracadabra-rounding-error",
+                  "assertions-book/previous-hacks/hack2-vestra-dao",
+                  "assertions-book/previous-hacks/compound-upgrade-bug",
+                  "assertions-book/previous-hacks/abracadabra-gmx-v2-exploit",
+                  "assertions-book/previous-hacks/first-depositor"
+                ]
+              },
+              {
+                "group": "Oracle and Valuation",
+                "pages": [
+                  "assertions-book/previous-hacks/gma-aum-jul25-hack",
+                  "assertions-book/previous-hacks/kiloex-price-manipulation-hack",
+                  "assertions-book/previous-hacks/vicuna-finance-hack",
+                  "assertions-book/previous-hacks/cream-finance-2"
+                ]
+              },
+              {
+                "group": "Solvency and Operation Results",
+                "pages": [
+                  "assertions-book/previous-hacks/abracadabra-hack-3",
+                  "assertions-book/previous-hacks/euler-finance-donation-hack",
+                  "assertions-book/previous-hacks/visor-finance-unrestricted-mint"
+                ]
+              }
+            ],
+            "root": "assertions-book/previous-hacks/prev-hacks-index"
           }
         ]
       }

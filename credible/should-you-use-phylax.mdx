@@ -7,7 +7,7 @@ We often hear a version of the same concern:
 
 > “We want protection against drains and unexpected asset loss, but our engineers are busy and legitimate withdrawals need to keep working.”
 
-This guide explains the protection Phylax can add, the work involved, and the operational tradeoffs, so you can decide when to opt into runtime enforcement. It’s always a good time to think through additional safeguards for your protocol.
+This page explains the protection Phylax can add, the work involved, and your team's responsibilities before and after activation.
 
 ## How much time does it take?
 
@@ -15,7 +15,7 @@ The timeline depends on the complexity of your protocol, but the policies themse
 
 <AccordionGroup>
   <Accordion title="Do we have to build this ourselves?">
-    You can write your own assertions, but you do not need to arrive with code. Our FDEs help define policies, write assertions, and prepare and test the agreed integration. Your team contributes protocol knowledge, reviews the work, and controls production signing.
+    Start with your own assertions or work with our FDEs to define policies, write assertions, and prepare and test the integration. Your team contributes protocol knowledge, reviews the work, and controls production signing.
   </Accordion>
   <Accordion title="How much time will you need from our engineers?">
     Our FDEs handle implementation and testing. We need your engineers for the initial protocol walkthrough, review of our changes and test results, and launch approval. We agree on your team's expected time commitment during scoping.
@@ -56,13 +56,13 @@ Yes. You can add Phylax policies to contracts that are already deployed. This ca
   <Accordion title="What if our contracts are immutable?">
     Immutable contracts can be supported when their existing architecture provides a suitable integration point.
 
-    For a hook or dependency to be suitable, protected operations must pass through its guard and must not be able to complete if the guard rejects them. Our FDEs check alternative entry points and other paths that could bypass enforcement.
+    A suitable hook or dependency sends protected operations through its guard and prevents completion when the guard rejects them. Our FDEs check alternative entry points and other paths that could bypass enforcement.
   </Accordion>
   <Accordion title="Will our users, keepers, and integrations still work?">
     The actual submitters of protected transactions need a route to participating builders. Review wallets, multisig executors, keepers, bots, and relayers. A protected call included in a noncredible block reverts while the gate is active. Ordinary reads and unprotected operations can keep their existing providers.
   </Accordion>
   <Accordion title="What new trust assumptions are we accepting?">
-    Ethereum protection relies on authorized builders checking the rules, the Registry and guard behaving as intended, and complete coverage of the protected paths. A credible-block marker is a builder attestation, not a cryptographic proof. Availability and recovery settings also affect when protection applies.
+    Ethereum protection relies on authorized builders checking the rules, the Registry and guard behaving as intended, and complete coverage of the protected paths. The guard relies on a credible-block marker attesting that the builder ran the rules. Availability and recovery settings also affect when protection applies.
   </Accordion>
 </AccordionGroup>
 
@@ -147,7 +147,7 @@ Our FDEs run backtests, fork tests, and custom stress scenarios before you go li
     It depends on your protocol and the policies being tested, but we typically spend one week running through various scenarios in alerting mode. We review flagged activity with you and tune the policies before enabling production enforcement.
   </Accordion>
   <Accordion title="Can we green-light a transaction that is proven benign?">
-    Yes. We support green-lighting specific transactions after review confirms they are benign. Approval follows your protocol's authorization process and applies to the reviewed transaction.
+    Yes, where your integration has an approval backend configured. Your authorized manager can approve the reviewed transaction. If approval is unavailable or the rule needs correcting, use a reviewed policy change with your FDE. See the [approval options](./faq#can-i-greenlight-a-false-positive-with-one-click-slack-or-a-passkey).
   </Accordion>
 </AccordionGroup>
 
@@ -165,10 +165,8 @@ After activation, our FDEs verify live protection with you. The active rules, co
 
 <AccordionGroup>
   <Accordion title="What proves we are protected?">
-    The Phylax platform shows when your policies are live and enforcing against your protocol.
+    The platform shows your policy release status. Confirm the effective Production assertions, guard coverage, and transaction routes to establish which operations are protected. [Check a Protocol’s Protection](./verify-protection) walks through that review.
   </Accordion>
 </AccordionGroup>
-
-[Check a Protocol’s Protection](./verify-protection) explains how to review that scope.
 
 Ready to discuss your protocol? [Start a conversation](./work-with-phylax#start-a-conversation).

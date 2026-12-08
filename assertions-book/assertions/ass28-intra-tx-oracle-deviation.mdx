@@ -31,8 +31,10 @@ The complete fixture and tests are in `examples/docs` in the documentation repos
 
 The fixture has one price slot and one update path. A real lending policy must inspect the value consumed by the borrow or liquidation, including external oracle calls, scaling, freshness, replacement, and reverted calls. An external update that never touches the adopter requires separate trigger coverage. See [Call Frame Context](../../credible/use-case-mappings/call-frame-context).
 
-## Legacy source
+<span id="legacy-source" />
 
-The [upstream ass28 example](https://github.com/phylaxsystems/credible-std/blob/fe49de6dcddb8ea1f77ea2828a0c9d7d5f923db0/examples/assertions-book/assertions/src/ass28-intra-tx-oracle-deviation.a.sol) constructs fork identifiers without using them in its direct getter reads. The example below passes the observation point into `loadStateAt` explicitly so that each read uses the intended snapshot.
+## Reviewed upstream source
+
+The [upstream ass28 example](https://github.com/phylaxsystems/credible-std/blob/fe49de6dcddb8ea1f77ea2828a0c9d7d5f923db0/examples/assertions-book/assertions/src/ass28-intra-tx-oracle-deviation.a.sol) constructs fork identifiers without using them in its direct getter reads. The tested example above passes the observation point into `loadStateAt` explicitly so that each read uses the intended snapshot.
 
 <span id="source-limitation" />

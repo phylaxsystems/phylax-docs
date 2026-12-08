@@ -3,19 +3,19 @@ title: 'Check a Protocol’s Protection'
 description: 'Verify active policies, covered contracts, enforcement mode, and guard coverage as a protocol team, LP, or allocator.'
 ---
 
-Use this guide to understand what a protocol has protected before relying on its status or sharing it with users. You need the network, contract addresses, and access to the project's published information. Project members can also inspect private release and invalidation details.
+Check which operations a protocol protects before relying on or sharing its protection status. You need the network, contract addresses, and access to the project's published information. Project members can also inspect private release and invalidation details.
 
 ## 1. Find the Project and Scope
 
 Open the project's [public Explorer entry](./dapp-explorer), if published, and match the network and contract addresses. Identify the operations covered by each policy: withdrawals, upgrades, ownership changes, or another defined action.
 
-An LP or allocator can inspect public information and request the integration scope from the protocol. Changing another protocol's policies requires its authorized management role; holding its tokens does not grant that role.
+An LP or allocator can inspect public information and request the integration scope from the protocol. Policy changes require the protocol's authorized management role.
 
 ## 2. Check the Environment and Active Rules
 
 Distinguish **Alerting**, which observes violations, from **Production**, which participating builders enforce. Read the assertion code and parameters, assignment addresses, and activation or removal blocks. Use the [contract reference](./credible-layer-contracts) to locate the relevant State Oracle and inspect onchain assignments.
 
-A project badge or an **Active** release summarizes part of this information. It is not a blanket rating of the protocol or proof that every operation is covered. For a live integration, also complete the next step.
+A project badge or **Active** release shows only part of the protection status. Check coverage and enforcement in the next step.
 
 ## 3. Check How Enforcement Reaches the Contract
 
@@ -27,6 +27,6 @@ Ask for evidence of an allowed transaction and an otherwise valid transaction re
 
 Check recent policy and authority changes, including pending additions or removals. Project members can use **Audit Log** for platform activity; onchain events provide the record of contract changes. Confirm who monitors alerts, maintains policies, and can authorize recovery.
 
-Protection status is not a security certification. For a security review, distinguish published audits, local test results, historical replays, and live enforcement evidence. Each answers a different question. A claim about stopping a particular exploit should link to the policy and replay conditions; the [case studies](../assertions-book/previous-hacks/prev-hacks-index) illustrate this approach.
+Review audits, local tests, historical replays, and live enforcement evidence for their stated scope. A claim about stopping a particular exploit should link to the policy and replay conditions; the [case studies](../assertions-book/previous-hacks/prev-hacks-index) illustrate this approach.
 
 The resulting scope should be concrete: a named network, contracts, operations, policies, and enforcement path. Keep that scope current as the protocol changes.

@@ -3,19 +3,19 @@ title: 'How to Plan Testing Before Your Protocol Opts Into Ethereum Enforcement'
 description: 'Plan the tests your protocol needs before opting into enforcement on Ethereum, from assertion behavior to guards, routing, and recovery.'
 ---
 
-If your protocol is considering opting into enforcement on Ethereum, use this guide to plan the tests you need before enabling it in production. Test your policies, builder enforcement, contract guards, transaction routing, and recovery procedures. Use local tests and mainnet forks before the live integration checks. Alerting checks rule behavior but does not exercise every production dependency.
+Plan tests for your policies, builders, guards, routing, and recovery before enabling Ethereum enforcement. Start with local tests and mainnet forks, review Alerting results, then test the live integration.
 
 ## Prerequisites
 
-Identify the protected contracts and entry points, assertion specification, intended guard implementation, transaction submitters, Protocol Manager, and recovery roles. Confirm the test environment available for the deployment; alerting is not itself a public Ethereum testnet.
+Identify the protected contracts and entry points, assertion specification, intended guard implementation, transaction submitters, Protocol Manager, and recovery roles. Confirm the available test environment. Alerting mirrors transaction execution; end-to-end testing needs a supported deployment environment.
 
 ## 1. Test Rules Locally
 
 Use [local assertion tests](./testing-assertions) for allowed actions and intended failures. Cover trigger matching, snapshot selection, boundary values, gas limits, and exceptional legitimate operations such as migrations and upgrades.
 
-A local mainnet fork lets you test deployed protocol code without moving production funds. For a shared testnet pilot, confirm the supported network, contracts, and submission endpoint with your FDE; the [deployment reference](./credible-layer-contracts#production-deployments) lists mainnet addresses, not a public testnet setup.
+A local mainnet fork lets you test deployed protocol code without moving production funds. For a shared testnet pilot, confirm the network, contracts, and submission endpoint with your FDE. Mainnet addresses are listed in the [deployment reference](./credible-layer-contracts#production-deployments).
 
-Include a failure case that would pass if the assertion were absent. A test that only observes the protocol's existing revert does not demonstrate added assertion protection. Reuse protocol fixtures and add focused regression tests for findings from alerting or historical replay.
+Include a failure case that the protocol would allow but the assertion rejects. Reuse protocol fixtures and add focused regression tests for findings from alerting or historical replay.
 
 ## 2. Review the Release Evidence
 
@@ -29,7 +29,7 @@ Deploy the reviewed release to alerting on the [Ethereum platform](https://ether
 
 Test ordinary activity and legitimate exceptions. Check that transactions exercised the assertions. Choose the review period based on the scenarios covered.
 
-Investigate false positives, add local regression cases, and review a new release after changes. Alerting does not drop live transactions, so it does not prove that production rejection or recovery works.
+Investigate false positives, add local regression cases, and review a new release after changes. Alerting observes rule behavior; test production rejection and recovery in the end-to-end environment.
 
 ## 4. Test Guards and the Submission Path
 
@@ -45,7 +45,7 @@ Use local or fork-based guard tests, then the approved end-to-end environment wi
 | Batch containing a protected operation | Expected whole-transaction rejection or on-chain subcall handling, with application reconciliation. |
 | Guard or protocol upgrade | Correct wiring, storage layout where relevant, and preserved coverage after the change. |
 
-A timeout alone is not rejection evidence. Check transaction status, builder or platform evidence, and contract state. Distinguish a pre-inclusion exclusion from an included guard revert, which consumes gas.
+Treat a timeout as unresolved until transaction status, builder or platform evidence, and contract state agree. Distinguish a pre-inclusion exclusion from an included guard revert, which consumes gas.
 
 See [Guard Testing](./testing-credible-block-guard) for the local harness. Its fixture proves the harness behavior; target your actual contract to validate its integration.
 
@@ -57,7 +57,7 @@ Use [How to Test a Safe Integration](./test-safe-integration) to run an allowed 
 
 ## 5. Rehearse Recovery
 
-Test the configured fail-open boundary, Registry-read failures, authorized bypasses, assertion changes, and manager recovery. Use the exact guard implementation: Safe and generic contract guards do not handle Registry failures identically.
+Test the configured fail-open boundary, Registry-read failures, authorized bypasses, assertion changes, and manager recovery. Use the exact guard implementation: Safe and generic contract guards handle Registry failures differently.
 
 Test restrictive assertions while builders continue producing credible blocks. This scenario may never trigger a block-gap fallback. Verify that recovery remains authorized and executable, then test safe resubmission or reconciliation of excluded operations.
 

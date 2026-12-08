@@ -61,7 +61,7 @@ The output should include:
 [PASS] test_assertionOwnershipChanged()
 ```
 
-Here, a passing test means the expected rejection occurred. It does not mean the ownership transfer was allowed.
+The test passes because the assertion rejected the ownership transfer as expected.
 
 ## 3. Examine a Legitimate Exception
 
@@ -75,13 +75,13 @@ Record the results:
 | Transfer to a different owner | Rejected in the local test. | The rule detects a changed owner. |
 | Approved transfer to new governance | Would also be rejected by the same comparison. | The rule does not encode this legitimate exception. |
 
-The first two rows are test results. The third follows from the rule's logic and is not an executed test.
+The first two rows are test results; the third is a prediction from the rule's logic.
 
 ## 4. Record the Requirement to Review
 
 Add this requirement to your behavior table: “An approved governance transfer must be permitted, while an unapproved owner change must be rejected.” Record the missing inputs: approver, permitted destination, timing, and proof of approval.
 
-That completes this exercise. When adapting the rule for your own protocol, resolve those inputs and the result of unverifiable approval with your reviewers or FDE before implementation.
+Before adapting the rule, agree on those inputs and how to handle unverifiable approval with your reviewers or FDE.
 
 ## What You Have Verified
 

@@ -17,7 +17,7 @@ Each matching assertion executes independently. A participating builder excludes
 
 ### Function Call Triggers
 
-Use `registerFnCallTrigger` when an assertion should run once for each successful call to a specific function. This is the preferred trigger for call-scoped checks because the assertion can read `ph.context()` and construct `PhEvm.ForkId({forkType: 2, callIndex: ctx.callStart})` / `PhEvm.ForkId({forkType: 3, callIndex: ctx.callEnd})` snapshots for the matched call.
+Use `registerFnCallTrigger` when an assertion should run once for each successful call to a specific function. This is the preferred trigger for call-scoped checks because the assertion can read `ph.context()` and use `_preCall(ctx.callStart)` and `_postCall(ctx.callEnd)` as snapshots for the matched call.
 
 **Example:**
 ```solidity

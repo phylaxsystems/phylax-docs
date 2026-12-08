@@ -5,17 +5,17 @@ description: 'Find your project, review releases and backtests, monitor invalida
 
 Use the [Phylax platform](https://ethereum.phylax.systems) to review the work prepared with your FDE and manage your protection.
 
-You do not need to install the CLI to review or authorize a prepared release. Your FDE or developer handles assertion authoring and release preparation. For signer, scope, and activation questions, see the [onboarding FAQ](./faq#getting-started-and-policy-scope).
+Review and authorize prepared releases in your browser. Your FDE or developer uses the CLI to write assertions and prepare releases. For signer, scope, and activation questions, see the [onboarding FAQ](./faq#getting-started-and-policy-scope).
 
 ## Operate Policies with Your Team
 
-Your authorized team can manage prepared policies without waiting for Phylax to sign on its behalf. Developers prepare and test releases; project members review them; the Protocol Manager authorizes onchain changes. FDEs can help with any of those preparation and review steps. Use [Writing Your Own Policies](./writing-your-own-policies) for independent development.
+Developers prepare and test releases; project members review them; your Protocol Manager authorizes onchain changes. FDEs can help with preparation and review. Use [Writing Your Own Policies](./writing-your-own-policies) for independent development.
 
 ## Before You Start
 
 Ask your FDE or project admin for access. Have the target contracts and approved policies available for review.
 
-Project access lets you review a prepared release; it does not grant signing authority. Assign the Protocol Manager before creating a release, as described below.
+Project access permits review. Signing requires the Protocol Manager account.
 
 ## 1. Open Your Project
 
@@ -25,17 +25,15 @@ If needed, [create the project](./deploy-assertions-dapp#step-2-create-a-project
 
 ## 2. Review a Release
 
-Before release creation, [assign the Protocol Manager](./assign-protocol-manager) and confirm the signing account. Project creation itself does not require manager assignment.
+After creating the project and before creating a release, [assign the Protocol Manager](./assign-protocol-manager) and confirm the signing account.
 
 Your FDE or developer prepares a release with [`pcl apply`](./apply-assertions). Open it under **Releases**.
 
-Check the proposed policies against your requirements. Review the [release checks](./deploy-assertions-dapp#step-4-review-release-checks) and [backtesting results](./backtesting) with your FDE. Creating a release does not activate it.
-
-Continue to [Authorize Deployment](./deploy-assertions-dapp#step-5-authorize-deployment) when the release is ready for signing.
+Check the proposed policies against your requirements. Review the [release checks](./deploy-assertions-dapp#step-4-review-release-checks) and [backtesting results](./backtesting) with your FDE.
 
 ## 3. Deploy to Alerting and Observe
 
-Authorize the release targeting **Alerting** through your signing process. Wait for its activation delay, then [verify Alerting observation](./deploy-assertions-dapp#verify-alerting-observation).
+[Authorize the release](./deploy-assertions-dapp#step-5-authorize-deployment) targeting **Alerting** through your signing process. Wait for its activation delay, then [verify Alerting observation](./deploy-assertions-dapp#verify-alerting-observation).
 
 Review **Invalidations → Alert-only** with your FDE. Exercise the operations in your [test plan](./testing-strategy). Investigate false positives and retest policy changes.
 
@@ -43,7 +41,7 @@ Alerting records violations without blocking live transactions. Production requi
 
 ## 4. Authorize Production and Verify Protection
 
-Complete the integration tests and recovery rehearsal with your FDE. Have your FDE or developer [prepare a separate Production release](./apply-assertions#step-2-configure-credible-toml), then [review its checks and authorize deployment](./deploy-assertions-dapp#step-4-review-release-checks).
+Complete the integration tests and recovery rehearsal with your FDE. Have your FDE or developer [prepare a separate Production release](./apply-assertions#step-2-configure-credible-toml), then [review its checks](./deploy-assertions-dapp#step-4-review-release-checks) and [authorize deployment](./deploy-assertions-dapp#step-5-authorize-deployment).
 
 After the activation delay, [verify live enforcement](./deploy-assertions-dapp#verify-ethereum-enforcement) with your FDE. Check the active policies, guard coverage, and transaction routes.
 
@@ -67,6 +65,6 @@ When policies change, [replace the release](./managing-your-circuit-breakers#rep
 
 For automated release preparation, use the [CLI](./cli-reference) and `pcl apply`. Policy changes still require the authorized manager's onchain action.
 
-For reading private invalidation data, **Project Settings → API keys** supports scoped keys where available in your platform deployment. These keys provide read access to that project's invalidations and transaction traces; they do not authorize policy changes. Set an expiry, store the key in your application's secret manager, and revoke it when no longer needed. Use the supported endpoint and schema supplied for your integration rather than copying the browser's private requests.
+For reading private invalidation data, **Project Settings → API keys** supports scoped keys where available in your platform deployment. These read-only keys cover the project's invalidations and transaction traces. Set an expiry, store the key in your application's secret manager, and revoke it when no longer needed. Use the supported endpoint and schema supplied for your integration.
 
-If you want an embedded dashboard, a custom management UI, or a webhook beyond the documented [notification integrations](./setting-up-alerting), agree on its API and authentication requirements with your FDE. A read-only invalidation key is not a general policy-management API.
+If you want an embedded dashboard, a custom management UI, or a webhook beyond the documented [notification integrations](./setting-up-alerting), agree on its API and authentication requirements with your FDE.
