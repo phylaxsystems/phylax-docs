@@ -72,8 +72,8 @@ Construct `ForkId` values explicitly:
 ```solidity
 PhEvm.ForkId memory preTx = _preTx();
 PhEvm.ForkId memory postTx = _postTx();
-PhEvm.ForkId memory preCall = PhEvm.ForkId({forkType: 2, callIndex: callId});
-PhEvm.ForkId memory postCall = PhEvm.ForkId({forkType: 3, callIndex: callId});
+PhEvm.ForkId memory preCall = _preCall(callId);
+PhEvm.ForkId memory postCall = _postCall(callId);
 ```
 
 ### `Log`
@@ -856,10 +856,10 @@ The trigger evaluates the per-block buckets over the configured rolling window. 
 
 ```solidity
 function watchAnomaly(address target, bytes4 fnSelector, uint8 sensitivity)
-    external view;
+    internal view;
 ```
 
-Registers the assertion function for anomaly-triggered execution on `target`. Sensitivity must be 1–10; registration rejects other values. Higher levels fire more often, and `Sensitivity.RECOMMENDED` is 7. `Assertion` exposes an internal helper with the same arguments. The trigger decides whether the assertion runs; its deterministic policy checks decide whether it rejects the transaction.
+Registers the assertion function for anomaly-triggered execution on `target`. Sensitivity must be 1–10; registration rejects other values. Higher levels fire more often, and `Sensitivity.RECOMMENDED` is 7. The trigger decides whether the assertion runs; its deterministic policy checks decide whether it rejects the transaction.
 
 Requires an enforcer with anomaly dispatch. For supported local runtimes, `cl.setAnomalyLevel(target, firesAt)` stages the verdict; see [Testing Contracts](./credible-std-overview#testing-contracts).
 

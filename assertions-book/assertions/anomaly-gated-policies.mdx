@@ -1,15 +1,23 @@
 ---
 title: "Anomaly-Gated Policies"
-description: "Use watchAnomaly to run a Reshiram assertion when a transaction is flagged"
+description: "Use the anomaly detector to check flagged borrows and collateral withdrawals"
 ---
 
-An anomaly trigger selects transactions for an assertion to check. The assertion then decides whether the transaction breaks the policy.
+An anomaly trigger selects transactions for an assertion to check. Use the assertion to define which effects warrant a rejection.
+
+## How the detector works
+
+A model learns a watched contract's usual transaction behavior from historical activity. During execution, the enforcer uses the available model to score a transaction against that contract's history and determine whether it clears the level you registered.
+
+The detector favors catching unusual activity, including legitimate transactions that are rare for the contract. A flagged transaction runs the assertion. Your Solidity check decides whether it can proceed.
 
 <span id="example-reserve-loss-or-proxy-change" />
+<span id="example-implementation-change" />
+<span id="example-anomalous-cumulative-outflow" />
 
-## Example: implementation change
+## Example: flagged lending actions
 
-This example uses `watchAnomaly()` to check an ERC-1967 proxy when its activity is flagged. It rejects the transaction if the implementation address changes between the pre-transaction and post-transaction snapshots.
+This example rejects a flagged transaction that successfully calls `borrow` or `withdrawCollateral` on the watched lending pool. The sample interface illustrates common lending actions. Use the function signatures from your deployed pool's ABI and install the assertion on that pool.
 
 ```solidity
 // SPDX-License-Identifier: MIT
@@ -19,59 +27,78 @@ import {Assertion} from "credible-std/Assertion.sol";
 import {AssertionSpec} from "credible-std/SpecRecorder.sol";
 import {Sensitivity} from "credible-std/Sensitivity.sol";
 
-contract AnomalyImplementationAssertion is Assertion {
-    bytes32 internal constant IMPLEMENTATION_SLOT =
-        bytes32(uint256(keccak256("eip1967.proxy.implementation")) - 1);
+interface ILendingActions {
+    function borrow(uint256 amount) external;
+    function withdrawCollateral(uint256 amount) external;
+}
 
-    address public immutable proxy;
+/// @notice Rejects flagged transactions that borrow or withdraw collateral from the pool.
+contract AnomalyLendingAssertion is Assertion {
+    error FlaggedLendingAction();
 
-    constructor(address proxy_) {
-        require(proxy_ != address(0), "Proxy required");
-        proxy = proxy_;
+    address public immutable pool;
+
+    constructor(address pool_) {
+        require(pool_ != address(0), "Pool required");
+        pool = pool_;
         registerAssertionSpec(AssertionSpec.Reshiram);
     }
 
     function triggers() external view virtual override {
-        watchAnomaly(proxy, this.checkImplementation.selector, Sensitivity.RECOMMENDED);
+        watchAnomaly(pool, this.checkLendingActions.selector, Sensitivity.RECOMMENDED);
     }
 
-    function checkImplementation() external view {
-        address beforeImpl = address(uint160(uint256(
-            ph.loadStateAt(proxy, IMPLEMENTATION_SLOT, _preTx())
-        )));
-        address afterImpl = address(uint160(uint256(
-            ph.loadStateAt(proxy, IMPLEMENTATION_SLOT, _postTx())
-        )));
-        require(beforeImpl == afterImpl, "Implementation changed");
+    function checkLendingActions() external view {
+        if (
+            _matchingCalls(pool, ILendingActions.borrow.selector, 1).length != 0
+                || _matchingCalls(pool, ILendingActions.withdrawCollateral.selector, 1).length != 0
+        ) revert FlaggedLendingAction();
     }
 }
 ```
 
-The constructor selects `AssertionSpec.Reshiram`. `triggers()` registers the proxy, assertion function, and sensitivity; `ph.loadStateAt` reads the implementation slot at `_preTx()` and `_postTx()`.
-
-This adapts the [implementation address lock](./ass01-impl-addr-change) to anomaly-triggered execution and the ERC-1967 implementation slot. Use the slot defined by your proxy's storage layout.
+`watchAnomaly()` runs the callback only when the model flags the transaction at the configured level. The callback searches the transaction trace for either lending action, including calls made through a router. Each query stops after one successful match.
 
 ## Outcomes
 
-| Anomaly trigger fires? | Implementation at transaction end | Result |
+| Detector flags the pool? | Calls to the watched pool | Result from this policy |
 | --- | --- | --- |
-| Yes | Changed | Assertion rejects |
-| Yes | Unchanged | Assertion passes |
-| No | Changed or unchanged | Assertion does not run |
+| Yes | Successful borrow or collateral withdrawal | Rejects |
+| Yes | Only supply, repay, or other calls outside the policy | Passes |
+| No | Any call | Does not run |
 
-A change restored before transaction end passes the endpoint check. A flagged authorized upgrade also rejects; coordinate upgrades through [policy management](../../credible/managing-policy-deployments).
+This deliberately simple rule rejects even healthy borrows and withdrawals if they are flagged. A lending policy that permits healthy actions can add a protocol-specific check, such as a minimum post-transaction health factor for the affected borrower.
 
 <span id="sensitivity-and-availability" />
 <span id="other-conditions" />
+<span id="sensitivity" />
 
-## Sensitivity
+## Choose a sensitivity level
 
-`Sensitivity.RECOMMENDED` is level 7 on the 1–10 scale. Higher levels fire more often. Choose the level using results from your contract's traffic. Use a [transaction-end trigger](../../credible/triggers) when every transaction must satisfy the check.
+The [sensitivity levels](https://github.com/phylaxsystems/credible-std/blob/fe49de6dcddb8ea1f77ea2828a0c9d7d5f923db0/src/Sensitivity.sol) set target flag rates for normal traffic. Higher levels flag more activity. The model calibrates each level against the watched contract's history, so retraining may change the score cutoff while the registered level stays the same.
+
+| Sensitivity level | Target flag rate on normal traffic |
+| --- | ---: |
+| 1 | 0.01% |
+| 2 | 0.02% |
+| 3 | 0.05% |
+| 4 | 0.1% |
+| 5 | 0.2% |
+| 6 | 0.5% |
+| 7 (`Sensitivity.RECOMMENDED`) | 1% |
+| 8 | 2% |
+| 9 | 5% |
+| 10 | 10% |
+
+Compare the **observed flag rate** on the contract's historical traffic and the **estimated detection rate** on labeled incidents for the model family in your model preview. The preview also shows which levels the contract has enough history to use.
+
+The verdict `firesAt` is the strictest level the transaction cleared. A trigger registered at level 7 fires for a verdict from 1 through 7. In an anomaly callback, `ph.anomalyContext(target).firesAt` exposes the level for the watched target. Zero clears no level. A missing model or verdict leaves the anomaly gate closed. Treat that as a gap in coverage.
 
 <span id="validation-limits" />
 
 ## Testing and runtime support
 
-The example compiles against the [reviewed library revision](https://github.com/phylaxsystems/credible-std/tree/fe49de6dcddb8ea1f77ea2828a0c9d7d5f923db0). Local tests cover unchanged, changed, and restored implementation addresses. They invoke the check at transaction end because PCL 1.9.0 does not dispatch anomaly triggers.
+- **Local tests.** In a runtime that supports anomaly testing, stage verdicts that clear and miss the registered level. With PCL 1.9.0, the local fixture uses a transaction-end harness to exercise the same callback. It checks trigger registration, rollback on borrows and collateral withdrawals, allowed supply and repay calls, and failed calls.
+- **Backtesting.** Run the actual model on representative historical traffic for the watched pool. Compare which transactions the trigger selects with which the policy rejects. Review legitimate rejections, refine the policy's checks, and rerun the backtest before choosing your operating level.
 
-Anomaly-triggered execution requires a runtime with anomaly dispatch and a model for the watched proxy. See the [trigger API](../../credible/cheatcodes-reference#watchanomaly) and [testing API](../../credible/credible-std-overview#testing-contracts).
+Live dispatch requires an enforcer with anomaly support and an available model for the watched pool. See the [trigger API](../../credible/cheatcodes-reference#watchanomaly) and [testing API](../../credible/credible-std-overview#testing-contracts).

@@ -33,7 +33,7 @@ Match the trigger to the property:
 - Use `registerFnCallTrigger` for a check around each matching function call. Its call context is available through `ph.context()`.
 - Use the supported token-change or cumulative-flow triggers when the policy concerns token movements or rolling limits.
 
-Use explicit snapshots when comparing state. `_preTx()` and `_postTx()` identify transaction boundaries; `_preCall()` and `_postCall()` identify call boundaries. Read values through `ph.loadStateAt` or `ph.staticcallAt`, and derive storage slots from the actual contract layout.
+Use explicit snapshots when comparing state. `_preTx()` and `_postTx()` identify transaction boundaries; `_preCall(callId)` and `_postCall(callId)` identify call boundaries. Read values through `ph.loadStateAt` or `ph.staticcallAt`, and derive storage slots from the actual contract layout.
 
 Keep each assertion focused on one property. Check helper mutability when calling it from a `view` function, and decode events and calldata according to the protocol's interfaces. Use [Triggers](./triggers), the [Cheatcodes Reference](./cheatcodes-reference), and your pinned library source for exact signatures.
 

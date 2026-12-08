@@ -46,17 +46,15 @@ contract's ABI, storage layout, or economics.
 
 ## Anomaly trigger example
 
-`src/AnomalyImplementation.a.sol` is the complete example displayed in
+`src/AnomalyLending.a.sol` is the complete example displayed in
 [Anomaly-Gated Policies](../../assertions-book/assertions/anomaly-gated-policies.mdx).
 The Node provenance check keeps the page and compiled source identical.
 
-`AnomalyImplementation.t.sol` checks the `watchAnomaly` registration arguments,
-rejects a zero proxy address, and exercises unchanged, changed, and restored
-implementation addresses. PCL 1.9.0 passed all five tests with Solidity 0.8.29.
-The three snapshot tests use a transaction-end harness because this PCL release
-has no anomaly dispatch. These tests establish registration and assertion-body
-behavior; they do not exercise a model or anomaly-based transaction selection.
+`AnomalyLending.t.sol` checks `watchAnomaly` registration and exercises the
+policy on borrows, collateral withdrawals, supply, repay, and a failed borrow.
+The transaction-end harness runs the policy body on PCL 1.9.0. Live dispatch
+requires an enforcer with anomaly support and a model.
 
 ```bash
-pcl test --match-contract 'Anomaly(Implementation|Registration)Test'
+pcl test --match-contract 'AnomalyLending(Registration)?Test'
 ```

@@ -12,7 +12,7 @@ A circuit breaker uses per-block buckets to limit cumulative inflow or outflow o
 | [Cumulative outflow](./ass20-erc20-drain) | Net ERC-20 outflow over a rolling window | Limit withdrawals accumulated across several transactions |
 | [Cumulative inflow](./ass22-erc20-inflow-breaker) | Net ERC-20 inflow over a rolling window | Limit sudden deposits or donations |
 | [Flow rate](./rate-of-change-circuit-breakers) | Directional block and window rates during cumulative dispatch | Reject a rapid movement that also clears the dispatch threshold |
-| [Anomaly-gated effects](./anomaly-gated-policies) | Transaction effects, checked only after an anomaly trigger | Reject a model-flagged transaction that changes a proxy implementation |
+| [Anomaly-gated effects](./anomaly-gated-policies) | Transaction effects, checked only after an anomaly trigger | Reject a model-flagged borrow or collateral withdrawal |
 
 Use the [Balancer example](./balancer-outflow) for a concrete shared-custody policy, or the [ERC-4626 example](./vault-policies) to combine flow limits with operation checks.
 
