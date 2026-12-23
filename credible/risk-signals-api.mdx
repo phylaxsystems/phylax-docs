@@ -1,0 +1,181 @@
+---
+title: 'Risk Signals API Design'
+description: 'HTTP endpoints, OpenAPI schemas, JSON examples, binary feed layout, and producer-to-assertion boundaries.'
+---
+
+This reference describes the implemented V1 interfaces from producer publication to assertion lookup. The [OpenAPI 3.1 contract](https://github.com/phylaxsystems/phylax-docs/blob/main/openapi/risk-signals.json) defines request and response schemas in a machine-readable format. The example origin `https://signals.example` is a placeholder; use the HTTPS origin supplied during provisioning.
+
+The contract describes source behavior, not a deployment certification. Confirm the runtime and library compatibility described in [Risk Signals Reference](./risk-signals-reference). For customer-operated versus Phylax-operated workloads and security responsibilities, see [Risk Signals](./risk-signals).
+
+## Interface Boundaries
+
+| Interface | Caller and authority | Representation | Result |
+| --- | --- | --- | --- |
+| Provider API | Customer or Phylax producer; dataset-scoped `X-API-Key` | HTTPS + JSON | Atomically stores signal changes and returns a receipt. |
+| Provider read-back | Holder of the same dataset key | HTTPS + JSON | Reads current store rows, independently of builder synchronization. |
+| Builder feed | Titan; separate feed-reader `X-API-Key` | HTTPS + PSF1 binary pages | Synchronizes changes across datasets into a local snapshot. |
+| Assertion lookup | Assertion executing in PhEVM | `riskSignal(dataset, subject)` and `riskSignalSyncedAt()` | Reads the build's pinned snapshot without a network request. |
+
+Dataset keys and feed-reader keys are not interchangeable. The private administration listener provisions datasets and credentials; it is outside this customer API contract and must remain behind the operator access boundary.
+
+```mermaid
+sequenceDiagram
+    participant W as Signal workload
+    participant S as Store
+    participant T as Titan
+    participant A as Assertion
+    W->>S: POST dataset signals (JSON)
+    S-->>W: 200 receipt (store accepted)
+    T->>S: GET feed (reader key)
+    S-->>T: PSF1 pages
+    Note over T: Complete sync<br/>Publish snapshot
+    Note over T,A: Build pins a snapshot
+    A->>T: Local signal + freshness reads
+    T-->>A: Signal + sync time
+    Note over A: Apply policy
+```
+
+## Provider Endpoints and Schemas
+
+All three operations require the dataset's key in `X-API-Key`. POST bodies and successful responses use `application/json`; handled errors use `application/problem+json`.
+
+| Method and path | Request | Success body |
+| --- | --- | --- |
+| `POST /api/v1/datasets/{slug}/signals` | `SubmitBody` | HTTP 200 `Receipt` |
+| `GET /api/v1/datasets/{slug}/signals?after={subject}` | Optional exclusive subject cursor | HTTP 200 `SignalList` |
+| `GET /api/v1/datasets/{slug}/signals/{subject}` | Subject in path | HTTP 200 `StoredSignal` |
+
+The OpenAPI components define `SubmitBody`, `SetEntry`, `Receipt`, `StoredSignal`, `SignalList`, and `Problem`. Dataset slugs contain 1–64 lowercase letters, digits, or hyphens. The assertion dataset ID is `keccak256` of the exact slug's UTF-8 bytes.
+
+### Submit and Receipt
+
+This illustrative request sets an account's signal to `1` for one hour, assuming a store clock of `1797991200000` milliseconds. These fixed timestamps demonstrate the schema; a real request needs a newly generated nonce and a future expiry.
+
+```json
+{
+  "nonce": 1797991200000,
+  "set": [
+    {
+      "subject": "0xaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "value": "1",
+      "validUntil": 1797994800
+    }
+  ],
+  "remove": []
+}
+```
+
+An illustrative receipt, when this changes one row and advances the global feed position to `42`:
+
+```json
+{
+  "version": 42,
+  "updatedAt": 1797991200,
+  "changed": 1
+}
+```
+
+`nonce` is a JSON unsigned 64-bit integer in **milliseconds**. `validUntil` and `updatedAt` use **seconds**. `value` is a **string** containing a decimal or hexadecimal `uint256`. Clients must preserve unsigned 64-bit integers without rounding; a JavaScript `Number` cannot represent every possible sequence value exactly.
+
+All request fields are required, and unknown fields are rejected, including unknown fields inside a set entry. To remove a row, send its subject in `remove` with `set: []` and a fresh nonce. Setting `value` to `"0"` stores a zero-valued signal; setting `validUntil` to `0` is rejected.
+
+The server additionally checks constraints that the structural schema does not fully express: 1–500 entries **combined** across both arrays, at most 1 MiB, values within `uint256`, unique subjects after address padding, future expiry, the nonce window and ordering, the shared rate limit, and resulting dataset capacity. Validation succeeds for the whole batch or changes nothing. A structurally valid JSON document alone does not establish acceptance.
+
+### Read-Back and Pagination
+
+The single-row response normalizes both `subject` and `value` to `0x` plus **64 lowercase hex characters**, even when a request used an address or decimal value:
+
+```json
+{
+  "subject": "0x000000000000000000000000aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+  "value": "0x0000000000000000000000000000000000000000000000000000000000000001",
+  "validUntil": 1797994800,
+  "version": 42,
+  "updatedAt": 1797991200
+}
+```
+
+`SignalList` wraps rows as `{ "signals": [...], "count": 1, "version": 42 }`. `count` is the total stored row count for the dataset, not the current page length. The list's `version` is the dataset's latest change; a row's `version` is its own last change. The receipt's `version` is the global feed position. These values can differ when other rows or datasets change.
+
+List pages contain up to 1,000 rows ordered by subject. Omit `after` on the first request; continue with the last returned subject as an exclusive cursor. A short or empty page ends the traversal. There is no client-selected page size. Separate provider read-back pages are independent reads and do not provide the feed's frozen full-snapshot semantics; concurrent changes can affect a traversal.
+
+An absent or removed subject returns HTTP 404. Expired rows remain readable until removed by cleanup, so successful read-back does not establish that a signal is still valid for a policy.
+
+### Errors and Retry Semantics
+
+Example error for an expired `validUntil`:
+
+```json
+{
+  "type": "https://signals.example/problems/invalid-body",
+  "title": "The body is not a valid submit",
+  "status": 400,
+  "detail": "validUntil is after the current time; use `remove` to delete a signal",
+  "pointer": "/set/0/validUntil"
+}
+```
+
+`detail` and `pointer` are optional; an empty pointer identifies the whole body. Named problem URIs use the configured store origin. Clients should branch on status and the name at the end of `type`, not human-readable wording. Invalid queries and internal errors use `type: "about:blank"`.
+
+| HTTP status | Problem name | Client behavior |
+| --- | --- | --- |
+| 400 | `invalid-body` | Correct the indicated field or batch shape. |
+| 400 | `nonce-out-of-window` | Check clock synchronization before generating a new nonce. |
+| 400 | `about:blank` | Correct malformed or unknown list/feed query parameters. |
+| 401 | `unknown-api-key` | Check key presence, revocation, and scope. A reader key cannot publish. |
+| 403 | `wrong-dataset` | Use the dataset matching the publishing key. |
+| 404 | `signal-not-found` | No current row exists; malformed single-row subject text also returns this error. |
+| 409 | `nonce-not-increasing` | Coordinate writers; nonce ordering is shared across the dataset's keys. |
+| 409 | `dataset-full` | Remove enough rows before, or in the same batch as, new inserts. |
+| 413 | `body-too-large` | Split the encoded payload below 1 MiB. |
+| 429 | `rate-limited` | Wait the `Retry-After` seconds, then use a fresh nonce if retrying. |
+| 500, timeout, or unreadable error | Outcome may be uncertain | Read back affected subjects and reconcile with newer writes before resubmitting. |
+
+An unchanged accepted submit still consumes its nonce and rate slot. Repeating a nonce is not an idempotent retry. After an uncertain response, replaying an older batch can overwrite a newer verdict even if a fresh nonce makes the replay acceptable.
+
+## Builder Feed Schema
+
+`GET /api/v1/feed?after=0&epoch=0` starts a full fetch using a feed-reader key. `after` and `epoch` are required unsigned 64-bit decimal query parameters; `since` is optional. Unknown query parameters are rejected. Success is HTTP 200 with `application/octet-stream`, including responses carrying `RESET`.
+
+PSF1 contains a 40-byte header followed by 0–8,000 rows of 128 bytes. All integers use big-endian byte order. Offsets below are relative to the header or the start of each row.
+
+| Header offset | Bytes | Field |
+| --- | --- | --- |
+| 0 | 4 | Magic bytes `PSF1` |
+| 4 | 4 | Flags: bit 0 `MORE`, bit 1 `RESET` |
+| 8 | 8 | `epoch` |
+| 16 | 8 | `after`; zero on reset |
+| 24 | 8 | `latestSeq` |
+| 32 | 8 | `serverTime`, Unix seconds |
+
+| Row offset | Bytes | Field |
+| --- | --- | --- |
+| 0 | 32 | Dataset ID |
+| 32 | 32 | Subject |
+| 64 | 32 | Unsigned value; zero for a removal marker |
+| 96 | 8 | Global `seq` |
+| 104 | 8 | `updatedAt`, Unix seconds |
+| 112 | 8 | `validUntil`; zero means removal, `253402300799` means no expiry |
+| 120 | 8 | Reserved; zero |
+
+Rows arrive in sequence order. A zero value alone does not delete a row; the removal marker is `validUntil == 0`. While `MORE` is set, continuation requests use the last row's `seq` as `after` and the response's `epoch`. For a full fetch that started at zero, later pages also carry the first page's `latestSeq` as `since`, preserving that frozen snapshot.
+
+`RESET` discards pending synchronization state and makes that response the first page of a new full fetch. Restarts, purges, a cursor below the retained removal-marker floor, or eviction of a full-fetch snapshot can require a reset. Publish a local snapshot only after the complete fetch; then resume incremental polls at the final `latestSeq` without `since`.
+
+Later pages can report a newer `serverTime` while still containing the first page's frozen data. For that full snapshot, freshness is bounded by the first page's time. A failed or partial fetch must not refresh the published synchronization time. See [Assertion Reads](./risk-signals-reference#assertion-reads) for the corresponding PhEVM semantics.
+
+## Latency and Workload-Specific Schemas
+
+Assertion evaluation reads local memory and does not wait for a producer or an HTTP round trip. End-to-end freshness still includes source observation, computation, publication, the next successful feed poll, page transfer/application, and selection of the snapshot for a build. A publish receipt measures only the store boundary; it is not an end-to-end latency measurement. Poll cadence, backlog, and failures affect propagation, so there is no numeric latency guarantee in this API contract.
+
+Each integration defines a record-to-signal mapping independently of the transport:
+
+| Integration field | Contract to agree |
+| --- | --- |
+| Dataset and schema version | Stable namespace and coordinated changes to value/subject meaning. |
+| Subject | Exact account or operation, encoding, and any chain/contract context needed to prevent misapplication. |
+| Value | Numeric meanings, units, thresholds, and treatment of zero or unknown results. |
+| Observation time and validity | How source age is represented and checked, and how expiry is derived. |
+| Evidence and computation version | Where supporting inputs and results are retained and how changes are audited. These are not extra fields in `SubmitBody`. |
+
+Customer-hosted and Phylax-hosted workloads publish the same V1 signal schema. V1 does not define a workload-upload, scheduling, execution-status, or attestation API. TEE support would require a separately agreed evidence format, workload identity, verification policy, freshness checks, and key lifecycle; adding an `attestation` field to this request is not supported. The [Derive example](./risk-signals#example-derive-batch-verification) is an application-specific mapping, not a different transport schema.
