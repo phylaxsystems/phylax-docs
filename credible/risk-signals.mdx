@@ -1,0 +1,102 @@
+---
+title: 'Risk Signals'
+description: 'Bring offchain workload results into assertion policies, with explicit trust, freshness, and operating responsibilities.'
+---
+
+Risk Signals lets any customer use offchain information in a Credible Layer policy. A workload publishes a value for a subject in a dataset; an assertion reads that value through PhEVM and decides whether a candidate transaction satisfies the policy. The feature is generic: address-risk scores, exposure indicators, external accounting checks, and execution approvals can use the same mechanism. Each integration defines what its values mean.
+
+The Derive batch-verification proposal is one example of an execution-approval policy, not a requirement or a customer-specific restriction on the feature.
+
+## From Workload to Enforcement
+
+```mermaid
+flowchart LR
+    W["Signal workload<br/>Customer or Phylax operated"] -->|"HTTPS: publish result"| S["Risk Signals store"]
+    S -->|"Feed polled asynchronously"| T["Titan local snapshot"]
+    T -->|"PhEVM local read"| A["Assertion checks policy"]
+    TX["Candidate transaction"] --> A
+    A --> E["Participating builder enforces result"]
+```
+
+The workload can use software and data sources outside the assertion runtime. The store holds one current signal per dataset and subject. Titan fetches changes separately and supplies a pinned local snapshot to assertion execution. An assertion makes no HTTP request to the producer or store while evaluating the transaction.
+
+A successful publish confirms a store write. It does not confirm that a builder has fetched the result, accepted a transaction, or included it onchain. Updates and removals become visible through subsequent feed synchronization; a build already using a snapshot does not change midway through evaluation. Different builders or builds can temporarily see different snapshots.
+
+Risk Signals adds an input to the existing [enforcement model](./trust-model). It does not replace assertion activation, trigger coverage, Ethereum guards, or transaction routing. A failed active Production assertion causes builder exclusion; it is not itself an onchain revert. Alerting observation does not establish Production enforcement.
+
+## Who Runs the Signal Workload?
+
+The policy depends on both **signal correctness** and **signal delivery**. Hosting the producer changes who operates the computation and who can affect its inputs; it does not change the assertion's lookup interface.
+
+| Responsibility | Customer runs the workload and sends results | Phylax runs the workload |
+| --- | --- | --- |
+| Computation and inputs | The customer operates the code, dependencies, data access, scheduling, and retries. Phylax receives the published result. | Phylax operates the agreed workload and its runtime. The customer and Phylax must define the code, input sources, versions, and acceptance criteria. |
+| Trust in the conclusion | The assertion trusts the customer's producer and anyone able to publish to its dataset. Receipt by Phylax does not independently verify the computation. | The assertion also trusts Phylax's execution environment, deployment controls, operators, and data access. Moving the same flawed logic to Phylax does not correct it. |
+| Credentials and changes | The customer protects publishing credentials and approves workload changes. Phylax operates dataset provisioning and the store/feed controls. | Phylax must protect workload and publishing credentials and control deployment changes. Access to customer systems should be limited to the agreed inputs. |
+| Data exposure | Raw inputs and proprietary logic can remain with the customer when only the result is needed. Published subjects, values, and timing still leave that boundary. | Phylax needs the code and data access required to run the workload. Confidentiality, logging, retention, and access scope must be agreed before hosting. |
+| Availability and response | The customer diagnoses producer failures and incorrect outputs; Phylax diagnoses store/feed delivery. Both coordinate corrections. | Phylax diagnoses the hosted runtime and delivery; the customer still owns policy meaning, acceptable risk, and protocol recovery decisions. |
+
+These are responsibility boundaries to agree during [integration planning](./dapp-integration), not a promise that every workload or hosting configuration is already supported. Confirm the target runtime, feed configuration, service limits, and support arrangements before activation.
+
+### Independence and Compromise
+
+If the same customer credentials or deployment system control both a protected application and its signal producer, one compromise can affect both. A separately operated workload can reduce that shared exposure only when its input sources, credentials, and deployment authority are also meaningfully separated. Phylax hosting introduces trust in Phylax's runtime and operations; it does not automatically provide independent evidence.
+
+In either model, a compromised producer or dataset write key can publish an incorrect approval, overwrite a verdict, remove a signal, or disrupt availability. Dataset write access does not grant assertion-management authority, but it can change decisions made by assertions that trust that dataset. Assertion lifecycle timelocks do not delay ordinary signal updates.
+
+For a Phylax-operated workload, the agreed controls should cover isolation between customers, resource limits, restricted network access, least-privilege input credentials, dependency and code review, and deployment approval. Running customer code must not give it access to other datasets' credentials or store administration. These controls need deployment evidence; the Risk Signals API alone does not establish them.
+
+## What a Signal Establishes
+
+The dataset identifies the publisher's namespace. The subject identifies the account, asset, or exact operation being evaluated. The value is a provider-defined unsigned integer: a score, flag, or approval only has the meaning assigned by the integration.
+
+API authentication establishes permission to write a dataset. It does not prove that the claimed computation ran, that its inputs were correct, or that its conclusion is true. The current store authenticates API requests with keys; Risk Signals alone does not supply a proof of execution, TEE attestation, or a zero-knowledge proof. Such evidence would require a separately specified verification mechanism.
+
+Subject encoding is part of the policy. The producer and assertion must identify the same object and use the same encoding. An approval for an operation should bind all security-relevant inputs and the intended deployment context, including chain, contract, and schema version where needed. A reusable account-level flag is appropriate for some policies; it is insufficient when each execution needs its own approval.
+
+Reading an approval does not consume it. If an operation must run only once, protocol state or another explicit rule must enforce that condition. Changing workload logic or value meaning requires coordination with the assertion; silently reinterpreting a dataset can change enforcement without a code release.
+
+## Freshness, Expiry, and Availability
+
+There are three separate clocks:
+
+| Clock | What it establishes | What it does not establish |
+| --- | --- | --- |
+| Source observation or computation time | How recent the workload's evidence is, if the integration records and checks it. | The generic signal has no dedicated source-observation timestamp. A recent publication can contain old evidence. |
+| Signal `updatedAt` and `validUntil` | When the store last changed the row and when the publisher says it expires. | An old unchanged row does not imply a stale feed, and a recent row does not prove the producer is healthy. |
+| Feed synchronization time | The store time covered by the pinned snapshot, available through `riskSignalSyncedAt()`. | It does not prove that a particular producer is still running or that a just-published update is already visible. |
+
+An approval policy normally requires a synchronized feed within its accepted age, a present signal for the expected subject, an approved value, and an unexpired validity period. The [reference](./risk-signals-reference) describes missing rows, timestamp boundaries, and runtime compatibility. The precompile returns expired rows unchanged; the assertion must enforce its own expiry and freshness rules.
+
+Short validity periods bound how long an old approval can remain usable, but increase sensitivity to producer outages, network delays, and clock skew. A non-expiring approval remains effective until changed or removed and cannot substitute for producer-health checks. Revocation is asynchronous: an earlier snapshot can still contain the old approval until synchronization or a policy freshness/expiry bound stops its use.
+
+**Fail closed** means missing, stale, expired, or invalid evidence blocks the covered operation. This can stop legitimate activity during outages. **Fail open** permits activity under an explicitly defined fallback and relaxes that protection. An absent row must not accidentally mean “safe” in a denylist or score policy. False approvals can permit unsafe activity; false rejections can deny service. These are policy choices, not automatic guarantees of the feature.
+
+Producer, store, and feed failures need separate monitoring. Useful signals include last accepted publication, workload progress, feed synchronization age, rejected writes, remaining capacity, and assertion failures. An unchanged publish can demonstrate API activity without refreshing the row's `updatedAt`; feed polling can remain healthy while a producer has stopped.
+
+Recovery must account for both signal corrections and the [policy lifecycle](./managing-policy-deployments). Revoking a publishing key prevents future writes with that key; it does not retract signals already accepted. Corrections or removals still need propagation. Emergency changes and any bypass should have explicit authorization, audit evidence, and a tested path that remains usable while the policy blocks normal activity.
+
+## Data, Credentials, and Retention
+
+Publishing keys are scoped to a dataset; feed-reader keys read the shared feed across datasets. Dataset separation is a write-authorization boundary, not a confidentiality guarantee between feed consumers. Assertions can look up datasets in their supplied snapshot. Publish only the information the policy needs, and avoid raw secrets or sensitive payloads in subjects or values. Hashing an identifier does not by itself make it private.
+
+Use HTTPS, keep keys in a secrets manager, avoid logging them, and plan rotation and revocation. These recommendations follow [OWASP's REST security guidance](https://cheatsheetseries.owasp.org/cheatsheets/REST_Security_Cheat_Sheet.html). The store's administrative listener has no application authentication and must remain behind an appropriately restricted operator boundary; access there can issue credentials and purge data.
+
+Expiration, removal, and deletion of historical data are different operations. Expired entries remain readable and occupy capacity until cleanup. The store journals accepted operations, and purging current signals does not erase that history. Retention and deletion requirements must cover the journal, backups, logs, and hosted workload data separately. Raw customer inputs need not be published to the store merely because a workload uses them.
+
+## Example: Derive Batch Verification
+
+The Derive proposal uses a verifier to re-execute a batch and publish an approval for the checked execution. Its candidate subject is an execution hash reconstructed from `submitBatch()` calldata, covering old and new state roots, public and admin accumulators, the withdrawal digest, and operation timestamps. The proposal calls for confirming the exact fields and encoding against the verifier; it is not evidence that a production integration is complete.
+
+The intended policy requires a fresh feed and a matching, unexpired signal with value `1`. Each distinct execution has its own subject. If batch A is approved until 14:00 and batch B until 15:00, submitting A at 14:05 must fail A's expiry check even though B still has an approval. A single shared “latest batch approved” key would lose that separation.
+
+Approvals can accumulate while submission is paused. Capacity planning therefore includes pending executions, peak arrival rate, submitter downtime, and cleanup delay. Removing a settled execution can reduce the live backlog, provided the integration accounts for finality, retries, and reorgs. An approval is neither proof of settlement nor proof that the same execution cannot be submitted again.
+
+The same dataset, subject, and value mechanism serves other customers. Their workloads, subject definitions, thresholds, validity periods, and recovery policies determine what protection it provides.
+
+## Related Documentation
+
+- [Risk Signals Reference](./risk-signals-reference): API fields, lookup behavior, and limits.
+- [What Policies Can Check](./policy-inputs-and-coverage): external data and coverage boundaries.
+- [Trust Model](./trust-model): enforcement assumptions and authority.
+- [Testing Strategy](./testing-strategy): evidence needed before relying on enforcement.
