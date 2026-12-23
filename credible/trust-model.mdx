@@ -46,11 +46,11 @@ Assertion timelocks provide time to observe and respond to changes. Guard, proto
 
 ## Risk Signal Authority
 
-[Risk Signals](./risk-signals) adds trust in the producer's computation and inputs, dataset publishing credentials, the store, and the builder's synchronized snapshot. A customer-operated producer keeps computation under customer control; a Phylax-operated producer adds reliance on Phylax's workload runtime and deployment controls. Both still require correct policy logic and the enforcement assumptions above.
+[Risk Signals](./risk-signals) adds trust in the producer's computation and inputs, publishing keys, the store, and builder snapshots. Phylax-operated workloads also rely on Phylax's runtime and deployment controls. Both hosting models retain the enforcement assumptions above.
 
-A dataset writer can change the input to an active assertion without changing its code or waiting for assertion lifecycle timelocks. Publishing permission does not prove the workload ran correctly. An incorrect approval can permit unsafe activity; an incorrect rejection, missing signal, or stale feed can block legitimate activity under a policy that fails closed. Removal and key revocation do not synchronously retract an approval from every builder snapshot.
+Dataset writers can change inputs to active assertions without waiting for lifecycle timelocks. Publishing permission does not prove computational correctness. False approvals can permit unsafe activity; false rejections or unavailable data can block legitimate activity under a fail-closed policy. Revoking a key prevents future writes; accepted signals remain until corrected or removed, and changes reach builders asynchronously.
 
-The [workload comparison](./risk-signals#who-runs-the-signal-workload) covers responsibility boundaries, confidentiality, compromise, and recovery. The [reference](./risk-signals-reference) distinguishes signal expiry from feed freshness.
+See the [workload comparison](./risk-signals#who-runs-the-signal-workload) for responsibility boundaries and the [runtime reference](./risk-signals-reference) for expiry and freshness semantics.
 
 ## Availability and Recovery
 

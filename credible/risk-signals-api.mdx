@@ -1,11 +1,11 @@
 ---
-title: 'Risk Signals API Design'
+title: 'Risk Signals API Reference'
 description: 'HTTP endpoints, OpenAPI schemas, JSON examples, binary feed layout, and producer-to-assertion boundaries.'
 ---
 
-This reference describes the implemented V1 interfaces from producer publication to assertion lookup. The [OpenAPI 3.1 contract](https://github.com/phylaxsystems/phylax-docs/blob/main/openapi/risk-signals.json) defines request and response schemas in a machine-readable format. The example origin `https://signals.example` is a placeholder; use the HTTPS origin supplied during provisioning.
+This reference describes the implemented V1 endpoints and feed format. The [OpenAPI 3.1 contract](https://github.com/phylaxsystems/phylax-docs/blob/main/openapi/risk-signals.json) provides machine-readable schemas. Replace the example origin `https://signals.example` with your provisioned HTTPS origin.
 
-The contract describes source behavior, not a deployment certification. Confirm the runtime and library compatibility described in [Risk Signals Reference](./risk-signals-reference). For customer-operated versus Phylax-operated workloads and security responsibilities, see [Risk Signals](./risk-signals).
+Confirm [runtime compatibility](./risk-signals-reference#compatibility) before integration. See [Risk Signals](./risk-signals) for workload ownership and security responsibilities.
 
 ## Interface Boundaries
 
@@ -16,7 +16,7 @@ The contract describes source behavior, not a deployment certification. Confirm 
 | Builder feed | Each participating builder; separate feed-reader `X-API-Key` | HTTPS + PSF1 binary pages | Synchronizes changes across datasets into a local snapshot. |
 | Assertion lookup | Assertion executing in PhEVM | `riskSignal(dataset, subject)` and `riskSignalSyncedAt()` | Reads the build's pinned snapshot without a network request. |
 
-Dataset keys and feed-reader keys are not interchangeable. The private administration listener provisions datasets and credentials; it is outside this customer API contract and must remain behind the operator access boundary.
+Dataset and feed-reader keys are not interchangeable. Dataset and credential provisioning use a private administration listener outside this contract; restrict it to authorized operators.
 
 ```mermaid
 sequenceDiagram
@@ -45,11 +45,11 @@ All three operations require the dataset's key in `X-API-Key`. POST bodies and s
 | `GET /api/v1/datasets/{slug}/signals?after={subject}` | Optional exclusive subject cursor | HTTP 200 `SignalList` |
 | `GET /api/v1/datasets/{slug}/signals/{subject}` | Subject in path | HTTP 200 `StoredSignal` |
 
-The OpenAPI components define `SubmitBody`, `SetEntry`, `Receipt`, `StoredSignal`, `SignalList`, and `Problem`. Dataset slugs contain 1–64 lowercase letters, digits, or hyphens. The assertion dataset ID is `keccak256` of the exact slug's UTF-8 bytes.
+Dataset slugs contain 1–64 lowercase letters, digits, or hyphens. The assertion dataset ID is `keccak256` of the exact slug's UTF-8 bytes.
 
 ### Submit and Receipt
 
-This illustrative request sets an account's signal to `1` for one hour, assuming a store clock of `1797991200000` milliseconds. These fixed timestamps demonstrate the schema; a real request needs a newly generated nonce and a future expiry.
+This example sets an account's signal to `1` for one hour at store time `1797991200000` milliseconds. Real requests need a fresh nonce and future expiry.
 
 ```json
 {
@@ -65,7 +65,7 @@ This illustrative request sets an account's signal to `1` for one hour, assuming
 }
 ```
 
-An illustrative receipt, when this changes one row and advances the global feed position to `42`:
+Receipt if one row changes and the global feed position reaches `42`:
 
 ```json
 {
@@ -75,15 +75,23 @@ An illustrative receipt, when this changes one row and advances the global feed 
 }
 ```
 
-`nonce` is a JSON unsigned 64-bit integer in **milliseconds**. `validUntil` and `updatedAt` use **seconds**. `value` is a **string** containing a decimal or hexadecimal `uint256`. Clients must preserve unsigned 64-bit integers without rounding; a JavaScript `Number` cannot represent every possible sequence value exactly.
+`SubmitBody` requires `nonce`, `set`, and `remove`. Each set entry requires `subject`, `value`, and `validUntil`. Unknown fields are rejected at both levels.
 
-All request fields are required, and unknown fields are rejected, including unknown fields inside a set entry. To remove a row, send its subject in `remove` with `set: []` and a fresh nonce. Setting `value` to `"0"` stores a zero-valued signal; setting `validUntil` to `0` is rejected.
+| Field | Format and constraints |
+| --- | --- |
+| `nonce` | Unsigned 64-bit JSON integer in Unix **milliseconds**, within 60 seconds of the store clock and strictly increasing per dataset across all keys. Multiple writers must coordinate. |
+| `set[].subject` | `0x` hex string: 20-byte address or 32-byte identifier. Addresses are left-padded to 32 bytes. |
+| `set[].value` | Decimal or `0x` hex **string** in the `uint256` range. Arbitrary text and structured payloads are unsupported. |
+| `set[].validUntil` | Future Unix timestamp in **seconds** marking the first expired second; `253402300799` is the maximum and `NO_EXPIRY` sentinel. |
+| `remove` | Array of subject strings identifying rows to delete. |
 
-The server additionally checks constraints that the structural schema does not fully express: 1–500 entries **combined** across both arrays, at most 1 MiB, values within `uint256`, unique subjects after address padding, future expiry, the nonce window and ordering, the shared rate limit, and resulting dataset capacity. Validation succeeds for the whole batch or changes nothing. A structurally valid JSON document alone does not establish acceptance.
+Use empty arrays where needed. A removal-only request uses `set: []` and a fresh nonce. Value `"0"` stores a zero-valued signal; `validUntil: 0` is rejected. Response `updatedAt` uses seconds. Preserve unsigned 64-bit integers without rounding; JavaScript `Number` cannot represent every sequence value exactly.
+
+A request permits 1–500 entries **combined** across both arrays and at most 1 MiB. Subjects must be unique after address padding, including across `set` and `remove`. Each dataset accepts one submission per second across its keys. The server checks these limits, numeric ranges, expiry, nonce rules, and resulting dataset capacity in addition to the structural schema. The batch is atomic; rejected requests change nothing.
 
 ### Read-Back and Pagination
 
-The single-row response normalizes both `subject` and `value` to `0x` plus **64 lowercase hex characters**, even when a request used an address or decimal value:
+Read-back normalizes `subject` and `value` to `0x` plus **64 lowercase hex characters**:
 
 ```json
 {
@@ -95,27 +103,32 @@ The single-row response normalizes both `subject` and `value` to `0x` plus **64 
 }
 ```
 
-`SignalList` wraps rows as `{ "signals": [...], "count": 1, "version": 42 }`. `count` is the total stored row count for the dataset, not the current page length. The list's `version` is the dataset's latest change; a row's `version` is its own last change. The receipt's `version` is the global feed position. These values can differ when other rows or datasets change.
+`SignalList` wraps rows as `{ "signals": [...], "count": 1, "version": 42 }`. `count` is the total dataset row count, not the page length. Versions have different scopes:
 
-List pages contain up to 1,000 rows ordered by subject. Omit `after` on the first request; continue with the last returned subject as an exclusive cursor. A short or empty page ends the traversal. There is no client-selected page size. Separate provider read-back pages are independent reads and do not provide the feed's frozen full-snapshot semantics; concurrent changes can affect a traversal.
+| Response | `version` identifies |
+| --- | --- |
+| `Receipt` | Global feed position. |
+| `SignalList` | Dataset's latest change. |
+| `StoredSignal` | Row's latest change. |
 
-An absent or removed subject returns HTTP 404. Expired rows remain readable until removed by cleanup, so successful read-back does not establish that a signal is still valid for a policy.
+List pages contain up to 1,000 rows in subject order; page size is fixed. Omit `after` initially, then use the last returned subject as an exclusive cursor. A short or empty page ends traversal. Pages are independent reads, so concurrent writes can affect traversal; they do not form a frozen snapshot.
+
+Absent or removed subjects return HTTP 404. Expired rows remain readable until cleanup; read-back does not establish policy validity.
 
 ### Errors and Retry Semantics
 
-Example error for an expired `validUntil`:
+Example validation error, with optional `detail` omitted:
 
 ```json
 {
   "type": "https://signals.example/problems/invalid-body",
   "title": "The body is not a valid submit",
   "status": 400,
-  "detail": "validUntil is after the current time; use `remove` to delete a signal",
   "pointer": "/set/0/validUntil"
 }
 ```
 
-`detail` and `pointer` are optional; an empty pointer identifies the whole body. Named problem URIs use the configured store origin. Clients should branch on status and the name at the end of `type`, not human-readable wording. Invalid queries and internal errors use `type: "about:blank"`.
+`detail` and `pointer` are optional; an empty pointer identifies the whole body. Named problem URIs use the configured store origin. Branch on status and the name at the end of `type`, not error wording. Invalid queries and internal errors use `about:blank`.
 
 | HTTP status | Problem name | Client behavior |
 | --- | --- | --- |
@@ -131,11 +144,11 @@ Example error for an expired `validUntil`:
 | 429 | `rate-limited` | Wait the `Retry-After` seconds, then use a fresh nonce if retrying. |
 | 500, timeout, or unreadable error | Outcome may be uncertain | Read back affected subjects and reconcile with newer writes before resubmitting. |
 
-An unchanged accepted submit still consumes its nonce and rate slot. Repeating a nonce is not an idempotent retry. After an uncertain response, replaying an older batch can overwrite a newer verdict even if a fresh nonce makes the replay acceptable.
+An unchanged accepted submit consumes its nonce and rate slot without advancing the feed. A nonce is not an idempotency key. Retrying an older batch with a fresh nonce can overwrite a newer verdict; reconcile before replaying.
 
 ## Builder Feed Schema
 
-The feed contract is shared by all participating block builders. Each authorized builder independently calls this endpoint and maintains its own `after`, `epoch`, and full-fetch `since` state. One provider submission makes the update available to all readers concurrently; the response and cursor describe only the requesting reader’s progress. There is no all-builders delivery acknowledgment or synchronized activation barrier. See [One Publication, All Participating Builders](./risk-signals#one-publication-all-participating-builders) for the distribution diagram.
+All participating builders use this feed, each maintaining its own `after`, `epoch`, and full-fetch `since` state. Responses describe only the requesting reader’s progress; there is no all-builders delivery acknowledgment or synchronized activation barrier. See the [parallel distribution diagram](./risk-signals#one-publication-all-participating-builders).
 
 `GET /api/v1/feed?after=0&epoch=0` starts a full fetch using a feed-reader key. `after` and `epoch` are required unsigned 64-bit decimal query parameters; `since` is optional. Unknown query parameters are rejected. Success is HTTP 200 with `application/octet-stream`, including responses carrying `RESET`.
 
@@ -168,7 +181,7 @@ Later pages can report a newer `serverTime` while still containing the first pag
 
 ## Latency and Workload-Specific Schemas
 
-Assertion evaluation reads local memory and does not wait for a producer or an HTTP round trip. End-to-end freshness still includes source observation, computation, publication, the next successful feed poll, page transfer/application, and selection of the snapshot for a build. A publish receipt measures only the store boundary; it is not an end-to-end latency measurement. Each builder’s poll cadence, backlog, and failures affect propagation, so there is no numeric latency guarantee in this API contract.
+Assertion reads use local memory. End-to-end freshness also includes observation, computation, publication, feed polling and application, and build snapshot selection. Receipts measure store acceptance only. Builder polling, backlog, and failures affect propagation; this contract provides no numeric latency guarantee.
 
 Each integration defines a record-to-signal mapping independently of the transport:
 
@@ -180,4 +193,4 @@ Each integration defines a record-to-signal mapping independently of the transpo
 | Observation time and validity | How source age is represented and checked, and how expiry is derived. |
 | Evidence and computation version | Where supporting inputs and results are retained and how changes are audited. These are not extra fields in `SubmitBody`. |
 
-Customer-hosted and Phylax-hosted workloads publish the same V1 signal schema. V1 does not define a workload-upload, scheduling, execution-status, or attestation API. TEE support would require a separately agreed evidence format, workload identity, verification policy, freshness checks, and key lifecycle; adding an `attestation` field to this request is not supported. The [Derive example](./risk-signals#example-derive-batch-verification) is an application-specific mapping, not a different transport schema.
+Both hosting models use this V1 schema. It defines no workload-upload, scheduling, execution-status, or attestation API. TEE support needs an agreed evidence format, workload identity, verification policy, freshness checks, and key lifecycle; an `attestation` field is currently rejected. The [Derive example](./risk-signals#example-derive-batch-verification) uses the same transport.

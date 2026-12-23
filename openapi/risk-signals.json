@@ -313,7 +313,7 @@
             "FeedReaderKey": []
           }
         ],
-        "description": "Builder-independent feed for all participating integrations, separate from the provider JSON API. Reader keys cover all datasets. Each builder maintains its own cursor and synchronizes independently; one provider submission is available to all readers without per-builder writes. Receipt by all builders at an identical time is not guaranteed. Start with after=0&epoch=0. Complete all pages before publishing a local snapshot. See Risk Signals API Design for binary layout, MORE/RESET and frozen snapshot continuation rules.",
+        "description": "Builder-independent feed for all participating integrations, separate from the provider JSON API. Reader keys cover all datasets. Each builder maintains its own cursor and synchronizes independently; one provider submission is available to all readers without per-builder writes. Receipt by all builders at an identical time is not guaranteed. Start with after=0&epoch=0. Complete all pages before publishing a local snapshot. See Risk Signals API Reference for binary layout, MORE/RESET and frozen snapshot continuation rules.",
         "parameters": [
           {
             "name": "after",
@@ -646,7 +646,6 @@
             "type": "https://signals.example/problems/invalid-body",
             "title": "The body is not a valid submit",
             "status": 400,
-            "detail": "validUntil is after the current time; use `remove` to delete a signal",
             "pointer": "/set/0/validUntil"
           }
         ]
