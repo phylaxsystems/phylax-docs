@@ -13,7 +13,7 @@ The contract describes source behavior, not a deployment certification. Confirm 
 | --- | --- | --- | --- |
 | Provider API | Customer or Phylax producer; dataset-scoped `X-API-Key` | HTTPS + JSON | Atomically stores signal changes and returns a receipt. |
 | Provider read-back | Holder of the same dataset key | HTTPS + JSON | Reads current store rows, independently of builder synchronization. |
-| Builder feed | Titan; separate feed-reader `X-API-Key` | HTTPS + PSF1 binary pages | Synchronizes changes across datasets into a local snapshot. |
+| Builder feed | Each participating builder; separate feed-reader `X-API-Key` | HTTPS + PSF1 binary pages | Synchronizes changes across datasets into a local snapshot. |
 | Assertion lookup | Assertion executing in PhEVM | `riskSignal(dataset, subject)` and `riskSignalSyncedAt()` | Reads the build's pinned snapshot without a network request. |
 
 Dataset keys and feed-reader keys are not interchangeable. The private administration listener provisions datasets and credentials; it is outside this customer API contract and must remain behind the operator access boundary.
@@ -22,7 +22,7 @@ Dataset keys and feed-reader keys are not interchangeable. The private administr
 sequenceDiagram
     participant W as Signal workload
     participant S as Store
-    participant T as Titan
+    participant T as Any builder
     participant A as Assertion
     W->>S: POST dataset signals (JSON)
     S-->>W: 200 receipt (store accepted)
@@ -135,6 +135,8 @@ An unchanged accepted submit still consumes its nonce and rate slot. Repeating a
 
 ## Builder Feed Schema
 
+The feed contract is shared by all participating block builders. Each authorized builder independently calls this endpoint and maintains its own `after`, `epoch`, and full-fetch `since` state. One provider submission makes the update available to all readers concurrently; the response and cursor describe only the requesting reader’s progress. There is no all-builders delivery acknowledgment or synchronized activation barrier. See [One Publication, All Participating Builders](./risk-signals#one-publication-all-participating-builders) for the distribution diagram.
+
 `GET /api/v1/feed?after=0&epoch=0` starts a full fetch using a feed-reader key. `after` and `epoch` are required unsigned 64-bit decimal query parameters; `since` is optional. Unknown query parameters are rejected. Success is HTTP 200 with `application/octet-stream`, including responses carrying `RESET`.
 
 PSF1 contains a 40-byte header followed by 0–8,000 rows of 128 bytes. All integers use big-endian byte order. Offsets below are relative to the header or the start of each row.
@@ -166,7 +168,7 @@ Later pages can report a newer `serverTime` while still containing the first pag
 
 ## Latency and Workload-Specific Schemas
 
-Assertion evaluation reads local memory and does not wait for a producer or an HTTP round trip. End-to-end freshness still includes source observation, computation, publication, the next successful feed poll, page transfer/application, and selection of the snapshot for a build. A publish receipt measures only the store boundary; it is not an end-to-end latency measurement. Poll cadence, backlog, and failures affect propagation, so there is no numeric latency guarantee in this API contract.
+Assertion evaluation reads local memory and does not wait for a producer or an HTTP round trip. End-to-end freshness still includes source observation, computation, publication, the next successful feed poll, page transfer/application, and selection of the snapshot for a build. A publish receipt measures only the store boundary; it is not an end-to-end latency measurement. Each builder’s poll cadence, backlog, and failures affect propagation, so there is no numeric latency guarantee in this API contract.
 
 Each integration defines a record-to-signal mapping independently of the transport:
 

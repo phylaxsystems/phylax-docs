@@ -33,7 +33,7 @@ There is one current row per dataset and subject. A later write to the same subj
 
 A request accepts 1–500 entries across `set` and `remove`, up to 1 MiB. Include all three request fields, using an empty array where appropriate; unknown fields are rejected. A subject may appear only once in a request, including equivalent address and padded forms. Each dataset accepts one submission per second across its keys.
 
-The receipt contains `version` (global feed position), `updatedAt`, and `changed`. A successful submission confirms acceptance by the store, not propagation to Titan. An unchanged submission consumes the nonce and rate slot without advancing the feed. Rejected requests change nothing.
+The receipt contains `version` (global feed position), `updatedAt`, and `changed`. A successful submission confirms acceptance by the store, not propagation to any or all participating builders. An unchanged submission consumes the nonce and rate slot without advancing the feed. Rejected requests change nothing.
 
 Errors use `application/problem+json`; `type` names the error and `pointer` identifies an invalid entry where applicable. A rate-limit response supplies `Retry-After`. A timeout can leave the client uncertain whether the server accepted a write; reconcile the stored row before deciding what to retry. An identical nonce is not an idempotency key.
 
@@ -67,7 +67,7 @@ The inspected `credible-std` interface declares `riskSignal`, but does not yet d
 
 ## Delivery, Capacity, and Retention
 
-Titan polls the store's feed with a separate reader credential and publishes a local snapshot after a complete fetch. During interruptions it can retain the previous snapshot. Feed-reader access covers all datasets, and readers have bounded memory: a missing local row can reflect eviction as well as absence from the store.
+Every participating builder polls the same store feed with a feed-reader credential, maintains its own synchronization cursor, and publishes a local snapshot after a complete fetch. Readers operate concurrently and independently; no per-builder provider submission is needed. A completed fetch at one builder does not acknowledge synchronization at another. During interruptions a builder can retain its previous snapshot. Feed-reader access covers all datasets, and readers have bounded memory: a missing local row can reflect eviction as well as absence from the store.
 
 The current store implementation permits up to 10 datasets and 10,000 live rows per dataset. Expired rows count toward capacity until removed. At startup and every minute, cleanup removes up to 100 expired rows per dataset. Confirm the deployed limits during provisioning; they are not an unlimited-capacity or availability commitment.
 
@@ -77,4 +77,4 @@ Accepted operations are journaled. Removing or purging current rows does not era
 
 Before activation, exercise present approvals, explicit rejections, valid zero values, missing subjects, wrong datasets, expiry equality, stale or unavailable feeds, future timestamps, producer stoppage with a healthy feed, and updates or removals awaiting propagation. Also cover out-of-order operations, repeated submissions, capacity exhaustion, credential rotation/revocation, and recovery under the chosen failure policy.
 
-Local assertion tests establish rule behavior. An end-to-end test must separately demonstrate that an accepted publish reaches the target runtime's snapshot and changes the intended Production decision. See [Testing Strategy](./testing-strategy) and [Trust Model](./trust-model).
+Local assertion tests establish rule behavior. End-to-end tests must separately demonstrate, for each participating builder integration, that an accepted publish reaches its runtime's snapshot and changes the intended Production decision. Include one builder lagging or reconnecting while the others continue synchronizing; verify freshness and expiry decisions independently at each builder. See [Testing Strategy](./testing-strategy) and [Trust Model](./trust-model).

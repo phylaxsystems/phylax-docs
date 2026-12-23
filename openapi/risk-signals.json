@@ -18,7 +18,7 @@
     },
     {
       "name": "Builder feed",
-      "description": "Shared binary synchronization feed for authorized readers."
+      "description": "Shared binary synchronization feed for all participating builders. Authorized readers synchronize independently and concurrently."
     }
   ],
   "security": [
@@ -313,7 +313,7 @@
             "FeedReaderKey": []
           }
         ],
-        "description": "Builder integration, not the provider JSON API. Reader keys cover all datasets. Start with after=0&epoch=0. Complete all pages before publishing a local snapshot. See Risk Signals API Design for binary layout, MORE/RESET and frozen snapshot continuation rules.",
+        "description": "Builder-independent feed for all participating integrations, separate from the provider JSON API. Reader keys cover all datasets. Each builder maintains its own cursor and synchronizes independently; one provider submission is available to all readers without per-builder writes. Receipt by all builders at an identical time is not guaranteed. Start with after=0&epoch=0. Complete all pages before publishing a local snapshot. See Risk Signals API Design for binary layout, MORE/RESET and frozen snapshot continuation rules.",
         "parameters": [
           {
             "name": "after",

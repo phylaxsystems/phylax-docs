@@ -5,22 +5,32 @@ description: 'Bring offchain workload results into assertion policies, with expl
 
 Risk Signals lets any customer use offchain information in a Credible Layer policy. A workload publishes a value for a subject in a dataset; an assertion reads that value through PhEVM and decides whether a candidate transaction satisfies the policy. The feature is generic: address-risk scores, exposure indicators, external accounting checks, and execution approvals can use the same mechanism. Each integration defines what its values mean.
 
+Risk Signals works across all block builders integrated with Phylax’s Credible Layer. The feed and assertion interface are builder-independent; Titan is one integration, not a requirement. A customer publishes once for all participating builders.
+
 The Derive batch-verification proposal is one example of an execution-approval policy, not a requirement or a customer-specific restriction on the feature.
 
-## From Workload to Enforcement
+<span id="from-workload-to-enforcement" />
+
+## One Publication, All Participating Builders
 
 ```mermaid
 flowchart TD
-    W["Signal workload<br/>Customer or Phylax operated"] -->|"HTTPS: publish result"| S["Risk Signals store"]
-    S -->|"Feed polled asynchronously"| T["Titan local snapshot"]
-    T -->|"PhEVM local read"| A["Assertion checks policy"]
-    TX["Candidate transaction"] --> A
-    A --> E["Participating builder enforces result"]
+    W["Signal workload<br/>Customer or Phylax operated"] -->|"Publish once"| S["Risk Signals store<br/>Shared feed"]
+    subgraph B["All participating builders"]
+        A["Builder A<br/>Local snapshot<br/>Policy checks"]
+        C["Builder B<br/>Local snapshot<br/>Policy checks"]
+        N["Builder N<br/>Local snapshot<br/>Policy checks"]
+    end
+    S -->|"Feed"| A
+    S -->|"Feed"| C
+    S -->|"Feed"| N
 ```
 
-The workload can use software and data sources outside the assertion runtime. The store holds one current signal per dataset and subject. Titan fetches changes separately and supplies a pinned local snapshot to assertion execution. An assertion makes no HTTP request to the producer or store while evaluating the transaction.
+Builder A, B, and N represent all participating builder integrations. The same published update is available to every authorized builder reader as soon as the store accepts it. Builders synchronize from the shared feed in parallel; the customer does not send separate copies to each builder, and one builder does not wait for another to receive the update.
 
-A successful publish confirms a store write. It does not confirm that a builder has fetched the result, accepted a transaction, or included it onchain. Updates and removals become visible through subsequent feed synchronization; a build already using a snapshot does not change midway through evaluation. Different builders or builds can temporarily see different snapshots.
+The workload can use software and data sources outside the assertion runtime. The store holds one current signal per dataset and subject. Each builder fetches changes independently and supplies a pinned local snapshot to assertion execution through PhEVM. An assertion makes no HTTP request to the producer or store while evaluating a candidate transaction.
+
+Parallel distribution does not guarantee simultaneous receipt or use. Each builder has its own polling, network latency, synchronization progress, and build snapshots. A successful publish confirms a store write; it does not acknowledge receipt by any or all builders, transaction acceptance, or onchain inclusion. Updates and removals become visible through subsequent feed synchronization; a build already using a snapshot does not change midway through evaluation. Different builders or builds can temporarily see different snapshots, so each builder's assertion must apply the policy's freshness and expiry checks.
 
 Risk Signals adds an input to the existing [enforcement model](./trust-model). It does not replace assertion activation, trigger coverage, Ethereum guards, or transaction routing. A failed active Production assertion causes builder exclusion; it is not itself an onchain revert. Alerting observation does not establish Production enforcement.
 
