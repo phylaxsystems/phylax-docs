@@ -69,3 +69,44 @@ Documentation is automatically deployed when changes are pushed to main, compili
 ## License
 
 This documentation is licensed under the [Creative Commons Attribution 4.0 International License](LICENSE).
+
+## Interactive docs and agent access
+
+The start page offers paths for learning, integration, operations, and agents.
+`credible/policy-playground.mdx` is an explanation page with two interactive
+teaching models. `credible/docs-for-agents.mdx` is a how-to guide with a bounded
+task builder. The existing quickstart remains a local tutorial.
+
+Reusable components live in `snippets/interactive/`. `models.jsx` holds plain
+JavaScript used by the UI and tested by Node; Mintlify requires the `.jsx`
+extension for imported snippets. The playground does not execute Solidity,
+connect a wallet, send requests, or establish production protection.
+
+Keep both reading surfaces complete when changing an interaction:
+
+- Put the rule, examples, limits, and next steps in ordinary MDX outside the
+  component so they survive Markdown export and work without JavaScript.
+- Label inputs and announce changed results. Retain a selectable text fallback
+  when clipboard access fails. Check desktop, narrow screens, and keyboard use.
+- Update the model tests and the matching static examples together. Keep the
+  distinctions between a model prediction, a local test, and live enforcement.
+- Use Mintlify's generated `.md`, `llms.txt`, and `llms-full.txt` endpoints;
+  do not hand-maintain copies of the documentation. `docs.json` configures the
+  context menu and site-wide Markdown instructions.
+
+Run `pnpm test`, then use `pnpm dev` to exercise the start-page selector, all
+ownership scenarios, the outflow boundary and invalid-input states, and each
+agent task. Test the copy button and its fallback.
+
+Before merging, check a **hosted Mintlify preview**: local `mint dev` does not
+serve the generated Markdown endpoints. Verify that `llms.txt` lists both new
+pages, their `.md` responses retain the static examples and task table, the
+site-wide instructions appear, and the context-menu links work. Repeat those
+checks against production after deployment. A local build is not evidence that
+these hosted surfaces have deployed.
+
+The design follows [Tempo's documentation](https://tempo.com/docs/) and its
+[Markdown maintenance contract](https://github.com/tempoxyz/docs/blob/main/MARKDOWN.md),
+using [Mintlify React components](https://www.mintlify.com/docs/customize/react-components),
+[Markdown instructions](https://www.mintlify.com/docs/ai/markdown-export#custom-agent-instructions),
+and the [contextual menu](https://www.mintlify.com/docs/ai/contextual-menu).

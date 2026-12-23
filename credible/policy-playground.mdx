@@ -1,0 +1,42 @@
+---
+title: 'Explore Policy Decisions'
+description: 'Change ownership scenarios and outflow amounts to see what two example rules accept, reject, and cannot determine.'
+---
+
+import { PolicyPlayground } from '/snippets/interactive/PolicyPlayground.jsx';
+
+A policy encodes a decision. Changing its inputs helps reveal both the behavior you want and legitimate operations the rule would reject.
+
+<PolicyPlayground />
+
+## Ownership: the rule cannot see approval
+
+The example rule compares the owner before and after the operation. It accepts an unchanged owner and rejects a different owner. Approval is not an input to this comparison.
+
+| Candidate operation | Before | After | Example rule result |
+| --- | --- | --- | --- |
+| Keep the current owner | Owner A | Owner A | Passes |
+| Transfer to another owner | Owner A | Owner B | Rejected |
+| Approved governance transfer | Owner A | Governance | Rejected, even though the transfer is approved |
+
+This explains why a passing assertion test does not mean a policy meets every requirement. An ownership rule needs the agreed legitimate exceptions and enough information to check them. An endpoint comparison also cannot detect a temporary ownership change that is restored before the final observation.
+
+[Run the ownership example locally](./pcl-quickstart) to test the first two cases with PCL. [Test a policy's allowed and rejected cases](./test-policy-behavior) walks through the missing governance exception. [Test the limits of an ownership policy](../assertions-book/assertions/run-an-example) covers temporary changes.
+
+## Outflow: equality is inside the budget
+
+This simplified budget rule accepts a candidate when **outflow already counted + candidate outflow ≤ window limit**. All amounts use the same token unit.
+
+| Already counted | Candidate | Limit | Total if accepted | Example rule result |
+| --- | --- | --- | --- | --- |
+| 400 | 99 | 500 | 499 | Within budget; 1 token remains |
+| 400 | 100 | 500 | 500 | Within budget; 0 tokens remain |
+| 400 | 101 | 500 | 501 | Exceeds budget; reject the candidate |
+
+The calculator accepts whole amounts from 0 to 1,000,000. Empty, negative, fractional, and larger inputs are invalid; they do not produce a policy result.
+
+A deployed cumulative-flow breaker measures flows over a rolling window of per-block buckets. This illustration uses one fixed snapshot: it does not advance buckets, simulate token decimals, model simultaneous operations, or implement an assertion. See [circuit breakers](../assertions-book/assertions/circuit-breakers) for the actual mechanism and [the outflow example](../assertions-book/assertions/ass20-erc20-drain) for implementation details.
+
+## A rule result is one part of protection
+
+Neither calculation runs Solidity or submits a transaction. A local PCL test verifies behavior in its harness; production protection also depends on covered paths, active assignments, participating builders, guards, and routing. Review [the trust model](./trust-model) and [verify protection](./verify-protection) before making a claim about a deployment.

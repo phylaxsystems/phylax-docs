@@ -1,0 +1,62 @@
+---
+title: 'How to Use These Docs with an Agent'
+description: 'Find current Markdown sources, give a coding agent a bounded task, and verify its evidence before using the result.'
+---
+
+import { AgentTaskBuilder } from '/snippets/interactive/AgentTaskBuilder.jsx';
+
+Give your agent current documentation, a specific task, and the evidence you expect back. The task builder prepares a prompt with the relevant source pages.
+
+## Prerequisites
+
+Use an agent that can read HTTPS pages. For implementation or testing, also provide access to your local protocol repository, approved policy requirements, and [PCL](./credible-install).
+
+## 1. Find the current sources
+
+- Read `https://docs.phylax.systems/llms.txt` to find page URLs and descriptions.
+- Append `.md` to a page URL to read its Markdown. For example, [the enforcement overview as Markdown](./credible-layer-overview.md).
+- Use **Copy page** or **View as Markdown** in a page's context menu to hand over that page.
+- Use `https://docs.phylax.systems/llms-full.txt` only when you need broad context. For a bounded task, fetch the index and relevant pages to keep the context small.
+
+The index and Markdown are generated from the same documentation sources. Interactive pages include their rules, examples, and limitations in normal text so an agent does not need to operate browser controls.
+
+## 2. Choose a bounded task
+
+<AgentTaskBuilder />
+
+The same task choices are available without the builder:
+
+| Task | Read first | Expected output |
+| --- | --- | --- |
+| Explain the protection model | [Enforcement overview](./credible-layer-overview), [trust model](./trust-model), [policy inputs and coverage](./policy-inputs-and-coverage) | A source-linked explanation with coverage assumptions; no changes |
+| Implement and test locally | [Writing policies](./writing-your-own-policies), [testing assertions](./testing-assertions), [agent project workflow](./agentic-pcl-create-project) | Local changes mapped to the approved specification, commands, versions, results, and remaining gaps; no deployment |
+| Prepare an integration review | [Integration preparation](./evaluate-credible-layer), [integration guide](./dapp-integration), [testing strategy](./testing-strategy) | A review of contracts, coverage, guards, routing, signer authority, testing, and recovery; no remote mutations |
+
+Use this base prompt if you cannot use the builder. Add one task from the table and your local file paths:
+
+```text
+Read https://docs.phylax.systems/llms.txt and the current Markdown pages
+relevant to this task. Cite the source pages you use.
+
+Task: <one bounded outcome>
+Approved policy requirements: <local path, if applicable>
+Protocol contracts and deployment records: <local paths, if applicable>
+
+Ask for missing inputs. Do not invent addresses, CLI flags, supported
+networks, or test results. Inspect the installed pcl version and relevant
+command help before using it. Report exact commands and observed results.
+
+Distinguish local tests, deployment confirmation, activation, Alerting
+observation, and Production enforcement. Do not create platform resources,
+sign, deploy, or change live configuration. Never request private keys in chat.
+```
+
+## 3. Check the result
+
+Check that the agent cites current pages, identifies the target network, and separates observed results from predictions. For implementation, require allowed, rejected, and legitimate exception cases. A compilation result alone does not establish policy behavior or live protection.
+
+If the agent cannot retrieve a page or run a command, require it to state that limitation. Supply the missing source or resolve the environment before relying on its conclusion.
+
+## 4. Continue with a policy workflow
+
+[Build and manage policies with AI](./agentic-pcl) provides the existing installable Phylax skills. Use [the local project workflow](./agentic-pcl-create-project) for implementation and testing. [The deployment workflow](./agentic-pcl-deploy) separately covers authentication, review, authorization, and activation verification.
