@@ -27,6 +27,8 @@ Configure and test the Credible RPC on the wallet or relayer that broadcasts the
 
 Identify the broadcaster of the outer `execTransaction` and submit a harmless transaction through the agreed endpoint. Use actual submissions to test the guard and assertions; an RPC read or simulation does not verify the submission route.
 
+Use the executor's Credible RPC fee estimates for this test. Check that wallet settings or command-line flags do not override them with a tip below the [builder minimum](./transaction-experience#builder-fee-requirement). Verify the fees on the outer Ethereum transaction that executes the Safe operation, then confirm its receipt before continuing. If it times out, follow the [fee troubleshooting checks](./troubleshooting#check-for-a-low-priority-fee).
+
 ## 3. Install the Guard and Activate the Release
 
 Confirm the Registry and initial manager addresses are nonzero and the fallback threshold is greater than zero, as required by the Safe guard’s constructor. Use the reviewed deployment procedure’s `validateRegistry` check to confirm that the Registry contains code and returns well-formed responses, then deploy the Safe guard with those values. Have the Safe execute its own `setGuard` transaction through the configured route, then verify the installed address onchain. Use the [Safe integration source guide](https://github.com/phylaxsystems/credible-layer-contracts/blob/aee1973c540f397a753a41ad5db7bfce10b902f2/docs/ethereum/SAFE_GUARD.md) for the contract requirements.

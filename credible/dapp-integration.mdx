@@ -66,6 +66,8 @@ Configure the Credible RPC on each top-level submitter of protected transactions
 
 Switch and test these submitters before enabling the guard. If a configuration assertion locks the guard address or forbids `setGuard`, install the intended guard before activating that assertion.
 
+Use the Credible RPC's fee estimates in the submitting wallet or tool. If you manually override fees, keep the effective total priority fee at or above the supported builder path's **10 gwei per transaction** minimum, and allow for the base fee in the fee cap. Review the [builder fee requirement](./transaction-experience#builder-fee-requirement) before setting custom fees. Test the actual submitter's default estimation path as well as any overrides your integration uses.
+
 Ordinary reads and unprotected traffic can retain their existing providers. Test actual submission separately from RPC simulation. The Registry permits [zero-gas-price simulations](./credible-layer-contracts#zero-gas-price-calls), so simulation success does not establish that a paid transaction passes the guard or active assertions.
 
 For RPC compatibility and throughput, test the endpoint with your actual transaction types, methods, concurrency, and peak submission rate. Agree rate limits and retry behavior with the operator; measure them separately from assertion execution cost.

@@ -25,13 +25,24 @@ Choose the area that matches your problem, then find the symptom below:
 
 | Symptom | What to check |
 | --- | --- |
-| Protected transaction times out | Confirm the submitter uses the intended Credible RPC, inspect invalidation evidence and transaction status, and check nonce and fees. A timeout alone does not prove rejection. |
+| Protected transaction times out | Confirm the submitter uses the intended Credible RPC, inspect invalidation evidence and transaction status, and check nonce and [priority fees](#check-for-a-low-priority-fee). A timeout alone does not prove rejection. |
 | Included transaction reverts at the guard | Check the current block marker, Registry address, guard configuration, and whether the actual executor used the intended route. |
 | Rule is active but an operation succeeds elsewhere | Review every protected entry point, module, bypass, and fail-open condition. An active assertion alone cannot constrain nonparticipating builders. |
 | Simulation passes but submission is rejected | RPC simulation may not run the production assertion set; state and ordering can also change before inclusion. |
 | Legitimate operations remain blocked | Review false positives and the recovery path. A block-gap fallback may not activate while credible blocks continue. |
 
 Use [Ethereum Integration Planning](./dapp-integration) and [Guard Testing](./testing-credible-block-guard) to isolate coverage from assertion-logic issues.
+
+### Check for a Low Priority Fee
+
+If a protected transaction has no receipt, check its fees even when there is no assertion invalidation or explicit builder rejection reason:
+
+1. Inspect the signed outer transaction's fee fields. For a Safe operation, inspect the Ethereum transaction that calls `execTransaction`.
+2. Check wallet settings, relayer configuration, and command-line flags for manual fee overrides. Use the Credible RPC's estimates; if you set fees yourself, ensure the effective total tip meets the [10 gwei per transaction minimum](./transaction-experience#builder-fee-requirement). Check units: 1 gwei is 1,000,000,000 wei, and a per-gas fee is different from the total tip.
+3. Check that the fee cap leaves room for the priority fee above the block's base fee. Estimate the gas the transaction will consume; increasing the gas limit alone does not increase the total tip paid.
+4. If fees need correcting, have the submitter sign a transaction with suitable fees after [checking nonce, receipt, expiry, and current intent](./transaction-experience#withdrawal-queues-batches-and-retries). Resending the same signed transaction keeps the same fee settings.
+
+A timeout alone does not establish a fee failure. If the fees satisfy the requirement, continue checking routing, nonce, builder availability, and assertion evidence.
 
 ## Assertion Not Executing
 
