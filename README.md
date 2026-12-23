@@ -79,7 +79,9 @@ task builder. The existing quickstart remains a local tutorial.
 
 Reusable components live in `snippets/interactive/`. `models.jsx` holds plain
 JavaScript used by the UI and tested by Node; Mintlify requires the `.jsx`
-extension for imported snippets. The playground does not execute Solidity,
+extension for imported snippets. Import shared models at the MDX page level
+and pass them as props: the snippet compiler does not resolve nested imports.
+The playground does not execute Solidity,
 connect a wallet, send requests, or establish production protection.
 
 Keep both reading surfaces complete when changing an interaction:

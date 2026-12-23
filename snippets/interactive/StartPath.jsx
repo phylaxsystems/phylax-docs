@@ -1,6 +1,4 @@
-import { learningPaths } from '/snippets/interactive/models.jsx';
-
-export const StartPath = () => {
+export const StartPath = ({ learningPaths }) => {
   const [goal, setGoal] = useState('learn');
   const path = learningPaths[goal];
   return (

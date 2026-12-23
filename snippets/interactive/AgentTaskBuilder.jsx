@@ -1,6 +1,4 @@
-import { agentTasks, buildAgentPrompt } from '/snippets/interactive/models.jsx';
-
-export const AgentTaskBuilder = () => {
+export const AgentTaskBuilder = ({ agentTasks, buildAgentPrompt }) => {
   const [task, setTask] = useState('understand');
   const [status, setStatus] = useState('');
   const prompt = buildAgentPrompt(task);

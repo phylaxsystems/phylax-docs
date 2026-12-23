@@ -1,6 +1,4 @@
-import { ownershipCases, evaluateOwnership, evaluateOutflow } from '/snippets/interactive/models.jsx';
-
-export const PolicyPlayground = () => {
+export const PolicyPlayground = ({ ownershipCases, evaluateOwnership, evaluateOutflow }) => {
   const [scenario, setScenario] = useState('unchanged');
   const [used, setUsed] = useState('400');
   const [proposed, setProposed] = useState('100');

@@ -3,6 +3,8 @@ title: 'How to Use These Docs with an Agent'
 description: 'Find current Markdown sources, give a coding agent a bounded task, and verify its evidence before using the result.'
 ---
 
+import { agentTasks, buildAgentPrompt } from '/snippets/interactive/models.jsx';
+
 import { AgentTaskBuilder } from '/snippets/interactive/AgentTaskBuilder.jsx';
 
 Give your agent current documentation, a specific task, and the evidence you expect back. The task builder prepares a prompt with the relevant source pages.
@@ -22,7 +24,7 @@ The index and Markdown are generated from the same documentation sources. Intera
 
 ## 2. Choose a bounded task
 
-<AgentTaskBuilder />
+<AgentTaskBuilder agentTasks={agentTasks} buildAgentPrompt={buildAgentPrompt} />
 
 The same task choices are available without the builder:
 

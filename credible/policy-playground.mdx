@@ -3,11 +3,13 @@ title: 'Explore Policy Decisions'
 description: 'Change ownership scenarios and outflow amounts to see what two example rules accept, reject, and cannot determine.'
 ---
 
+import { ownershipCases, evaluateOwnership, evaluateOutflow } from '/snippets/interactive/models.jsx';
+
 import { PolicyPlayground } from '/snippets/interactive/PolicyPlayground.jsx';
 
 A policy encodes a decision. Changing its inputs helps reveal both the behavior you want and legitimate operations the rule would reject.
 
-<PolicyPlayground />
+<PolicyPlayground ownershipCases={ownershipCases} evaluateOwnership={evaluateOwnership} evaluateOutflow={evaluateOutflow} />
 
 ## Ownership: the rule cannot see approval
 
