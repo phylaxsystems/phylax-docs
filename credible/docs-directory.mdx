@@ -1,0 +1,253 @@
+---
+title: 'Documentation Directory'
+description: 'Find guides by topic and purpose, and select a small source pack for an agent.'
+---
+
+import { directoryPages } from '/snippets/interactive/directory-data.jsx';
+import { filterPages, buildSourcePack } from '/snippets/interactive/directory-models.jsx';
+import { DocsExplorer } from '/snippets/interactive/DocsExplorer.jsx';
+
+Find a page by topic or by the kind of help you need: a tutorial to practice, a how-to guide to complete a task, a reference to check facts, or an explanation to understand a design. The directory covers both the Credible Layer and Use Cases Book.
+
+<DocsExplorer pages={directoryPages} filterPages={filterPages} buildSourcePack={buildSourcePack} />
+
+## Use a focused source pack
+
+Select up to six pages for one task. The source pack lists their Markdown URLs and asks your agent to cite sources, identify missing inputs, and distinguish testing from live enforcement. Selection prepares text; it does not fetch documents, send a message, or execute a command. Start a new pack for a different task.
+
+Without the selector, copy the Markdown links from the directory below and add this instruction:
+
+```text
+Read these sources for one bounded task: <describe the task>.
+Cite the pages you use. Ask for missing inputs and report unavailable sources.
+Distinguish local tests, deployment confirmation, activation, Alerting,
+and Production enforcement. Do not infer deployment readiness from examples.
+Do not sign, deploy, or change live configuration.
+```
+
+For preset tasks and installable policy skills, use [the agent guide](./docs-for-agents). Agents can discover the full site through `https://docs.phylax.systems/llms.txt`; fetch individual Markdown pages before using the larger `llms-full.txt` export.
+
+## Complete directory
+
+This list remains usable without the interactive controls. Each entry includes its purpose, summary, and Markdown source. A reference classification describes how to read a page; it does not certify its examples for deployment. Read the limitations and evidence on the linked page.
+
+{/* directory:start */}
+
+### Credible Layer / Start Here
+
+- [Start Building with Phylax](./credible-introduction) — **Explanation**. Understand Phylax, plan an integration, try a policy, and find the guides for operating protection. [Markdown](./credible-introduction.md).
+- [Documentation Directory](./docs-directory) — **Reference**. Find guides by topic and purpose, and select a small source pack for an agent. [Markdown](./docs-directory.md).
+- [How to Use These Docs with an Agent](./docs-for-agents) — **How-to**. Find current Markdown sources, give a coding agent a bounded task, and verify its evidence before using the result. [Markdown](./docs-for-agents.md).
+- [Should you use Phylax?](./should-you-use-phylax) — **Explanation**. What to consider before adding runtime enforcement to your protocol. [Markdown](./should-you-use-phylax.md).
+- [How Ethereum Enforcement Works](./credible-layer-overview) — **Explanation**. How Phylax policies protect Ethereum operations through assertions, participating builders, and onchain guards. [Markdown](./credible-layer-overview.md).
+- [Common Questions](./faq) — **Reference**. Common questions about Phylax: contract changes, networks, RPC routing, builder protection, blocked transactions, and recovery. [Markdown](./faq.md).
+
+### Credible Layer / Start Here / Try a Policy
+
+- [Explore Policy Decisions](./policy-playground) — **Explanation**. Change ownership scenarios and outflow amounts to see what two example rules accept, reject, and cannot determine. [Markdown](./policy-playground.md).
+- [Run an Example Policy Locally](./pcl-quickstart) — **Tutorial**. Optional tutorial: run an example assertion and inspect its allowed and rejected behavior. [Markdown](./pcl-quickstart.md).
+- [Test a Policy’s Allowed and Rejected Cases](./test-policy-behavior) — **Tutorial**. Run an example policy’s tests and identify a legitimate operation the rule would reject. [Markdown](./test-policy-behavior.md).
+
+### Credible Layer / Integrate and Operate / Plan an Integration
+
+- [Work with Phylax](./work-with-phylax) — **How-to**. Work with our engineers to scope, review, test, and activate your protocol protection. [Markdown](./work-with-phylax.md).
+- [Prepare for Your Integration](./evaluate-credible-layer) — **How-to**. Prepare protocol context, failure scenarios, and existing mitigations for your first meeting with Phylax. [Markdown](./evaluate-credible-layer.md).
+- [How to Plan an Ethereum Integration](./dapp-integration) — **How-to**. Plan Ethereum assertions, contract guards, transaction routing, authorization, and recovery. [Markdown](./dapp-integration.md).
+- [How to Plan Testing Before Your Protocol Opts Into Ethereum Enforcement](./testing-strategy) — **How-to**. Plan the tests your protocol needs before opting into enforcement on Ethereum, from assertion behavior to guards, routing, and recovery. [Markdown](./testing-strategy.md).
+- [How to Test a Safe Integration](./test-safe-integration) — **Tutorial**. Run an isolated Safe pilot with an allowed call, a policy-rejected candidate, and verified cleanup. [Markdown](./test-safe-integration.md).
+- [How to Test the Credible Block Guard](./testing-credible-block-guard) — **Tutorial**. Test marker ordering, paid-call rejection, and the fail-open boundary on a local Anvil chain. [Markdown](./testing-credible-block-guard.md).
+
+### Credible Layer / Integrate and Operate / Deploy and Manage Policies
+
+- [Platform Overview](./dapp-overview) — **Reference**. Find the guides for preparing, reviewing, deploying, and operating policy releases. [Markdown](./dapp-overview.md).
+- [Use the Phylax Platform](./use-the-platform) — **How-to**. Find your project, review releases and backtests, monitor invalidations, and configure alerts. [Markdown](./use-the-platform.md).
+- [Assign a protocol manager](./assign-protocol-manager) — **How-to**. Choose the signing account that authorizes circuit breaker deployments and updates. [Markdown](./assign-protocol-manager.md).
+- [How to Review Backtesting Results](./backtesting) — **How-to**. Review historical transactions that your assertions would have invalidated before you deploy a release [Markdown](./backtesting.md).
+- [Review and Deploy Policies](./deploy-assertions-dapp) — **How-to**. Review release verification and backtests, then authorize your policies for alerting or production. [Markdown](./deploy-assertions-dapp.md).
+- [Inspect, replace, or remove a release](./managing-your-circuit-breakers) — **How-to**. Inspect active policies and manage replacement or removal of a complete release. [Markdown](./managing-your-circuit-breakers.md).
+- [How to Upgrade Protected Contracts](./upgrade-protected-contracts) — **How-to**. Coordinate policy releases, protocol upgrades, lifecycle delays, and restoration of protection. [Markdown](./upgrade-protected-contracts.md).
+
+### Credible Layer / Integrate and Operate / Monitor and Recover
+
+- [Check a Protocol’s Protection](./verify-protection) — **How-to**. Verify active policies, covered contracts, enforcement mode, and guard coverage as a protocol team, LP, or allocator. [Markdown](./verify-protection.md).
+- [Security Posture in the Explorer](./dapp-explorer) — **How-to**. Review protection summaries, operational authority, and evidence for featured projects. [Markdown](./dapp-explorer.md).
+- [How to Set Up Notifications](./setting-up-alerting) — **How-to**. Slack and PagerDuty notification support, with a Slack setup walkthrough. [Markdown](./setting-up-alerting.md).
+- [How to Investigate a Rejected Transaction](./investigate-rejected-transaction) — **How-to**. Find the failed assertion, distinguish a false positive from an execution error, and choose an approval, policy change, or retry. [Markdown](./investigate-rejected-transaction.md).
+- [How to Transfer or Recover a Protocol Manager](./recover-protocol-manager) — **How-to**. Transfer policy authority, recover a lost manager, and reconcile platform settings with onchain state. [Markdown](./recover-protocol-manager.md).
+- [Troubleshooting](./troubleshooting) — **How-to**. Resolve platform, wallet, activation, transaction submission, and local assertion-testing problems. [Markdown](./troubleshooting.md).
+
+### Credible Layer / Develop Policies / Write and Test Policies
+
+- [How to Write Your Own Policies](./writing-your-own-policies) — **How-to**. Define, implement, and test Solidity assertions for your protocol. [Markdown](./writing-your-own-policies.md).
+- [Installation](./credible-install) — **How-to**. Install the Phylax Credible Layer CLI. [Markdown](./credible-install.md).
+- [How to Test Assertions](./testing-assertions) — **How-to**. Validate assertions locally with `CredibleTest`, realistic test patterns, and gas checks [Markdown](./testing-assertions.md).
+- [Fuzz Testing](./fuzz-testing) — **How-to**. Test assertions with random inputs to identify edge cases [Markdown](./fuzz-testing.md).
+- [CI/CD Integration](./ci-cd-integration) — **How-to**. Automate assertion testing in your CI/CD pipeline [Markdown](./ci-cd-integration.md).
+- [How to Prepare a Policy Release](./apply-assertions) — **How-to**. Configure assertions and create a release on the platform using `pcl apply` [Markdown](./apply-assertions.md).
+
+### Credible Layer / Develop Policies / Policies with AI
+
+- [Build and Manage Policies with AI](./agentic-pcl) — **How-to**. Use AI coding agents to build, test, and deploy policies with pcl. [Markdown](./agentic-pcl.md).
+- [Create a Policy Project with an AI Agent](./agentic-pcl-create-project) — **How-to**. Guide an AI coding agent through creating and testing a Credible Layer assertion project [Markdown](./agentic-pcl-create-project.md).
+- [Deploy Policies with an AI Agent](./agentic-pcl-deploy) — **How-to**. Guide an AI coding agent through creating a platform project and deploying assertions on-chain [Markdown](./agentic-pcl-deploy.md).
+
+### Credible Layer / How It Works / Architecture and Principles
+
+- [Ethereum Architecture](./architecture-overview) — **Explanation**. How participating Ethereum builders, assertions, block markers, and contract guards work together. [Markdown](./architecture-overview.md).
+- [Trust Model](./trust-model) — **Explanation**. Enforcement scope, builder and guard assumptions, authorization, and recovery tradeoffs. [Markdown](./trust-model.md).
+- [Availability and Recovery](./availability-and-denial-of-service) — **Explanation**. How protected operations recover from builder outages, restrictive policies, and authority changes. [Markdown](./availability-and-denial-of-service.md).
+- [Transaction Outcomes and Retries](./transaction-experience) — **Explanation**. What users see when a transaction is checked, excluded, reverted, or waiting for inclusion, and how applications should handle retries. [Markdown](./transaction-experience.md).
+- [Managing Policy Deployments](./managing-policy-deployments) — **Explanation**. Control who can deploy, update, and remove policies for your Ethereum contracts. [Markdown](./managing-policy-deployments.md).
+- [Interface Overview](./interfaces-overview) — **Explanation**. Boundaries between Ethereum routing, builders, assertion state, credible-block marking, and guards. [Markdown](./interfaces-overview.md).
+- [Policy Control and Decentralization](./neutrality) — **Explanation**. Protocol-owned rules, participating Ethereum builders, and the authority added by enforcement. [Markdown](./neutrality.md).
+
+### Credible Layer / How It Works / Core Components
+
+- [Assertion Enforcer](./assertion-enforcer) — **Explanation**. Assertion selection and enforcement within the block-building pipeline [Markdown](./assertion-enforcer.md).
+- [PhEVM](./phevm) — **Explanation**. The Phylax EVM - a specialized execution environment for assertion enforcement [Markdown](./phevm.md).
+- [Assertion Data Availability](./assertion-da) — **Explanation**. Where Ethereum builders and the Linea sidecar obtain assertion bytecode and how they check its integrity. [Markdown](./assertion-da.md).
+
+### Credible Layer / How It Works / Assertions
+
+- [Assertions Overview](./assertions-overview) — **Explanation**. Understanding Credible Layer assertions [Markdown](./assertions-overview.md).
+- [Policy Design and Coverage](./policy-design) — **Explanation**. Understand how financial rules, observation boundaries, exceptions, and guard coverage shape useful assertions. [Markdown](./policy-design.md).
+- [What Policies Can Check](./policy-inputs-and-coverage) — **Explanation**. External data, cross-chain state, private information, cumulative limits, and the boundaries of assertion coverage. [Markdown](./policy-inputs-and-coverage.md).
+- [Development Effort](./development-effort) — **Explanation**. What determines assertion development, integration, and operational effort. [Markdown](./development-effort.md).
+- [Cheatcodes](./cheatcodes-overview) — **Explanation**. Understanding cheatcodes in the Phylax Credible Layer and why they exist [Markdown](./cheatcodes-overview.md).
+- [Local Testing vs. Production](./execution-model) — **Explanation**. How local assertion tests differ from production enforcement and onchain guard checks [Markdown](./execution-model.md).
+
+### Credible Layer / Reference
+
+- [Credible Layer Contracts](./credible-layer-contracts) — **Reference**. Ethereum assertion lifecycle, builder authorization, credible-block markers, and contract guards. [Markdown](./credible-layer-contracts.md).
+- [Glossary](./glossary) — **Reference**. Credible Layer terms, components, and lifecycle states. [Markdown](./glossary.md).
+
+### Credible Layer / Reference / CLI and Assertion SDK
+
+- [System Requirements](./system-requirements) — **Reference**. Hardware and infrastructure requirements for running the Credible Layer sidecar in production and development environments. [Markdown](./system-requirements.md).
+- [pcl CLI Reference](./cli-reference) — **Reference**. Reference documentation for `pcl` commands, options, configuration, and environment variables [Markdown](./cli-reference.md).
+- [Cheatcodes API Reference](./cheatcodes-reference) — **Reference**. Reference for deprecated, legacy, and Reshiram cheatcodes in the Phylax Credible Layer [Markdown](./cheatcodes-reference.md).
+- [credible-std Library](./credible-std-overview) — **Reference**. Reference for credible-std contracts, helpers, specs, and testing utilities [Markdown](./credible-std-overview.md).
+- [Triggers](./triggers) — **Explanation**. Understanding assertion triggers and how to use them effectively [Markdown](./triggers.md).
+
+### Credible Layer / Reference / Transaction Data APIs
+
+- [Transaction Data APIs](./use-case-mappings/intro-use-case-mapping) — **Reference**. Reference for choosing assertion inspection capabilities and understanding their constraints. [Markdown](./use-case-mappings/intro-use-case-mapping.md).
+- [Function Call Inputs](./use-case-mappings/function-call-inputs) — **Reference**. Inspect recorded call arguments and reconcile them with explicit state snapshots. [Markdown](./use-case-mappings/function-call-inputs.md).
+- [Read Logs](./use-case-mappings/read-logs) — **Reference**. Filter recorded events and compare their claims with actual state changes. [Markdown](./use-case-mappings/read-logs.md).
+- [Storage Lookup](./use-case-mappings/storage-lookups) — **Reference**. Read a known contract storage slot at a transaction or call snapshot. [Markdown](./use-case-mappings/storage-lookups.md).
+- [State Change Tracking](./use-case-mappings/state-changes) — **Reference**. Inspect writes to a known storage slot, including intermediate values hidden by endpoint comparisons. [Markdown](./use-case-mappings/state-changes.md).
+- [Call Frame Context](./use-case-mappings/call-frame-context) — **Reference**. Inspect explicit state snapshots around a matched function call. [Markdown](./use-case-mappings/call-frame-context.md).
+- [Modified Key Discovery](./use-case-mappings/modified-keys) — **Reference**. Reference for discovering mapping keys written during a transaction [Markdown](./use-case-mappings/modified-keys.md).
+
+### Credible Layer / For Network Operators
+
+- [For Ethereum Builders](./ethereum-builder-integration) — **How-to**. Scope Ethereum builder enforcement, credible-block markers, routing, and operational responsibilities. [Markdown](./ethereum-builder-integration.md).
+
+### Credible Layer / For Network Operators / L2 and Sequencer Integrations
+
+- [L2 and Sequencer Integrations](./l2-integrations/overview) — **Explanation**. Sequencer enforcement, integration planning, and L2 policy-management workflows. [Markdown](./l2-integrations/overview.md).
+- [How to Plan an L2 Integration](./l2-integrations/network-integration) — **How-to**. High-level integration path for networks and sequencers adopting the Credible Layer [Markdown](./l2-integrations/network-integration.md).
+- [Sequencer Enforcement Pipelines](./l2-integrations/validation-pipeline) — **Explanation**. Integration-specific speculative execution, rollback, response windows, and traffic controls. [Markdown](./l2-integrations/validation-pipeline.md).
+- [Linea / Besu Integration](./l2-integrations/architecture-linea) — **Explanation**. High-level integration of the Credible Layer with Linea via Besu plugins [Markdown](./l2-integrations/architecture-linea.md).
+- [L2 Platform and Compatibility Notes](./l2-integrations/platform-and-compatibility) — **Reference**. L2 platform selection, assertion specification constraints, and deployment requirements. [Markdown](./l2-integrations/platform-and-compatibility.md).
+- [How to Verify an L2 Protocol Manually](./l2-integrations/manual-verification) — **How-to**. Prepare an assertion-manager authorization request for an L2 deployment that supports manual registration. [Markdown](./l2-integrations/manual-verification.md).
+
+### Use Cases Book / Start Here
+
+- [Using the Use Cases Book](../assertions-book/assertions-book-intro) — **Explanation**. Choose a local tutorial, assertion pattern reference, or historical exploit explanation. [Markdown](../assertions-book/assertions-book-intro.md).
+- [Test the Limits of an Ownership Policy](../assertions-book/assertions/run-an-example) — **Tutorial**. Test a permitted operation, a rejected ownership change, and the limit of an endpoint check [Markdown](../assertions-book/assertions/run-an-example.md).
+- [Flow-Limit and Anomaly-Gated Policies](../assertions-book/assertions/circuit-breakers) — **Explanation**. How cumulative flow, rate, and anomaly-gated policies constrain transactions [Markdown](../assertions-book/assertions/circuit-breakers.md).
+
+### Use Cases Book / Policy Patterns
+
+- [Assertion Pattern Catalog](../assertions-book/assertions/use-cases-index) — **Reference**. Choose an assertion pattern to implement the policy for the operation you need to protect [Markdown](../assertions-book/assertions/use-cases-index.md).
+- [Reusable Patterns](../assertions-book/assertions/reusable-patterns) — **Reference**. Seven small assertion examples with configuration, scenarios, and adaptation limits [Markdown](../assertions-book/assertions/reusable-patterns.md).
+- [Anomaly-Gated Policies](../assertions-book/assertions/anomaly-gated-policies) — **Explanation**. Use the anomaly detector to check flagged borrows and collateral withdrawals [Markdown](../assertions-book/assertions/anomaly-gated-policies.md).
+
+### Use Cases Book / Policy Patterns / Circuit Breakers
+
+- [Balancer Vault Outflow Breaker](../assertions-book/assertions/balancer-outflow) — **Reference**. Configure a token-level net outflow budget for the Balancer V3 Vault [Markdown](../assertions-book/assertions/balancer-outflow.md).
+- [ERC-20 Cumulative Outflow Breaker](../assertions-book/assertions/ass20-erc20-drain) — **Reference**. Configuration, behavior, and limits of a rolling net outflow assertion [Markdown](../assertions-book/assertions/ass20-erc20-drain.md).
+- [ERC-20 Cumulative Inflow Breaker](../assertions-book/assertions/ass22-erc20-inflow-breaker) — **Reference**. Configuration, behavior, and limits of a rolling net inflow assertion [Markdown](../assertions-book/assertions/ass22-erc20-inflow-breaker.md).
+- [outflowRate and inflowRate](../assertions-book/assertions/rate-of-change-circuit-breakers) — **Reference**. Reference for the flow-rate context returned by cumulative ERC20 flow triggers [Markdown](../assertions-book/assertions/rate-of-change-circuit-breakers.md).
+- [Native ETH Outflow](../assertions-book/assertions/ass21-ether-drain) — **Reference**. Requirements for a transaction-level native-asset outflow limit [Markdown](../assertions-book/assertions/ass21-ether-drain.md).
+
+### Use Cases Book / Policy Patterns / Authority and Configuration
+
+- [Implementation Address Lock](../assertions-book/assertions/ass01-impl-addr-change) — **Reference**. Detect a change to a configured proxy implementation slot [Markdown](../assertions-book/assertions/ass01-impl-addr-change.md).
+- [Accredited Caller Gate](../assertions-book/assertions/ass04-kyc-whitelist) — **Reference**. Check immediate callers against an accreditation registry [Markdown](../assertions-book/assertions/ass04-kyc-whitelist.md).
+- [Owner and Admin Locks](../assertions-book/assertions/ass05-ownership-change) — **Reference**. Reject final changes to owner and admin storage slots [Markdown](../assertions-book/assertions/ass05-ownership-change.md).
+- [Timelock Activation Bounds](../assertions-book/assertions/ass09-timelock-verification) — **Reference**. Check the delay configured when a timelock becomes active [Markdown](../assertions-book/assertions/ass09-timelock-verification.md).
+- [AMM Fee Allowlist](../assertions-book/assertions/ass14-fee-calculations) — **Reference**. Restrict the fee values stored for stable and volatile pools [Markdown](../assertions-book/assertions/ass14-fee-calculations.md).
+- [Paused Balance Bound](../assertions-book/assertions/ass17-panic-state-validation) — **Reference**. Restrict a recorded balance while the contract was already paused [Markdown](../assertions-book/assertions/ass17-panic-state-validation.md).
+
+### Use Cases Book / Policy Patterns / Accounting and Operation Results
+
+- [Reserve Product Floor](../assertions-book/assertions/ass06-constant-product) — **Reference**. Reject a decrease in the product of two recorded reserves [Markdown](../assertions-book/assertions/ass06-constant-product.md).
+- [Deposit Supply Delta](../assertions-book/assertions/ass08-sum-of-all-positions) — **Reference**. Compare a deposit amount with the change in recorded supply [Markdown](../assertions-book/assertions/ass08-sum-of-all-positions.md).
+- [Borrowed Supply Bound](../assertions-book/assertions/ass19-tokens-borrowed-invariant) — **Reference**. Keep recorded aggregate borrowing within recorded supply [Markdown](../assertions-book/assertions/ass19-tokens-borrowed-invariant.md).
+- [Asset and Share Units](../assertions-book/assertions/ass12-erc4626-assets-to-shares) — **Reference**. Understand the limits of a raw assets-to-shares comparison [Markdown](../assertions-book/assertions/ass12-erc4626-assets-to-shares.md).
+- [Deposit and Withdrawal Share Price](../assertions-book/assertions/ass13-erc4626-deposit-withdraw) — **Reference**. Check share-price endpoints around two ERC-4626 operations [Markdown](../assertions-book/assertions/ass13-erc4626-deposit-withdraw.md).
+- [Harvest Balance and Share Price](../assertions-book/assertions/ass18-harvest-increases-balance) — **Reference**. Check two recorded values before and after a harvest call [Markdown](../assertions-book/assertions/ass18-harvest-increases-balance.md).
+
+### Use Cases Book / Policy Patterns / Solvency
+
+- [Lending Health Factor](../assertions-book/assertions/ass07-lending-health-factor) — **Reference**. Check post-call health for a simplified lending interface [Markdown](../assertions-book/assertions/ass07-lending-health-factor.md).
+- [Liquidation Health Improvement](../assertions-book/assertions/ass16-liquidation-health-factor) — **Reference**. Use call snapshots to compare health before and after liquidation [Markdown](../assertions-book/assertions/ass16-liquidation-health-factor.md).
+
+### Use Cases Book / Policy Patterns / Oracle and Valuation
+
+- [Oracle Freshness](../assertions-book/assertions/ass10-oracle-validation) — **Reference**. Freshness requirements and snapshot limits of the oracle example [Markdown](../assertions-book/assertions/ass10-oracle-validation.md).
+- [TWAP Deviation](../assertions-book/assertions/ass11-twap-deviation) — **Reference**. Limits of the legacy spot-to-TWAP comparison [Markdown](../assertions-book/assertions/ass11-twap-deviation.md).
+- [Tick Bounds and Spacing](../assertions-book/assertions/ass15-price-within-ticks) — **Reference**. Distinguish current pool ticks from initialized position ticks [Markdown](../assertions-book/assertions/ass15-price-within-ticks.md).
+- [In-Transaction Oracle Changes](../assertions-book/assertions/ass28-intra-tx-oracle-deviation) — **Reference**. Compare covered oracle updates with explicit call snapshots [Markdown](../assertions-book/assertions/ass28-intra-tx-oracle-deviation.md).
+
+### Use Cases Book / Protocol-specific Policies
+
+- [ERC-4626 Policies](../assertions-book/assertions/vault-policies) — **Reference**. Combine call-level share-price checks with a cumulative token outflow limit [Markdown](../assertions-book/assertions/vault-policies.md).
+- [Aave V3 Assertion Catalog (Experimental)](../assertions-book/assertions/aave-v3-suite) — **Reference**. Reference catalog for an experimental Aave V3 fork, with intentional defects and explicit validation limits. [Markdown](../assertions-book/assertions/aave-v3-suite.md).
+- [Optimism FMA Catalog](../assertions-book/assertions/optimism-fma-suite) — **Reference**. Assertions for Optimism's Failure Mode Analysis [Markdown](../assertions-book/assertions/optimism-fma-suite.md).
+
+### Use Cases Book / Attack Case Studies
+
+- [Hack Case Studies](../assertions-book/previous-hacks/prev-hacks-index) — **Explanation**. Historical failure mechanisms grouped by risk domain, with proposed policies and evidence limits. [Markdown](../assertions-book/previous-hacks/prev-hacks-index.md).
+
+### Use Cases Book / Attack Case Studies / Cross-chain Verification
+
+- [KelpDAO / rsETH LayerZero Configuration Incident](../assertions-book/previous-hacks/kelpdao-rseth-layerzero-configuration) — **Explanation**. Reported cross-chain verification failure affecting KelpDAO rsETH and assertion patterns that could constrain similar inflow risk [Markdown](../assertions-book/previous-hacks/kelpdao-rseth-layerzero-configuration.md).
+
+### Use Cases Book / Attack Case Studies / Authority and Configuration
+
+- [Drift Admin Takeover](../assertions-book/previous-hacks/drift-security-council-takeover) — **Explanation**. Reported Drift administrative takeover and assertion patterns for constraining high-impact governance actions [Markdown](../assertions-book/previous-hacks/drift-security-council-takeover.md).
+- [Bybit Safe Wallet Compromise](../assertions-book/previous-hacks/bybit-safe-ui) — **Explanation**. Attack mechanism and inline Reshiram assertion example for Bybit Safe Wallet Compromise [Markdown](../assertions-book/previous-hacks/bybit-safe-ui.md).
+- [Radiant Capital Ownership Takeover](../assertions-book/previous-hacks/hack1-radiant-capital) — **Explanation**. Attack mechanism and inline Reshiram assertion example for Radiant Capital Ownership Takeover [Markdown](../assertions-book/previous-hacks/hack1-radiant-capital.md).
+- [UxLink Multisig Compromise](../assertions-book/previous-hacks/uxlink-multisig-hack) — **Explanation**. Attack mechanism and inline Reshiram assertion example for UxLink Multisig Compromise [Markdown](../assertions-book/previous-hacks/uxlink-multisig-hack.md).
+
+### Use Cases Book / Attack Case Studies / Accounting and Rounding
+
+- [Balancer V2 Stable Pool Rate Manipulation](../assertions-book/previous-hacks/balancer-v2-stable-rate-exploit) — **Explanation**. Attack mechanism and inline Reshiram assertion example for Balancer V2 Stable Pool Rate Manipulation [Markdown](../assertions-book/previous-hacks/balancer-v2-stable-rate-exploit.md).
+- [Bunni Withdrawal Rounding](../assertions-book/previous-hacks/bunni-xyz-rounding-error) — **Explanation**. Attack mechanism and inline Reshiram assertion example for Bunni Withdrawal Rounding [Markdown](../assertions-book/previous-hacks/bunni-xyz-rounding-error.md).
+- [Abracadabra Debt-Share Rounding](../assertions-book/previous-hacks/abracadabra-rounding-error) — **Explanation**. Attack mechanism and inline Reshiram assertion example for Abracadabra Debt-Share Rounding [Markdown](../assertions-book/previous-hacks/abracadabra-rounding-error.md).
+- [Vestra DAO Repeated Unstake](../assertions-book/previous-hacks/hack2-vestra-dao) — **Explanation**. Attack mechanism and inline Reshiram assertion example for Vestra DAO Repeated Unstake [Markdown](../assertions-book/previous-hacks/hack2-vestra-dao.md).
+- [Compound Reward Accrual Upgrade Bug](../assertions-book/previous-hacks/compound-upgrade-bug) — **Explanation**. Attack mechanism and inline Reshiram assertion example for Compound Reward Accrual Upgrade Bug [Markdown](../assertions-book/previous-hacks/compound-upgrade-bug.md).
+- [Abracadabra GMX V2 Order Accounting](../assertions-book/previous-hacks/abracadabra-gmx-v2-exploit) — **Explanation**. Attack mechanism and inline Reshiram assertion example for Abracadabra GMX V2 Order Accounting [Markdown](../assertions-book/previous-hacks/abracadabra-gmx-v2-exploit.md).
+- [First-Depositor Share Inflation](../assertions-book/previous-hacks/first-depositor) — **Explanation**. Attack mechanism and inline Reshiram assertion example for First-Depositor Share Inflation [Markdown](../assertions-book/previous-hacks/first-depositor.md).
+
+### Use Cases Book / Attack Case Studies / Oracle and Valuation
+
+- [GMX V1 AUM Manipulation](../assertions-book/previous-hacks/gma-aum-jul25-hack) — **Explanation**. Attack mechanism and inline Reshiram assertion example for GMX V1 AUM Manipulation [Markdown](../assertions-book/previous-hacks/gma-aum-jul25-hack.md).
+- [KiloEx Forwarder and Price Manipulation](../assertions-book/previous-hacks/kiloex-price-manipulation-hack) — **Explanation**. Attack mechanism and inline Reshiram assertion example for KiloEx Forwarder and Price Manipulation [Markdown](../assertions-book/previous-hacks/kiloex-price-manipulation-hack.md).
+- [Vicuna LP Token Valuation](../assertions-book/previous-hacks/vicuna-finance-hack) — **Explanation**. Attack mechanism and inline Reshiram assertion example for Vicuna LP Token Valuation [Markdown](../assertions-book/previous-hacks/vicuna-finance-hack.md).
+- [Cream Vault-Share Valuation](../assertions-book/previous-hacks/cream-finance-2) — **Explanation**. Attack mechanism and inline Reshiram assertion example for Cream Vault-Share Valuation [Markdown](../assertions-book/previous-hacks/cream-finance-2.md).
+
+### Use Cases Book / Attack Case Studies / Solvency and Operation Results
+
+- [Abracadabra Cook Solvency Flag](../assertions-book/previous-hacks/abracadabra-hack-3) — **Explanation**. Attack mechanism and inline Reshiram assertion example for Abracadabra Cook Solvency Flag [Markdown](../assertions-book/previous-hacks/abracadabra-hack-3.md).
+- [Euler Donation and Account Health](../assertions-book/previous-hacks/euler-finance-donation-hack) — **Explanation**. Attack mechanism and inline Reshiram assertion example for Euler Donation and Account Health [Markdown](../assertions-book/previous-hacks/euler-finance-donation-hack.md).
+- [Visor Unbacked Share Minting](../assertions-book/previous-hacks/visor-finance-unrestricted-mint) — **Explanation**. Attack mechanism and inline Reshiram assertion example for Visor Unbacked Share Minting [Markdown](../assertions-book/previous-hacks/visor-finance-unrestricted-mint.md).
+
+### Additional references
+
+- [OP Stack Integration Planning](./l2-integrations/architecture-op-stack) — **Explanation**. Plan assertion enforcement for an OP Stack sequencer integration. [Markdown](./l2-integrations/architecture-op-stack.md).
+
+{/* directory:end */}

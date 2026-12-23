@@ -112,3 +112,14 @@ The design follows [Tempo's documentation](https://tempo.com/docs/) and its
 using [Mintlify React components](https://www.mintlify.com/docs/customize/react-components),
 [Markdown instructions](https://www.mintlify.com/docs/ai/markdown-export#custom-agent-instructions),
 and the [contextual menu](https://www.mintlify.com/docs/ai/contextual-menu).
+
+### Complete docs directory
+
+`credible/docs-directory.mdx` provides a filterable directory and a bounded agent
+source selector. Its static Markdown directory and the browser data are generated
+from the same page titles, descriptions, navigation, and reviewed Diataxis roles.
+After adding, moving, or renaming a page, classify it in `scripts/doc-types.json`
+and run `pnpm docs:directory`. CI checks for stale output and missing pages.
+`qa/docs-coverage.md` inventories every authored page, including compatibility
+pages outside the sidebar. `qa/user-stories.md` records interaction and hosted
+export verification separately from technical-example evidence.
