@@ -187,6 +187,8 @@ The accounts or services that submit protected Ethereum transactions need a rout
 
 A pending transaction may be waiting for inclusion, excluded by a policy, or submitted through a route that cannot execute the protected call. An onchain guard revert has a receipt; builder exclusion may have no onchain receipt or revert reason.
 
+The supported Ethereum builder path also requires at least **10 gwei in total priority fees per transaction**. Use the Credible RPC's fee estimates and avoid manual overrides below that minimum. The [effective tip depends on gas used and the fee cap](./transaction-experience#builder-fee-requirement); a low tip may prevent inclusion without an assertion invalidation. Follow the [fee checks](./troubleshooting#check-for-a-low-priority-fee) if the transaction remains pending.
+
 [Investigate the transaction](./investigate-rejected-transaction) to identify the outcome before retrying. [Transaction outcomes and retries](./transaction-experience) explains what wallets and frontends should show.
 
 ### Does the Credible RPC guarantee privacy, inclusion, or latency?

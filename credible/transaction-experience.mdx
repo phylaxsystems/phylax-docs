@@ -17,6 +17,7 @@ Use simulation to catch problems before signing, and use the actual receipt and 
 | --- | --- | --- |
 | The RPC accepted the transaction | A transaction hash, but no receipt yet | Show **Pending** and keep checking status. |
 | A participating builder rejected it because an assertion failed | An invalidation report; there may be no onchain receipt | Explain the policy rejection when you have matching evidence and link to support or the project's investigation view. |
+| The transaction's total priority fee is below the builder minimum | No receipt; an explicit rejection reason or assertion invalidation may be absent | Check the signed transaction's fees against the [builder fee requirement](#builder-fee-requirement). |
 | It was included and reverted at a guard or native contract check | A failed onchain receipt and gas spent | Show **Failed** and inspect the execution trace. |
 | It passed checks but has not been selected for a block | No receipt yet | Check nonce, fees, routing, and builder availability. |
 | It was included successfully | A successful receipt | Show the confirmation state appropriate for your application. |
@@ -26,6 +27,14 @@ A timeout leaves the outcome unresolved. An invalidation report records a partic
 Assertion rejection happens before inclusion, so its reason and trace live in the platform. The authorized team can inspect them in [Investigate a Rejected Transaction](./investigate-rejected-transaction). Builder exclusion consumes no onchain execution gas; an included guard revert does.
 
 Assertions execute offchain, so their execution cost is separate from the user's onchain gas. Guards, block markers, and policy-management transactions do use gas. The overhead depends on the guard and call path; compare the same allowed operation with and without the guard in your integration tests, and measure registration or policy changes separately.
+
+## Builder Fee Requirement
+
+The currently supported Ethereum builder path requires a **minimum total priority fee of 10 gwei per transaction**. The total tip is the effective priority fee per gas multiplied by the gas used. This is a builder inclusion requirement, separate from assertion checks; meeting it does not guarantee inclusion.
+
+For EIP-1559 transactions, the effective priority fee per gas is the smaller of `maxPriorityFeePerGas` and `maxFeePerGas - baseFeePerGas`, provided the fee cap covers the block's base fee. A low fee cap can therefore reduce the tip even when the configured priority fee looks sufficient. The total uses gas consumed, not the transaction's gas limit.
+
+Credible RPC fee estimates are the starting point for the submitting wallet or tool. A manual override can lower the signed transaction's tip below the builder minimum, and the RPC cannot change fees after signing. The [submission setup](./dapp-integration#configure-transaction-submission) and [fee troubleshooting checks](./troubleshooting#check-for-a-low-priority-fee) cover what to verify.
 
 ## Withdrawal Queues, Batches, and Retries
 
