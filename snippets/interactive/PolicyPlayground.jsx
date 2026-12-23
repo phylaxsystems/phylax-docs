@@ -36,7 +36,7 @@ export const PolicyPlayground = ({ ownershipCases, evaluateOwnership, evaluateOu
           {flow.error ? <p>{flow.error}</p> : <>
             <p className="font-semibold">{flow.allowed ? 'Within the example budget' : 'Exceeds the example budget'}</p>
             <p className="mt-2">{used} + {proposed} = {flow.total} tokens; limit {limit}.</p>
-            <p className="mt-2">{flow.allowed ? `${flow.remaining} tokens would remain in this snapshot.` : 'The candidate would exceed the limit and is rejected by this rule.'}</p>
+            <p className="mt-2">{flow.allowed ? `${flow.remaining} ${flow.remaining === 1 ? 'token' : 'tokens'} would remain in this snapshot.` : 'The candidate would exceed the limit and is rejected by this rule.'}</p>
           </>}
         </div>
         <button type="button" className="mt-4 rounded-lg border px-4 py-2 font-medium" onClick={() => { setUsed('400'); setProposed('100'); setLimit('500'); }}>Reset outflow example</button>
