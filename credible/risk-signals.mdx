@@ -10,7 +10,7 @@ The Derive batch-verification proposal is one example of an execution-approval p
 ## From Workload to Enforcement
 
 ```mermaid
-flowchart LR
+flowchart TD
     W["Signal workload<br/>Customer or Phylax operated"] -->|"HTTPS: publish result"| S["Risk Signals store"]
     S -->|"Feed polled asynchronously"| T["Titan local snapshot"]
     T -->|"PhEVM local read"| A["Assertion checks policy"]
