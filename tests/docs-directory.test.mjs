@@ -16,7 +16,9 @@ test('the directory covers every authored MDX page and outputs are current', () 
 test('search combines terms and independent filters without losing source pages', () => {
   assert.equal(filterPages(pages, '').length, pages.length);
   assert.ok(filterPages(pages, '  OWNERSHIP   policy ').some(p => p.route.endsWith('run-an-example')));
+  assert.ok(filterPages(pages, '', 'Use Cases Book').length > 0);
   assert.ok(filterPages(pages, '', 'Use Cases Book').every(p => p.section.startsWith('Use Cases Book')));
+  assert.ok(filterPages(pages, '', '', 'Tutorial').length > 0);
   assert.ok(filterPages(pages, '', '', 'Tutorial').every(p => p.type === 'Tutorial'));
   assert.deepEqual(filterPages(pages, 'no-such-doc-xyz'), []);
   assert.deepEqual(filterPages(pages, 'ownership', 'Credible Layer', 'Tutorial'), filterPages(pages, 'ownership').filter(p => p.type === 'Tutorial' && p.section.startsWith('Credible Layer')));

@@ -50,6 +50,7 @@ const groups = Map.groupBy(pages, page => page.section);
 const directory = [...groups].map(([section, entries]) => `### ${section}\n\n` + entries.map(page => `- [${page.title}](${link(page.route)}) — **${page.type}**. ${page.description} [Markdown](${link(page.route, '.md')}).`).join('\n')).join('\n\n');
 const path = 'credible/docs-directory.mdx';
 const source = read(path);
+if (!source.includes('{/* directory:start */}') || !source.includes('{/* directory:end */}')) throw new Error('Missing directory generation markers');
 outputs.set(path, source.replace(/\{\/\* directory:start \*\/\}[\s\S]*\{\/\* directory:end \*\/\}/, `{/* directory:start */}\n\n${directory}\n\n{/* directory:end */}`));
 const audit = '# Documentation coverage\n\nGenerated from every authored page under `credible/` and `assertions-book/`, including pages outside the sidebar. This inventory records purpose and discovery coverage; it is not a claim that every technical example was executed. The directory and source selector use the same metadata. Run `pnpm docs:directory` after navigation or frontmatter changes.\n\n| Page | Primary role | Discovery section |\n| --- | --- | --- |\n' + pages.map(p => `| [${p.title}](../${p.route}.mdx) | ${p.type} | ${p.section} |`).join('\n') + '\n';
 outputs.set('qa/docs-coverage.md', audit);

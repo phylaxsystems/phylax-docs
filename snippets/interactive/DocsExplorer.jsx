@@ -45,7 +45,7 @@ export const DocsExplorer = ({ pages, filterPages, buildSourcePack }) => {
       </ul>
       {!matches.length && <p className="my-4">No pages match these filters. Try fewer words or clear the filters.</p>}
       <div className="mt-5 border-t pt-4">
-        <h3 className="font-semibold">Your source pack ({selected.length}/6)</h3>
+        <h2 className="font-semibold">Your source pack ({selected.length}/6)</h2>
         <p className="text-sm mt-2">Selections stay in this tab while you filter. Reloading clears them. No documents are sent to an agent.</p>
         {selected.length >= 6 && <p role="status" className="text-sm mt-2">Six sources selected. Remove a source before adding another.</p>}
         {!!selected.length && <>
