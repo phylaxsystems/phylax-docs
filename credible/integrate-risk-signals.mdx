@@ -160,7 +160,7 @@ Use the same proposed borrow for each case. Keep other policy inputs valid. A pa
 | Healthy feed, but the provider stops refreshing clearance | Reject once the approval expires |
 | Provider restores clearance and the builder starts a new build with the update | Pass |
 
-Record the observation, store receipt, first build using the change, and assertion result for **each** target builder. Check [Alerting and Production behavior](./testing-strategy) separately. A failed active Production assertion excludes the entire transaction at that builder, including any other operations in the same transaction.
+Record the observation, store receipt, [reader sync time](./risk-signals-reference#reader-timing-and-health), first build using the change, and assertion result for **each** target builder. Check [Alerting and Production behavior](./testing-strategy) separately. A failed active Production assertion excludes the entire transaction at that builder, including any other operations in the same transaction.
 
 ## 5. Handle Failed Updates
 

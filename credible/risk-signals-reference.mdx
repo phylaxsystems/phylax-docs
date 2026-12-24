@@ -94,6 +94,22 @@ The store permits up to 10 datasets and 10,000 live rows per dataset. Expired ro
 
 Accepted operations are journaled; removal and purge do not erase history, which has no automatic deletion. A full database can reject writes, including purges. Plan disk capacity, backups, and retention separately from signal expiry.
 
+### Reader Timing and Health
+
+The reference reader targets one poll per second and runs one request at a time. A poll can process up to 16 pages. If more pages remain, the reader resumes on a later poll and keeps the last complete snapshot available. The [provider write limit](./risk-signals-api#submit-and-receipt) is independent of this schedule. Neither interval bounds the time from a decision to its first use in a build.
+
+These are implementation details of the V1 reader and store. Confirm the deployed configuration and which metrics your operator exposes.
+
+| Operator metric | What it tells you |
+| --- | --- |
+| `risk_signals_store_dataset_last_submit_timestamp_seconds` | Time of the last accepted write to the dataset. A no-op advances it. Check the specific row and the provider's observation time separately. |
+| `credible_signal_feed_synced` | A value of `1` means the reader has a complete snapshot. It can stay at `1` after a failed poll. |
+| `credible_signal_feed_synced_at_seconds` | Store time covered by the reader's last complete sync. An empty poll can advance it. A build already in progress can use an older snapshot. |
+| `credible_signal_feed_last_error` | A nonzero code records a poll failure. A successful poll clears it. |
+| `credible_signal_feed_evictions_total` | Capacity evictions since startup, including changes still awaiting publication. A healthy feed can be missing a subject. |
+
+For example, if the sync time advances but a clearance expires, check the provider's observation and the [stored row](./risk-signals-api#read-back-and-pagination). If the store holds a new result but the sync time stalls, check the affected reader's errors and progress. Only the [assertion reads](#assertion-reads) describe the snapshot used for that decision.
+
 ## Integration Validation
 
 Before activation, test:
