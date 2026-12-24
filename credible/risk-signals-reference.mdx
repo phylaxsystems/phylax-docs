@@ -1,0 +1,65 @@
+---
+title: 'Risk Signals Runtime Reference'
+description: 'Dataset identifiers, PhEVM reads, freshness semantics, runtime compatibility, and service limits.'
+---
+
+This reference covers assertion lookups, runtime compatibility, and store limits. See [Risk Signals](./risk-signals) for workload ownership and security, or the [API reference](./risk-signals-api) for endpoints, schemas, and examples.
+
+## Dataset and Subject
+
+| Field | Representation | Meaning |
+| --- | --- | --- |
+| Dataset slug | Provisioned string | Namespace used in provider API paths. |
+| Assertion dataset | `bytes32`, the hash of the exact slug | For example, `keccak256("example-dataset")`. |
+| Subject | `bytes32` identifier | Lookup key within a dataset. An address is left-padded to 32 bytes, equivalent to `bytes32(uint256(uint160(account)))`. |
+| Value | `uint256` | Provider-defined value. Zero can be a present, valid value. |
+
+There is one current row per dataset and subject. A later write to the same subject replaces its current value and validity period. Different subjects retain independent rows.
+
+## Provider Writes
+
+The [provider API](./risk-signals-api#submit-and-receipt) atomically sets and removes rows using a dataset-scoped key. A receipt confirms the store write; builders see it after feed synchronization.
+
+## Provider Reads
+
+[Read-back endpoints](./risk-signals-api#read-back-and-pagination) return stored rows and paginated lists. These reads do not identify the snapshot used by a builder.
+
+## Assertion Reads
+
+`riskSignal(bytes32 dataset, bytes32 subject)` returns a `PhEvm.RiskSignal` from the snapshot pinned for the build:
+
+| Return field | Type | Meaning |
+| --- | --- | --- |
+| `value` | `uint256` | Provider-defined value. |
+| `updatedAt` | `uint64` | Unix seconds when the store last changed the row. Zero means no signal was returned. |
+| `validUntil` | `uint64` | First expired Unix second, or `NO_EXPIRY`. |
+
+Missing, removed, or evicted subjects and unavailable snapshots return all zeroes. A present row can have value zero: use `updatedAt`, not `value`, to distinguish absence. Expired rows are returned unchanged. For a finite expiry, the signal is expired when `block.timestamp` is greater than or equal to `validUntil`.
+
+`riskSignalSyncedAt()` returns a `uint64` Unix timestamp for the store time covered by that same pinned snapshot. Zero means no synchronization has completed. A completed empty incremental poll can refresh this timestamp without changing any row. Failed or partial polls do not refresh it; a frozen multi-page rebuild uses the time of its initial snapshot.
+
+Feed age and row age are separate. A policy imposing a maximum feed age must handle zero timestamps and future timestamps explicitly before calculating age, and define any permitted clock skew. Producer-observation age needs its own agreed representation; the generic row does not carry it.
+
+### Compatibility
+
+These precompiles require `AssertionSpec.Reshiram` or `AssertionSpec.Experimental` and a runtime implementing them. Use the supported production specification agreed for your deployment; `Experimental` is not a compatibility workaround. Confirm the exact runtime and feed configuration before activation.
+
+The inspected `credible-std` interface declares `riskSignal`, but does not yet declare `riskSignalSyncedAt`, although the inspected executor implements it. Assertions needing the freshness getter require a matching local interface with the signature `function riskSignalSyncedAt() external view returns (uint64)`, called at the existing `ph` address, until their library exposes it. Verify this against the library revision used by your project. Do not treat successful compilation as proof that the target runtime supports the getter.
+
+## Delivery, Capacity, and Retention
+
+Each participating builder independently polls the [shared feed](./risk-signals-api#builder-feed-schema) and publishes a snapshot after a complete fetch. During interruptions it can retain the previous snapshot. Readers cover all datasets and have bounded memory, so a missing row can reflect eviction as well as absence from the store.
+
+The store permits up to 10 datasets and 10,000 live rows per dataset. Expired rows count toward capacity until removed. At startup and every minute, cleanup removes up to 100 expired rows per dataset. Confirm deployed limits during provisioning.
+
+Accepted operations are journaled; removal and purge do not erase history, which has no automatic deletion. A full database can reject writes, including purges. Plan disk capacity, backups, and retention separately from signal expiry.
+
+## Integration Validation
+
+Before activation, test:
+
+- **Policy decisions:** approvals, rejections, valid zero values, missing subjects, wrong datasets, and expiry equality.
+- **Freshness:** stale/unavailable feeds, future timestamps, producer stoppage with a healthy feed, and updates or removals awaiting propagation.
+- **Operations:** out-of-order writes, repeated submissions, capacity exhaustion, credential rotation/revocation, and recovery under the chosen failure policy.
+
+For each participating builder, demonstrate that an accepted publish reaches its runtime snapshot and changes the intended Production decision. Include one builder lagging or reconnecting while others synchronize. Local assertion tests alone do not establish end-to-end delivery. See [Testing Strategy](./testing-strategy).

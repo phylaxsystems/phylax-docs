@@ -19,6 +19,8 @@ Assertions can read known mapping keys or use [Modified Keys](./use-case-mapping
 
 External data reaches assertions through supported execution inputs, such as onchain oracle state, an allowlist, or authenticated data supplied to a contract. Assertions cannot make arbitrary HTTP requests during execution. An external service can update that data; the assertion checks the resulting value and its validity conditions.
 
+[Risk Signals](./risk-signals) lets any customer publish offchain results once for all builders integrated with Phylax. Builders synchronize in parallel; assertions read local snapshots and check freshness, expiry, and failure policy. Workloads can be customer-operated or Phylax-operated under an agreed hosting arrangement. See the [workload comparison](./risk-signals#who-runs-the-signal-workload) for trust and data-access responsibilities.
+
 A price feed, KYC list, address-risk score, or proof-verification result has four properties that affect the policy:
 
 - **Authority:** who publishes or signs the input, and who can change that authority.
@@ -72,13 +74,15 @@ Interest accrual, rounding, fees, and share conversions can produce small differ
 
 A useful tolerance accommodates expected arithmetic differences while preserving the rule's intended limit. [Testing Assertions](./testing-assertions) and [Backtesting](./backtesting) show how to compare calculations and exercise allowed and violating cases.
 
-For a settlement-price check against net asset value (NAV), the specification needs to resolve:
+### Example: Comparing Settlement Price with NAV per Share
+
+Comparing a settlement price with net asset value (NAV) per share depends on these specification choices:
 
 | Choice | Why it matters |
 | --- | --- |
 | Reference value | Total fund NAV and NAV per share are different quantities. Define assets, liabilities, share supply, decimals, and the conversion to settlement-price units. |
 | Observation time | Pre-operation, post-operation, and per-call values can differ during deposits, redemptions, fee accrual, and batched settlement. |
-| Tolerance | Define an absolute or relative bound, the denominator, inclusive or exclusive boundaries, rounding, and zero-value behavior. A proposed 10 bps tolerance is 0.1%, not a universal default. |
+| Tolerance | Define an absolute or relative bound, the denominator, inclusive or exclusive boundaries, rounding, and zero-value behavior. |
 | Fees and batches | Define whether the price includes fees, whether requests are checked individually or in aggregate, and how rounding accumulates across a batch. |
 | Data coverage | A single-chain calculator does not establish a multi-chain fund's NAV without the required representation of other positions. Missing, stale, or failed reads need specified behavior. |
 

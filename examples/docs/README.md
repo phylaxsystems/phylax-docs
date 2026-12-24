@@ -43,3 +43,18 @@ exploit replay are outside these synthetic tests. Bunni and GMX V2 examples
 require readers adapted to the actual protocol; the fixtures do not supply those
 integrations. A successful fixture does not independently verify a deployed
 contract's ABI, storage layout, or economics.
+
+## Anomaly trigger example
+
+`src/AnomalyLending.a.sol` is the complete example displayed in
+[Anomaly-Gated Policies](../../assertions-book/assertions/anomaly-gated-policies.mdx).
+The Node provenance check keeps the page and compiled source identical.
+
+`AnomalyLending.t.sol` checks `watchAnomaly` registration and exercises the
+policy on borrows, collateral withdrawals, supply, repay, and a failed borrow.
+The transaction-end harness runs the policy body on PCL 1.9.0. Live dispatch
+requires an enforcer with anomaly support and a model.
+
+```bash
+pcl test --match-contract 'AnomalyLending(Registration)?Test'
+```

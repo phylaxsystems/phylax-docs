@@ -3,7 +3,7 @@ title: 'How to Transfer or Recover a Protocol Manager'
 description: 'Transfer policy authority, recover a lost manager, and reconcile platform settings with onchain state.'
 ---
 
-Use this guide to change policy-management authority or respond to a lost or compromised manager key. Verify both the onchain manager and the platform's stored manager. Each needs to reflect the recovered authority.
+Transfer or recover policy authority, then verify that the onchain manager and the platform's stored manager agree.
 
 Choose the situation that applies:
 
@@ -21,10 +21,10 @@ For a legitimate transaction blocked by a policy while your manager still works,
 - Confirm the deployed contract version and authorized admin verifier. The methods below describe the [referenced State Oracle source](https://github.com/phylaxsystems/credible-layer-contracts/blob/aee1973c540f397a753a41ad5db7bfce10b902f2/src/StateOracle.sol); verify compatibility before preparing transactions.
 
 <Info>
-The [next State Oracle version](./credible-layer-contracts#next-state-oracle-version) proposes a recovery cooldown after guardian revocation. It is not part of the source revision above. Choose the recovery branch from the deployed implementation; the proxy's current implementation determines its version.
+The [next State Oracle version](./credible-layer-contracts#next-state-oracle-version) proposes a recovery cooldown after guardian revocation. The source revision above predates it. Check the proxy's current implementation to choose the recovery branch.
 </Info>
 
-The Safe guard's immutable `initialProtocolManager` is an initialization hint. The State Oracle stores the current manager per adopter. Transferring that manager does not require changing the guard's constructor value.
+The State Oracle stores each adopter's current manager. The Safe guard's immutable `initialProtocolManager` remains unchanged after a transfer.
 
 ## If the Current Manager Can Still Sign
 
@@ -32,7 +32,7 @@ For a supported project with one active chain/environment/State Oracle group, us
 
 At the contract level, the current manager calls `transferManager(adopter, newManager)`, then the new manager calls `acceptManagerTransfer(adopter)`. Repeat for every affected adopter and verify the resulting manager after acceptance.
 
-If the project spans several active groups or the stored and onchain managers disagree, resolve that mismatch with your FDE before using the UI. The settings flow does not transfer all groups in one operation. Where the stored wallet remains available, each onchain manager can transfer its adopters to that wallet, which must accept.
+If the project spans several active groups or the stored and onchain managers disagree, resolve that mismatch with your FDE before using the UI. The settings flow handles one active group. Where the stored wallet remains available, each onchain manager can transfer its adopters to that wallet, which must accept.
 
 ## If the Current Manager Cannot Sign
 
@@ -43,7 +43,7 @@ If the project spans several active groups or the stored and onchain managers di
 5. After the applicable deadline and authorization checks, have the authorized replacement call `registerAssertionAdopter(adopter, adminVerifier, data)` with the verifier and data required by that deployment. Confirm the new manager and preserved assertion assignments onchain.
 6. Reconcile the platform's stored manager before deploying or removing a release. Use the applicable route below to update project settings after onchain re-registration.
 
-If the stolen manager added a restrictive assertion, arrange its removal separately with the guardian and verify its deactivation block. Revoking the manager or waiting out the recovery cooldown does not remove that rule. Include the removal delay and any required builder intervention in the incident plan.
+If the stolen manager added a restrictive assertion, arrange its removal separately with the guardian and verify its deactivation block. Include the removal delay and any required builder intervention in the incident plan.
 
 | Project state | Reconciliation route |
 | --- | --- |
@@ -51,13 +51,11 @@ If the stolen manager added a restrictive assertion, arrange its removal separat
 | Stored wallet is lost; exactly one active group with one recovered onchain manager | Use the settings transfer-and-accept flow from that recovered manager to the intended destination. This must be a real transfer. If the recovered manager is already the final destination, coordinate an authorized intermediate wallet and transfer with your FDE. |
 | Stored wallet is lost; no active release or several active groups | The current platform has no general self-service recovery for this state. Arrange a separately verified recovery with support before proceeding. |
 
-The replacement needs State Oracle authorization to register. Platform project permissions and onchain management authority are separate.
-
 ## If You Suspect Phylax Was Compromised
 
 Stop signing new requests until you have independently checked the destination and calldata. Identify the affected authority: a project account, the platform, a State Oracle role, or a Registry role can have different consequences. Check the current managers, pending transfers, assertion windows, and installed guard against known-good records. Use a previously established support channel for recovery coordination.
 
-Keep the deployed addresses, verified interfaces, policy artifacts, and signer procedures available for authorized onchain recovery. A guardian's delayed assertion removal, manager re-registration, or a new Registry deployment each has separate prerequisites. A replacement Registry does not automatically update existing guards or builder configuration. See [Authority Boundaries](./trust-model#authority-boundaries).
+Keep the deployed addresses, verified interfaces, policy artifacts, and signer procedures available for authorized onchain recovery. A guardian's delayed assertion removal, manager re-registration, or a new Registry deployment each has separate prerequisites. A replacement Registry requires migration of guards and builder configuration. See [Authority Boundaries](./trust-model#authority-boundaries).
 
 Authority recovery affects future operations; it cannot reverse finalized transactions or recover assets already lost. Participating builders can continue enforcing existing policies during a platform outage.
 

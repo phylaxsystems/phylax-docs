@@ -7,7 +7,7 @@ A useful policy describes an outcome that must hold, the operations it covers, a
 
 ## Independent Checks of Business Outcomes
 
-An assertion can compare a transaction's financial result with an independently defined rule. Repeating the protocol's own calculation may repeat the same mistake. The examples below are design sketches, not deployed policies or ready-to-use assertion implementations.
+An assertion can compare a transaction's financial result with an independently defined rule. Repeating the protocol's own calculation may repeat the same mistake. Use the examples below as design sketches; production policies need protocol-specific implementation and testing.
 
 | Operation | Candidate rule | Important boundary or exception |
 | --- | --- | --- |
@@ -24,11 +24,11 @@ For a redemption promising 100 units, delivery of 99 units violates that quote e
 
 ## Business Logic, Assertions, and Guards
 
-The protocol still calculates payouts, verifies proofs, manages queues, and applies its native authorization. Assertions check the agreed rules during candidate execution. A credible-block guard checks the Registry; it does not execute those assertions itself.
+The protocol calculates payouts, verifies proofs, manages queues, and applies its native authorization. Assertions check the agreed rules during candidate execution. A credible-block guard checks the Registry; the participating builder executes the assertions.
 
 These are separate coverage questions: whether the assertion observes the relevant state or call, and whether every protected path reaches an appropriate guard. A Safe guard on an upgrade administrator does not cover public withdrawal paths. A vault entry-point guard does not intercept an approved spender calling the token directly. See [integration planning](./dapp-integration#map-coverage-and-required-contract-changes).
 
-A policy can also depend on information that the observed transaction does not establish. Receiving the correct number of token units does not prove that the token retains its market value or external backing. Such risks require a separate specification and a trustworthy source of the required information.
+A policy can also depend on information that the observed transaction does not establish. Token quantity alone says nothing about market value or external backing. Such risks require a separate specification and a trustworthy source of the required information.
 
 For external APIs, private data, cross-chain state, and reused assertions, see [What Policies Can Check](./policy-inputs-and-coverage).
 
@@ -57,6 +57,6 @@ Approving a legitimate large operation and excluding it from accounting are diff
 
 Legitimate pauses, emergency payouts, upgrades, and wind-downs exercise the same checks as ordinary traffic. A policy that blocks the intended recovery transaction can extend an incident. A rejected withdrawal inside an ordered batch can also delay unrelated settlement unless the protocol provides a tested alternative.
 
-The block-gap fallback does not resolve a false positive while credible blocks continue. Recovery may require a deliberate policy change with its own authorization and delay. [Policy-management authority](./managing-policy-deployments), [upgrade maintenance](./upgrade-protected-contracts), and [positive and negative tests](./testing-strategy) belong in the integration design from the start.
+The block-gap fallback cannot resolve a false positive while credible blocks continue. Recovery may require a deliberate policy change with its own authorization and delay. Include [policy-management authority](./managing-policy-deployments), [upgrade maintenance](./upgrade-protected-contracts), and [positive and negative tests](./testing-strategy) in the integration design from the start.
 
 For concrete implementations and their evidence, use the [assertion catalog](../assertions-book/assertions/use-cases-index). For authoring steps, see [Writing Your Own Policies](./writing-your-own-policies).

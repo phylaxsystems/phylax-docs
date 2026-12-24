@@ -1,0 +1,655 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "Risk Signals V1 API",
+    "version": "1.0.0",
+    "description": "Documentation contract derived from the current provider types and store handlers. This version identifies the API description, not a deployed release. Replace the example server with the provisioned HTTPS origin. Private administration and future hosted-workload/TEE APIs are outside this contract. JSON Schema validates structure; the server additionally enforces stateful and numeric semantic checks."
+  },
+  "servers": [
+    {
+      "url": "https://signals.example",
+      "description": "Reserved example origin; replace with your provisioned server."
+    }
+  ],
+  "tags": [
+    {
+      "name": "Provider",
+      "description": "Dataset-scoped JSON publishing and read-back."
+    },
+    {
+      "name": "Builder feed",
+      "description": "Shared binary synchronization feed for all participating builders. Authorized readers synchronize independently and concurrently."
+    }
+  ],
+  "security": [
+    {
+      "DatasetKey": []
+    }
+  ],
+  "paths": {
+    "/api/v1/datasets/{slug}/signals": {
+      "parameters": [
+        {
+          "name": "slug",
+          "in": "path",
+          "required": true,
+          "schema": {
+            "type": "string",
+            "pattern": "^[a-z0-9-]{1,64}$"
+          },
+          "description": "Provisioned dataset slug. Assertion dataset ID is keccak256 of these exact UTF-8 bytes."
+        }
+      ],
+      "post": {
+        "operationId": "submitSignals",
+        "summary": "Atomically set and remove signals",
+        "tags": [
+          "Provider"
+        ],
+        "description": "Same interface for customer-operated and Phylax-operated producers. No workload execution, signatures or attestations are accepted in this body. An unchanged submission consumes nonce and rate slot without advancing the feed. A nonce is not an idempotency key.",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/SubmitBody"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Accepted by the store; all entries applied atomically.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Receipt"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "invalid-body or nonce-out-of-window.",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "nonce-not-increasing or dataset-full.",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "413": {
+            "description": "body-too-large: over 1 MiB.",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "rate-limited: shared limit of one accepted submit per second per dataset.",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "headers": {
+              "Retry-After": {
+                "description": "Whole seconds to wait before retrying with a fresh nonce.",
+                "schema": {
+                  "type": "integer",
+                  "minimum": 1
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Missing, malformed, unknown, revoked, or wrong-scope key: unknown-api-key.",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Dataset key does not match the path slug: wrong-dataset.",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Internal store failure; type is about:blank. A write outcome can be uncertain; reconcile before retrying.",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      },
+      "get": {
+        "operationId": "listSignals",
+        "summary": "Read a page of stored signals",
+        "tags": [
+          "Provider"
+        ],
+        "parameters": [
+          {
+            "name": "after",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "$ref": "#/components/schemas/SubjectInput"
+            },
+            "description": "Exclusive last subject from the preceding page. Omit for the first page. No page-size parameter. Unknown query fields are rejected."
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Up to 1,000 rows. Continue after the last subject; stop at a short or empty page.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SignalList"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid or unknown query parameter; type is about:blank.",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Missing, malformed, unknown, revoked, or wrong-scope key: unknown-api-key.",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Dataset key does not match the path slug: wrong-dataset.",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Internal store failure; type is about:blank. A write outcome can be uncertain; reconcile before retrying.",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/datasets/{slug}/signals/{subject}": {
+      "parameters": [
+        {
+          "name": "slug",
+          "in": "path",
+          "required": true,
+          "schema": {
+            "type": "string",
+            "pattern": "^[a-z0-9-]{1,64}$"
+          },
+          "description": "Provisioned dataset slug. Assertion dataset ID is keccak256 of these exact UTF-8 bytes."
+        },
+        {
+          "name": "subject",
+          "in": "path",
+          "required": true,
+          "schema": {
+            "$ref": "#/components/schemas/SubjectInput"
+          }
+        }
+      ],
+      "get": {
+        "operationId": "getSignal",
+        "summary": "Read one stored signal",
+        "tags": [
+          "Provider"
+        ],
+        "responses": {
+          "200": {
+            "description": "Stored row, including expired rows not yet cleaned up.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/StoredSignal"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "signal-not-found: no current row, or malformed subject text.",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Missing, malformed, unknown, revoked, or wrong-scope key: unknown-api-key.",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Dataset key does not match the path slug: wrong-dataset.",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Internal store failure; type is about:blank. A write outcome can be uncertain; reconcile before retrying.",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/feed": {
+      "get": {
+        "operationId": "readSignalFeed",
+        "summary": "Read a PSF1 synchronization page",
+        "tags": [
+          "Builder feed"
+        ],
+        "security": [
+          {
+            "FeedReaderKey": []
+          }
+        ],
+        "description": "Builder-independent feed for all participating integrations, separate from the provider JSON API. Reader keys cover all datasets. Each builder maintains its own cursor and synchronizes independently; one provider submission is available to all readers without per-builder writes. Receipt by all builders at an identical time is not guaranteed. Start with after=0&epoch=0. Complete all pages before publishing a local snapshot. See Risk Signals API Reference for binary layout, MORE/RESET and frozen snapshot continuation rules.",
+        "parameters": [
+          {
+            "name": "after",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "$ref": "#/components/schemas/UInt64"
+            },
+            "description": "Last row sequence; zero starts a full fetch."
+          },
+          {
+            "name": "epoch",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "$ref": "#/components/schemas/UInt64"
+            },
+            "description": "Held epoch; zero when no epoch is held."
+          },
+          {
+            "name": "since",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "$ref": "#/components/schemas/UInt64"
+            },
+            "description": "For continuation of a full fetch: first page latestSeq. Omit on subsequent incremental polls."
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "PSF1: 40-byte header followed by 0\u20138,000 rows of 128 bytes; all integers big-endian. MORE=1, RESET=2. A RESET is a successful feed response, not an HTTP error.",
+            "content": {
+              "application/octet-stream": {
+                "schema": {
+                  "type": "string",
+                  "format": "binary"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Missing, invalid or unknown query fields; type is about:blank.",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Missing, malformed, unknown, revoked, or wrong-scope key: unknown-api-key.",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Internal store failure; type is about:blank. A write outcome can be uncertain; reconcile before retrying.",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "securitySchemes": {
+      "DatasetKey": {
+        "type": "apiKey",
+        "in": "header",
+        "name": "X-API-Key",
+        "description": "Dataset-scoped publishing/read-back key. Does not authorize the feed."
+      },
+      "FeedReaderKey": {
+        "type": "apiKey",
+        "in": "header",
+        "name": "X-API-Key",
+        "description": "Read-only key for the feed across datasets. Does not authorize provider endpoints."
+      }
+    },
+    "schemas": {
+      "UInt64": {
+        "type": "integer",
+        "minimum": 0,
+        "maximum": 18446744073709551615,
+        "description": "Unsigned 64-bit JSON integer. Use lossless integer handling in clients."
+      },
+      "SubjectInput": {
+        "type": "string",
+        "pattern": "^0x([0-9a-fA-F]{40}|[0-9a-fA-F]{64})$",
+        "description": "20-byte address or 32-byte identifier. Addresses are left-padded to 32 bytes."
+      },
+      "WordHex": {
+        "type": "string",
+        "pattern": "^0x[0-9a-f]{64}$"
+      },
+      "SubmitBody": {
+        "type": "object",
+        "required": [
+          "nonce",
+          "set",
+          "remove"
+        ],
+        "properties": {
+          "nonce": {
+            "$ref": "#/components/schemas/UInt64"
+          },
+          "set": {
+            "type": "array",
+            "maxItems": 500,
+            "items": {
+              "$ref": "#/components/schemas/SetEntry"
+            }
+          },
+          "remove": {
+            "type": "array",
+            "maxItems": 500,
+            "items": {
+              "$ref": "#/components/schemas/SubjectInput"
+            }
+          }
+        },
+        "additionalProperties": false,
+        "anyOf": [
+          {
+            "properties": {
+              "set": {
+                "minItems": 1
+              }
+            }
+          },
+          {
+            "properties": {
+              "remove": {
+                "minItems": 1
+              }
+            }
+          }
+        ],
+        "description": "All fields required. 1\u2013500 entries total, at most 1 MiB. Additional server checks: uint256 range, unique normalized subjects across both arrays, future expiry, nonce within 60 seconds and increasing per dataset, rate limit and dataset capacity.",
+        "examples": [
+          {
+            "nonce": 1797991200000,
+            "set": [
+              {
+                "subject": "0xaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+                "value": "1",
+                "validUntil": 1797994800
+              }
+            ],
+            "remove": []
+          }
+        ]
+      },
+      "SetEntry": {
+        "type": "object",
+        "required": [
+          "subject",
+          "value",
+          "validUntil"
+        ],
+        "properties": {
+          "subject": {
+            "$ref": "#/components/schemas/SubjectInput"
+          },
+          "value": {
+            "type": "string",
+            "pattern": "^([0-9]+|0x[0-9a-fA-F]+)$",
+            "description": "Decimal or hexadecimal uint256 string. Server additionally checks numeric value <= 2^256 - 1; the pattern alone cannot establish that bound."
+          },
+          "validUntil": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 253402300799,
+            "description": "Unix seconds strictly after server time; 253402300799 means NO_EXPIRY."
+          }
+        },
+        "additionalProperties": false
+      },
+      "Receipt": {
+        "type": "object",
+        "required": [
+          "version",
+          "updatedAt",
+          "changed"
+        ],
+        "properties": {
+          "version": {
+            "$ref": "#/components/schemas/UInt64"
+          },
+          "updatedAt": {
+            "$ref": "#/components/schemas/UInt64"
+          },
+          "changed": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 500
+          }
+        },
+        "description": "Global feed position after commit, commit time in Unix seconds, and actual changed-row count. HTTP 200 does not acknowledge builder synchronization.",
+        "examples": [
+          {
+            "version": 42,
+            "updatedAt": 1797991200,
+            "changed": 1
+          }
+        ]
+      },
+      "StoredSignal": {
+        "type": "object",
+        "required": [
+          "subject",
+          "value",
+          "validUntil",
+          "version",
+          "updatedAt"
+        ],
+        "properties": {
+          "subject": {
+            "$ref": "#/components/schemas/WordHex"
+          },
+          "value": {
+            "$ref": "#/components/schemas/WordHex"
+          },
+          "validUntil": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 253402300799
+          },
+          "version": {
+            "$ref": "#/components/schemas/UInt64"
+          },
+          "updatedAt": {
+            "$ref": "#/components/schemas/UInt64"
+          }
+        },
+        "description": "Canonical 32-byte lowercase hex subject and value; version is the row last-change sequence, updatedAt is its Unix-seconds change time. Expired rows can remain readable until cleanup.",
+        "examples": [
+          {
+            "subject": "0x000000000000000000000000aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "value": "0x0000000000000000000000000000000000000000000000000000000000000001",
+            "validUntil": 1797994800,
+            "version": 42,
+            "updatedAt": 1797991200
+          }
+        ]
+      },
+      "SignalList": {
+        "type": "object",
+        "required": [
+          "signals",
+          "count",
+          "version"
+        ],
+        "properties": {
+          "signals": {
+            "type": "array",
+            "maxItems": 1000,
+            "items": {
+              "$ref": "#/components/schemas/StoredSignal"
+            }
+          },
+          "count": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 10000
+          },
+          "version": {
+            "$ref": "#/components/schemas/UInt64"
+          }
+        },
+        "description": "Subject-ordered page; count is total dataset rows, not page length. version is the dataset latest-change version. Separate pages are not a frozen snapshot.",
+        "examples": [
+          {
+            "signals": [
+              {
+                "subject": "0x000000000000000000000000aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+                "value": "0x0000000000000000000000000000000000000000000000000000000000000001",
+                "validUntil": 1797994800,
+                "version": 42,
+                "updatedAt": 1797991200
+              }
+            ],
+            "count": 1,
+            "version": 42
+          }
+        ]
+      },
+      "Problem": {
+        "type": "object",
+        "required": [
+          "type",
+          "title",
+          "status"
+        ],
+        "properties": {
+          "type": {
+            "type": "string",
+            "format": "uri",
+            "description": "Configured origin + /problems/{name} for named errors; about:blank for invalid query and internal errors."
+          },
+          "title": {
+            "type": "string"
+          },
+          "status": {
+            "type": "integer",
+            "minimum": 400,
+            "maximum": 599
+          },
+          "detail": {
+            "type": "string"
+          },
+          "pointer": {
+            "type": "string",
+            "description": "Optional JSON Pointer; empty string identifies the whole body."
+          }
+        },
+        "examples": [
+          {
+            "type": "https://signals.example/problems/invalid-body",
+            "title": "The body is not a valid submit",
+            "status": 400,
+            "pointer": "/set/0/validUntil"
+          }
+        ]
+      }
+    }
+  }
+}

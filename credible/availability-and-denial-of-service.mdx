@@ -6,7 +6,7 @@ description: 'How protected operations recover from builder outages, restrictive
 A credible-block guard connects protected operations to participating builders. Your integration should also provide a way to restore access when a builder is unavailable or a policy rejects a legitimate operation. The right response depends on what stopped working.
 
 <Info>
-**Next protocol version:** the State Oracle administration and upgrade timelocks and manager recovery cooldown below are proposed in [contracts PRs #55–#60](https://github.com/phylaxsystems/credible-layer-contracts/pull/60). They are not yet established features of the listed deployments. The [version reference](./credible-layer-contracts#next-state-oracle-version) separates them from the Registry's existing delay and the assertion lifecycle.
+**Next protocol version:** the State Oracle administration and upgrade timelocks and manager recovery cooldown below are proposed in [contracts PRs #55–#60](https://github.com/phylaxsystems/credible-layer-contracts/pull/60). Verify the deployed implementation before relying on these controls. The [version reference](./credible-layer-contracts#next-state-oracle-version) separates them from the Registry's existing delay and the assertion lifecycle.
 </Info>
 
 ## Why a Protected Operation Can Become Unavailable
@@ -35,11 +35,13 @@ The fallback threshold determines when another builder becomes eligible to execu
 
 ## What the Proposed Notice Period Protects
 
-The next State Oracle version adds separate administration and upgrade delays, each with a three-day floor. These give teams time to inspect scheduled changes and respond.
+The next State Oracle version adds separate administration and upgrade delays, each with a three-day floor. Teams can use those windows to inspect scheduled changes and respond.
 
 Administration changes include roles, ownership, verifiers, caller allowlisting, and assertion limits. Removing a manager from the caller whitelist blocks registration and new additions while preserving its ability to remove assertions or transfer management. Lowering the assertion cap preserves existing assignments.
 
-After guardian revocation, the proposed recovery cooldown delays re-registration by the administration delay recorded at revocation. Registration still requires authorization. Normal manager transfers do not wait for this cooldown, and existing assertions remain until separately removed.
+After guardian revocation, the proposed recovery cooldown delays re-registration by the administration delay recorded at revocation. Registration still requires authorization.
+
+Normal manager transfers do not wait for this cooldown, and existing assertions remain until separately removed.
 
 The upgrade controller binds the proposed implementation and migration payload. Teams can review them during the notice period; an implementation replacement can change the oracle's behavior afterward. The initial migration into this design remains under the existing upgrade authority.
 

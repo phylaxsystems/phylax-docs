@@ -6,7 +6,7 @@ description: "Use call snapshots to compare health before and after liquidation"
 import Example from "/snippets/ass16-liquidation-health-factor.a.mdx";
 
 
-A liquidation should satisfy the protocol's eligibility and settlement rules. This legacy example intends to require positive repayment and seizure, pre-health at most 100, and post-health above pre-health and at least 120.
+A liquidation should satisfy the protocol's eligibility and settlement rules. The upstream example intends to require positive repayment and seizure, pre-health at most 100, and post-health above pre-health and at least 120.
 
 <Warning>
 The reviewed upstream example needs correction before production use. The limitation below is present in the linked source; the imported code is preserved for comparison.
@@ -30,7 +30,9 @@ Use [PostOperationSolvencyAssertion](./reusable-patterns#post-operation-solvency
 
 These are scenarios for the replacement policy, not claimed results of the legacy code below. Some protocols permit partial liquidations that remain unhealthy; others can change health discontinuously when debt reaches zero. Test those paths. Health improvement alone does not prove correct repayment, collateral pricing, or liquidation eligibility.
 
-## Legacy source
+<span id="legacy-source" />
+
+## Reviewed upstream source
 
 [Reviewed source](https://github.com/phylaxsystems/credible-std/blob/fe49de6dcddb8ea1f77ea2828a0c9d7d5f923db0/examples/assertions-book/assertions/src/ass16-liquidation-health-factor.a.sol). See [running and adapting examples](./run-an-example) for the pinned library revision.
 

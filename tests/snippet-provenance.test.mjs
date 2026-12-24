@@ -16,6 +16,12 @@ test('imported snippets match the reviewed provenance manifest', () => {
 });
 
 // Local teaching examples must match the implementation exercised by PCL.
+test('anomaly example matches the compiled local fixture', () => {
+  const source = readFileSync(new URL('../examples/docs/src/AnomalyLending.a.sol', import.meta.url), 'utf8').trimEnd();
+  const page = readFileSync(new URL('../assertions-book/assertions/anomaly-gated-policies.mdx', import.meta.url), 'utf8');
+  assert.ok(page.includes('```solidity\n' + source + '\n```'));
+});
+
 test('observation snippet matches the compiled local fixture', () => {
   const source = readFileSync(new URL('../examples/docs/src/ObservationAssertions.a.sol', import.meta.url), 'utf8').trimEnd();
   const snippet = readFileSync(new URL('../snippets/docs-observation-assertions.mdx', import.meta.url), 'utf8');

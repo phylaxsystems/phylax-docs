@@ -6,7 +6,7 @@ description: "Requirements for a transaction-level native-asset outflow limit"
 import Example from "/snippets/ass21-ether-drain.a.mdx";
 
 
-A treasury policy may limit the native ETH lost in one transaction. The legacy `EtherDrainAssertion` intends to cap that loss at 10% of the starting balance.
+A treasury policy may limit the native ETH lost in one transaction. The upstream `EtherDrainAssertion` intends to cap that loss at 10% of the starting balance.
 
 <Warning>
 The reviewed upstream example needs correction before production use. The limitation below is present in the linked source; the imported code is preserved for comparison.
@@ -31,7 +31,9 @@ Do not activate this example as an ETH drain limit. A replacement needs a suppor
 
 The table defines acceptance tests for a corrected adapter. It is not a claim that this source enforces them. Test withdrawals, forced receipts, value-bearing nested calls, and rollback. Wrapped ETH held as ERC-20 can use the [ERC-20 outflow breaker](./ass20-erc20-drain), but that covers only the wrapped balance.
 
-## Legacy source
+<span id="legacy-source" />
+
+## Reviewed upstream source
 
 [Reviewed source](https://github.com/phylaxsystems/credible-std/blob/fe49de6dcddb8ea1f77ea2828a0c9d7d5f923db0/examples/assertions-book/assertions/src/ass21-ether-drain.a.sol). See [running and adapting examples](./run-an-example) for the pinned library revision.
 

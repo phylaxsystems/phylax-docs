@@ -15,25 +15,25 @@ An onchain guard checks that protected functions execute in a credible block. Wh
 
 The Credible RPC routes submissions to participating builders. Routing and guarding serve different purposes: a route helps a transaction reach an enforcing builder; a guard constrains where the operation may execute.
 
-The marker is a builder attestation, not a cryptographic proof that assertions ran. The [Trust Model](./trust-model) explains builder, Registry, guard, and recovery assumptions.
+The guard checks an authorized builder’s attestation of enforcement. The [Trust Model](./trust-model) explains builder, Registry, guard, and recovery assumptions.
 
 ## What Rules Can Protect
 
 Assertions can check administrative changes, asset flows, collateralization, oracle deviations, and relationships between balances or positions. The useful rule describes a harmful effect rather than attempting to enumerate every way it could arise.
 
-For example, an assertion can detect an unexpected change in a pool's state across a transaction. The [Balancer V2 case study](../assertions-book/previous-hacks/balancer-v2-stable-rate-exploit) discusses a candidate policy using that approach; it does not supply a pinned Phylax exploit replay. Production protection also requires active rules, matching triggers, and the guarded execution path.
+For example, an assertion can detect an unexpected change in a pool's state across a transaction. The [Balancer V2 case study](../assertions-book/previous-hacks/balancer-v2-stable-rate-exploit) discusses a candidate policy using that approach. The policy still needs a Phylax exploit replay. Production protection also requires active rules, matching triggers, and the guarded execution path.
 
-An assertion failure is not proof of an attack. A policy check may reject a legitimate migration, withdrawal, or upgrade if it lacks the required context; a runtime failure can also invalidate the candidate. Inspect the rejection reason. Test those operations alongside known failure cases.
+An assertion can fail because of a policy violation, missing context for a legitimate action, or a runtime error. Inspect the rejection reason and test legitimate migrations, withdrawals, and upgrades alongside known failure cases.
 
 ## What Integration Requires
 
 Our forward deployed engineers (FDEs) work with you to define policies, write assertions, and implement the agreed guard and routing changes. Your team reviews the policies, code, and test evidence and approves protocol changes. You can also develop assertions independently. See [Work with Phylax](./work-with-phylax) for the process and responsibilities.
 
-Assertion code is separate from protocol logic, but Ethereum enforcement may require contract changes. Protected operations need a suitable gate: a contract guard, a supported wallet guard, or an unavoidable existing hook. An immutable contract with no suitable gate cannot obtain this protection simply by registering assertions.
+Ethereum enforcement may require contract changes to guard the operations covered by assertions. Protected operations need a suitable gate: a contract guard, a supported wallet guard, or an unavoidable existing hook. An immutable contract needs one of those gates before it can use assertion protection.
 
 The actual transaction submitters need the intended route. This includes user wallets, multisig executors, keepers, bots, and relayers. A contract called internally cannot select an RPC.
 
-A Safe transaction guard covers its owner-authorized execution path; modules require separate review and controls. See [Integration Planning](./dapp-integration) for coverage and rollout requirements.
+A Safe transaction guard covers its owner-authorized execution path. Modules need separate review and controls. See [Integration Planning](./dapp-integration) for coverage and rollout requirements.
 
 ## From Assertion to Enforcement
 
@@ -53,9 +53,9 @@ Recovery has several paths with different dependencies. Your own manager or gove
 
 A guard can fail open after a configured gap in credible blocks. This restores access by allowing execution in blocks whose builders may not run assertions. Existing protocol checks remain in force, but mandatory assertion protection is reduced.
 
-Recovery from a restrictive rule or lost manager key needs its own tested procedure. Builders can keep producing credible blocks while a particular protocol's transactions fail, so a block-gap fallback does not solve every lockout.
+Recovery from a restrictive rule or lost manager key needs its own tested procedure. Builders can keep producing credible blocks while a particular protocol's transactions fail, so a block-gap fallback cannot solve every lockout.
 
-[Availability and Recovery](./availability-and-denial-of-service) explains these failure cases and the proposed next-version State Oracle controls. Its new administration and upgrade notice periods must not be assumed for an existing deployment.
+[Availability and Recovery](./availability-and-denial-of-service) explains these failure cases and the proposed next-version State Oracle controls. Check the deployed version before relying on its administration or upgrade notice periods.
 
 ## Choose Your Next Step
 
