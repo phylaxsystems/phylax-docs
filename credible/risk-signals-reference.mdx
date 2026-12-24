@@ -3,7 +3,7 @@ title: 'Risk Signals Runtime Reference'
 description: 'Dataset identifiers, PhEVM reads, freshness semantics, runtime compatibility, and service limits.'
 ---
 
-This reference covers assertion lookups, runtime compatibility, and store limits. See [Risk Signals](./risk-signals) for workload ownership and security, or the [API reference](./risk-signals-api) for endpoints, schemas, and examples.
+This reference covers assertion lookups, runtime compatibility, and store limits. See [Risk Signals](./risk-signals) for workload ownership and security, the [API reference](./risk-signals-api) for HTTP endpoints, or [How to Integrate Risk Signals](./integrate-risk-signals) for a complete borrowing assertion.
 
 ## Dataset and Subject
 
@@ -16,6 +16,17 @@ This reference covers assertion lookups, runtime compatibility, and store limits
 
 There is one current row per dataset and subject. A later write to the same subject replaces its current value and validity period. Different subjects retain independent rows.
 
+### Encoding Example
+
+The [integration guide](./integrate-risk-signals) uses the following lookup. Hash the exact slug, without a trailing newline. Left-pad the address bytes. Hashing the address text would produce a different key.
+
+| Input | Value |
+| --- | --- |
+| Dataset slug | `pool-clearance-v1` |
+| Dataset ID | `0xbe613fa1749b0eb6b9fd8cf7831f28681da0587fd2c40403a7f48434d7ef23ae` |
+| Token address | `0xaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa` |
+| Subject | `0x000000000000000000000000aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa` |
+
 ## Provider Writes
 
 The [provider API](./risk-signals-api#submit-and-receipt) atomically sets and removes rows using a dataset-scoped key. A receipt confirms the store write; builders see it after feed synchronization.
@@ -26,7 +37,14 @@ The [provider API](./risk-signals-api#submit-and-receipt) atomically sets and re
 
 ## Assertion Reads
 
-`riskSignal(bytes32 dataset, bytes32 subject)` returns a `PhEvm.RiskSignal` from the snapshot pinned for the build:
+Both calls use the assertion's existing `ph` address. They read the same snapshot for a build.
+
+| Call | Selector | ABI return |
+| --- | --- | --- |
+| `riskSignal(bytes32,bytes32)` | `0x0fb6f698` | `(uint256,uint64,uint64)` |
+| `riskSignalSyncedAt()` | `0x90d0090e` | `uint64` |
+
+The arguments to `riskSignal` are the dataset ID followed by the subject. The three fields of `PhEvm.RiskSignal` are returned in this order.
 
 | Return field | Type | Meaning |
 | --- | --- | --- |
@@ -40,11 +58,33 @@ Missing, removed, or evicted subjects and unavailable snapshots return all zeroe
 
 Feed age and row age are separate. A policy imposing a maximum feed age must handle zero timestamps and future timestamps explicitly before calculating age, and define any permitted clock skew. Producer-observation age needs its own agreed representation; the generic row does not carry it.
 
+### Interpreting a Lookup
+
+The runtime returns the row even when its validity period has ended. The following decision tree classifies the lookup before you apply your own feed-age limit and value rules.
+
+```mermaid
+flowchart TD
+    R["Read result"] --> A{"updatedAt = 0?"}
+    A -->|Yes| M["Missing"]
+    A -->|No| B{"Finite expiry reached?"}
+    B -->|Yes| X["Expired"]
+    B -->|No| V["Present and unexpired<br/>Value may be zero"]
+```
+
+| Provider action | Store read-back | After the builder synchronizes |
+| --- | --- | --- |
+| Set `"0"` with a future deadline | HTTP 200, zero value | Present zero until expiry or removal |
+| Repeat a set with identical value and deadline | HTTP 200, original row timestamp | No change to the row |
+| Let the deadline pass | HTTP 200 until cleanup, then 404 | Expired if retained, missing after removal |
+| Remove the subject | HTTP 404 | Missing |
+
+An isolated reader can retain an older copy. A missing result alone cannot distinguish removal, eviction, an unknown subject, or a reader without a snapshot.
+
 ### Compatibility
 
 These precompiles require `AssertionSpec.Reshiram` or `AssertionSpec.Experimental` and a runtime implementing them. Use the supported production specification agreed for your deployment; `Experimental` is not a compatibility workaround. Confirm the exact runtime and feed configuration before activation.
 
-The inspected `credible-std` interface declares `riskSignal`, but does not yet declare `riskSignalSyncedAt`, although the inspected executor implements it. Assertions needing the freshness getter require a matching local interface with the signature `function riskSignalSyncedAt() external view returns (uint64)`, called at the existing `ph` address, until their library exposes it. Verify this against the library revision used by your project. Do not treat successful compilation as proof that the target runtime supports the getter.
+[`credible-std` 0.9.0](https://github.com/phylaxsystems/credible-std/blob/6efda2de7d6ab18e7dd2d9b9916be09fb87a06f6/src/PhEvm.sol) declares `riskSignal`. It lacks `riskSignalSyncedAt()`. Check your pinned interface. If it lacks a declaration, the [local interface in the example](./integrate-risk-signals#3-check-the-signal-on-each-borrow) shows how to call the underlying ABI. Compiling this interface cannot add a missing precompile to an executor.
 
 ## Delivery, Capacity, and Retention
 

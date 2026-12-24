@@ -5,7 +5,7 @@ description: 'HTTP endpoints, OpenAPI schemas, JSON examples, binary feed layout
 
 This reference describes the implemented V1 endpoints and feed format. The [OpenAPI 3.1 contract](https://github.com/phylaxsystems/phylax-docs/blob/main/openapi/risk-signals.json) provides machine-readable schemas. Replace the example origin `https://signals.example` with your provisioned HTTPS origin.
 
-Confirm [runtime compatibility](./risk-signals-reference#compatibility) before integration. See [Risk Signals](./risk-signals) for workload ownership and security responsibilities.
+For a working request with a fresh nonce and a matching Solidity assertion, see [How to Integrate Risk Signals](./integrate-risk-signals). Confirm [runtime compatibility](./risk-signals-reference#compatibility) and [which team runs the provider](./risk-signals#who-runs-the-signal-workload) before integration.
 
 ## Interface Boundaries
 
@@ -16,13 +16,13 @@ Confirm [runtime compatibility](./risk-signals-reference#compatibility) before i
 | Builder feed | Each participating builder; separate feed-reader `X-API-Key` | HTTPS + PSF1 binary pages | Synchronizes changes across datasets into a local snapshot. |
 | Assertion lookup | Assertion executing in PhEVM | `riskSignal(dataset, subject)` and `riskSignalSyncedAt()` | Reads the build's pinned snapshot without a network request. |
 
-Dataset and feed-reader keys are not interchangeable. Dataset and credential provisioning use a private administration listener outside this contract; restrict it to authorized operators.
+Use the dataset key (`sig_`) for both writes and read-back. The feed-reader key (`rdr_`) belongs to the service that synchronizes the shared feed across datasets. An assertion needs neither key. Dataset and credential provisioning use a private administration listener outside this contract.
 
 ```mermaid
 sequenceDiagram
     participant W as Signal workload
     participant S as Store
-    participant T as Any builder
+    participant T as Participating builder
     participant A as Assertion
     W->>S: POST dataset signals (JSON)
     S-->>W: 200 receipt (store accepted)
@@ -49,7 +49,7 @@ Dataset slugs contain 1–64 lowercase letters, digits, or hyphens. The assertio
 
 ### Submit and Receipt
 
-This example sets an account's signal to `1` for one hour at store time `1797991200000` milliseconds. Real requests need a fresh nonce and future expiry.
+The [clearance example](./integrate-risk-signals) sets the token's status to `1` for five minutes. Here the provider observes the result at Unix second `1797991200` and submits it immediately. Real requests need a fresh nonce and future expiry.
 
 ```json
 {
@@ -58,7 +58,7 @@ This example sets an account's signal to `1` for one hour at store time `1797991
     {
       "subject": "0xaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
       "value": "1",
-      "validUntil": 1797994800
+      "validUntil": 1797991500
     }
   ],
   "remove": []
@@ -87,17 +87,51 @@ Receipt if one row changes and the global feed position reaches `42`:
 
 Use empty arrays where needed. A removal-only request uses `set: []` and a fresh nonce. Value `"0"` stores a zero-valued signal; `validUntil: 0` is rejected. Response `updatedAt` uses seconds. Preserve unsigned 64-bit integers without rounding; JavaScript `Number` cannot represent every sequence value exactly.
 
-A request permits 1–500 entries **combined** across both arrays and at most 1 MiB. Subjects must be unique after address padding, including across `set` and `remove`. Each dataset accepts one submission per second across its keys. The server checks these limits, numeric ranges, expiry, nonce rules, and resulting dataset capacity in addition to the structural schema. The batch is atomic; rejected requests change nothing.
+A request permits 1–500 entries **combined** across both arrays and at most 1 MiB. Subjects must be unique after address padding, including across `set` and `remove`. The server checks these limits, numeric ranges, expiry, nonce rules, and resulting dataset capacity in addition to the structural schema. A rejected batch changes nothing.
+
+Allow at least 1,000 milliseconds between accepted writes to the same dataset, across all its keys. This limit applies to publication. Multiple transactions can use the same saved result.
+
+### Replace a Value or Remove a Subject
+
+These examples continue the write above. Each uses a later nonce. Generate current timestamps when sending real requests.
+
+To record a zero, replace the value. This leaves a present row with a nonzero `updatedAt`. The [clearance example](./integrate-risk-signals) interprets zero as a restriction.
+
+```json
+{
+  "nonce": 1797991202000,
+  "set": [
+    {
+      "subject": "0xaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "value": "0",
+      "validUntil": 1797991500
+    }
+  ],
+  "remove": []
+}
+```
+
+To delete the result, put the subject in `remove`. Read-back then returns HTTP 404. A builder can still use its previous snapshot until it refreshes or a policy time check rejects the result.
+
+```json
+{
+  "nonce": 1797991204000,
+  "set": [],
+  "remove": ["0xaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"]
+}
+```
+
+Removing an active incident flag can reopen borrowing in a policy that only checks for flags. A policy that requires a current approval keeps borrowing on hold when the row is missing.
 
 ### Read-Back and Pagination
 
-Read-back normalizes `subject` and `value` to `0x` plus **64 lowercase hex characters**:
+Read-back normalizes `subject` and `value` to `0x` plus **64 lowercase hex characters**. This is the stored row after the first write, before the replacement or removal.
 
 ```json
 {
   "subject": "0x000000000000000000000000aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
   "value": "0x0000000000000000000000000000000000000000000000000000000000000001",
-  "validUntil": 1797994800,
+  "validUntil": 1797991500,
   "version": 42,
   "updatedAt": 1797991200
 }
@@ -144,7 +178,11 @@ Example validation error, with optional `detail` omitted:
 | 429 | `rate-limited` | Wait the `Retry-After` seconds, then use a fresh nonce if retrying. |
 | 500, timeout, or unreadable error | Outcome may be uncertain | Read back affected subjects and reconcile with newer writes before resubmitting. |
 
-An unchanged accepted submit consumes its nonce and rate slot without advancing the feed. A nonce is not an idempotency key. Retrying an older batch with a fresh nonce can overwrite a newer verdict; reconcile before replaying.
+The store checks the nonce before the rate limit. Repeating an accepted request with its original nonce returns `409 nonce-not-increasing` even within the one-second interval. A higher nonce during that interval can return `429 rate-limited`.
+
+An accepted write with the same value and expiry, or a removal of an absent subject, consumes the nonce and rate slot. If no rows change, the receipt has `changed: 0` and the feed does not advance. The receipt's `updatedAt` records the commit time. The existing row keeps its original `updatedAt`.
+
+After a timeout, read back **each affected subject**. Check value and expiry against the latest source decision before issuing another write. The nonce orders submissions, but it cannot identify which submission produced the current row. Sending an old approval with a fresh nonce can overwrite a newer restriction.
 
 ## Builder Feed Schema
 

@@ -13,11 +13,11 @@ flowchart TD
     Release --> Manager["Authorized Protocol Manager"]
     Manager -->|"Signed lifecycle action"| SO["State Oracle"]
     SO -->|"L1 events with assignments and creation data"| E["Assertion Enforcer"]
-    RPC["Credible RPC"] --> B["Participating builder"]
-    B <-->|"Candidate / report"| E
     P["Offchain provider"] -->|"Dataset update"| S["Risk Signals store"]
     S -->|"Builder pulls feed"| R["Local snapshot"]
     R -->|"Optional policy input"| E
+    RPC["Credible RPC"] --> B["Participating builder"]
+    B <-->|"Candidate / report"| E
     B -->|"Authorized marker"| CR["Credible Registry"]
     G["Protected operation's guard"] -->|"Current block check"| CR
 ```
