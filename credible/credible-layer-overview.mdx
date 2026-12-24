@@ -17,6 +17,12 @@ The Credible RPC routes submissions to participating builders. Routing and guard
 
 The guard checks an authorized builder’s attestation of enforcement. The [Trust Model](./trust-model) explains builder, Registry, guard, and recovery assumptions.
 
+### When a Rule Uses Offchain Data
+
+With [Risk Signals](./risk-signals), a provider publishes a result such as an asset clearance. Each participating builder downloads updates independently and uses a fixed copy while building a block. Your assertion reads that copy. A builder can still be using the previous clearance after the provider withdraws it.
+
+For example, a lending market can require current clearance for new loans while leaving repayments open. The assertion must check [freshness and expiry](./risk-signals#freshness-expiry-and-availability). A credible-block marker alone tells you neither which value the builder read nor how old it was.
+
 ## What Rules Can Protect
 
 Assertions can check administrative changes, asset flows, collateralization, oracle deviations, and relationships between balances or positions. The useful rule describes a harmful effect rather than attempting to enumerate every way it could arise.
