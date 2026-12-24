@@ -13,6 +13,9 @@ flowchart TD
     Release --> Manager["Authorized Protocol Manager"]
     Manager -->|"Signed lifecycle action"| SO["State Oracle"]
     SO -->|"L1 events with assignments and creation data"| E["Assertion Enforcer"]
+    P["Offchain provider"] -->|"Dataset update"| S["Risk Signals store"]
+    S -->|"Builder pulls feed"| R["Local snapshot"]
+    R -->|"Optional policy input"| E
     RPC["Credible RPC"] --> B["Participating builder"]
     B <-->|"Candidate / report"| E
     B -->|"Authorized marker"| CR["Credible Registry"]
@@ -28,6 +31,8 @@ flowchart TD
 | Enforcer ↔ State Oracle | Index assignments and effective blocks. Prepare assertions from the creation data in L1 registration events. | Enforcer and contracts maintainers |
 | Credible RPC → Builder | Route top-level submissions | RPC and builder operators |
 | Builder ↔ Enforcer | Supply candidate context and apply assertion results | Builder and enforcer operators |
+| Provider → [Risk Signals store](./risk-signals-api#provider-endpoints-and-schemas) | Write a batch or read back the current values with a dataset key | Authorized provider |
+| [Builder feed](./risk-signals-api#builder-feed-schema) → [PhEVM](./risk-signals-reference#assertion-reads) | Pull a complete update with a separate reader key and supply the build's local snapshot | Builder operator |
 | Builder → Credible Registry | Mark blocks under the authorized builder policy | Builder and Registry administrators |
 | Guard → Credible Registry | Check whether the protected operation may execute | Protocol integrators and contracts maintainers |
 

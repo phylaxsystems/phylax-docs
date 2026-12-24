@@ -209,6 +209,9 @@ An assertion pattern that collects value flowing into or out of a protected cont
 ### Cumulative-Flow Breaker
 A circuit breaker that limits directional net asset flow over a rolling window of per-block buckets. It measures the configured asset and custody address, not every form of protocol loss. See [Flow-Limit and Anomaly-Gated Policies](../assertions-book/assertions/circuit-breakers).
 
+### Risk Signal
+A numeric result that a provider publishes for a subject in a dataset. For example, a lender can publish an account's debt limit. An assertion reads the result from the builder's local snapshot and decides whether it is still usable. See [Risk Signals](./risk-signals).
+
 ### Verifiability
 The ability to inspect the rules and registry state behind a protocol's Credible Layer posture. On Ethereum mainnet, anyone can read the assertion creation data from the registration event and check its hash against the assertion ID. Public views show the protocol's visible assertion posture. Access to private project data requires project authorization.
 
