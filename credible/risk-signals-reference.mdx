@@ -20,12 +20,12 @@ There is one current row per dataset and subject. A later write to the same subj
 
 The [integration guide](./integrate-risk-signals) uses the following lookup. Hash the exact slug, without a trailing newline. Left-pad the address bytes. Hashing the address text would produce a different key.
 
-| Input | Value |
-| --- | --- |
-| Dataset slug | `pool-clearance-v1` |
-| Dataset ID | `0xbe613fa1749b0eb6b9fd8cf7831f28681da0587fd2c40403a7f48434d7ef23ae` |
-| Token address | `0xaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa` |
-| Subject | `0x000000000000000000000000aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa` |
+```text
+Dataset slug   pool-clearance-v1
+Dataset ID     0xbe613fa1749b0eb6b9fd8cf7831f28681da0587fd2c40403a7f48434d7ef23ae
+Token address  0xaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+Subject        0x000000000000000000000000aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+```
 
 ## Provider Writes
 
@@ -98,17 +98,15 @@ Accepted operations are journaled; removal and purge do not erase history, which
 
 The reference reader targets one poll per second and runs one request at a time. A poll can process up to 16 pages. If more pages remain, the reader resumes on a later poll and keeps the last complete snapshot available. The [provider write limit](./risk-signals-api#submit-and-receipt) is independent of this schedule. Neither interval bounds the time from a decision to its first use in a build.
 
-These are implementation details of the V1 reader and store. Confirm the deployed configuration and which metrics your operator exposes.
+The V1 store and reader expose separate metrics. Confirm the configuration with your operator.
 
-| Operator metric | What it tells you |
-| --- | --- |
-| `risk_signals_store_dataset_last_submit_timestamp_seconds` | Time of the last accepted write to the dataset. A no-op advances it. Check the specific row and the provider's observation time separately. |
-| `credible_signal_feed_synced` | A value of `1` means the reader has a complete snapshot. It can stay at `1` after a failed poll. |
-| `credible_signal_feed_synced_at_seconds` | Store time covered by the reader's last complete sync. An empty poll can advance it. A build already in progress can use an older snapshot. |
-| `credible_signal_feed_last_error` | A nonzero code records a poll failure. A successful poll clears it. |
-| `credible_signal_feed_evictions_total` | Capacity evictions since startup, including changes still awaiting publication. A healthy feed can be missing a subject. |
+- `risk_signals_store_dataset_last_submit_timestamp_seconds` tracks the last accepted write to the dataset. Even a write that changes no rows advances it.
+- `credible_signal_feed_synced` stays at `1` as long as the reader has a complete snapshot, including after a failed poll.
+- `credible_signal_feed_synced_at_seconds` gives the store time covered by the last complete sync. An empty poll can advance it.
+- `credible_signal_feed_last_error` records a nonzero code after a poll fails. A successful poll clears it.
+- `credible_signal_feed_evictions_total` counts capacity evictions since startup, including changes still awaiting publication.
 
-For example, if the sync time advances but a clearance expires, check the provider's observation and the [stored row](./risk-signals-api#read-back-and-pagination). If the store holds a new result but the sync time stalls, check the affected reader's errors and progress. Only the [assertion reads](#assertion-reads) describe the snapshot used for that decision.
+If the sync time advances but a clearance expires, check the provider's observation and the [stored row](./risk-signals-api#read-back-and-pagination). If the store holds a new result but the sync time stalls, check the affected reader's errors. A build in progress can still use an older snapshot. The [assertion reads](#assertion-reads) describe the snapshot used for that decision.
 
 ## Integration Validation
 
