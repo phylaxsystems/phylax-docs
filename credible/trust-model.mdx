@@ -44,6 +44,14 @@ The guard trusts the authorized builder’s marker as an attestation of enforcem
 
 Assertion timelocks provide time to observe and respond to changes. Guard, protocol-upgrade, Registry-admin, and guardian powers follow their own controls. Lost keys and compromised roles need a recovery design that remains executable under the active policy.
 
+## Risk Signal Authority
+
+[Risk Signals](./risk-signals) adds trust in the producer's computation and inputs, publishing keys, the store, and builder snapshots. Phylax-operated workloads also rely on Phylax's runtime and deployment controls. Both hosting models retain the enforcement assumptions above.
+
+Dataset writers can change inputs to active assertions without waiting for lifecycle timelocks. Publishing permission does not prove computational correctness. False approvals can permit unsafe activity; false rejections or unavailable data can block legitimate activity under a fail-closed policy. Revoking a key prevents future writes; accepted signals remain until corrected or removed, and changes reach builders asynchronously.
+
+See the [workload comparison](./risk-signals#who-runs-the-signal-workload) for responsibility boundaries and the [runtime reference](./risk-signals-reference) for expiry and freshness semantics.
+
 ## Availability and Recovery
 
 A guard can trade mandatory enforcement for availability by failing open after a configured gap in credible blocks. The block-gap condition opens when the gap is strictly greater than the threshold. During fail-open, protected operations can execute in blocks whose builders do not enforce assertions. Existing protocol checks remain in force, and participating builders can continue enforcing assertions.
