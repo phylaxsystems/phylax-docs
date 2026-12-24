@@ -4,11 +4,7 @@ pragma solidity 0.8.29;
 import {Test} from "forge-std/Test.sol";
 import {Credible} from "credible-std/Credible.sol";
 import {TriggerRecorder} from "credible-std/TriggerRecorder.sol";
-import {
-    BorrowClearanceAssertion,
-    ISignalReader,
-    ISingleCollateralPool
-} from "../src/BorrowClearanceAssertion.a.sol";
+import {BorrowClearanceAssertion, ISignalReader, ISingleCollateralPool} from "../src/BorrowClearanceAssertion.a.sol";
 
 // Exercise the documented policy with synthetic, ABI-encoded PhEVM results.
 // Registration is tested separately from the body. No remote feed is involved.
@@ -28,9 +24,10 @@ contract BorrowClearanceTest is Test, Credible {
     }
 
     function setRow(uint256 value, uint64 updatedAt, uint64 validUntil) internal {
-        // Match the provider's exact slug and the 20-byte address after normalization.
+        // Match the published reference vectors, independent of the assertion's encoding.
+        bytes32 dataset = 0xbe613fa1749b0eb6b9fd8cf7831f28681da0587fd2c40403a7f48434d7ef23ae;
         bytes32 asset = 0x000000000000000000000000aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa;
-        bytes memory lookup = abi.encodeCall(ISignalReader.riskSignal, (keccak256("pool-clearance-v1"), asset));
+        bytes memory lookup = abi.encodeCall(ISignalReader.riskSignal, (dataset, asset));
         vm.mockCall(address(ph), lookup, abi.encode(value, updatedAt, validUntil));
     }
 
@@ -48,6 +45,28 @@ contract BorrowClearanceTest is Test, Credible {
     function testAcceptsCurrentClearanceAtFeedAgeLimit() public {
         setSyncTime(NOW - 30);
         setRow(1, NOW - 30, NOW + 270);
+        policy.assertBorrowCleared();
+    }
+
+    function testRestrictionAndRecoveryRequireAnUpdatedSnapshot() public {
+        setRow(1, NOW, NOW + 300);
+        policy.assertBorrowCleared();
+
+        vm.warp(NOW + 12);
+        setSyncTime(NOW + 12);
+        setRow(0, NOW + 10, NOW + 310);
+        vm.expectRevert("Asset not cleared");
+        policy.assertBorrowCleared();
+
+        // A successful poll alone cannot turn a restriction into clearance.
+        vm.warp(NOW + 24);
+        setSyncTime(NOW + 24);
+        vm.expectRevert("Asset not cleared");
+        policy.assertBorrowCleared();
+
+        vm.warp(NOW + 36);
+        setSyncTime(NOW + 36);
+        setRow(1, NOW + 34, NOW + 334);
         policy.assertBorrowCleared();
     }
 

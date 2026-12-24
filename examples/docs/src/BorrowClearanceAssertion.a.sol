@@ -11,7 +11,9 @@ interface ISingleCollateralPool {
 // Both reads use the same PhEVM address and the same pinned snapshot.
 interface ISignalReader {
     function riskSignal(bytes32 dataset, bytes32 subject)
-        external view returns (uint256 value, uint64 updatedAt, uint64 validUntil);
+        external
+        view
+        returns (uint256 value, uint64 updatedAt, uint64 validUntil);
     function riskSignalSyncedAt() external view returns (uint64);
 }
 

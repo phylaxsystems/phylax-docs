@@ -17,9 +17,9 @@ For account limits, trading agents, and batch verification, see [Risk Signals us
 
 Agree on the encoding with the provider before sending data. This example uses **positive clearance**. A missing flag alone would tell you nothing about whether the oracle checked the asset.
 
-| Input | Example contract between provider and assertion |
+| Input | Example policy |
 | --- | --- |
-| Dataset | The API takes `pool-clearance-v1`. The assertion hashes those exact bytes. |
+| Dataset | The API takes `pool-clearance-v1`. The assertion hashes those [exact bytes](./risk-signals-reference#encoding-example). |
 | Subject | The collateral token address, left-padded to 32 bytes in PhEVM. |
 | Value | `"1"` clears the asset. `"0"` restricts it. Reject all other values and missing rows. |
 | Expiry | Five minutes from the source observation. Reject at the expiry second. |
@@ -79,7 +79,9 @@ interface ISingleCollateralPool {
 // Both reads use the same PhEVM address and the same pinned snapshot.
 interface ISignalReader {
     function riskSignal(bytes32 dataset, bytes32 subject)
-        external view returns (uint256 value, uint64 updatedAt, uint64 validUntil);
+        external
+        view
+        returns (uint256 value, uint64 updatedAt, uint64 validUntil);
     function riskSignalSyncedAt() external view returns (uint64);
 }
 
@@ -122,7 +124,13 @@ For a pool with multiple collateral types, identify the collateral backing the d
 
 ## 4. Verify the Decision at the Builder
 
-Run the [local fixture](https://github.com/phylaxsystems/phylax-docs/tree/main/examples/docs#risk-signals) to check trigger registration and policy behavior with simulated PhEVM responses. Then test the feed with your builder operator in staging.
+Follow the [fixture setup](https://github.com/phylaxsystems/phylax-docs/tree/main/examples/docs#reproduce), then run the focused tests from `examples/docs`.
+
+```bash
+pcl test --match-contract BorrowClearanceTest
+```
+
+These tests check trigger registration and policy behavior with simulated PhEVM responses. To check delivery, [prepare a release](./deploy-assertions-dapp) for the staging pool and test with your builder operator. Start a build with clearance in place, then publish a restriction while the build is in progress.
 
 ```mermaid
 sequenceDiagram
