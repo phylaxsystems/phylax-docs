@@ -23,6 +23,10 @@ Creating a release with `pcl apply` starts the platform's verification, source-c
 
 A clean backtest applies only to the tested history and replay conditions. See [Backtesting](./backtesting) and [Review and Deploy Policies](./deploy-assertions-dapp#step-4-review-release-checks).
 
+### Record the Test Configuration
+
+Record the network and block or replay range, contract addresses and versions, assertion release and parameters, data sources, and transaction submission path for each result. Retest differences from the intended deployment, including [assertion gas usage](./testing-assertions#gas-limits) with the intended inputs. Keep the evidence and unresolved gaps with the release review.
+
 ## 3. Observe Alerting Behavior
 
 Deploy the reviewed release to alerting on the [Ethereum platform](https://ethereum.phylax.systems). Wait for the configured activation time and monitor matching activity and invalidations.
@@ -59,7 +63,7 @@ Use [How to Test a Safe Integration](./test-safe-integration) to run an allowed 
 
 Test the configured fail-open boundary, Registry-read failures, authorized bypasses, assertion changes, and manager recovery. Use the exact guard implementation: Safe and generic contract guards handle Registry failures differently.
 
-Test restrictive assertions while builders continue producing credible blocks. This scenario may never trigger a block-gap fallback. Verify that recovery remains authorized and executable, then test safe resubmission or reconciliation of excluded operations.
+Test restrictive assertions with reverting calculators, stale prices, and missing inputs while builders continue producing credible blocks. Verify the specified rejection or fallback, diagnostic evidence, authorized recovery, and safe resubmission or reconciliation of excluded operations. See [input failure behavior](./policy-inputs-and-coverage#unavailable-or-invalid-inputs).
 
 Include [manager transfer and key-loss recovery](./recover-protocol-manager), checking both onchain authority and platform settings. Record any recovery case that requires support rather than a self-service action.
 
