@@ -192,3 +192,10 @@
 - Preserve attack mechanisms, worked examples, and inline assertion code in case studies. Links supplement the answer; do not replace it with a catalog handoff.
 - Use enforcement for runtime policy protection and transaction exclusion. Reserve validation for input/configuration checks and testing; preserve exact API identifiers and consensus validator terminology.
 - Do not describe L2 integration designs or workflows as historical, including in span IDs and other tags.
+
+## Interactive content and agent readers
+- Treat interactive UX and agent-readable content as separate acceptance criteria.
+- Keep rules, representative inputs and outputs, limitations, and next steps in ordinary MDX outside custom React components. A browser-only result is not a Markdown equivalent.
+- Keep `snippets/interactive/models.jsx` and static page examples consistent; run `pnpm test` after changing either.
+- Verify controls in the rendered local preview, then verify `.md`, `llms.txt`, and Markdown instructions on a hosted preview. Local Mintlify development does not serve these generated endpoints.
+- Do not claim a browser model ran PCL, simulated an EVM transaction, or verified live protection.
