@@ -41,7 +41,7 @@ Install the guard before activating an assertion that locks its address or forbi
 2. Submit the disallowed candidate through the same route. Collect the matching assertion invalidation and verify that the protected state did not change. Check for inclusion elsewhere. If the result is only a timeout, keep investigating until you can identify the outcome.
 3. Compare the observed rejection with the policy and the local test that shows the call would otherwise succeed. This control case distinguishes assertion enforcement from an ordinary protocol revert.
 
-Distinguish [exclusion before inclusion from an included transaction that reverts](./transaction-experience#pending-excluded-and-reverted): an excluded candidate has no onchain receipt for that attempt, while an included guard or protocol revert has a failed receipt and consumes gas. Use [Investigate a Rejected Transaction](./investigate-rejected-transaction) to read the assertion result and trace. Record the network, release, assertion IDs, transaction evidence, and observed state for both cases.
+Distinguish [exclusion before inclusion from an included transaction that reverts](./transaction-experience#pending-excluded-and-reverted): an excluded candidate has no onchain receipt for that attempt, while an included guard or protocol revert has a failed receipt and consumes gas. Use [Investigate an Invalidation](./investigate-rejected-transaction) to read the assertion result and trace. Record the network, release, assertion IDs, transaction evidence, and observed state for both cases.
 
 ## 5. Test Fallback Locally and Clean Up the Pilot
 

@@ -25,29 +25,25 @@ Check the alert's **Environment** before deciding what to do:
 | **Alerting** | The check observes failures without blocking live execution. A flagged transaction can still settle. |
 | **Enforcement** | The check is enforced at the integrated enforcement boundary. Confirm the transaction's current outcome before concluding it was stopped. |
 
-The examples below show how to read each mode. Select a mode, read the alert, then use Phai's reply to check the outcome. Each image opens the full thread, including its flow diagram.
+The examples below show how to read each mode. Select a mode, read the alert, then use Phai's reply to check the outcome. Each screenshot is split at the reply divider: first the alert, then Phai’s reply with its flow diagram. Select an image to open that part at full size.
 
 <Tabs>
   <Tab title="Alerting: settlement flagged">
     **Read the alert.** Check the Environment field: this KPK settlement was flagged in **Alerting**, which does not block execution.
 
     <Frame caption="Start with the mode and failed check.">
-      <a href="../images/phai/alerting-settlement.png" style={{ display: "block", maxWidth: "380px", marginInline: "auto" }}>
-        <span style={{ display: "block", position: "relative", overflow: "hidden", aspectRatio: "760 / 815", borderRadius: "8px" }}>
-          <img src="/images/phai/alerting-settlement.png" width={1792} height={2222} style={{ position: "absolute", width: "235.789474%", maxWidth: "none", height: "auto", left: "-2.368421%", top: "-12.883436%", margin: 0 }} alt="KPK alert with the Alerting environment, settlement assertion, and dashboard link." />
-        </span>
-        <span>Open full thread and flow diagram</span>
+      <a href="../images/phai/alerting-settlement-alert.png">
+        <img src="/images/phai/alerting-settlement-alert.png" width={1792} height={960} alt="KPK alert with the Alerting environment, settlement assertion, and dashboard link." />
+        <span>Open full-size alert</span>
       </a>
     </Frame>
 
     **Read Phai's reply.** The analysis reports that subscription 22 settled: approximately 5.98 fund shares were minted and 6 WBTC moved to the portfolio Safe. It confirms inclusion in block **26,721,898**.
 
     <Frame caption="Check what moved and whether the operation completed.">
-      <a href="../images/phai/alerting-settlement.png" style={{ display: "block", maxWidth: "720px", marginInline: "auto" }}>
-        <span style={{ display: "block", position: "relative", overflow: "hidden", aspectRatio: "1750 / 445", borderRadius: "8px" }}>
-          <img src="/images/phai/alerting-settlement.png" width={1792} height={2222} style={{ position: "absolute", width: "102.400000%", maxWidth: "none", height: "auto", left: "-1.142857%", top: "-217.977528%", margin: 0 }} alt="Phai explains the KPK settlement and confirms that the transaction landed in block 26,721,898." />
-        </span>
-        <span>Open full thread and flow diagram</span>
+      <a href="../images/phai/alerting-settlement-reply.png">
+        <img src="/images/phai/alerting-settlement-reply.png" width={1792} height={1262} alt="Phai explains the KPK settlement and confirms that the transaction landed in block 26,721,898, with the settlement flow diagram." />
+        <span>Open full-size reply</span>
       </a>
     </Frame>
 
@@ -57,22 +53,18 @@ The examples below show how to read each mode. Select a mode, read the alert, th
     **Read the alert.** The Babel Treasury outflow assertion fired in **Enforcement**. Review the reply and evidence before concluding whether a retry is needed.
 
     <Frame caption="Identify the assertion and confirm Enforcement mode.">
-      <a href="../images/phai/enforcement-treasury.png" style={{ display: "block", maxWidth: "400px", marginInline: "auto" }}>
-        <span style={{ display: "block", position: "relative", overflow: "hidden", aspectRatio: "800 / 820", borderRadius: "8px" }}>
-          <img src="/images/phai/enforcement-treasury.png" width={1240} height={2440} style={{ position: "absolute", width: "155.000000%", maxWidth: "none", height: "auto", left: "-1.750000%", top: "-13.414634%", margin: 0 }} alt="Babel Treasury alert with the Enforcement environment, outflow assertion, and dashboard link." />
-        </span>
-        <span>Open full thread and flow diagram</span>
+      <a href="../images/phai/enforcement-treasury-alert.png">
+        <img src="/images/phai/enforcement-treasury-alert.png" width={1240} height={970} alt="Babel Treasury alert with the Enforcement environment, outflow assertion, and dashboard link." />
+        <span>Open full-size alert</span>
       </a>
     </Frame>
 
     **Read Phai's reply.** The analysis reports that a **1,000 DEMO** attempt was blocked after its exact-call approval check returned false. It also identifies a later transaction transferring the same amount.
 
     <Frame caption="Distinguish the blocked attempt from subsequent activity.">
-      <a href="../images/phai/enforcement-treasury.png" style={{ display: "block", maxWidth: "605px", marginInline: "auto" }}>
-        <span style={{ display: "block", position: "relative", overflow: "hidden", aspectRatio: "1210 / 560", borderRadius: "8px" }}>
-          <img src="/images/phai/enforcement-treasury.png" width={1240} height={2440} style={{ position: "absolute", width: "102.479339%", maxWidth: "none", height: "auto", left: "-1.157025%", top: "-174.107143%", margin: 0 }} alt="Phai describes the blocked 1,000 DEMO attempt, failed approval check, and a later transfer of the same amount." />
-        </span>
-        <span>Open full thread and flow diagram</span>
+      <a href="../images/phai/enforcement-treasury-reply.png">
+        <img src="/images/phai/enforcement-treasury-reply.png" width={1240} height={1470} alt="Phai describes the blocked 1,000 DEMO attempt and a later transfer of the same amount, with the approval sequence diagram." />
+        <span>Open full-size reply</span>
       </a>
     </Frame>
 
@@ -84,9 +76,9 @@ An invalidation alone does not establish an attack. Simulated invalidations do n
 
 ## 2. Check the Findings Against the Evidence
 
-Select **View in Dashboard** on the alert to open the invalidation report. In **Replay overview**, compare the transaction, affected contract, assertion, and rejection reason with Phai's explanation.
+Select **View in Dashboard** on the alert to open the invalidation report. Compare **Attempted transaction**, **Transaction details**, and **Execution evidence** with Phai's explanation.
 
-For an **Alert-only** event, **Transaction rejected** in the replay does not mean live execution was blocked. Use the linked explorer receipt to check what happened onchain. Follow the [investigation guide](./investigate-rejected-transaction) for dashboard screenshots and instructions to inspect calls and token movements.
+For an **Alert-only** event, **Invalidation observed** means the assertion flagged the transaction without blocking live execution. Use the linked explorer receipt to check what happened onchain. Follow the [investigation guide](./investigate-rejected-transaction) for instructions to inspect calls and token movements.
 
 If a fact matters to your decision and the summary does not address it, ask about it explicitly. An earlier analysis does not continuously track whether a pending transaction later lands.
 
