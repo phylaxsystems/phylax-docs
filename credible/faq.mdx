@@ -273,7 +273,7 @@ Use the [manager transfer and recovery guide](./recover-protocol-manager) for th
 
 Yes, through the response supported by your integration: a specific transaction approval or a reviewed policy change. First confirm that a Production policy blocked the withdrawal. Alerting and simulation report test outcomes.
 
-[Investigate the rejection](./investigate-rejected-transaction#if-the-transaction-was-legitimate) to choose the response. Per-transaction approval needs a configured backend and an authorized manager. Approval leaves resubmission to the submitter. Check how the approved transaction counts toward the rolling limit.
+[Investigate the rejection](./investigate-rejected-transaction#if-the-transaction-was-legitimate) to choose the response. [Per-transaction approval](./approve-transaction-bypass) needs a configured registry, an assertion that reads it, and the authorized manager. Approval leaves resubmission to the submitter. Check how the approved transaction counts toward the rolling limit.
 
 ### What happens if participating builders stop producing credible blocks?
 
@@ -301,7 +301,7 @@ Check the deployed implementation, including overrides and bypass permissions. A
 
 A reviewed exception authorizes a specific transaction through your protocol's approval process. Raising a threshold changes what the policy permits for other transactions too. Resetting a counter, disabling an assertion, and bypassing a guard each have different effects on protection.
 
-Review the scope, duration, and restoration of protection for the action your integration supports.
+Review the [matching fields, expiry, and revocation rules](./transaction-approvals). Registry approvals can match more than once while active; they are not single-use.
 
 ### Would a withdrawal limit have stopped a particular attack?
 
@@ -309,7 +309,7 @@ Test the actual policy against the incident and its preceding window state. A ro
 
 ### Can I greenlight a false positive with one click, Slack, or a passkey?
 
-Per-transaction approval is available only where an approval backend is configured and the authorized manager can use it. If the platform reports **Bypass is not available for this contract**, use the reviewed policy-change workflow with your FDE. After submitting an approval, check its effective status and the original transaction’s receipt.
+Use [Approve a Transaction Bypass](./approve-transaction-bypass) for a Production rejection when the policy reads a configured Transaction Approval Registry. The Protocol Manager authorizes the onchain approval; a Safe approval still needs the required signatures and execution. If the platform reports **Bypass is not available for this contract**, ask your FDE to check configuration or prepare a reviewed policy change. Check approval confirmation and the original receipt before retrying.
 
 Only an authorized manager can approve the transaction; project access, alerts, and passkeys provide no additional policy authority. Agree whether approved operations still count toward the rolling limit. See [Exceptions and Remaining Allowance](./policy-design#exceptions-and-remaining-allowance).
 

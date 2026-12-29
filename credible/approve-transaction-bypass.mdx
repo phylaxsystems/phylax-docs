@@ -1,0 +1,63 @@
+---
+title: 'How to Approve a Transaction Bypass'
+description: 'Review a blocked transaction, approve a policy exception with your Protocol Manager, and verify a separate retry.'
+---
+
+Use a transaction bypass when a legitimate operation needs an exception to a policy that supports approvals. The approval leaves the policy's configured limit in place for other transactions.
+
+## Before You Start
+
+- [Investigate the rejection](./investigate-rejected-transaction). This workflow applies to Production invalidations reported by the Assertion Enforcer, not Alerting or simulation results.
+- Confirm that the transaction has not already settled. An invalidation records an enforcement decision; it does not prove that another builder never included the transaction.
+- Use an accepted **Admin** or **Editor** project membership. Viewers can read bypass status but cannot prepare or record approvals.
+- Connect the [Protocol Manager](./assign-protocol-manager) account on the transaction's network. If the manager is a Safe, use that Safe as the approving account; a signer's personal wallet is not the manager.
+- Have your FDE confirm that bypasses are enabled for the project, a Transaction Approval Registry is configured on the relevant chain, and the active policy reads that registry. The registry's manager must match the contract's Protocol Manager.
+
+<Note>
+  Bypasses are off by default. To enable them, your FDE or developer must add the registry check to each policy that should accept exceptions, test it, and prepare a [replacement release](./managing-your-circuit-breakers#replace-or-remove-a-release) for your signers to authorize. Configuring a registry alone does not change an assertion.
+</Note>
+
+## 1. Review the Blocked Operation
+
+Open the invalidation report from **All invalidations** or an alert's investigation link. Under **Execution evidence**, confirm which assertion rejected the operation and why the requested exception is appropriate.
+
+If the panel says **Bypass is not available for this contract**, ask your FDE to check the registry configuration and the recorded transaction fields. If the policy should change for ordinary activity, use a reviewed replacement release instead.
+
+<Frame caption="An invalidation report with bypass approval unavailable for the contract">
+  <img src="/images/platform/bypass-unavailable.webp" alt="Invalid transaction report showing a DEMO outflow-limit rejection and a Bypass approval panel stating that bypass is unavailable for this contract" />
+</Frame>
+
+## 2. Approve the Exception
+
+1. Select **Approve bypass** in the report.
+2. Review the network, sender, destination, native value, and calldata. For a token transfer, check the token, recipient, and amount encoded in those instructions.
+3. Review **Outflow cap**. If your policy uses the USDC cap, enter the intended maximum per transaction, with up to six decimal places. Leaving it unconfigured supplies no USDC cap; it does not broaden the matching transaction fields or disable other policies.
+4. Select **Approve in wallet** and authorize the registry transaction with the Protocol Manager. For a Safe, collect the required signatures and execute the approval proposal.
+
+<Frame caption="The blog walkthrough shows the Approve bypass action for an eligible transaction">
+  <img src="/images/platform/bypass-approve.webp" alt="Invalid transaction report for a 1,000 DEMO transfer with no active approval and an Approve bypass button" />
+</Frame>
+
+<Warning>
+  Approval does not submit the original operation. A matching approval can be used more than once before expiry or revocation. See [approval scope and lifetime](./transaction-approvals).
+</Warning>
+
+## 3. Confirm the Approval
+
+Wait for onchain confirmation and check the report's **Approval active** status, issuer, approval transaction, and expiry. A submitted wallet transaction or Safe proposal is still pending; recording it in the platform does not activate the approval.
+
+If the approval was sent but the platform says **Sent, but not recorded**, use **Retry saving** to record the same submission. Do not send another approval just to repair its platform record. If status stays pending, inspect the approval transaction or Safe proposal and ask your FDE to check indexing.
+
+If the registry manager differs from the current Protocol Manager, resolve that mismatch with your FDE before preparing a new approval. Changing the Protocol Manager does not transfer the existing registry's authority or revoke its approvals.
+
+## 4. Retry and Verify Settlement
+
+Before retrying, recheck the original receipt, nonce, approval expiry, current state, and whether the operation is still appropriate. Submit through the originating wallet, relayer, or service, following [transaction retry guidance](./transaction-experience#withdrawal-queues-batches-and-retries).
+
+Keep the approved matching fields unchanged. An outer transaction nonce or fee change does not change the approval digest, but changing a nonce or signature embedded in calldata does. Such a calldata change needs a matching approval of its own.
+
+Verify the retry's receipt and resulting balances or protocol state. **Approval active** confirms the exception, not settlement of the original operation. Other assertions and protocol checks still apply.
+
+For a single intended payment, have the registry manager revoke the approval after settlement. Confirm revocation onchain. Check how the approved operation counts toward the rolling limit; approval does not implicitly reset the counter or restore allowance for later withdrawals.
+
+For the matching rules, expiry, revocation, and policy scope, see [Transaction Approvals](./transaction-approvals). The [treasury walkthrough](https://phylax.systems/blog/ethereum-treasury-controls/#approval-walkthrough) includes a video of the approval and retry.
