@@ -1,0 +1,65 @@
+---
+title: 'Transaction Approvals'
+description: 'The scope, authority, matching fields, and lifetime of Transaction Approval Registry bypasses.'
+---
+
+A transaction approval is an onchain exception that an assertion can read from a **Transaction Approval Registry**. It lets a policy accept matching transaction instructions while retaining its normal rule for other transactions. For the operating procedure, see [How to Approve a Transaction Bypass](./approve-transaction-bypass).
+
+## Policy Scope
+
+Bypasses are opt-in. Each assertion must explicitly read the configured registry and implement the exception. An approval has no effect on assertions that do not read it, and it does not turn off enforcement or bypass a protocol's own checks.
+
+For example, a withdrawal policy can accept an approved payment above its daily limit while a separate recipient-screening policy continues to reject blocked recipients. If several assertions accept the same registry approval, the exception can affect each of them. The digest does not contain an assertion ID.
+
+Approval does not itself raise a limit, clear rolling-window history, or reserve remaining allowance. Whether the approved outflow is counted is defined by the assertion. See [Exceptions and Remaining Allowance](./policy-design#exceptions-and-remaining-allowance).
+
+## Authority and Configuration
+
+The registry accepts approval and revocation from its own manager. The platform offers approval preparation only when that manager matches the protected contract's Production Protocol Manager. Project Admin or Editor access permits the platform workflow; it does not replace the required onchain authority.
+
+The registry manager is fixed at deployment. Rotating the Protocol Manager does not update that registry or end existing approvals. Moving approval authority requires a registry with the new manager and a coordinated change to the consuming assertions and project configuration. Until then, the old registry's manager retains its authority over that registry.
+
+The platform needs a configured registry with deployed code on the transaction's chain, complete recorded transaction fields, and approval indexing for that chain. A known onchain landing makes the original invalidation ineligible for a new bypass. Alert-only and simulated invalidations do not use this workflow.
+
+## Exact Transaction Matching
+
+The platform derives an `EXACT_V1` digest from the stored invalidating transaction. A consuming assertion recomputes the digest from the candidate transaction.
+
+| Digest input | Meaning |
+| --- | --- |
+| `bytes8("EXACT_V1")` | Version tag for this matching scheme. |
+| `uint64 chainId` | The transaction's network. |
+| `address from` | The outer transaction sender. |
+| `address to` | The outer transaction destination. |
+| `uint256 value` | The native currency value, in base units. |
+| `bytes32 keccak256(input)` | Hash of the complete calldata. |
+
+The digest is the Keccak-256 hash of those ABI-encoded inputs, in that order. It is not the original transaction hash. The outer nonce, gas limit, and fee fields are not inputs.
+
+For a direct token transfer, the token contract is the destination and the recipient and amount are encoded in calldata. For a Safe or router call, the full outer calldata must match, including any embedded nonce, signatures, or nested calls. Changing any matching field requires a different approval. Missing recorded calldata cannot be treated as empty calldata.
+
+An approval applies in the registry where it is stored. The platform reads approval state by chain, registry address, and digest; an approval in another registry does not satisfy that lookup.
+
+## Approval Payload and Outflow Cap
+
+The approving wallet sends `approve(bytes32 digest, uint256 maxUsdcOutflow)` to the configured registry with zero native value. This transaction records the exception; it does not execute the blocked operation.
+
+`maxUsdcOutflow` is a per-transaction USDC ceiling in base units, with six decimals. The platform uses the maximum `uint256` value when no cap is supplied. The consuming assertion must enforce the cap; it is not a generic limit for every asset or a replacement for exact matching. The report's transfer sample is not an authoritative measurement of the USDC outflow used by every policy.
+
+## Lifetime and Reuse
+
+The registry's `approvalDuration()` determines the approval window from its onchain approval time. A duration of zero means no automatic expiry. The window is a registry setting, not a duration selected in the approval dialog.
+
+A new approval for the same digest renews it, replaces its cap, and restarts its window. The manager can end it earlier with `revoke`. Clearing the platform's registry configuration does not revoke approvals already stored onchain.
+
+<Warning>
+  An approval is not consumed by a matching execution. More than one transaction with the same matching fields can use it while it remains active. Protocol nonce rules may restrict a particular operation, but the registry approval itself is not single-use.
+</Warning>
+
+## Approval Evidence and Settlement
+
+The platform records an EOA approval transaction hash or a Safe proposal hash as a submission. Indexed registry events establish active, expired, or revoked approval state. A Safe proposal requires execution before it can create an onchain approval.
+
+Approval status is separate from transaction settlement. Check the original operation and any retry onchain. An approved operation must still pass other applicable policies and protocol checks, and builder enforcement remains subject to your integration's [trust model](./trust-model).
+
+The [per-transaction approvals article](https://phylax.systems/blog/ethereum-treasury-controls/#how-this-works-technical-explanation) illustrates this flow with a treasury withdrawal limit.

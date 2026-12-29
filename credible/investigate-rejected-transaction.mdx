@@ -7,6 +7,8 @@ description: 'Find the failed assertion, distinguish a false positive from an ex
 
 Use the [Phylax platform](https://ethereum.phylax.systems) to identify which assertion failed and why. You need access to the project's invalidation details. Open your project or follow an alert's investigation link; first establish whether the result concerns Production enforcement, Alerting, or simulation.
 
+If your project has automated triage enabled, use the [Slack alert thread](./triage-invalidations-in-slack) for an initial analysis and follow-up questions. Check its linked evidence as you work through the investigation below.
+
 ## 1. Find the Event
 
 Open **All invalidations**, filter by assertion name, and select an event. Check its category:
@@ -61,12 +63,12 @@ For a confirmed Production rejection, choose an exception or policy change below
 
 | Finding | Next action |
 | --- | --- |
-| A legitimate operation needs a one-off exception | If an approval backend is configured, have the authorized manager review and submit the approval. Check its effective status and the original transaction's receipt. |
+| A legitimate operation needs a one-off exception | If the policy supports exceptions, follow [Approve a Transaction Bypass](./approve-transaction-bypass) with the Protocol Manager. Check the approval status and original receipt. |
 | The platform says **Bypass is not available for this contract**, or the rule needs correcting | Prepare and review a [replacement release](./managing-your-circuit-breakers#replace-or-remove-a-release) with your FDE. Wait for the required additions and removals to take effect. |
 | The assertion failed to execute correctly | Identify the execution error and test the fix before replacing the release. |
 | There is no matching assertion invalidation | Check the actual submission route, receipt, and [builder priority-fee requirement](./troubleshooting#check-for-a-low-priority-fee), including manual fee overrides. A pending transaction or onchain guard revert needs a different investigation from an assertion failure. |
 
-Approval leaves retries to the submitter. Confirm whether the approved operation still counts toward the rolling limit, then [check nonce, expiry, state, and receipt before retrying](./transaction-experience#withdrawal-queues-batches-and-retries). Only the authorized manager can approve; see [transaction approval requirements](./faq#can-i-greenlight-a-false-positive-with-one-click-slack-or-a-passkey).
+Approval leaves retries to the submitter. Confirm whether the approved operation still counts toward the rolling limit, then [check nonce, expiry, state, and receipt before retrying](./transaction-experience#withdrawal-queues-batches-and-retries). Only the authorized manager can approve; see [transaction approval scope and requirements](./transaction-approvals).
 
 If legitimate operations remain blocked, use [availability and recovery](./availability-and-denial-of-service#who-can-restore-access) to identify the available response and its authorized owner.
 

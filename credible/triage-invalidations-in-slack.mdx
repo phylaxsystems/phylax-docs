@@ -1,0 +1,65 @@
+---
+title: 'How to Triage Invalidations in Slack'
+description: 'Read automated invalidation analysis, ask follow-up questions in the alert thread, and verify the evidence before acting.'
+---
+
+Use the invalidation triage bot to investigate an assertion failure from its Slack alert thread. It reads the project's invalidation evidence and onchain activity, summarizes what happened, and answers follow-up questions about the event.
+
+## Before You Start
+
+- Ask your Phylax team to enable invalidation analysis for your project and connect the bot to the intended Slack channel. The setup includes project-scoped access for the bot; do not paste API keys into Slack.
+- Use a channel whose members should have access to the project's analysis. Replies are shared in that channel, and the bot's access is scoped to the connected project.
+- Keep access to the project's [invalidation details](./investigate-rejected-transaction) so you can inspect the evidence linked from the analysis.
+
+<Note>
+  The [Slack notification webhook](./setting-up-alerting) and the triage bot are separate integrations. Connecting a webhook or receiving its test message does not enable automated analysis.
+</Note>
+
+## 1. Open the Alert Thread
+
+For an enabled project, a stored invalidation from the Assertion Enforcer triggers an alert in the configured analysis channel and an investigation in that alert's thread. This applies to both **Production** and **Alerting** invalidations. Simulated invalidations do not start this automatic flow.
+
+Open the thread to read the analysis. It starts with a short summary of the attempted operation, the assertion condition that failed, and the transaction's outcome. Supporting details link to the platform record and onchain evidence. A more involved transaction may also include a flow diagram.
+
+An invalidation alone does not establish an attack or prove that a transaction never landed. Check the environment and the transaction outcome separately: Alerting observes failures without blocking live execution, and a Production invalidation can require further investigation of inclusion and routing.
+
+## 2. Check the Findings Against the Evidence
+
+Use the linked record and explorer evidence to check:
+
+| Question | Evidence to inspect |
+| --- | --- |
+| What failed? | The assertion source, failing condition, observed value, and recorded assertion trace. An execution error can also invalidate a transaction. |
+| Who attempted what? | Decoded calls, token movements, and the relationship between the sender and the actual actor. A relayer or Safe can make these different accounts. |
+| What happened onchain? | Receipts, inclusion blocks, and nonce replacements for the transactions involved. A transaction that was pending at alert time may land later. |
+| Is this related to other activity? | Relevant account history and other invalidations in the same project. |
+
+The bot can use assertion source, recorded traces, current chain reads, verified contract information, and project context to investigate these questions. Treat the response as analysis of the evidence read for that investigation, not continuous monitoring or a guarantee about future execution.
+
+## 3. Mention the Bot for Follow-Up Questions
+
+Reply **in the same alert thread** and mention the bot using Slack's mention picker. For example:
+
+- “Which value exceeded the limit, and by how much?”
+- “Has this sender made similar attempts?”
+- “Did this transaction land later, or was its nonce replaced?”
+- “Compare this with the other invalidation at this dashboard transaction-detail link.”
+- “Draw the calls and token movements.”
+
+For another invalidation, provide its full dashboard transaction-detail link when asked. Alternatively, provide both the invalidation ID and the invalidating transaction ID; a transaction hash alone is not those two record IDs. Comparisons stay within the connected project.
+
+<Note>
+  The bot responds to mentions in alert threads it has started. A new top-level channel mention, a direct message, or a reply without a mention does not start this workflow.
+</Note>
+
+## 4. Choose the Operational Response Separately
+
+Use the findings with your FDE and authorized operators to [review the outcome](./investigate-rejected-transaction#5-review-the-outcome). The bot investigates and explains; it does not sign or submit transactions, approve bypasses, reset counters, change policies, or deploy releases. It does not provide a safety verdict or decide whether to pause a protocol.
+
+If the evidence supports an exception for a legitimate Production operation, follow [Approve a Transaction Bypass](./approve-transaction-bypass). Approval still requires the appropriate policy support and Protocol Manager authorization.
+
+## If Analysis Is Unavailable
+
+If the thread says **The analysis is not available.**, continue the [platform investigation](./investigate-rejected-transaction) and share the alert link with your Phylax team. An alert can be delivered even when analysis cannot start or read the required data.
+
+If a follow-up receives no response, first check that you mentioned the bot inside its existing alert thread. Ask your Phylax team to check the project's analysis enablement, channel connection, and bot access if the problem persists. A notification webhook test checks notification delivery only.
