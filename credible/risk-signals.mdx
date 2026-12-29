@@ -47,7 +47,7 @@ flowchart TD
 
 The receipt confirms what the store accepted. [Reading back a row](./risk-signals-api#read-back-and-pagination) shows what the store holds. Neither tells you which snapshot a builder used. A wallet preview can also use a different snapshot from the builder.
 
-When an active **Production** assertion runs and fails, that builder excludes the entire transaction before inclusion. A passing transaction remains eligible for selection. **Alerting** records violations while live transactions can proceed.
+When an active **Enforcement** assertion runs and fails, that builder excludes the entire transaction before inclusion. A passing transaction remains eligible for selection. **Alerting** records violations while live transactions can proceed.
 
 On Ethereum, [routing and guard coverage](./architecture-overview#guard-coverage-and-routing) determine whether a protected operation can execute through another builder. [Builder exclusion](./transaction-experience) consumes no onchain execution gas. An included transaction that reverts at a guard does.
 

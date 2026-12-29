@@ -12,12 +12,12 @@ Open **Assertions** to check assertion status and linked contracts. For cumulati
 <Tabs>
   <Tab title="Cumulative-Flow Breakers">
     <Frame caption="Review the pictured cumulative-flow breakers' environments, windows, thresholds, and activity">
-      <img src="/images/platform/assertions.png" alt="Assertions page showing two production circuit breakers, their outflow windows and thresholds, and the full assertion list" />
+      <img src="/images/platform/assertions.png" alt="Assertions page showing two Enforcement circuit breakers, their outflow windows and thresholds, and the full assertion list" />
     </Frame>
   </Tab>
   <Tab title="Assertion Details">
     <Frame caption="Inspect an assertion's configuration and use View source code to read its policy">
-      <img src="/images/platform/assertion-detail.png" alt="Enforced production assertion showing its linked contract, constructor arguments, triggers, and View source code action" />
+      <img src="/images/platform/assertion-detail.png" alt="Enforced assertion showing its linked contract, constructor arguments, triggers, and View source code action" />
     </Frame>
   </Tab>
 </Tabs>
@@ -43,12 +43,12 @@ To remove the entire release:
   <img src="/images/platform/remove-release.png" alt="Remove Release 3 confirmation listing the network and eight assertions to remove, with a notice that enforcement continues until their deactivation blocks" />
 </Frame>
 
-Production assertions remain enforced until their deactivation blocks; Alerting assertions continue observing until theirs. A removed release cannot be reactivated. To restore policies after removal takes effect, create and deploy a new release.
+Enforcement assertions remain enforced until their deactivation blocks; Alerting assertions continue observing until theirs. A removed release cannot be reactivated. To restore policies after removal takes effect, create and deploy a new release.
 
 For an emergency, follow your agreed [fallback and recovery procedure](./work-with-phylax#fallback-paths-and-recovery).
 
 <span id="investigate-a-rejected-transaction" />
 
-For invalidation analysis, follow [Investigate a Rejected Transaction](./investigate-rejected-transaction).
+For invalidation analysis, follow [Investigate an Invalidation](./investigate-rejected-transaction).
 
 An active circuit breaker evaluates matching transactions continuously; it is not an emergency switch activated after an incident. See [policy scope and continuous checks](./should-you-use-phylax#what-kind-of-policies-do-you-support).

@@ -29,8 +29,20 @@ The separate section preserves sequencer-oriented integration designs, Linea/Bes
 
 ### Use Cases Book (`/assertions-book`)
 
-A collection of practical assertion examples and patterns that developers can use as a learning resource and inspiration for building their own assertions.
-Each example demonstrates real-world patterns and best practices. The book also includes a collection of previous hacks and detailed explanations of how they could have been prevented using assertions.
+The book separates a guided local tutorial, assertion pattern references, and historical exploit explanations. Pattern references describe configuration, behavior, scenarios, and coverage limits. Case studies explain failure mechanisms and proposed checks; they do not establish that a pinned Phylax replay prevented the historical exploit.
+
+### Place Content by Reader Need
+
+Use the Diátaxis workflow in [AGENTS.md](./AGENTS.md) to classify a page before editing it. Keep the topic-based navigation; the four forms do not require four rigid top-level folders.
+
+| Reader need | Primary form | Where readers find it |
+| --- | --- | --- |
+| Learn by completing a managed exercise | Tutorial | Start Here → Try a Policy; Use Cases Book → Start Here |
+| Complete an integration, development, or operating task | How-to guide | Integrate and Operate; Develop Policies; For Network Operators |
+| Look up interfaces, fields, behavior, or constraints | Reference | Reference; Use Cases Book → Policy Patterns and Protocol-specific Policies |
+| Understand a model, tradeoff, or failure mechanism | Explanation | How It Works; introductory overviews; Use Cases Book → Attack Case Studies |
+
+Link between forms instead of duplicating procedures. For example, Slack triage leads to the bypass how-to, which links to the Transaction Approvals reference. Keep an existing page's URL and compatibility anchors when improving its navigation placement. Landing pages should group links around reader goals and explain which guide to choose.
 
 ## Code Snippet Integration
 

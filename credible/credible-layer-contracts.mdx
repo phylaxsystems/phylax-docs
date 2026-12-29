@@ -45,7 +45,7 @@ The stack covers [administration scheduling (#55)](https://github.com/phylaxsyst
 | Mechanism | Version scope | Delay and behavior |
 | --- | --- | --- |
 | Credible Registry builder changes | Existing Registry design; independent of this State Oracle proposal | At least three days. Admin schedules, guardian may cancel, anyone may execute after maturity. |
-| Assertion addition and removal | Existing lifecycle, retained in the proposed implementation | `ASSERTION_TIMELOCK_BLOCKS`, measured in blocks. The proposed Ethereum migration preserves 75 blocks for Production and 25 for Alerting; these are environment values, not a rule for every network. Guardian removal uses the same delay. |
+| Assertion addition and removal | Existing lifecycle, retained in the proposed implementation | `ASSERTION_TIMELOCK_BLOCKS`, measured in blocks. The proposed Ethereum migration preserves 75 blocks for Enforcement and 25 for Alerting; these are environment values, not a rule for every network. Guardian removal uses the same delay. |
 | State Oracle administration | **Next version** | Per-oracle `StateOracleTimelock`, initially three days with a three-day floor. Roles, ownership, verifier registries, caller whitelist, and assertion limits are delayed. |
 | State Oracle upgrades | **Next version** | Separate `StateOracleUpgradeTimelock` owns the configured ProxyAdmins. Initially three days, with a three-day floor independent of the administration delay. |
 | Re-registration after guardian revocation | **Next version** | `registrationAvailableAt(adopter)` records revocation time plus that oracle's current administration delay. Later delay changes do not change this deadline. Current and pending managers are cleared immediately; assertion windows and counts remain. |

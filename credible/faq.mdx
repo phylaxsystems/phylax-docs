@@ -91,15 +91,15 @@ Review the target contracts, assertion code, allowed and rejected test cases, ba
 
 ### How long should we run policies in Alerting mode?
 
-Agree the observation period with your FDE based on the scenarios that need coverage. Review findings and resolve false positives before Production activation. The [test plan](./testing-strategy) combines Alerting with local tests, backtesting, and recovery exercises.
+Agree the observation period with your FDE based on the scenarios that need coverage. Review findings and resolve false positives before Enforcement activation. The [test plan](./testing-strategy) combines Alerting with local tests, backtesting, and recovery exercises.
 
 ### What are we approving when we sign?
 
-Review the network, target contracts, assertion additions and removals, environment, and release checks. The Protocol Manager authorizes policy lifecycle changes; guard installation and routing have their own setup steps. Follow [production authorization](./use-the-platform#4-authorize-production-and-verify-protection).
+Review the network, target contracts, assertion additions and removals, environment, and release checks. The Protocol Manager authorizes policy lifecycle changes; guard installation and routing have their own setup steps. Follow [Enforcement authorization](./use-the-platform#4-authorize-production-and-verify-protection).
 
 ### Does signing make protection active immediately?
 
-No. Execute any required Safe proposal and wait for the State Oracle's activation delay. Then verify effective Production assertions, guard coverage, and the actual submission route using the [enforcement checks](./deploy-assertions-dapp#verify-ethereum-enforcement).
+No. Execute any required Safe proposal and wait for the State Oracle's activation delay. Then verify effective Enforcement assertions, guard coverage, and the actual submission route using the [enforcement checks](./deploy-assertions-dapp#verify-ethereum-enforcement).
 
 ### Who responds to alerts and keeps policies current?
 
@@ -121,7 +121,7 @@ Review the [contract-by-contract scope](./deploy-assertions-dapp#confirm-the-rel
 
 ### Does an Active release mean my protocol is protected?
 
-An Active release means you should now verify the complete integration. Check the environment, each assertion's effective activation window, installed guards, and actual transaction routes. **Alerting** observes failures without blocking live transactions. **Production** needs the [enforcement checks](./deploy-assertions-dapp#verify-ethereum-enforcement), even when release checks passed.
+An Active release means you should now verify the complete integration. Check the environment, each assertion's effective activation window, installed guards, and actual transaction routes. **Alerting** observes failures without blocking live transactions. **Enforcement** needs the [enforcement checks](./deploy-assertions-dapp#verify-ethereum-enforcement), even when release checks passed.
 
 ### Can I disable an upgrade lock and restore it from the UI?
 
@@ -131,7 +131,7 @@ You can authorize prepared maintenance and restoration releases through the plat
 
 ### When are transactions checked against my policies?
 
-Participating builders run the [Assertion Enforcer](./assertion-enforcer) while building a block. Candidate transactions execute against working state, and PhEVM evaluates applicable assertions against their effects before inclusion. Builders exclude candidates that violate active production rules.
+Participating builders run the [Assertion Enforcer](./assertion-enforcer) while building a block. Candidate transactions execute against working state, and PhEVM evaluates applicable assertions against their effects before inclusion. Builders exclude candidates that violate active Enforcement rules.
 
 Passing the checks makes a transaction eligible for inclusion. Selection, ordering, and finality follow the builder and network rules. See [Ethereum Architecture](./architecture-overview).
 
@@ -163,7 +163,7 @@ The **Credible Registry** records credible-block markers and controls which buil
 
 ### What happens if a transaction calls several protocols or batches operations?
 
-A candidate must pass all applicable active Production assertions at the participating builder. One failure excludes the entire candidate transaction, including other operations in the same batch. Other candidates remain eligible if they pass their checks. In Alerting mode, failures are reported without excluding live transactions.
+A candidate must pass all applicable active Enforcement assertions at the participating builder. One failure excludes the entire candidate transaction, including other operations in the same batch. Other candidates remain eligible if they pass their checks. In Alerting mode, failures are reported without excluding live transactions.
 
 For an onchain guard revert, a caller may catch the failed subcall and continue, depending on its code. Account for that behavior in batching, settlement, and retry logic.
 
@@ -203,7 +203,7 @@ No. Routing delivers a transaction to the configured builder path. Privacy depen
 
 ### Does a successful RPC simulation mean the transaction will pass assertions?
 
-No. RPC simulation and assertion enforcement are separate checks. A simulation may account for the credible-block marker so guarded calls can be simulated without running the full production assertion set.
+No. RPC simulation and assertion enforcement are separate checks. A simulation may account for the credible-block marker so guarded calls can be simulated without running the full Enforcement assertion set.
 
 Even an assertion preflight result applies only to the simulated state. Active rules, ordering, and chain state can change before inclusion.
 
@@ -261,7 +261,7 @@ Review additions and removals together to avoid a gap in protection or conflicti
 
 ## Availability, False Positives, and Recovery
 
-For a legitimate transaction that was rejected, start with [Investigate a Rejected Transaction](./investigate-rejected-transaction). Match the evidence before changing a rule or retrying.
+For a legitimate transaction that was rejected, start with [Investigate an Invalidation](./investigate-rejected-transaction). Match the evidence before changing a rule or retrying.
 
 ### What can I do if the platform is down?
 
@@ -271,7 +271,7 @@ Use the [manager transfer and recovery guide](./recover-protocol-manager) for th
 
 ### Can I unblock a legitimate withdrawal?
 
-Yes, through the response supported by your integration: a specific transaction approval or a reviewed policy change. First confirm that a Production policy blocked the withdrawal. Alerting and simulation report test outcomes.
+Yes, through the response supported by your integration: a specific transaction approval or a reviewed policy change. First confirm that an Enforcement policy blocked the withdrawal. Alerting and simulation report test outcomes.
 
 [Investigate the rejection](./investigate-rejected-transaction#if-the-transaction-was-legitimate) to choose the response. [Per-transaction approval](./approve-transaction-bypass) needs a configured registry, an assertion that reads it, and the authorized manager. Approval leaves resubmission to the submitter. Check how the approved transaction counts toward the rolling limit.
 
@@ -309,7 +309,7 @@ Test the actual policy against the incident and its preceding window state. A ro
 
 ### Can I greenlight a false positive with one click, Slack, or a passkey?
 
-Use [Approve a Transaction Bypass](./approve-transaction-bypass) for a Production rejection when the policy reads a configured Transaction Approval Registry. The Protocol Manager authorizes the onchain approval; a Safe approval still needs the required signatures and execution. If the platform reports **Bypass is not available for this contract**, ask your FDE to check configuration or prepare a reviewed policy change. Check approval confirmation and the original receipt before retrying.
+Use [Approve a Transaction Bypass](./approve-transaction-bypass) for an Enforcement rejection when the policy reads a configured Transaction Approval Registry. The Protocol Manager authorizes the onchain approval; a Safe approval still needs the required signatures and execution. If the platform reports **Bypass is not available for this contract**, ask your FDE to check configuration or prepare a reviewed policy change. Check approval confirmation and the original receipt before retrying.
 
 Only an authorized manager can approve the transaction; project access, alerts, and passkeys provide no additional policy authority. Agree whether approved operations still count toward the rolling limit. See [Exceptions and Remaining Allowance](./policy-design#exceptions-and-remaining-allowance).
 

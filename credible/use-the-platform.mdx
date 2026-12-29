@@ -37,11 +37,13 @@ Check the proposed policies against your requirements. Review the [release check
 
 Review **Invalidations → Alert-only** with your FDE. Exercise the operations in your [test plan](./testing-strategy). Investigate false positives and retest policy changes.
 
-Alerting records violations without blocking live transactions. Production requires a separate release.
+Alerting records violations without blocking live transactions. Enforcement requires a separate release.
 
-## 4. Authorize Production and Verify Protection
+<span id="4-authorize-production-and-verify-protection" />
 
-Complete the integration tests and recovery rehearsal with your FDE. Have your FDE or developer [prepare a separate Production release](./apply-assertions#step-2-configure-credible-toml), then [review its checks](./deploy-assertions-dapp#step-4-review-release-checks) and [authorize deployment](./deploy-assertions-dapp#step-5-authorize-deployment).
+## 4. Authorize Enforcement and Verify Protection
+
+Complete the integration tests and recovery rehearsal with your FDE. Have your FDE or developer [prepare a separate Enforcement release](./apply-assertions#step-2-configure-credible-toml), then [review its checks](./deploy-assertions-dapp#step-4-review-release-checks) and [authorize deployment](./deploy-assertions-dapp#step-5-authorize-deployment).
 
 After the activation delay, [verify live enforcement](./deploy-assertions-dapp#verify-ethereum-enforcement) with your FDE. Check the active policies, guard coverage, and transaction routes.
 

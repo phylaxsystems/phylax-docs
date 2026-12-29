@@ -28,7 +28,7 @@ Choose the area that matches your problem, then find the symptom below:
 | Protected transaction times out | Confirm the submitter uses the intended Credible RPC, inspect invalidation evidence and transaction status, and check nonce and [priority fees](#check-for-a-low-priority-fee). A timeout alone does not prove rejection. |
 | Included transaction reverts at the guard | Check the current block marker, Registry address, guard configuration, and whether the actual executor used the intended route. |
 | Rule is active but an operation succeeds elsewhere | Review every protected entry point, module, bypass, and fail-open condition. An active assertion alone cannot constrain nonparticipating builders. |
-| Simulation passes but submission is rejected | RPC simulation may not run the production assertion set; state and ordering can also change before inclusion. |
+| Simulation passes but submission is rejected | RPC simulation may not run the Enforcement assertion set; state and ordering can also change before inclusion. |
 | Legitimate operations remain blocked | Review false positives and the recovery path. A block-gap fallback may not activate while credible blocks continue. |
 
 Use [Ethereum Integration Planning](./dapp-integration) and [Guard Testing](./testing-credible-block-guard) to isolate coverage from assertion-logic issues.
@@ -48,11 +48,11 @@ A timeout alone does not establish a fee failure. If the fees satisfy the requir
 
 ### "Expected 1 assertion to be executed, but 0 were executed"
 
-In the local harness, this error means the expected assertion function did not run on the monitored call. Missing coverage in Alerting, Production, or a release backtest is a separate observation; do not assume those environments emit this test-harness message.
+In the local harness, this error means the expected assertion function did not run on the monitored call. Missing coverage in Alerting, Enforcement, or a release backtest is a separate observation; do not assume those environments emit this test-harness message.
 
 **Common Causes:**
 
-**In alerting, production, or a platform release backtest:**
+**In Alerting, Enforcement, or a platform release backtest:**
 - The transaction that triggers the assertion fails or reverts before the assertion runs
 - The function selector in the trigger doesn't match the function being called
 
@@ -61,7 +61,7 @@ In the local harness, this error means the expected assertion function did not r
 - **Assertion (`cl.assertion()`) placed incorrectly** - Not immediately before the target function call
 - **Trigger function call fails or reverts** - The transaction may fail for various reasons. Write a test without `cl.assertion()` to isolate the issue.
 
-**Production Behavior:**
+**Enforcement Behavior:**
 - If an active assertion reverts, the enforcer reports the failure to the participating builder for exclusion
 - If its trigger does not match, that assertion provides no check for the candidate; other assertions, the guard, and ordinary protocol validity still apply
 

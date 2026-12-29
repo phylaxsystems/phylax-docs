@@ -7,7 +7,7 @@ A protected transaction still follows the familiar path: a wallet signs it, an R
 
 ## Simulation and Gas Estimation
 
-A successful `eth_call` or gas estimate checks execution in the simulated environment. It may account for the guard's credible-block marker without running the full production assertion set. A simulation that runs assertions still reflects one state and ordering; prices, interest, policy activation, and earlier transactions can change before inclusion.
+A successful `eth_call` or gas estimate checks execution in the simulated environment. It may account for the guard's credible-block marker without running the full Enforcement assertion set. A simulation that runs assertions still reflects one state and ordering; prices, interest, policy activation, and earlier transactions can change before inclusion.
 
 Use simulation to catch problems before signing, and use the actual receipt and invalidation evidence to determine the submitted transaction's outcome. Inclusion depends on the state and ordering at block-building time.
 
@@ -24,7 +24,7 @@ Use simulation to catch problems before signing, and use the actual receipt and 
 
 A timeout leaves the outcome unresolved. An invalidation report records a particular builder's decision; the transaction may still reach another builder. Correlate reports with the chain, transaction hash, adopter, assertion, and environment. **Alerting** reports violations while live transactions continue.
 
-Assertion rejection happens before inclusion, so its reason and trace live in the platform. The authorized team can inspect them in [Investigate a Rejected Transaction](./investigate-rejected-transaction). Builder exclusion consumes no onchain execution gas; an included guard revert does.
+Assertion rejection happens before inclusion, so its reason and trace live in the platform. The authorized team can inspect them in [Investigate an Invalidation](./investigate-rejected-transaction). Builder exclusion consumes no onchain execution gas; an included guard revert does.
 
 Assertions execute offchain, so their execution cost is separate from the user's onchain gas. Guards, block markers, and policy-management transactions do use gas. The overhead depends on the guard and call path; compare the same allowed operation with and without the guard in your integration tests, and measure registration or policy changes separately.
 
@@ -44,7 +44,7 @@ The submitting wallet, keeper, relayer, or settlement service owns resubmission;
 
 Before retrying, recheck nonce, expiry, slippage, current state, and the user's intent. A time-sensitive swap should not run later merely because a policy changed. Ask the user to confirm a new quote when the original authorization no longer covers the intended action.
 
-For a false positive, the authorized team reviews the evidence and follows the [policy-change or exception process](./faq#can-i-greenlight-a-false-positive-with-one-click-slack-or-a-passkey). Raising a limit changes other transactions' allowance too. Confirm that the change is effective before resubmitting.
+For a false positive, the authorized team reviews the evidence and chooses an eligible [transaction bypass](./approve-transaction-bypass) or a [policy change](./managing-your-circuit-breakers#replace-or-remove-a-release). Raising a limit changes other transactions' allowance too. Confirm that the change is effective before resubmitting.
 
 ## Routing, Latency, and Privacy
 

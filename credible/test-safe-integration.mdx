@@ -3,7 +3,7 @@ title: 'How to Test a Safe Integration'
 description: 'Run an isolated Safe pilot with an allowed call, a policy-rejected candidate, and verified cleanup.'
 ---
 
-Use a separate test Safe to exercise the production enforcement path before protecting your operational Safe. Run an allowed call and a policy-rejected candidate, collect their results, then clean up the pilot.
+Use a separate test Safe to exercise the Enforcement path before protecting your operational Safe. Run an allowed call and a policy-rejected candidate, collect their results, then clean up the pilot.
 
 ## Before You Start
 
@@ -33,7 +33,7 @@ Use the executor's Credible RPC fee estimates for this test. Check that wallet s
 
 Confirm the Registry and initial manager addresses are nonzero and the fallback threshold is greater than zero, as required by the Safe guard’s constructor. Use the reviewed deployment procedure’s `validateRegistry` check to confirm that the Registry contains code and returns well-formed responses, then deploy the Safe guard with those values. Have the Safe execute its own `setGuard` transaction through the configured route, then verify the installed address onchain. Use the [Safe integration source guide](https://github.com/phylaxsystems/credible-layer-contracts/blob/aee1973c540f397a753a41ad5db7bfce10b902f2/docs/ethereum/SAFE_GUARD.md) for the contract requirements.
 
-Install the guard before activating an assertion that locks its address or forbids `setGuard`. Have the Protocol Manager [authorize the prepared release](./deploy-assertions-dapp#step-5-authorize-deployment), wait for the activation delay, then verify each assertion's effective **Production** activation before testing rejection. [Assertion registration](./deploy-assertions-dapp) is separate from deploying an ordinary Ethereum contract. **Alerting** reports findings without blocking candidates; use **Production** for the rejection test.
+Install the guard before activating an assertion that locks its address or forbids `setGuard`. Have the Protocol Manager [authorize the prepared release](./deploy-assertions-dapp#step-5-authorize-deployment), wait for the activation delay, then verify each assertion's effective **Enforcement** activation before testing rejection. [Assertion registration](./deploy-assertions-dapp) is separate from deploying an ordinary Ethereum contract. **Alerting** reports findings without blocking candidates; use **Enforcement** for the rejection test.
 
 ## 4. Submit the Allowed and Disallowed Calls
 
@@ -41,7 +41,7 @@ Install the guard before activating an assertion that locks its address or forbi
 2. Submit the disallowed candidate through the same route. Collect the matching assertion invalidation and verify that the protected state did not change. Check for inclusion elsewhere. If the result is only a timeout, keep investigating until you can identify the outcome.
 3. Compare the observed rejection with the policy and the local test that shows the call would otherwise succeed. This control case distinguishes assertion enforcement from an ordinary protocol revert.
 
-Distinguish [exclusion before inclusion from an included transaction that reverts](./transaction-experience#pending-excluded-and-reverted): an excluded candidate has no onchain receipt for that attempt, while an included guard or protocol revert has a failed receipt and consumes gas. Use [Investigate a Rejected Transaction](./investigate-rejected-transaction) to read the assertion result and trace. Record the network, release, assertion IDs, transaction evidence, and observed state for both cases.
+Distinguish [exclusion before inclusion from an included transaction that reverts](./transaction-experience#pending-excluded-and-reverted): an excluded candidate has no onchain receipt for that attempt, while an included guard or protocol revert has a failed receipt and consumes gas. Use [Investigate an Invalidation](./investigate-rejected-transaction) to read the assertion result and trace. Record the network, release, assertion IDs, transaction evidence, and observed state for both cases.
 
 ## 5. Test Fallback Locally and Clean Up the Pilot
 

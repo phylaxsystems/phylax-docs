@@ -1,6 +1,6 @@
 ---
-title: 'Local Testing vs. Production'
-description: 'How local assertion tests differ from production enforcement and onchain guard checks'
+title: 'Local Testing vs. Enforcement'
+description: 'How local assertion tests differ from Enforcement and onchain guard checks'
 ---
 
 On Ethereum, the Assertion Enforcer reports failures to the participating builder, which excludes failing candidates before inclusion. The enforcer does not make the inclusion decision. A separate on-chain guard can revert a protected operation in a noncredible block while its gate is closed.
@@ -9,22 +9,24 @@ In local `CredibleTest` tests, failed assertions cause **reverts**. This lets yo
 
 ## Quick Comparison
 
-| Aspect | Local `CredibleTest` | Production |
+| Aspect | Local `CredibleTest` | Enforcement |
 |--------|---------|------------|
 | **When assertion fails** | Transaction reverts | Rejection reported to the network integration |
-| **Which assertion runs** | Specified by `fnSelector` | Matching active Production assertions |
+| **Which assertion runs** | Specified by `fnSelector` | Matching active Enforcement assertions |
 | **Scope** | Next external call only | Matching active assertions for candidates evaluated by participating builders |
 | **Guard behavior** | Requires separate integration tests | On-chain gate checks block credibility; fail-open and bypass conditions depend on the guard |
 
-## Production: Ethereum Builders Apply the Result
+<span id="production-ethereum-builders-apply-the-result" />
 
-In production, the [Assertion Enforcer](./assertion-enforcer) enforces assertions on transactions during block building:
+## Enforcement: Ethereum Builders Apply the Result
+
+In Enforcement mode, the [Assertion Enforcer](./assertion-enforcer) enforces assertions on transactions during block building:
 
 ```mermaid
 flowchart LR
     TX[Transaction] --> AE[Assertion Enforcer]
     AE --> |Identify triggers| MATCH{Triggers<br/>match?}
-    MATCH --> |Yes| RUN[Run active Production assertions]
+    MATCH --> |Yes| RUN[Run active Enforcement assertions]
     MATCH --> |No| INCLUDE[Eligible for inclusion]
     RUN --> |All pass| INCLUDE
     RUN --> |Any fails| REPORT[Report rejection]
@@ -33,7 +35,7 @@ flowchart LR
     style INCLUDE fill:#27ae60,color:#fff
 ```
 
-The candidate must pass its matching active Production assertions. The builder excludes failing candidates. Satisfying the enforced assertions does not guarantee inclusion. Guards restrict protected operations in other builders' blocks.
+The candidate must pass its matching active Enforcement assertions. The builder excludes failing candidates. Satisfying the enforced assertions does not guarantee inclusion. Guards restrict protected operations in other builders' blocks.
 
 ## Testing: Transactions Revert
 
@@ -80,7 +82,7 @@ A test can select the right assertion function but call an operation outside tha
 
 ## Alerting and Backtesting
 
-Alerting evaluates mirrored live activity without excluding live transactions. Release backtesting evaluates a reported historical range under the proposed release. Neither uses the local test's next-call registration, and neither proves that Production guards or routing work.
+Alerting evaluates mirrored live activity without excluding live transactions. Release backtesting evaluates a reported historical range under the proposed release. Neither uses the local test's next-call registration, and neither proves that Enforcement guards or routing work.
 
 A clean result needs evidence that relevant transactions exercised the assertions. Use [Backtesting](./backtesting) to review historical coverage and the [integration test plan](./testing-strategy) for the remaining enforcement checks.
 
@@ -91,7 +93,7 @@ A clean result needs evidence that relevant transactions exercised the assertion
     Testing patterns
   </Card>
   <Card title="Triggers" icon="bolt" href="./triggers">
-    Production trigger behavior
+    Enforcement trigger behavior
   </Card>
   <Card title="Backtesting" icon="clock-rotate-left" href="./backtesting">
     Review historical findings attached to a platform release

@@ -1,54 +1,96 @@
 ---
 title: 'How to Triage Invalidations in Slack with Phai'
-description: 'Read automated invalidation analysis, ask follow-up questions in the alert thread, and verify the evidence before acting.'
+description: 'Review Phai’s Slack analysis and transaction evidence, then choose mitigation, a policy correction, or an eligible bypass.'
 ---
 
-Use **Phai**, Phylax's invalidation triage agent, to investigate an assertion failure from its Slack alert thread. It reads the project's invalidation evidence and onchain activity, summarizes what happened, and answers follow-up questions about the event. Phai is available to every Phylax customer; your project needs the setup below before analysis starts.
+Use **Phai**, Phylax's invalidation triage agent, to understand an assertion failure directly in Slack. Read what the transaction attempted, which check failed, and whether it landed onchain, then ask follow-up questions in the same thread.
 
 ## Before You Start
 
-- Ask your Phylax team to enable invalidation analysis for your project and connect the bot to the intended Slack channel. The setup includes project-scoped access for the bot; do not paste API keys into Slack.
-- Use a channel whose members should have access to the project's analysis. Replies are shared in that channel, and the bot's access is scoped to the connected project.
-- Keep access to the project's [invalidation details](./investigate-rejected-transaction) so you can inspect the evidence linked from the analysis.
+- Ask your Phylax team to enable Phai for your project and connect your team's Slack channel. Replies are visible to the channel's members.
+- Make sure you can open the project's [invalidation report](./investigate-rejected-transaction) to review the linked evidence.
 
 <Note>
-  The [Slack notification webhook](./setting-up-alerting) and the triage bot are separate integrations. Connecting a webhook or receiving its test message does not enable automated analysis.
+  [Setting up Slack notifications](./setting-up-alerting) alone does not enable Phai. Ask for invalidation triage when connecting your project.
 </Note>
 
 ## 1. Open the Alert Thread
 
-For an enabled project, a stored invalidation from the Assertion Enforcer triggers an alert in the configured analysis channel and an investigation in that alert's thread. This applies to both **Production** and **Alerting** invalidations. Simulated invalidations do not start this automatic flow.
+Open the thread beneath an invalidation alert. Phai replies with an analysis of the attempted operation, the failed check, and the transaction's outcome, with links to supporting evidence. More involved transactions may include a flow diagram.
 
-Open the thread to read the analysis. It starts with a short summary of the attempted operation, the assertion condition that failed, and the transaction's outcome. Supporting details link to the platform record and onchain evidence. A more involved transaction may also include a flow diagram.
+Check the alert's **Environment** before deciding what to do:
 
-An invalidation alone does not establish an attack or prove that a transaction never landed. Check the environment and the transaction outcome separately: Alerting observes failures without blocking live execution, and a Production invalidation can require further investigation of inclusion and routing.
+| Environment | What it means for your review |
+| --- | --- |
+| **Alerting** | The check observes failures without blocking live execution. A flagged transaction can still settle. |
+| **Enforcement** | The check is enforced at the integrated enforcement boundary. Confirm the transaction's current outcome before concluding it was stopped. |
+
+The examples below show how to read each mode. Select a mode, read the alert, then use Phai's reply to check the outcome. Each screenshot is split at the reply divider: first the alert, then Phai’s reply with its flow diagram. Select an image to open that part at full size.
+
+<Tabs>
+  <Tab title="Alerting: settlement flagged">
+    **Read the alert.** Check the Environment field: this KPK settlement was flagged in **Alerting**, which does not block execution.
+
+    <Frame caption="Start with the mode and failed check.">
+      <a href="../images/phai/alerting-settlement-alert.png">
+        <img src="/images/phai/alerting-settlement-alert.png" width={1792} height={960} alt="KPK alert with the Alerting environment, settlement assertion, and dashboard link." />
+        <span>Open full-size alert</span>
+      </a>
+    </Frame>
+
+    **Read Phai's reply.** The analysis reports that subscription 22 settled: approximately 5.98 fund shares were minted and 6 WBTC moved to the portfolio Safe. It confirms inclusion in block **26,721,898**.
+
+    <Frame caption="Check what moved and whether the operation completed.">
+      <a href="../images/phai/alerting-settlement-reply.png">
+        <img src="/images/phai/alerting-settlement-reply.png" width={1792} height={1262} alt="Phai explains the KPK settlement and confirms that the transaction landed in block 26,721,898, with the settlement flow diagram." />
+        <span>Open full-size reply</span>
+      </a>
+    </Frame>
+
+    Use the linked evidence to investigate the failed check. Do not resubmit a settlement because of this alert; the reported operation already landed.
+  </Tab>
+  <Tab title="Enforcement: treasury transfer blocked">
+    **Read the alert.** The Babel Treasury outflow assertion fired in **Enforcement**. Review the reply and evidence before concluding whether a retry is needed.
+
+    <Frame caption="Identify the assertion and confirm Enforcement mode.">
+      <a href="../images/phai/enforcement-treasury-alert.png">
+        <img src="/images/phai/enforcement-treasury-alert.png" width={1240} height={970} alt="Babel Treasury alert with the Enforcement environment, outflow assertion, and dashboard link." />
+        <span>Open full-size alert</span>
+      </a>
+    </Frame>
+
+    **Read Phai's reply.** The analysis reports that a **1,000 DEMO** attempt was blocked after its exact-call approval check returned false. It also identifies a later transaction transferring the same amount.
+
+    <Frame caption="Distinguish the blocked attempt from subsequent activity.">
+      <a href="../images/phai/enforcement-treasury-reply.png">
+        <img src="/images/phai/enforcement-treasury-reply.png" width={1240} height={1470} alt="Phai describes the blocked 1,000 DEMO attempt and a later transfer of the same amount, with the approval sequence diagram." />
+        <span>Open full-size reply</span>
+      </a>
+    </Frame>
+
+    Check both attempts before approving a bypass or retry. A blocked attempt does not establish that the payment remains outstanding.
+  </Tab>
+</Tabs>
+
+An invalidation alone does not establish an attack. Simulated invalidations do not trigger automatic Slack triage.
 
 ## 2. Check the Findings Against the Evidence
 
-Use the linked record and explorer evidence to check:
+Select **View in Dashboard** on the alert to open the invalidation report. Compare **Attempted transaction**, **Transaction details**, and **Execution evidence** with Phai's explanation.
 
-| Question | Evidence to inspect |
-| --- | --- |
-| What failed? | The assertion source, failing condition, observed value, and recorded assertion trace. An execution error can also invalidate a transaction. |
-| Who attempted what? | Decoded calls, token movements, and the relationship between the sender and the actual actor. A relayer or Safe can make these different accounts. |
-| What happened onchain? | Receipts, inclusion blocks, and nonce replacements for the transactions involved. A transaction that was pending at alert time may land later. |
-| Is this related to other activity? | Relevant account history and other invalidations in the same project. |
+For an **Alert-only** event, **Invalidation observed** means the assertion flagged the transaction without blocking live execution. Use the linked explorer receipt to check what happened onchain. Follow the [investigation guide](./investigate-rejected-transaction) for instructions to inspect calls and token movements.
 
-The bot can use assertion source, recorded traces, current chain reads, verified contract information, and project context to investigate these questions. Treat the response as analysis of the evidence read for that investigation, not continuous monitoring or a guarantee about future execution.
-
-A summary is not an exhaustive list of unverified facts. If a detail matters to your decision, ask Phai about that specific fact and inspect the supporting evidence.
+If a fact matters to your decision and the summary does not address it, ask about it explicitly. An earlier analysis does not continuously track whether a pending transaction later lands.
 
 ## 3. Mention the Bot for Follow-Up Questions
 
 Reply **in the same alert thread** and mention **Phai** using Slack's mention picker. For example:
 
-- “Which value exceeded the limit, and by how much?”
-- “Has this sender made similar attempts?”
-- “Did this transaction land later, or was its nonce replaced?”
-- “Compare this with the other invalidation at this dashboard transaction-detail link.”
-- “Draw the calls and token movements.”
+- “@Phai, which value exceeded the limit, and by how much?”
+- “@Phai, has this sender interacted with the protocol before?”
+- “@Phai, did this transaction land later?”
 
-For another invalidation, provide its full dashboard transaction-detail link when asked. Alternatively, provide both the invalidation ID and the invalidating transaction ID; a transaction hash alone is not those two record IDs. Comparisons stay within the connected project.
+You can also ask for a diagram of the calls and token movements, or compare another invalidation in the same project by pasting its full dashboard transaction-detail link.
 
 <Note>
   The bot responds to mentions in alert threads it has started. A new top-level channel mention, a direct message, or a reply without a mention does not start this workflow.
@@ -56,14 +98,23 @@ For another invalidation, provide its full dashboard transaction-detail link whe
 
 ## 4. Choose the Operational Response Separately
 
-Use the findings with your FDE and authorized operators to [review the outcome](./investigate-rejected-transaction#5-review-the-outcome). The bot investigates and explains; it does not sign or submit transactions, approve bypasses, reset counters, change policies, or deploy releases. It does not provide a safety verdict or decide whether to pause a protocol.
+Use the findings with your team to [review the outcome](./investigate-rejected-transaction#5-review-the-outcome). **Prevention gives you time to decide:** when Enforcement has stopped the attempted operation, you can investigate and plan your response without racing that blocked attempt. Confirm its current status and any later attempts; other protocol activity can continue. Alerting does not provide this protection.
 
-If the evidence supports an exception for a legitimate Production operation, follow [Approve a Transaction Bypass](./approve-transaction-bypass). Approval still requires the appropriate policy support and Protocol Manager authorization.
+Phai brings the evidence into the thread to help your team reach an **informed decision in under five minutes**. Treat this as a response target, not a deadline to approve a transaction. Take longer when the evidence is incomplete.
 
-Select **View in Dashboard** on the Slack alert to open the invalidation report. For an eligible transaction, select **Approve bypass** in the report, review the transaction details, then select **Approve in wallet**. Opening the dashboard does not approve or submit a transaction. After approval confirms onchain, recheck whether the original transaction settled before retrying it.
+| Finding | Response |
+| --- | --- |
+| A genuine policy violation or continuing risk | Keep the relevant protection in place. Have authorized operators assess further mitigation or pause affected protocol operations using your incident procedures. |
+| A confirmed false positive | Record why the operation is legitimate and dismiss the alert as a threat. [Correct the policy](./writing-your-own-policies), test the change, and review its release before enabling it. Dismissing an alert does not unblock a transaction. |
+| A legitimate operation needs a specific exception | Review an eligible transaction bypass with your Protocol Manager, as described below. |
+| Evidence is incomplete | Continue the investigation and escalate to your response team before changing protection. |
+
+Phai investigates and explains; your authorized operators decide and execute the response. Phai cannot approve a bypass, pause your protocol, change policies, or submit a transaction.
+
+If a legitimate operation blocked in Enforcement needs an exception, follow [Approve a Transaction Bypass](./approve-transaction-bypass) with your Protocol Manager. The policy must support bypasses. Check whether the payment already settled before retrying; opening the dashboard does not approve it.
 
 ## If Analysis Is Unavailable
 
-If the thread says **The analysis is not available.**, continue the [platform investigation](./investigate-rejected-transaction) and share the alert link with your Phylax team. An alert can be delivered even when analysis cannot start or read the required data.
+If the thread says **The analysis is not available.**, continue the [platform investigation](./investigate-rejected-transaction) and share the alert link with your Phylax team.
 
-If a follow-up receives no response, first check that you mentioned the bot inside its existing alert thread. Ask your Phylax team to check the project's analysis enablement, channel connection, and bot access if the problem persists. A notification webhook test checks notification delivery only.
+If a follow-up receives no response, check that you mentioned Phai inside its existing alert thread. Contact your Phylax team if the problem persists.
