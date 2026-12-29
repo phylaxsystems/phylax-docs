@@ -25,28 +25,58 @@ Check the alert's **Environment** before deciding what to do:
 | **Alerting** | The check observes failures without blocking live execution. A flagged transaction can still settle. |
 | **Enforcement** | The check is enforced at the integrated enforcement boundary. Confirm the transaction's current outcome before concluding it was stopped. |
 
-The examples below show how to read each mode. Select a tab to compare the alert, Phai's explanation, and the transaction flow diagram.
+The examples below show how to read each mode. Select a mode, read the alert, then use Phai's reply to check the outcome. Each image opens the full thread, including its flow diagram.
 
 <Tabs>
   <Tab title="Alerting: settlement flagged">
-    In this KPK example, Phai reports that subscription 22 settled, minting approximately 5.98 fund shares and transferring 6 WBTC from the fund to its portfolio Safe. The assertion flagged the settlement, but the transaction landed in block **26,721,898**. Use the linked evidence to investigate the failed check; the alert is not a reason to submit the settlement again.
+    **Read the alert.** Check the Environment field: this KPK settlement was flagged in **Alerting**, which does not block execution.
 
-    <Frame caption="Alerting example: Phai explains the KPK settlement and confirms that the transaction landed. Open the screenshot at full size to read the details.">
-      <a href="../images/phai/alerting-settlement.png" title="Open full-size screenshot" style={{ display: "block", maxWidth: "483.888px", marginInline: "auto" }}>
-        <img src="/images/phai/alerting-settlement.png" width={1792} height={2222} style={{ width: "100%", height: "auto" }} alt="Slack Alerting invalidation for KPK with Phai's settlement analysis, inclusion block 26,721,898, and a subscription settlement flow diagram" />
-        <span>Open full-size screenshot</span>
+    <Frame caption="Start with the mode and failed check.">
+      <a href="../images/phai/alerting-settlement.png" style={{ display: "block", maxWidth: "380px", marginInline: "auto" }}>
+        <span style={{ display: "block", position: "relative", overflow: "hidden", aspectRatio: "760 / 815", borderRadius: "8px" }}>
+          <img src="/images/phai/alerting-settlement.png" width={1792} height={2222} style={{ position: "absolute", width: "235.789474%", maxWidth: "none", height: "auto", left: "-2.368421%", top: "-12.883436%", margin: 0 }} alt="KPK alert with the Alerting environment, settlement assertion, and dashboard link." />
+        </span>
+        <span>Open full thread and flow diagram</span>
       </a>
     </Frame>
+
+    **Read Phai's reply.** The analysis reports that subscription 22 settled: approximately 5.98 fund shares were minted and 6 WBTC moved to the portfolio Safe. It confirms inclusion in block **26,721,898**.
+
+    <Frame caption="Check what moved and whether the operation completed.">
+      <a href="../images/phai/alerting-settlement.png" style={{ display: "block", maxWidth: "720px", marginInline: "auto" }}>
+        <span style={{ display: "block", position: "relative", overflow: "hidden", aspectRatio: "1750 / 445", borderRadius: "8px" }}>
+          <img src="/images/phai/alerting-settlement.png" width={1792} height={2222} style={{ position: "absolute", width: "102.400000%", maxWidth: "none", height: "auto", left: "-1.142857%", top: "-217.977528%", margin: 0 }} alt="Phai explains the KPK settlement and confirms that the transaction landed in block 26,721,898." />
+        </span>
+        <span>Open full thread and flow diagram</span>
+      </a>
+    </Frame>
+
+    Use the linked evidence to investigate the failed check. Do not resubmit a settlement because of this alert; the reported operation already landed.
   </Tab>
   <Tab title="Enforcement: treasury transfer blocked">
-    In this Babel Treasury example, Phai reports that a **1,000 DEMO** transfer was blocked after the outflow check fired and the exact-call approval check returned false. The analysis also reports a later transaction transferring the same amount. Check both attempts before deciding whether another retry is needed.
+    **Read the alert.** The Babel Treasury outflow assertion fired in **Enforcement**. Review the reply and evidence before concluding whether a retry is needed.
 
-    <Frame caption="Enforcement example: Phai distinguishes the blocked attempt from a later transfer of the same amount. Open the screenshot at full size to read the details.">
-      <a href="../images/phai/enforcement-treasury.png" title="Open full-size screenshot" style={{ display: "block", maxWidth: "304.918px", marginInline: "auto" }}>
-        <img src="/images/phai/enforcement-treasury.png" width={1240} height={2440} style={{ width: "100%", height: "auto" }} alt="Slack Enforcement invalidation for Babel Treasury with Phai's analysis of a blocked 1,000 DEMO transfer, the failed approval check, and a Safe outflow and approval sequence diagram" />
-        <span>Open full-size screenshot</span>
+    <Frame caption="Identify the assertion and confirm Enforcement mode.">
+      <a href="../images/phai/enforcement-treasury.png" style={{ display: "block", maxWidth: "400px", marginInline: "auto" }}>
+        <span style={{ display: "block", position: "relative", overflow: "hidden", aspectRatio: "800 / 820", borderRadius: "8px" }}>
+          <img src="/images/phai/enforcement-treasury.png" width={1240} height={2440} style={{ position: "absolute", width: "155.000000%", maxWidth: "none", height: "auto", left: "-1.750000%", top: "-13.414634%", margin: 0 }} alt="Babel Treasury alert with the Enforcement environment, outflow assertion, and dashboard link." />
+        </span>
+        <span>Open full thread and flow diagram</span>
       </a>
     </Frame>
+
+    **Read Phai's reply.** The analysis reports that a **1,000 DEMO** attempt was blocked after its exact-call approval check returned false. It also identifies a later transaction transferring the same amount.
+
+    <Frame caption="Distinguish the blocked attempt from subsequent activity.">
+      <a href="../images/phai/enforcement-treasury.png" style={{ display: "block", maxWidth: "605px", marginInline: "auto" }}>
+        <span style={{ display: "block", position: "relative", overflow: "hidden", aspectRatio: "1210 / 560", borderRadius: "8px" }}>
+          <img src="/images/phai/enforcement-treasury.png" width={1240} height={2440} style={{ position: "absolute", width: "102.479339%", maxWidth: "none", height: "auto", left: "-1.157025%", top: "-174.107143%", margin: 0 }} alt="Phai describes the blocked 1,000 DEMO attempt, failed approval check, and a later transfer of the same amount." />
+        </span>
+        <span>Open full thread and flow diagram</span>
+      </a>
+    </Frame>
+
+    Check both attempts before approving a bypass or retry. A blocked attempt does not establish that the payment remains outstanding.
   </Tab>
 </Tabs>
 
