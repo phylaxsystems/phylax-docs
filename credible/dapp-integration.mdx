@@ -79,7 +79,7 @@ For L2 queues and forced inclusion, see [L2 Integration Planning](./l2-integrati
 ## Deployment Modes
 
 - **Alerting** records assertion failures in a mirrored environment while live transactions continue. Investigate each failure to distinguish a policy violation from a false positive or execution error, then test production guards and routes separately.
-- **Production** enforces active policies through participating builders. Protected operations require configured guards and routing.
+- **Enforcement** enforces active policies through participating builders. Protected operations require configured guards and routing.
 
 ## Test Availability and Recovery
 
@@ -107,7 +107,7 @@ Before relying on production protection, confirm:
 
 - Every intended operation has a documented assertion and unavoidable guard path.
 - The actual submitters use the tested route, including keepers and Safe executors.
-- The reviewed assertions are effective in Production; deployment confirmation and Alerting are separate checkpoints.
+- The reviewed assertions are effective in Enforcement; deployment confirmation and Alerting are separate checkpoints.
 - Allowed and violating test cases produced the expected outcomes, with evidence of the resulting state.
 - Recovery signers and incident owners can execute the rehearsed response, including during reduced enforcement.
 

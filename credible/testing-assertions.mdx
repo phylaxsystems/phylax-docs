@@ -79,7 +79,7 @@ contract TestOwnableAssertion is CredibleTest, Test {
 ```
 
 <Note>
-Local assertion tests use reverts to model rejection by a participating builder. They do not exercise Ethereum block markers, guard coverage, or RPC routing; test those with the [integration testing plan](./testing-strategy). See [Local Testing vs. Production](./execution-model) for details.
+Local assertion tests use reverts to model rejection by a participating builder. They do not exercise Ethereum block markers, guard coverage, or RPC routing; test those with the [integration testing plan](./testing-strategy). See [Local Testing vs. Enforcement](./execution-model) for details.
 </Note>
 
 `cl.assertion()` registers one assertion function for the next monitored external call. Its trigger must match that call. Use `vm.prank()` to select the caller and `vm.expectRevert()` to check the expected failure. Successful transactions retain their state changes.

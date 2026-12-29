@@ -1,6 +1,6 @@
 ---
 title: 'How to Triage Invalidations in Slack with Phai'
-description: 'Read automated invalidation analysis, ask follow-up questions in the alert thread, and verify the evidence before acting.'
+description: 'Review Phai’s Slack analysis and transaction evidence, then choose mitigation, a policy correction, or an eligible bypass.'
 ---
 
 Use **Phai**, Phylax's invalidation triage agent, to understand an assertion failure directly in Slack. Read what the transaction attempted, which check failed, and whether it landed onchain, then ask follow-up questions in the same thread.
@@ -23,7 +23,7 @@ Check the alert's **Environment** before deciding what to do:
 | Environment | What it means for your review |
 | --- | --- |
 | **Alerting** | The check observes failures without blocking live execution. A flagged transaction can still settle. |
-| **Enforcement** (Production) | The check is enforced at the integrated enforcement boundary. Confirm the transaction's current outcome before concluding it was stopped. |
+| **Enforcement** | The check is enforced at the integrated enforcement boundary. Confirm the transaction's current outcome before concluding it was stopped. |
 
 The examples below show how to read each mode. Select a tab to compare the alert, Phai's explanation, and the transaction flow diagram.
 
@@ -70,9 +70,20 @@ You can also ask for a diagram of the calls and token movements, or compare anot
 
 ## 4. Choose the Operational Response Separately
 
-Use the findings with your team to [review the outcome](./investigate-rejected-transaction#5-review-the-outcome). Phai investigates and explains; your authorized operators decide how to respond. Phai cannot approve a bypass or submit a transaction.
+Use the findings with your team to [review the outcome](./investigate-rejected-transaction#5-review-the-outcome). **Prevention gives you time to decide:** when Enforcement has stopped the attempted operation, you can investigate and plan your response without racing that blocked attempt. Confirm its current status and any later attempts; other protocol activity can continue. Alerting does not provide this protection.
 
-If a legitimate Production operation needs an exception, follow [Approve a Transaction Bypass](./approve-transaction-bypass) with your Protocol Manager. The policy must support bypasses. Check whether the payment already settled before retrying; opening the dashboard does not approve it.
+Phai brings the evidence into the thread to help your team reach an **informed decision in under five minutes**. Treat this as a response target, not a deadline to approve a transaction. Take longer when the evidence is incomplete.
+
+| Finding | Response |
+| --- | --- |
+| A genuine policy violation or continuing risk | Keep the relevant protection in place. Have authorized operators assess further mitigation or pause affected protocol operations using your incident procedures. |
+| A confirmed false positive | Record why the operation is legitimate and dismiss the alert as a threat. [Correct the policy](./writing-your-own-policies), test the change, and review its release before enabling it. Dismissing an alert does not unblock a transaction. |
+| A legitimate operation needs a specific exception | Review an eligible transaction bypass with your Protocol Manager, as described below. |
+| Evidence is incomplete | Continue the investigation and escalate to your response team before changing protection. |
+
+Phai investigates and explains; your authorized operators decide and execute the response. Phai cannot approve a bypass, pause your protocol, change policies, or submit a transaction.
+
+If a legitimate operation blocked in Enforcement needs an exception, follow [Approve a Transaction Bypass](./approve-transaction-bypass) with your Protocol Manager. The policy must support bypasses. Check whether the payment already settled before retrying; opening the dashboard does not approve it.
 
 ## If Analysis Is Unavailable
 

@@ -14,7 +14,7 @@ Use `deploy-credible-assertions` to create a platform project, prepare a release
 - An authenticated `pcl` session for the target platform
 - The target chain ID and an RPC endpoint
 - Access to the Protocol Manager wallet through a Foundry keystore
-- For production, reviewed Ethereum guard coverage, RPC routing for protected operations, and a tested recovery plan
+- For Enforcement, reviewed Ethereum guard coverage, RPC routing for protected operations, and a tested recovery plan
 
 Confirm that your installed CLI supports the agentic deployment command:
 
@@ -23,7 +23,7 @@ pcl deploy --help
 ```
 
 <Warning>
-Deployment creates remote platform state and can broadcast an on-chain transaction. Start with alerting unless you explicitly intend to deploy to production, and do not approve a broadcast until you have reviewed the dry-run result.
+Deployment creates remote platform state and can broadcast an on-chain transaction. Start with Alerting unless you explicitly intend to deploy to Enforcement, and do not approve a broadcast until you have reviewed the dry-run result.
 </Warning>
 
 ## 1. Authenticate manually
@@ -119,7 +119,7 @@ The command resolves the project and manager, builds the release, and waits for 
 
 ## 6. Verify the result
 
-Record the network and chain ID, project ID, release ID, environment, deployment result, and any remaining activation delay. Include the transaction hash if broadcast. After the delay, verify [Alerting observation](./deploy-assertions-dapp#verify-alerting-observation) or [Production enforcement](./deploy-assertions-dapp#verify-ethereum-enforcement), according to the release environment.
+Record the network and chain ID, project ID, release ID, environment, deployment result, and any remaining activation delay. Include the transaction hash if broadcast. After the delay, verify [Alerting observation](./deploy-assertions-dapp#verify-alerting-observation) or [Enforcement](./deploy-assertions-dapp#verify-ethereum-enforcement), according to the release environment.
 
 Activation updates assertion policy; it does not install a guard or configure transaction submitters. Verify those separately with the [Ethereum integration plan](./dapp-integration).
 

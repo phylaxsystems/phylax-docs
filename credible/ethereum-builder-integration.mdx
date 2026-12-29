@@ -13,13 +13,13 @@ Agree on the target Ethereum deployment, approved builder software, State Oracle
 
 Integrate the Assertion Enforcer with candidate transaction execution. Supply the execution context needed by the applicable triggers and wait for the required enforcement results before publishing the candidate block.
 
-Exclude candidates that fail active production assertions. A successful report only makes a transaction eligible for inclusion. Document handling for enforcement errors, resource exhaustion, missing artifacts, and timeouts. Do not assume the sequencer rollback design in the [L2 section](./l2-integrations/validation-pipeline) applies to an Ethereum builder.
+Exclude candidates that fail active Enforcement assertions. A successful report only makes a transaction eligible for inclusion. Document handling for enforcement errors, resource exhaustion, missing artifacts, and timeouts. Do not assume the sequencer rollback design in the [L2 section](./l2-integrations/validation-pipeline) applies to an Ethereum builder.
 
 ## 2. Prepare Assertion State and Artifacts
 
 Index lifecycle events from the configured Ethereum mainnet State Oracle. For each `AssertionAdded` event, check that `daVerifier` matches the configured onchain verifier and that `keccak256(proof)` matches `assertionId`. Use the creation data in `proof` to prepare the assertion in the builder's local Assertion Store before its activation block. See [Assertion Data Availability](./assertion-da#ethereum-mainnet).
 
-Verify that alerting and production state remain distinct and that scheduled additions and removals take effect at the correct boundary.
+Verify that Alerting and Enforcement state remain distinct and that scheduled additions and removals take effect at the correct boundary.
 
 ## 3. Integrate Credible-Block Marking
 
@@ -69,7 +69,7 @@ Measure execution time, tail latency, memory, worker backlog, and submission-to-
 
 ### Why the Guard and Builder Checks Are Separate
 
-Builder-side enforcement evaluates assertions against a candidate transaction's effects and excludes it if a production assertion fails. The onchain [Credible Block Guard](./credible-layer-contracts#credible-block-guard) checks whether the operation is allowed in the current block. It does not execute those assertions or receive a per-transaction pass/fail result.
+Builder-side enforcement evaluates assertions against a candidate transaction's effects and excludes it if an Enforcement assertion fails. The onchain [Credible Block Guard](./credible-layer-contracts#credible-block-guard) checks whether the operation is allowed in the current block. It does not execute those assertions or receive a per-transaction pass/fail result.
 
 Both checks are needed: builder exclusion keeps policy violations out of credible execution, and the guard prevents someone from bypassing that enforcement by submitting a protected call to another builder. For ordinary paid calls, the guard requires a marker earlier in the same block while the gate is active. Configured bypasses and fail-open behavior are covered in the [guard reference](./credible-layer-contracts#credible-block-guard).
 

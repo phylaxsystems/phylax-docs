@@ -15,7 +15,7 @@ Definitions of Credible Layer components, policy states, and platform terms. Use
 | Assertion function / assertion contract / assertion ID | A function performs a check; a contract packages functions and triggers; the ID identifies deployable creation data, not an individual function. |
 | Project / release / assertion group | A project organizes platform work; a release is its reviewed deployment set. Assertion group describes functions within one contract, not a release or project. |
 | Assertion Enforcer / PhEVM / sidecar | The enforcer selects and runs checks; PhEVM executes them. A sidecar is a separate-process deployment pattern, not another name for either component. |
-| Deployed / active / enforced | Deployment submits the lifecycle change. Assertions become active after the configured delay; Production enforcement and Alerting observation have different effects. |
+| Deployed / active / enforced | Deployment submits the lifecycle change. Assertions become active after the configured delay; Enforcement and Alerting observation have different effects. |
 | Activation window / rolling window | An activation window determines when an assertion applies. A rolling window determines which past flow measurements a cumulative policy evaluates. |
 | Trigger / check / invalidation / exclusion | A trigger selects a check. A failed check produces an invalidation; the environment determines whether the result excludes a live candidate or only records an observation. |
 | Assertion specification / lifecycle state / adaptation requirements / evidence | Legacy, Reshiram, and Experimental select API capabilities. Lifecycle state describes pending/active/deactivated assignments. Adaptation requirements identify configuration, corrections, or experimental components. None establishes test coverage, audit results, or deployment suitability. |
@@ -48,7 +48,7 @@ Properties required to hold at specified observation boundaries, such as total a
 ## System Architecture
 
 ### PhEVM (Phylax EVM)
-The execution environment for assertion checks, with interfaces for inspecting transaction and call snapshots. Production assertions inspect state; mutable fork switching in the Legacy API selects a snapshot and does not authorize changing protocol state.
+The execution environment for assertion checks, with interfaces for inspecting transaction and call snapshots. Enforcement assertions inspect state; mutable fork switching in the Legacy API selects a snapshot and does not authorize changing protocol state.
 
 Learn more: [PhEVM](./phevm)
 
@@ -218,7 +218,7 @@ The ability to inspect the rules and registry state behind a protocol's Credible
 ## Prevention
 
 ### Invalidation
-A reported assertion failure for a candidate or replayed transaction. Inspect the reason: a configured policy condition can fail, but an execution failure such as `OutOfGas` can also invalidate a candidate without establishing that condition. Production enforcement excludes invalidated candidates at the integrated boundary; Alerting and simulation record results without blocking the live transaction. An invalidation is not proof of an attack or of a live prevention.
+A reported assertion failure for a candidate or replayed transaction. Inspect the reason: a configured policy condition can fail, but an execution failure such as `OutOfGas` can also invalidate a candidate without establishing that condition. Enforcement excludes invalidated candidates at the integrated boundary; Alerting and simulation record results without blocking the live transaction. An invalidation is not proof of an attack or of a live prevention.
 
 Learn more: [Investigate a Rejected Transaction](./investigate-rejected-transaction)
 
@@ -245,7 +245,7 @@ The process of creating a release on the platform using `pcl apply`. This comman
 Learn more: [Prepare a Policy Release](./apply-assertions) | [pcl Reference](./cli-reference#apply)
 
 ### Deployment
-The process of reviewing a release and signing its onchain transaction for the selected Alerting or Production environment. Transaction confirmation and assertion activation are separate: new assertions begin applying after the configured delay.
+The process of reviewing a release and signing its onchain transaction for the selected Alerting or Enforcement environment. Transaction confirmation and assertion activation are separate: new assertions begin applying after the configured delay.
 
 <span id="slack-notifications" />
 
@@ -253,10 +253,12 @@ The process of reviewing a release and signing its onchain transaction for the s
 Delivery of invalidation notices through Slack or PagerDuty. Notifications do not choose the enforcement mode. See [Set Up Notifications](./setting-up-alerting).
 
 ### Alerting
-A mirrored chain environment used for testing assertions without affecting production. Assertions run in alerting mode to observe behavior, but transactions are not dropped if they break assertion rules. This allows protocol teams to test assertions safely before deploying to production.
+The observation mode: assertions evaluate mirrored live activity and report failures without blocking live transactions. Use it to review policy behavior before enabling Enforcement. Some platform screens label this mode **Alert-only**; APIs use the literal environment value `staging`, while PCL configuration uses `alerting`.
 
-### Production
-The enforcement environment where participating Ethereum builders exclude candidates violating active assertions. Guard coverage and routing are also required for the protected operations; fail-open or bypass conditions can reduce mandatory protection.
+<span id="production" />
+
+### Enforcement
+The mode where participating Ethereum builders exclude candidates violating active assertions. Guard coverage and routing are also required for the protected operations; fail-open or bypass conditions can reduce mandatory protection. Some platform screens still label this mode **Production**. API and PCL configuration values remain `production`; use that literal value when configuring Enforcement.
 
 ### Assertion Activation Window
 The block interval in which an assertion assignment is active, recorded by the State Oracle as `activationBlock` and `deactivationBlock`. The timelock delays a lifecycle change; the activation window describes when the assignment applies. It does not measure token flows.
@@ -268,13 +270,13 @@ The moving observation period over which a cumulative-flow policy evaluates per-
 A period enforced by the on-chain State Oracle contracts between an assertion change and when that change takes effect. The timelock applies when you add an assertion and when you remove one. It exists for two reasons: (1) to provide latency for the enforcer to index on-chain state and prepare for enforcement changes, and (2) to give users time to expect changes to protocol behavior. During the timelock period, newly added assertions are marked for enforcement or alerting but are not yet active, and removed assertions remain active until the timelock finishes.
 
 ### Marked for Enforcement
-The state of a newly added Production assertion before its activation block. Once active, it is eligible for enforcement by the integrated builder. This lifecycle label does not by itself verify triggers, guard coverage, routing, or builder behavior.
+The state of a newly added Enforcement assertion before its activation block. Once active, it is eligible for enforcement by the integrated builder. This lifecycle label does not by itself verify triggers, guard coverage, routing, or builder behavior.
 
 ### Marked for Alerting
 The state of an assertion deployed to alerting during the timelock period. The assertion is deployed but not yet running on the alerting environment. After the timelock expires, the assertion becomes active in alerting mode.
 
 ### Enforced
-The state of an assertion in production after the timelock period has expired. An enforced assertion is active at the integrated enforcement boundary and causes violating candidate transactions to be excluded there. This term is only used for production assertions.
+The state of an assertion in Enforcement after the timelock period has expired. An enforced assertion is active at the integrated enforcement boundary and causes violating candidate transactions to be excluded there. This term is only used for Enforcement assertions.
 
 ### Active in Alerting
 The state of an assertion in alerting after the timelock period has expired. An assertion active in alerting mode is running on the mirrored chain environment, allowing protocol teams to observe how it behaves without transactions being dropped if they violate the assertion.

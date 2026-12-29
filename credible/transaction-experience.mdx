@@ -7,7 +7,7 @@ A protected transaction still follows the familiar path: a wallet signs it, an R
 
 ## Simulation and Gas Estimation
 
-A successful `eth_call` or gas estimate checks execution in the simulated environment. It may account for the guard's credible-block marker without running the full production assertion set. A simulation that runs assertions still reflects one state and ordering; prices, interest, policy activation, and earlier transactions can change before inclusion.
+A successful `eth_call` or gas estimate checks execution in the simulated environment. It may account for the guard's credible-block marker without running the full Enforcement assertion set. A simulation that runs assertions still reflects one state and ordering; prices, interest, policy activation, and earlier transactions can change before inclusion.
 
 Use simulation to catch problems before signing, and use the actual receipt and invalidation evidence to determine the submitted transaction's outcome. Inclusion depends on the state and ordering at block-building time.
 

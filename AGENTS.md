@@ -151,11 +151,11 @@
 - description: Concise summary for SEO/navigation
 
 ## Terminology
-- Use `credible/glossary.mdx` as the shared terminology reference.
+- Use `credible/glossary.mdx` as the shared terminology reference. Name the user-facing modes Enforcement and Alerting. Preserve literal API/configuration values and verified UI labels, and explain their mapping where users encounter them.
 - Policy means the intended rule and exceptions; assertion means an executable check; circuit breaker means an assertion pattern limiting cumulative flows over a rolling window of per-block buckets. Cumulative-flow breaker makes that mechanism explicit.
 - Use invariant for a property at defined observation boundaries, not as a synonym for every policy or failure scenario.
 - Distinguish assertion functions, assertion contracts, and releases. Use Assertion Enforcer for the enforcement component, PhEVM for its execution environment, and sidecar only for a separate-process integration.
-- Distinguish deployment confirmation, activation, Production enforcement, and Alerting observation. Slack and PagerDuty notification delivery is separate from those modes.
+- Distinguish deployment confirmation, activation, Enforcement, and Alerting observation. Slack and PagerDuty notification delivery is separate from those modes.
 - Distinguish assertion invalidation, builder exclusion, and an onchain revert. A failed assertion can reflect a policy condition or an execution error; investigate before calling it an attack or live prevention.
 - Name the unit: assertion ID identifies creation data; selector identifies a function; adopter identifies an assignment target; release identifies the platform deployment set.
 - Qualify windows and snapshots: activation window versus rolling measurement window; transaction versus call boundary. Use call trace for recorded calls, not call stack or EVM operand stack.
