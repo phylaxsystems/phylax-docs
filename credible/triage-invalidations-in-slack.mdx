@@ -25,17 +25,32 @@ Check the alert's **Environment** before deciding what to do:
 | **Alerting** | The check observes failures without blocking live execution. A flagged transaction can still settle. |
 | **Enforcement** (Production) | The check is enforced at the integrated enforcement boundary. Confirm the transaction's current outcome before concluding it was stopped. |
 
-For example, use an Alerting settlement alert to investigate why the recorded settlement did not satisfy a check. The alert itself does not mean the settlement was blocked or that an attack occurred. Simulated invalidations do not trigger automatic Slack triage.
+The examples below show how to read each mode. Select a tab to compare the alert, Phai's explanation, and the transaction flow diagram.
+
+<Tabs>
+  <Tab title="Alerting: settlement flagged">
+    In this KPK example, Phai reports that subscription 22 settled, minting approximately 5.98 fund shares and transferring 6 WBTC from the fund to its portfolio Safe. The assertion flagged the settlement, but the transaction landed in block **26,721,898**. Use the linked evidence to investigate the failed check; the alert is not a reason to submit the settlement again.
+
+    <Frame caption="Alerting example: Phai explains the KPK settlement and confirms that the transaction landed">
+      <img src="/images/phai/alerting-settlement.jpg" alt="Slack Alerting invalidation for KPK with Phai's settlement analysis, inclusion block 26,721,898, and a subscription settlement flow diagram" />
+    </Frame>
+  </Tab>
+  <Tab title="Enforcement: treasury transfer blocked">
+    In this Babel Treasury example, Phai reports that a **1,000 DEMO** transfer was blocked after the outflow check fired and the exact-call approval check returned false. The analysis also reports a later transaction transferring the same amount. Check both attempts before deciding whether another retry is needed.
+
+    <Frame caption="Enforcement example: Phai distinguishes the blocked attempt from a later transfer of the same amount">
+      <img src="/images/phai/enforcement-treasury.jpg" alt="Slack Enforcement invalidation for Babel Treasury with Phai's analysis of a blocked 1,000 DEMO transfer, the failed approval check, and a Safe outflow and approval sequence diagram" />
+    </Frame>
+  </Tab>
+</Tabs>
+
+An invalidation alone does not establish an attack. Simulated invalidations do not trigger automatic Slack triage.
 
 ## 2. Check the Findings Against the Evidence
 
 Select **View in Dashboard** on the alert to open the invalidation report. In **Replay overview**, compare the transaction, affected contract, assertion, and rejection reason with Phai's explanation.
 
-<Frame caption="Example dashboard report: the replay identifies a withdrawal and the outflow-limit check that failed">
-  <img src="/images/platform/invalidation-replay.png" alt="Replay overview showing a withdrawal, its transaction hash and sender, and TradingVaultOutflowAssertion reporting that the outflow limit was exceeded" />
-</Frame>
-
-This example is an **Alert-only** event: **Transaction rejected** describes the replay result, not a block on live execution. Use the linked explorer receipt to check what happened onchain. Follow the [investigation guide](./investigate-rejected-transaction) to inspect calls and token movements in more detail.
+For an **Alert-only** event, **Transaction rejected** in the replay does not mean live execution was blocked. Use the linked explorer receipt to check what happened onchain. Follow the [investigation guide](./investigate-rejected-transaction) for dashboard screenshots and instructions to inspect calls and token movements.
 
 If a fact matters to your decision and the summary does not address it, ask about it explicitly. An earlier analysis does not continuously track whether a pending transaction later lands.
 
