@@ -15,6 +15,10 @@ Create your project first. Assign its Protocol Manager when you are ready to pre
   <img src="/images/platform/project-overview.png" alt="Project overview showing the Protocol Manager, Ethereum network, active release, contracts, and enforced assertions" />
 </Frame>
 
+## Prepare and Manage Releases
+
+Choose the guide for the release or signing decision you need to make.
+
 <CardGroup cols={2}>
   <Card title="Assign a protocol manager" icon="wallet" href="./assign-protocol-manager">
     Before creating a release, assign the signing account that authorizes deployment.
@@ -28,13 +32,28 @@ Create your project first. Assign its Protocol Manager when you are ready to pre
   <Card title="Inspect or Replace a Release" icon="sliders" href="./managing-your-circuit-breakers">
     Inspect active policies, replace their complete policy set, or schedule removal.
   </Card>
-  <Card title="Investigate an Invalidation" icon="magnifying-glass" href="./investigate-rejected-transaction">
-    Read rejection reasons and compare execution traces.
-  </Card>
+</CardGroup>
+
+## Monitor and Respond
+
+Start with notification setup or an existing invalidation. Investigation establishes what happened; an approval or policy change is a separate authorized action.
+
+<CardGroup cols={2}>
   <Card title="Set Up Notifications" icon="bell" href="./setting-up-alerting">
     Send notifications through Slack or PagerDuty. This is separate from deploying a release to Alerting.
   </Card>
+  <Card title="Investigate an Invalidation" icon="magnifying-glass" href="./investigate-rejected-transaction">
+    Read rejection reasons and compare execution traces.
+  </Card>
+  <Card title="Triage in Slack with Phai" icon="comments" href="./triage-invalidations-in-slack">
+    Read automated analysis and ask follow-up questions in the alert thread.
+  </Card>
+  <Card title="Approve a Transaction Bypass" icon="wallet" href="./approve-transaction-bypass">
+    Review an eligible Production exception and authorize it with the Protocol Manager.
+  </Card>
 </CardGroup>
+
+For matching fields, authority, expiry, and reuse, see the [Transaction Approvals reference](./transaction-approvals).
 
 For featured projects with public evidence, see [Security Posture in the Explorer](./dapp-explorer). For the complete integration workflow, follow [Use the Phylax Platform](./use-the-platform).
 
