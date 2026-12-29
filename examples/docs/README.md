@@ -58,3 +58,19 @@ requires an enforcer with anomaly support and a model.
 ```bash
 pcl test --match-contract 'AnomalyLending(Registration)?Test'
 ```
+
+## Risk Signals
+
+The [integration guide](../../credible/integrate-risk-signals.mdx) displays
+`src/BorrowClearanceAssertion.a.sol` verbatim. After the setup above, run:
+
+```bash
+pcl test --match-contract BorrowClearanceTest
+```
+
+The fixture checks registration for `borrow(uint256)` and calls the assertion
+with ABI-encoded, simulated PhEVM responses. It covers missing and future
+timestamps, zero and unknown values, the expiry second, the feed-age boundary,
+the policy's maximum approval duration, and recovery after a restriction.
+It does not run a builder, dispatch a transaction, or prove feed delivery.
+Verify the target executor and exercise the staging path before activation.

@@ -22,6 +22,10 @@ PhEVM can access blockchain state at multiple points during transaction executio
 
 Assertions can compare values across these execution points.
 
+### Risk Signals
+
+An assertion can also read a [provider's offchain result](./risk-signals) such as a borrowing limit. The builder pins one signal snapshot for the build. The borrower's onchain debt can change across calls while the published limit stays fixed. See the [signal reads and freshness rules](./risk-signals-reference#assertion-reads).
+
 ### Cheatcodes
 
 PhEVM implements special precompiles called [cheatcodes](./glossary#cheatcodes) that provide capabilities beyond standard EVM operations:

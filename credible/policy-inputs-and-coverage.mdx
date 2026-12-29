@@ -19,7 +19,9 @@ Assertions can read known mapping keys or use [Modified Keys](./use-case-mapping
 
 External data reaches assertions through supported execution inputs, such as onchain oracle state, an allowlist, or authenticated data supplied to a contract. Assertions cannot make arbitrary HTTP requests during execution. An external service can update that data; the assertion checks the resulting value and its validity conditions.
 
-[Risk Signals](./risk-signals) lets any customer publish offchain results once for all builders integrated with Phylax. Builders synchronize in parallel; assertions read local snapshots and check freshness, expiry, and failure policy. Workloads can be customer-operated or Phylax-operated under an agreed hosting arrangement. See the [workload comparison](./risk-signals#who-runs-the-signal-workload) for trust and data-access responsibilities.
+[Risk Signals](./risk-signals) lets a provider publish an offchain result once for all participating builders. Each builder synchronizes independently. Your assertion reads a local snapshot and decides what to do with missing, stale, or expired data. See [who runs the workload](./risk-signals#who-runs-the-signal-workload) for trust and data-access responsibilities.
+
+For example, blocking loans only when an incident flag is present allows borrowing to resume if that flag expires. If the asset must stay restricted until someone reviews it, [require explicit clearance](./integrate-risk-signals) and block new loans when that clearance is unavailable.
 
 A price feed, KYC list, address-risk score, or proof-verification result has four properties that affect the policy:
 

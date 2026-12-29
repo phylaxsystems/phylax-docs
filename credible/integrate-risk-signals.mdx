@@ -1,0 +1,171 @@
+---
+title: 'How to Integrate Risk Signals'
+description: 'Publish collateral clearance from a provider, check the result in a Solidity assertion, and test stale signals and recovery before activation.'
+---
+
+Use an incident oracle to stop **new loans** against a bridge token while borrowers can still **repay**. This guide connects a provider to an assertion on a single-collateral pool. You'll verify the store write, test the policy, and check that a participating builder applies the result.
+
+For account limits, trading agents, and batch verification, see [Risk Signals use cases](./risk-signals#use-cases).
+
+## Prerequisites
+
+- An isolated staging dataset, its HTTPS origin, and its dataset key from your Phylax integration team. The example uses `pool-clearance-v1` and a synthetic token address. Use a dataset dedicated to this network, market, and policy version.
+- Bash, curl 7.82 or later, and jq for the provider example. Set `SIGNALS_ORIGIN` to the provisioned origin without a path and inject `SIGNALS_KEY` from your secret manager. Keep the key out of client code, logs, and the assertion.
+- A [PCL project](./credible-install) and a target [runtime supporting both signal reads](./risk-signals-reference#compatibility). Confirm that each target builder reads the feed for your environment.
+
+## 1. Define the Clearance Rule
+
+Agree on the encoding with the provider before sending data. This example uses **positive clearance**. A missing flag alone would tell you nothing about whether the oracle checked the asset.
+
+| Input | Example policy |
+| --- | --- |
+| Dataset | The API takes `pool-clearance-v1`. The assertion hashes those [exact bytes](./risk-signals-reference#encoding-example). |
+| Subject | The collateral token address, left-padded to 32 bytes in PhEVM. |
+| Value | `"1"` clears the asset. `"0"` restricts it. Reject all other values and missing rows. |
+| Expiry | Five minutes from the source observation. Reject at the expiry second. |
+| Feed | Require a successful sync within 30 seconds of the candidate block time. Reject missing or future timestamps. |
+
+These are example policy choices. A shorter validity period reduces exposure to an old approval but can interrupt borrowing during an outage. Measure your [delivery latency](./risk-signals-api#latency-and-workload-specific-schemas) before choosing either window.
+
+## 2. Publish a Test Result and Read It Back
+
+Run this in a staging shell with one writer. It **changes the test asset's status to cleared**. For a real observation, calculate expiry from the time your oracle checked the asset. If the result is too old, obtain a new observation.
+
+```bash
+set -euo pipefail
+set +x
+: "${SIGNALS_ORIGIN:?Set your staging HTTPS origin}"
+: "${SIGNALS_KEY:?Load your staging dataset key}"
+url="${SIGNALS_ORIGIN%/}/api/v1/datasets/pool-clearance-v1/signals"
+asset=0xaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+
+signal_request() {
+  printf 'X-API-Key: %s\n' "$SIGNALS_KEY" |
+    curl --silent --show-error --fail-with-body --max-time 10 --header @- "$@"
+}
+
+# Simulate an approval observed now. Never refresh an old observation on retry.
+observed=$(date +%s)
+body=$(jq -cn --arg asset "$asset" --argjson observed "$observed" '{
+  nonce: (now * 1000 | floor),
+  set: [{subject: $asset, value: "1", validUntil: ($observed + 300)}],
+  remove: []
+}')
+signal_request --json "$body" "$url"
+printf '\n'
+signal_request "$url/$asset"
+printf '\n'
+```
+
+The first response is a [receipt](./risk-signals-api#submit-and-receipt). On the first write to an empty dataset, expect `changed: 1`. In the second response check the [stored row](./risk-signals-api#read-back-and-pagination). The subject and value are 32-byte hex strings, and `validUntil` must equal the observation time plus 300 seconds.
+
+Use the same dataset key for both calls. Keep the builder's read-only feed key with the builder operator. A successful GET confirms the store's current value. You still need to check the builder's copy.
+
+## 3. Check the Signal on Each Borrow
+
+This pool has one fixed collateral token and one entry point for new debt, `borrow(uint256)`. Set the constructor argument to the same address you published. Assign the assertion to the **pool**. A repayment has a different selector and does not trigger this check.
+
+```solidity
+// SPDX-License-Identifier: MIT
+pragma solidity ^0.8.20;
+
+import {Assertion} from "credible-std/Assertion.sol";
+import {AssertionSpec} from "credible-std/SpecRecorder.sol";
+
+interface ISingleCollateralPool {
+    function borrow(uint256 amount) external;
+}
+
+// Both reads use the same PhEVM address and the same pinned snapshot.
+interface ISignalReader {
+    function riskSignal(bytes32 dataset, bytes32 subject)
+        external
+        view
+        returns (uint256 value, uint64 updatedAt, uint64 validUntil);
+    function riskSignalSyncedAt() external view returns (uint64);
+}
+
+/// @notice Require current clearance for the pool's single collateral asset.
+contract BorrowClearanceAssertion is Assertion {
+    bytes32 private constant DATASET = keccak256("pool-clearance-v1");
+    bytes32 private immutable subject;
+
+    constructor(address collateral) {
+        require(collateral != address(0), "Missing collateral");
+        subject = bytes32(uint256(uint160(collateral)));
+        registerAssertionSpec(AssertionSpec.Reshiram);
+    }
+
+    function triggers() external view override {
+        registerFnCallTrigger(this.assertBorrowCleared.selector, ISingleCollateralPool.borrow.selector);
+    }
+
+    /// @notice Reject a borrow if the feed is stale or the asset lacks current approval.
+    function assertBorrowCleared() external view {
+        ISignalReader reader = ISignalReader(address(ph));
+        uint256 syncedAt = reader.riskSignalSyncedAt();
+        require(syncedAt != 0 && syncedAt <= block.timestamp, "Invalid feed time");
+        require(block.timestamp - syncedAt <= 30 seconds, "Stale feed");
+
+        (uint256 value, uint64 updatedAt, uint64 validUntil) = reader.riskSignal(DATASET, subject);
+        require(updatedAt != 0 && updatedAt <= block.timestamp, "Missing or future result");
+        require(validUntil <= uint256(updatedAt) + 5 minutes, "Validity too long");
+        require(block.timestamp < validUntil, "Expired result");
+        require(value == 1, "Asset not cleared");
+    }
+}
+```
+
+The local interface calls the existing PhEVM address. It lets the example compile with library revisions that lack one or both declarations. The executor still needs to implement both reads.
+
+The assertion limits the validity window relative to the store's change time. The store has no independent observation timestamp, so your provider must still derive expiry from the original observation. A newly uploaded result can already be stale.
+
+For a pool with multiple collateral types, identify the collateral backing the debt and check each relevant asset. Review [all entry points](./policy-inputs-and-coverage#transaction-state-calls-and-mappings) that can increase exposure, including wrappers and batched operations.
+
+## 4. Verify the Decision at the Builder
+
+Follow the [fixture setup](https://github.com/phylaxsystems/phylax-docs/tree/main/examples/docs#reproduce), then run the focused tests from `examples/docs`.
+
+```bash
+pcl test --match-contract BorrowClearanceTest
+```
+
+These tests check trigger registration and policy behavior with simulated PhEVM responses. To check delivery, [prepare a release](./deploy-assertions-dapp) for the staging pool and test with your builder operator. Start a build with clearance in place, then publish a restriction while the build is in progress.
+
+```mermaid
+sequenceDiagram
+    participant P as Provider
+    participant S as Store
+    participant B as Builder
+    P->>S: Publish clearance
+    B->>S: Refresh
+    S-->>B: Cleared
+    Note over B: Start build A
+    P->>S: Restrict asset
+    S-->>P: Write accepted
+    Note over B: A still uses the clearance
+    B->>S: Refresh
+    S-->>B: Restricted
+    Note over B: Build B excludes the borrow
+```
+
+Use the same proposed borrow for each case. Keep other policy inputs valid. A pass means the transaction remains eligible under this check.
+
+| Test | Expected result |
+| --- | --- |
+| Current approval with a feed exactly 30 seconds old | Pass |
+| Provider publishes `"0"` and the next build sees it | Reject the borrow. A standalone repayment is unaffected. |
+| Missing row, unknown value, or expiry equal to the block timestamp | Reject |
+| Feed age reaches 31 seconds while the approval is still valid | Reject |
+| Healthy feed, but the provider stops refreshing clearance | Reject once the approval expires |
+| Provider restores clearance and the builder starts a new build with the update | Pass |
+
+Record the observation, store receipt, [reader sync time](./risk-signals-reference#reader-timing-and-health), first build using the change, and assertion result for **each** target builder. Check [Alerting and Production behavior](./testing-strategy) separately. A failed active Production assertion excludes the entire transaction at that builder, including any other operations in the same transaction.
+
+## 5. Handle Failed Updates
+
+- **Rejected update.** Inspect the [problem type](./risk-signals-api#errors-and-retry-semantics). Coordinate nonces across writers. On HTTP 429, wait for `Retry-After` and confirm the observation is still current before retrying.
+- **Lost receipt.** Read back the affected row and reconcile it with the latest oracle decision. Resending an old approval with a new nonce could overwrite a restriction.
+- **Wrong result.** Publish the corrected value and verify the next build using it. If a publisher key is compromised, revoke it and correct existing rows. Revoking a key leaves earlier values in the store and in builders' snapshots.
+
+Before activation, rehearse [recovery](./testing-strategy#5-rehearse-recovery) with a stopped provider and confirm [guard and routing coverage](./architecture-overview#guard-coverage-and-routing) for the protected action.

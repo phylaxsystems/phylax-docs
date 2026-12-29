@@ -15,6 +15,7 @@ For a shorter introduction, see [How Ethereum Enforcement Works](./credible-laye
 | State Oracle | Records assertion assignments, Protocol Manager authority, and activation or removal timing. |
 | Assertion DA | Ethereum mainnet publishes assertion creation data in the State Oracle's `AssertionAdded` event. |
 | Assertion Enforcer / PhEVM | Evaluates applicable assertions against candidate transaction execution state. |
+| [Risk Signals](./risk-signals) (optional) | Supplies offchain results to PhEVM through a local snapshot at each participating builder. |
 | Participating builder | Uses assertion results to exclude failing candidates and marks the blocks it builds under that policy. |
 | Credible Registry | Authorizes builders and records credible-block markers. |
 | Contract or wallet guard | Restricts protected operations to credible blocks while its gate is active. |
@@ -33,6 +34,8 @@ The enforcer indexes L1 lifecycle events and populates its local Assertion Store
 ### Enforcement During Block Building
 
 A participating builder sends candidate transaction context to the [Assertion Enforcer](./assertion-enforcer). [PhEVM](./phevm) executes matching assertions against the required state snapshots.
+
+For a policy that uses offchain inputs, the builder also pins a [signal snapshot](./risk-signals#one-publication-all-participating-builders) for the build. An update received during the build can affect a later build. The enforcer reads locally without calling the provider during transaction execution.
 
 The builder excludes candidates that fail active production rules. Passing assertions permits consideration for inclusion. It does not guarantee inclusion or finality.
 
