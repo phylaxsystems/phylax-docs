@@ -7,7 +7,7 @@ Assess the protection Phylax can add, the integration work, and your team’s re
 
 ## How much time does it take?
 
-With Phylax’s forward deployed engineers (FDEs), onboarding to live integration can take a few days to a few weeks, depending on protocol complexity, testing, and approvals.
+With Phylax’s forward deployed engineers (FDEs), going from onboarding to a live integration can take a few days to a few weeks, depending on protocol complexity, testing, and approvals.
 
 <AccordionGroup>
   <Accordion title="Do we have to build this ourselves?">
@@ -26,7 +26,7 @@ With Phylax’s forward deployed engineers (FDEs), onboarding to live integratio
     Share these constraints with your FDE during rollout planning.
   </Accordion>
   <Accordion title="Can we start with a smaller scope?">
-    Agree an initial set of operations and policies, then expand through reviewed releases. Still test guard and routing coverage and recovery. Record excluded operations so the scope of protection is clear.
+    Agree an initial set of operations and policies, then expand through reviewed releases. Test guard coverage, transaction routes, and recovery even for this smaller scope. Record excluded operations so the scope of protection is clear.
   </Accordion>
 </AccordionGroup>
 
@@ -34,7 +34,7 @@ Read [Work with Phylax](./work-with-phylax) for the engagement and responsibilit
 
 ## What do we need for the first call?
 
-Bring a technical contact and the operations or failure scenarios to address. Existing tests, audits, and policies help but are not prerequisites. [Prepare for Your Integration](./evaluate-credible-layer) lists the context to gather and scope to agree.
+Bring a technical contact who can describe the operations and failures you want to address. Existing tests, audits, and policies help but are not prerequisites. [Prepare for Your Integration](./evaluate-credible-layer) lists what to gather and agree with your FDE.
 
 ## Can Phylax protect our existing contracts?
 
@@ -118,7 +118,7 @@ See the [Common Questions on exceptions and recovery](./faq#availability-false-p
     Your signers authorize policy releases and protocol changes; FDE support does not itself grant signing authority. The deployed State Oracle and Registry also have administrative, guardian, and upgrade powers that can affect protection and availability. Review the [authority boundaries](./trust-model#authority-boundaries) and [availability and recovery](./availability-and-denial-of-service) before activation.
   </Accordion>
   <Accordion title="What signer setup is best?">
-    We support varied signer setups and recommend dedicated policy-management keys independent of all other business keys.
+    We support several signer setups. We recommend using dedicated keys to manage policies, separate from all your other business keys.
   </Accordion>
 </AccordionGroup>
 
@@ -130,10 +130,10 @@ Our FDEs run backtests, fork tests, and custom stress scenarios before you go li
 
 <AccordionGroup>
   <Accordion title="What evidence should we review?">
-    Your FDE demonstrates transaction rejections on an Ethereum-fork replica of your protocol. Tune policies to reject harmful behavior while allowing intended activity. Before signing, verify the release's targets and tested code, and investigate every backtest finding—especially legitimate activity rejected. See [Release Review Checks](./release-review-checks) for platform verification results.
+    Your FDE demonstrates transaction rejections on a copy of your protocol running on an Ethereum fork. Tune policies to reject harmful behavior while allowing intended activity. Before signing, verify the release's targets and tested code, and investigate every backtest finding—especially any legitimate activity the policy rejects. See [Release Review Checks](./release-review-checks) for platform verification results.
   </Accordion>
   <Accordion title="How long do you recommend running my policies and protocol in alerting mode?">
-    Typically one week of scenarios in Alerting, depending on the protocol and policies. Review flagged activity and tune policies with your FDE before enabling Enforcement.
+    We typically recommend one week of testing scenarios in Alerting, depending on the protocol and policies. Review flagged activity and tune policies with your FDE before enabling Enforcement.
   </Accordion>
   <Accordion title="Can we green-light a transaction that is proven benign?">
     Yes, where your integration has an approval backend configured. Your authorized manager can approve the reviewed transaction. If approval is unavailable or the rule needs correcting, use a reviewed policy change with your FDE. See the [approval options](./faq#can-i-greenlight-a-false-positive-with-one-click-slack-or-a-passkey).

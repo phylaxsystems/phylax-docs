@@ -3,11 +3,11 @@ title: 'Assertions Overview'
 description: 'Understanding Credible Layer assertions'
 ---
 
-A policy is implemented as an assertion: EVM bytecode executed offchain in PhEVM. Precompiles provide the primitives teams use to express safety rules, from runtime enforcement of invariants to inflow circuit breakers, anomaly checks, and external data feeds such as [Risk Signals](./risk-signals). Available primitives depend on the assertion specification and target runtime.
+An assertion implements a policy as EVM bytecode that runs offchain in PhEVM. Built-in functions called precompiles let assertions inspect transaction data and state. Teams use them to check invariants, limit inflows, check anomalies, or read external data feeds such as [Risk Signals](./risk-signals). The available functions depend on the assertion specification and target runtime.
 
 Assertion functions implement the checks; an assertion contract packages those functions with their trigger registrations. The policy defines the intended behavior and exceptions.
 
-Invariants are one possible requirement; policies can also constrain transitions, conditional effects, or rolling flows. Circuit breakers limit cumulative inflow or outflow across per-block buckets over a rolling window. See the [terminology reference](./glossary#terminology-across-the-docs).
+Invariants are one possible requirement; policies can also restrict state changes, require conditions for an operation, or limit asset flows over time. Circuit breakers limit cumulative inflow or outflow across per-block buckets over a rolling window. See the [terminology reference](./glossary#terminology-across-the-docs).
 
 Assertions describe invalid outcomes without predicting every exploit path. Participating builders enforce them before inclusion. See [Ethereum Architecture](./architecture-overview) for guards and routing.
 

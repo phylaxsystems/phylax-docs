@@ -71,7 +71,7 @@ Choose the smallest change that restores the intended operation, record what pro
 The [guard implementations](./credible-layer-contracts#source-and-integration-guides) have different recovery settings:
 
 - **Contract guard:** a 10-block default threshold that inheriting contracts can override. Bypass authority comes from your contract. Failed Registry reads revert.
-- **Credible Proxy:** gates selected functions and uses the fixed 10-block default. Its configuration admin can change selectors, bypasses, and the delegated implementation.
+- **Credible Proxy:** protects selected functions and uses the fixed 10-block default. Its configuration admin can change selectors, bypasses, and the delegated implementation.
 - **Safe guard:** has a threshold chosen at construction. Failed or malformed Registry reads fail open. Owner transactions, including guard removal, still pass through the current guard and applicable assertions. Existing module authorization is unsupported.
 
 For example, a Safe configured for 75 blocks opens its block-gap fallback at a gap of 76 blocks. Replacing that immutable setting requires replacing the guard. Use a manager that remains usable while the Safe is restricted. Otherwise, changing a rule can require a transaction that the same rule blocks.

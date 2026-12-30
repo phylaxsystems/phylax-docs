@@ -99,10 +99,10 @@ The dry run checks the local build and proposed release payload. Review warnings
 
 | Verify separately | Required evidence |
 | --- | --- |
-| Platform and project | Authenticated session; correct project ID or new-project intent; selected environment. |
+| Platform and project | Authenticated session; correct project ID or confirmation that you intend to create a new project; selected environment. |
 | Chain and addresses | The prompt, project, RPC chain, and `credible.toml` agree. |
 | Signing authority | Correct Protocol Manager and authorized signing process. |
-| Effective activation | Recorded lifecycle state after the activation delay; confirmation alone is insufficient. |
+| Effective activation | Confirmation that the intended assertions are active after the delay; a deployment receipt alone is insufficient. |
 | Enforcement integration | [Verified guards, submitter routes, and recovery](./dapp-integration). Policy activation does not configure them. |
 
 ## 5. Approve the deployment
@@ -114,7 +114,7 @@ Deploy the project according to the credible.toml specification and broadcast
 the deployment transactions to the specified RPC endpoints.
 ```
 
-The command resolves the project and manager, builds the release, waits for required checks, then broadcasts and confirms the deployment transaction. Confirmation does not remove the configured activation delay.
+The command identifies or creates the project and assigns or verifies its manager, builds the release, waits for required checks, then broadcasts and confirms the deployment transaction. Confirmation does not remove the configured activation delay.
 
 `pcl deploy` checks existing state before each step. After an interruption, inspect the structured error and rerun the command to resume.
 

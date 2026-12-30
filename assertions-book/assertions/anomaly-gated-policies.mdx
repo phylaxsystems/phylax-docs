@@ -7,7 +7,7 @@ An anomaly trigger selects transactions for an assertion to check. Use the asser
 
 ## How the detector works
 
-A model learns a watched contract's usual transaction behavior from historical activity. During execution, the enforcer uses the available model to score a transaction against that contract's history and determine whether it clears the level you registered.
+A model learns a watched contract's usual transaction behavior from historical activity. During execution, the enforcer uses the available model to score a transaction against that history and determine whether it meets the registered sensitivity level.
 
 The detector favors catching unusual activity, including legitimate transactions that are rare for the contract. A flagged transaction runs the assertion. Your Solidity check decides whether it can proceed.
 
@@ -92,7 +92,7 @@ The [sensitivity levels](https://github.com/phylaxsystems/credible-std/blob/fe49
 
 Compare the **observed flag rate** on the contract's historical traffic and the **estimated detection rate** on labeled incidents for the model family in your model preview. The preview also shows which levels the contract has enough history to use.
 
-The verdict `firesAt` is the strictest level the transaction cleared. A trigger registered at level 7 fires for a verdict from 1 through 7. In an anomaly callback, `ph.anomalyContext(target).firesAt` exposes the level for the watched target. Zero clears no level. A missing model or verdict leaves the anomaly gate closed. Treat that as a gap in coverage.
+The `firesAt` verdict is the lowest-numbered (strictest) sensitivity level the transaction meets. A trigger registered at level 7 fires for a verdict from 1 through 7. In an anomaly callback, `ph.anomalyContext(target).firesAt` exposes the level for the watched target. Zero meets no level. A missing model or verdict leaves the anomaly gate closed; treat that as a coverage gap.
 
 <span id="validation-limits" />
 

@@ -13,9 +13,9 @@ Sequencer-specific execution and rollback designs are covered in [L2 Enforcement
 
 ## Integration Architecture
 
-The enforcer is an enforcement role, not a required process boundary. An embedded integration links the assertion-execution library into the builder or sequencer and uses its execution context in the block-building pipeline. A separate-service integration delegates enforcement to a sidecar.
+The enforcer is an enforcement role, not a required deployment pattern. An embedded integration links the assertion-execution library into the builder or sequencer and uses its execution context in the block-building pipeline. A separate-service integration delegates enforcement to a sidecar.
 
-Define where enforcement runs and how its results affect inclusion for the chosen client. Embedded workers share the node's resource budget; a separate service also needs a state-transfer interface and a failure policy for that boundary. Ethereum protocol protection additionally requires guards and transaction routing.
+Define where enforcement runs and how its results affect inclusion for the chosen client. Embedded workers share the node's resource budget; a separate service also needs a state-transfer interface and a failure policy for that service boundary. Ethereum protocol protection additionally requires guards and transaction routing.
 
 ## Enforcement Process
 

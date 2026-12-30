@@ -3,7 +3,7 @@ title: 'How to Plan an Ethereum Integration'
 description: 'Plan Ethereum assertions, contract guards, transaction routing, authorization, and recovery.'
 ---
 
-Plan guard coverage, transaction routing, and recovery with your [FDE](./work-with-phylax). Use this checklist before [deployment](./deploy-assertions-dapp).
+Plan guard coverage, transaction routing, and recovery with your [Phylax engineer (FDE)](./work-with-phylax). Use this checklist before [deployment](./deploy-assertions-dapp).
 
 ## Prerequisites
 
@@ -17,16 +17,18 @@ Your team approves policies and exceptions. Engineers implement and test the ass
 
 Policy deployment authority is separate from project membership and protocol administration.
 
-## Authority lanes and evidence
+<span id="authority-lanes-and-evidence" />
+
+## Assign Owners and Review Their Evidence
 
 | Owner | Evidence for rollout |
 | --- | --- |
-| Protocol Manager and signers | Effective policy assignments. |
+| Protocol Manager and signers | Evidence that the intended assertions are active for the correct contracts. |
 | Protocol administrators and Safe owners | Installed guard and coverage of protected paths. |
 | Broadcaster or executor | Tested submission route and transaction receipts. |
 | Monitoring and recovery owner | Incident response and rehearsed recovery. |
 
-Verify all four responsibilities; no single row establishes enforcement.
+Review the evidence from all four owners before relying on enforcement.
 
 ## Map Coverage and Required Contract Changes
 
@@ -51,7 +53,7 @@ For each failure you want to prevent, record the affected asset or state, every 
 | A keeper processes queued withdrawals later | Does queue processing reach the same guard without relying on the original batch call? |
 | An owner retries deferred or emergency payouts | Does this separate function preserve the intended checks and limits? |
 | An approved spender calls the token's `transferFrom` | Can funds move without calling the vault at all? A guard on vault functions cannot intercept that path. |
-| An administrator upgrades the outer proxy | Does this path bypass the implementation's guard? A `CredibleProxy` hop does not intercept the outer proxy's administration. |
+| An administrator upgrades the outer proxy | Does this path bypass the implementation's guard? Routing calls through `CredibleProxy` does not intercept administration of the outer proxy. |
 
 Use the [contract source and integration guides](./credible-layer-contracts#source-and-integration-guides) to cover public withdrawals and keeper calls beyond the owner Safe's transaction path.
 
@@ -96,7 +98,7 @@ Follow the [testing strategy](./testing-strategy) and [guard tests](./testing-cr
 
 If credible blocks keep arriving within the guard's threshold, the block-gap fallback stays closed even when a policy rejects a transaction. Define how submitters investigate exclusions and retry; resubmission requires an explicit integration path.
 
-Specify and test [missing or stale input behavior](./policy-inputs-and-coverage#unavailable-or-invalid-inputs) independently of builder availability. Record input-repair and assertion-change owners, their delays, and how excluded operations are reconciled after recovery.
+Specify and test [missing or stale input behavior](./policy-inputs-and-coverage#unavailable-or-invalid-inputs) independently of builder availability. Record who can repair the inputs or change the assertion, how long each action takes, and how you will check and retry excluded operations after recovery.
 
 Rehearse legitimate pauses, policy changes, and [upgrades under active protections](./upgrade-protected-contracts). If a rejected payout blocks settlement, test whether the protocol's native pause or token-disable path can stop payouts while allowing batch progress. Your contracts must provide that behavior.
 

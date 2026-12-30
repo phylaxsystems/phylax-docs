@@ -11,9 +11,11 @@ Before use, confirm network support, the deployed client, and its assertion spec
 
 For Ethereum, see [Ethereum Architecture](../architecture-overview).
 
-## The Sequencer Enforcement Boundary
+<span id="the-sequencer-enforcement-boundary" />
 
-An integrated sequencer can enforce assertions on candidate transactions at the network's inclusion boundary. Within the paths it covers, this can enforce assertions without changing the protected contract. Users still rely on the sequencer for ordering and availability, and on the assertion integration for correct enforcement.
+## Where the Sequencer Enforces Assertions
+
+An integrated sequencer can enforce assertions on candidate transactions at the network's inclusion boundary—the point where it decides what enters a block. Within the paths it covers, this can enforce assertions without changing the protected contract. Users still rely on the sequencer for ordering and availability, and on the assertion integration for correct enforcement.
 
 Coverage must account for bridge-originated, delayed, system, and forced-inclusion paths. Their inclusion rules can differ from ordinary user transactions. An integration must specify where checks run and what happens when they fail or time out.
 
@@ -41,7 +43,7 @@ The [deployment reference](../credible-layer-contracts#production-deployments) l
     Plugin-to-sidecar enforcement.
   </Card>
   <Card title="OP Stack" href="./architecture-op-stack" horizontal>
-    Plan the enforcement boundary and sequencer-client requirements.
+    Plan where assertions run and the sequencer-client requirements.
   </Card>
 </CardGroup>
 

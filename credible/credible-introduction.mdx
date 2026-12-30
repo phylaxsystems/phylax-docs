@@ -22,7 +22,7 @@ Phylax helps DeFi protocols enforce custom security policies before settlement. 
   </Card>
 </Columns>
 
-Protocol teams and asset managers authorize protection for operations they control. LPs and allocators can [inspect an integration](./verify-protection); installing policies requires the protocol's authorization.
+Protocol teams and asset managers authorize protection for operations they control. Liquidity providers and allocators can [inspect an integration](./verify-protection); installing policies requires the protocol's authorization.
 
 ## What You Can Protect
 
@@ -32,7 +32,7 @@ Protocol teams and asset managers authorize protection for operations they contr
 | Check authority, accounting, solvency, or oracle values | [Assertion patterns](../assertions-book/assertions/use-cases-index) |
 | Use an offchain clearance, account limit, or verified result | [Risk Signals](./risk-signals) |
 
-A **policy** is the intended rule; an **assertion** is its executable check. A **circuit breaker** is a rolling flow-limit pattern. See the [glossary](./glossary#terminology-across-the-docs) for related terms.
+A **policy** is the intended rule; an **assertion** is its executable check. A **circuit breaker** limits cumulative inflow or outflow over a rolling time window. See the [glossary](./glossary#terminology-across-the-docs) for related terms.
 
 <Note>
 A rule must permit legitimate exceptions. An ownership lock, for example, also rejects a planned governance transfer unless the policy accounts for it.
@@ -40,7 +40,7 @@ A rule must permit legitimate exceptions. An ownership lock, for example, also r
 
 ## How Ethereum Enforcement Works
 
-Assertion coverage, active assignments, guards, and transaction routing work together. Start with [the enforcement model](./credible-layer-overview), then review [architecture](./architecture-overview) and [trust assumptions](./trust-model). [L2 integrations](./l2-integrations/overview) have network-specific requirements.
+Protection depends on which operations assertions cover, when those assertions are active, where guards are installed, and how transactions reach participating builders. Start with [the enforcement model](./credible-layer-overview), then review [architecture](./architecture-overview) and [trust assumptions](./trust-model). [L2 integrations](./l2-integrations/overview) have network-specific requirements.
 
 ## From Evaluation to Operation
 

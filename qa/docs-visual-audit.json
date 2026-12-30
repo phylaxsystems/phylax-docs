@@ -4,8 +4,8 @@
   "source_audit": "https://phylaxsystems.slack.com/files/U0B6E02HZ7G/F0D1V5RC55W/phylax-docs-audit-v4.json",
   "scope": {
     "reviewed_pages": 131,
-    "changed_pages": 104,
-    "retained_pages": 27,
+    "changed_pages": 107,
+    "retained_pages": 24,
     "existing_media": 37,
     "mintlify_polish_pages": 20,
     "readability_review_items": 95,
@@ -14,15 +14,17 @@
     "untouched_revised_pages": 13,
     "unchanged_shared_snippets": 25,
     "concision_reviewed_pages": 131,
-    "concision_revised_pages": 39
+    "concision_revised_pages": 39,
+    "language_reviewed_pages": 131,
+    "language_revised_pages": 27
   },
-  "status": "All 131 published pages reviewed; 104 pages changed cumulatively and 27 retained. Current concision pass edits 39 pages. Strict content prebuild passes; earlier visual checks are historical and fresh browser/hosted/full-accessibility acceptance remains unverified.",
+  "status": "All 131 published pages reviewed for primary Diataxis form and clear language; 27 pages edited in this pass. 107 pages changed cumulatively and 24 retained. Validation scope and remaining environment limits are recorded below.",
   "pages": [
     {
       "id": "DOC-001",
       "path": "assertions-book/assertions-book-intro.mdx",
       "title": "Using the Use Cases Book",
-      "reader_question": "Where should I start?",
+      "reader_question": "Choose the right book section and understand deployment and evidence scope.",
       "document_form": "reference",
       "v4_action": "improve",
       "medium": "Mintlify Cards / Columns",
@@ -54,13 +56,20 @@
         "prose_words_before": 269,
         "prose_words_after": 245,
         "reason": "Condensed card descriptions, catalog navigation, scope warnings, and next-step prose; retained deployment caveats and all links."
+      },
+      "language_review": {
+        "baseline_revision": "384898df8408125a3eb714ff0eb435cf09cce954",
+        "decision": "retained",
+        "primary_form": "reference",
+        "reader_question": "Choose the right book section and understand deployment and evidence scope.",
+        "reason": "Clear landing-page framing; no mode leakage found."
       }
     },
     {
       "id": "DOC-002",
       "path": "assertions-book/assertions/aave-v3-suite.mdx",
       "title": "Aave V3 Assertion Catalog (Experimental)",
-      "reader_question": "What does each Aave source area contain?",
+      "reader_question": "Catalog experimental Aave V3 checks and limits.",
       "document_form": "reference",
       "v4_action": "improve",
       "medium": "Markdown table",
@@ -86,22 +95,29 @@
         "prose_words_before": 358,
         "prose_words_after": 358,
         "reason": "Retain: the page-specific configuration, scenarios, code, test evidence, and coverage limits support independent lookup or execution."
+      },
+      "language_review": {
+        "baseline_revision": "384898df8408125a3eb714ff0eb435cf09cce954",
+        "decision": "retained",
+        "primary_form": "reference",
+        "reader_question": "Catalog experimental Aave V3 checks and limits.",
+        "reason": "Neutral catalog language and explicit validation warning are clear."
       }
     },
     {
       "id": "DOC-003",
       "path": "assertions-book/assertions/anomaly-gated-policies.mdx",
       "title": "Anomaly-Gated Policies",
-      "reader_question": "When is an anomaly-gated policy dispatched?",
+      "reader_question": "Understand anomaly-gated dispatch and configure a flagged-action policy.",
       "document_form": "reference",
       "v4_action": "keep",
       "medium": "Markdown table",
       "diagram_type": "N/A",
-      "status": "retained",
-      "implementation": "Compact reference with code, outcome table, sensitivity table, and testing caveats; no structural defect found.",
+      "status": "changed",
+      "implementation": "Retained the existing page structure. Language pass: Clarified sensitivity-level wording and that firesAt reports the lowest-numbered (strictest) level reached.",
       "second_pass": [],
       "third_pass": [],
-      "render_verification": "Passed in the official local Mintlify client at desktop (1280–1440px) and mobile (390px) widths; no document overflow or error page. Focused visual checks supplement route checks, not full accessibility acceptance.",
+      "render_verification": "Strict Mintlify prebuild and source preservation checks pass. Current browser results are recorded in diataxis_language_pass.validation.",
       "review_owner": "examples",
       "review_pass": "untouched_pages_pass",
       "concision_review": {
@@ -110,13 +126,20 @@
         "prose_words_before": 545,
         "prose_words_after": 545,
         "reason": "Retain: the page-specific configuration, scenarios, code, test evidence, and coverage limits support independent lookup or execution."
+      },
+      "language_review": {
+        "baseline_revision": "384898df8408125a3eb714ff0eb435cf09cce954",
+        "decision": "edited",
+        "primary_form": "reference",
+        "reader_question": "Understand anomaly-gated dispatch and configure a flagged-action policy.",
+        "reason": "Clarified sensitivity-level wording and that firesAt reports the lowest-numbered (strictest) level reached."
       }
     },
     {
       "id": "DOC-004",
       "path": "assertions-book/assertions/ass01-impl-addr-change.mdx",
       "title": "Implementation Address Lock",
-      "reader_question": "Which implementation slot is checked?",
+      "reader_question": "Understand and adapt an implementation-address lock.",
       "document_form": "reference",
       "v4_action": "no visual",
       "medium": "text/code only",
@@ -134,13 +157,20 @@
         "prose_words_before": 206,
         "prose_words_after": 206,
         "reason": "Retain: the page-specific configuration, scenarios, code, test evidence, and coverage limits support independent lookup or execution."
+      },
+      "language_review": {
+        "baseline_revision": "384898df8408125a3eb714ff0eb435cf09cce954",
+        "decision": "retained",
+        "primary_form": "reference",
+        "reader_question": "Understand and adapt an implementation-address lock.",
+        "reason": "Behavior, configuration, scenarios, and limits are concise."
       }
     },
     {
       "id": "DOC-005",
       "path": "assertions-book/assertions/ass04-kyc-whitelist.mdx",
       "title": "Accredited Caller Gate",
-      "reader_question": "What caller and snapshot does the whitelist check cover?",
+      "reader_question": "Understand caller accreditation checks and trace limits.",
       "document_form": "reference",
       "v4_action": "no visual",
       "medium": "text/code only",
@@ -158,13 +188,20 @@
         "prose_words_before": 227,
         "prose_words_after": 227,
         "reason": "Retain: the page-specific configuration, scenarios, code, test evidence, and coverage limits support independent lookup or execution."
+      },
+      "language_review": {
+        "baseline_revision": "384898df8408125a3eb714ff0eb435cf09cce954",
+        "decision": "retained",
+        "primary_form": "reference",
+        "reader_question": "Understand caller accreditation checks and trace limits.",
+        "reason": "Necessary technical terms are supported by behavior and warning sections."
       }
     },
     {
       "id": "DOC-006",
       "path": "assertions-book/assertions/ass05-ownership-change.mdx",
       "title": "Owner and Admin Locks",
-      "reader_question": "Which authority slots must remain stable?",
+      "reader_question": "Understand owner/admin locks and limitations.",
       "document_form": "reference",
       "v4_action": "no visual",
       "medium": "text/code only",
@@ -182,13 +219,20 @@
         "prose_words_before": 198,
         "prose_words_after": 198,
         "reason": "Retain: the page-specific configuration, scenarios, code, test evidence, and coverage limits support independent lookup or execution."
+      },
+      "language_review": {
+        "baseline_revision": "384898df8408125a3eb714ff0eb435cf09cce954",
+        "decision": "retained",
+        "primary_form": "reference",
+        "reader_question": "Understand owner/admin locks and limitations.",
+        "reason": "Clearly distinguishes an address lock from an approval system."
       }
     },
     {
       "id": "DOC-007",
       "path": "assertions-book/assertions/ass06-constant-product.mdx",
       "title": "Reserve Product Floor",
-      "reader_question": "What reserve product is compared?",
+      "reader_question": "Adapt a reserve-product floor check.",
       "document_form": "reference",
       "v4_action": "no visual",
       "medium": "text/code only",
@@ -206,13 +250,20 @@
         "prose_words_before": 180,
         "prose_words_after": 180,
         "reason": "Retain: the page-specific configuration, scenarios, code, test evidence, and coverage limits support independent lookup or execution."
+      },
+      "language_review": {
+        "baseline_revision": "384898df8408125a3eb714ff0eb435cf09cce954",
+        "decision": "retained",
+        "primary_form": "reference",
+        "reader_question": "Adapt a reserve-product floor check.",
+        "reason": "Worked numeric scenarios and liquidity-removal caveat are necessary."
       }
     },
     {
       "id": "DOC-008",
       "path": "assertions-book/assertions/ass07-lending-health-factor.mdx",
       "title": "Lending Health Factor",
-      "reader_question": "Which account and health-factor states are compared?",
+      "reader_question": "Adapt health-factor checks to selected lending calls.",
       "document_form": "reference",
       "v4_action": "no visual",
       "medium": "text/code only",
@@ -230,13 +281,20 @@
         "prose_words_before": 207,
         "prose_words_after": 207,
         "reason": "Retain: the page-specific configuration, scenarios, code, test evidence, and coverage limits support independent lookup or execution."
+      },
+      "language_review": {
+        "baseline_revision": "384898df8408125a3eb714ff0eb435cf09cce954",
+        "decision": "retained",
+        "primary_form": "reference",
+        "reader_question": "Adapt health-factor checks to selected lending calls.",
+        "reason": "Call-ID and recovery caveats are precise."
       }
     },
     {
       "id": "DOC-009",
       "path": "assertions-book/assertions/ass08-sum-of-all-positions.mdx",
       "title": "Deposit Supply Delta",
-      "reader_question": "How is the aggregate position delta checked?",
+      "reader_question": "Understand the deposit/supply delta check and non-solvency scope.",
       "document_form": "reference",
       "v4_action": "no visual",
       "medium": "text/code only",
@@ -254,13 +312,20 @@
         "prose_words_before": 182,
         "prose_words_after": 182,
         "reason": "Retain: the page-specific configuration, scenarios, code, test evidence, and coverage limits support independent lookup or execution."
+      },
+      "language_review": {
+        "baseline_revision": "384898df8408125a3eb714ff0eb435cf09cce954",
+        "decision": "retained",
+        "primary_form": "reference",
+        "reader_question": "Understand the deposit/supply delta check and non-solvency scope.",
+        "reason": "Naming correction and units warning are clear."
       }
     },
     {
       "id": "DOC-010",
       "path": "assertions-book/assertions/ass09-timelock-verification.mdx",
       "title": "Timelock Activation Bounds",
-      "reader_question": "When is the timelock delay measured?",
+      "reader_question": "Adapt a timelock activation-delay check.",
       "document_form": "reference",
       "v4_action": "keep",
       "medium": "Markdown table",
@@ -278,13 +343,20 @@
         "prose_words_before": 195,
         "prose_words_after": 195,
         "reason": "Retain: the page-specific configuration, scenarios, code, test evidence, and coverage limits support independent lookup or execution."
+      },
+      "language_review": {
+        "baseline_revision": "384898df8408125a3eb714ff0eb435cf09cce954",
+        "decision": "retained",
+        "primary_form": "reference",
+        "reader_question": "Adapt a timelock activation-delay check.",
+        "reason": "Activation delay is clearly distinguished from delayed execution."
       }
     },
     {
       "id": "DOC-011",
       "path": "assertions-book/assertions/ass10-oracle-validation.mdx",
       "title": "Oracle Freshness",
-      "reader_question": "Which oracle update and timestamp are read?",
+      "reader_question": "Correct and adapt the oracle-liveness example.",
       "document_form": "reference",
       "v4_action": "improve",
       "medium": "text/code only",
@@ -316,13 +388,20 @@
         "prose_words_before": 356,
         "prose_words_after": 356,
         "reason": "Retain: the page-specific configuration, scenarios, code, test evidence, and coverage limits support independent lookup or execution."
+      },
+      "language_review": {
+        "baseline_revision": "384898df8408125a3eb714ff0eb435cf09cce954",
+        "decision": "retained",
+        "primary_form": "reference",
+        "reader_question": "Correct and adapt the oracle-liveness example.",
+        "reason": "Legacy limitation and corrected adapter are separated."
       }
     },
     {
       "id": "DOC-012",
       "path": "assertions-book/assertions/ass11-twap-deviation.mdx",
       "title": "TWAP Deviation",
-      "reader_question": "How is TWAP deviation scaled and bounded?",
+      "reader_question": "Correct TWAP deviation arithmetic and snapshot binding.",
       "document_form": "reference",
       "v4_action": "improve",
       "medium": "text/code only",
@@ -350,13 +429,20 @@
         "prose_words_before": 243,
         "prose_words_after": 243,
         "reason": "Retain: the page-specific configuration, scenarios, code, test evidence, and coverage limits support independent lookup or execution."
+      },
+      "language_review": {
+        "baseline_revision": "384898df8408125a3eb714ff0eb435cf09cce954",
+        "decision": "retained",
+        "primary_form": "reference",
+        "reader_question": "Correct TWAP deviation arithmetic and snapshot binding.",
+        "reason": "Rounding example and formula distinction are necessary."
       }
     },
     {
       "id": "DOC-013",
       "path": "assertions-book/assertions/ass12-erc4626-assets-to-shares.mdx",
       "title": "Asset and Share Units",
-      "reader_question": "What one-to-one asset/share model is assumed?",
+      "reader_question": "Assess whether a one-to-one assets/shares check applies.",
       "document_form": "reference",
       "v4_action": "no visual",
       "medium": "text/code only",
@@ -374,13 +460,20 @@
         "prose_words_before": 178,
         "prose_words_after": 178,
         "reason": "Retain: the page-specific configuration, scenarios, code, test evidence, and coverage limits support independent lookup or execution."
+      },
+      "language_review": {
+        "baseline_revision": "384898df8408125a3eb714ff0eb435cf09cce954",
+        "decision": "retained",
+        "primary_form": "reference",
+        "reader_question": "Assess whether a one-to-one assets/shares check applies.",
+        "reason": "ERC-4626 caveats are concise and important."
       }
     },
     {
       "id": "DOC-014",
       "path": "assertions-book/assertions/ass13-erc4626-deposit-withdraw.mdx",
       "title": "Deposit and Withdrawal Share Price",
-      "reader_question": "What asset-per-share states are compared?",
+      "reader_question": "Adapt deposit and withdrawal share-price checks.",
       "document_form": "reference",
       "v4_action": "keep",
       "medium": "Markdown table",
@@ -400,13 +493,20 @@
         "prose_words_before": 193,
         "prose_words_after": 193,
         "reason": "Retain: the page-specific configuration, scenarios, code, test evidence, and coverage limits support independent lookup or execution."
+      },
+      "language_review": {
+        "baseline_revision": "384898df8408125a3eb714ff0eb435cf09cce954",
+        "decision": "retained",
+        "primary_form": "reference",
+        "reader_question": "Adapt deposit and withdrawal share-price checks.",
+        "reason": "Accounting assumptions and legitimate-operation limits are clear."
       }
     },
     {
       "id": "DOC-015",
       "path": "assertions-book/assertions/ass14-fee-calculations.mdx",
       "title": "AMM Fee Allowlist",
-      "reader_question": "Which raw fee values are accepted for each pool type?",
+      "reader_question": "Check fee calculations against a configured bound.",
       "document_form": "reference",
       "v4_action": "keep",
       "medium": "Markdown table",
@@ -432,13 +532,20 @@
         "prose_words_before": 206,
         "prose_words_after": 206,
         "reason": "Retain: the page-specific configuration, scenarios, code, test evidence, and coverage limits support independent lookup or execution."
+      },
+      "language_review": {
+        "baseline_revision": "384898df8408125a3eb714ff0eb435cf09cce954",
+        "decision": "retained",
+        "primary_form": "reference",
+        "reader_question": "Check fee calculations against a configured bound.",
+        "reason": "Examples distinguish fee units and rounding."
       }
     },
     {
       "id": "DOC-016",
       "path": "assertions-book/assertions/ass15-price-within-ticks.mdx",
       "title": "Tick Bounds and Spacing",
-      "reader_question": "Which initialized ticks and spacing are checked?",
+      "reader_question": "Check a price against initialized tick bounds.",
       "document_form": "reference",
       "v4_action": "improve",
       "medium": "text/code only",
@@ -466,13 +573,20 @@
         "prose_words_before": 263,
         "prose_words_after": 263,
         "reason": "Retain: the page-specific configuration, scenarios, code, test evidence, and coverage limits support independent lookup or execution."
+      },
+      "language_review": {
+        "baseline_revision": "384898df8408125a3eb714ff0eb435cf09cce954",
+        "decision": "retained",
+        "primary_form": "reference",
+        "reader_question": "Check a price against initialized tick bounds.",
+        "reason": "Tick semantics and initialized-tick limitation are direct."
       }
     },
     {
       "id": "DOC-017",
       "path": "assertions-book/assertions/ass16-liquidation-health-factor.mdx",
       "title": "Liquidation Health Improvement",
-      "reader_question": "Which pre/post liquidation states are compared?",
+      "reader_question": "Check liquidation health-factor behavior.",
       "document_form": "reference",
       "v4_action": "improve",
       "medium": "text/code only",
@@ -500,13 +614,20 @@
         "prose_words_before": 255,
         "prose_words_after": 255,
         "reason": "Retain: the page-specific configuration, scenarios, code, test evidence, and coverage limits support independent lookup or execution."
+      },
+      "language_review": {
+        "baseline_revision": "384898df8408125a3eb714ff0eb435cf09cce954",
+        "decision": "retained",
+        "primary_form": "reference",
+        "reader_question": "Check liquidation health-factor behavior.",
+        "reason": "Pre/post state and liquidation semantics are self-contained."
       }
     },
     {
       "id": "DOC-018",
       "path": "assertions-book/assertions/ass17-panic-state-validation.mdx",
       "title": "Paused Balance Bound",
-      "reader_question": "What can change while the protocol is paused?",
+      "reader_question": "Validate a panic-state transition.",
       "document_form": "reference",
       "v4_action": "no visual",
       "medium": "text/code only",
@@ -524,13 +645,20 @@
         "prose_words_before": 186,
         "prose_words_after": 186,
         "reason": "Retain: the page-specific configuration, scenarios, code, test evidence, and coverage limits support independent lookup or execution."
+      },
+      "language_review": {
+        "baseline_revision": "384898df8408125a3eb714ff0eb435cf09cce954",
+        "decision": "retained",
+        "primary_form": "reference",
+        "reader_question": "Validate a panic-state transition.",
+        "reason": "State-boundary and recovery caveats are precise."
       }
     },
     {
       "id": "DOC-019",
       "path": "assertions-book/assertions/ass18-harvest-increases-balance.mdx",
       "title": "Harvest Balance and Share Price",
-      "reader_question": "Which balances must not decrease during harvest?",
+      "reader_question": "Check that harvest increases the expected balance.",
       "document_form": "reference",
       "v4_action": "no visual",
       "medium": "text/code only",
@@ -548,13 +676,20 @@
         "prose_words_before": 193,
         "prose_words_after": 193,
         "reason": "Retain: the page-specific configuration, scenarios, code, test evidence, and coverage limits support independent lookup or execution."
+      },
+      "language_review": {
+        "baseline_revision": "384898df8408125a3eb714ff0eb435cf09cce954",
+        "decision": "retained",
+        "primary_form": "reference",
+        "reader_question": "Check that harvest increases the expected balance.",
+        "reason": "Balance source and strategy-custody limits are necessary."
       }
     },
     {
       "id": "DOC-020",
       "path": "assertions-book/assertions/ass19-tokens-borrowed-invariant.mdx",
       "title": "Borrowed Supply Bound",
-      "reader_question": "What supply/borrow inequality is enforced?",
+      "reader_question": "Check borrowed-token accounting.",
       "document_form": "reference",
       "v4_action": "no visual",
       "medium": "text/code only",
@@ -572,13 +707,20 @@
         "prose_words_before": 159,
         "prose_words_after": 159,
         "reason": "Retain: the page-specific configuration, scenarios, code, test evidence, and coverage limits support independent lookup or execution."
+      },
+      "language_review": {
+        "baseline_revision": "384898df8408125a3eb714ff0eb435cf09cce954",
+        "decision": "retained",
+        "primary_form": "reference",
+        "reader_question": "Check borrowed-token accounting.",
+        "reason": "Invariant and token-decimal constraints are clear."
       }
     },
     {
       "id": "DOC-021",
       "path": "assertions-book/assertions/ass20-erc20-drain.mdx",
       "title": "ERC-20 Cumulative Outflow Breaker",
-      "reader_question": "How is cumulative ERC-20 outflow netted over a window?",
+      "reader_question": "Constrain token outflows and understand custody limits.",
       "document_form": "reference",
       "v4_action": "keep",
       "medium": "Markdown table",
@@ -607,13 +749,20 @@
         "prose_words_before": 468,
         "prose_words_after": 468,
         "reason": "Retain: the page-specific configuration, scenarios, code, test evidence, and coverage limits support independent lookup or execution."
+      },
+      "language_review": {
+        "baseline_revision": "384898df8408125a3eb714ff0eb435cf09cce954",
+        "decision": "retained",
+        "primary_form": "reference",
+        "reader_question": "Constrain token outflows and understand custody limits.",
+        "reason": "Net-flow versus gross-transfer distinction must remain explicit."
       }
     },
     {
       "id": "DOC-022",
       "path": "assertions-book/assertions/ass21-ether-drain.mdx",
       "title": "Native ETH Outflow",
-      "reader_question": "Which native custody balance is observed?",
+      "reader_question": "Understand and correct the ETH-drain example.",
       "document_form": "reference",
       "v4_action": "improve",
       "medium": "text/code only",
@@ -641,13 +790,20 @@
         "prose_words_before": 300,
         "prose_words_after": 300,
         "reason": "Retain: the page-specific configuration, scenarios, code, test evidence, and coverage limits support independent lookup or execution."
+      },
+      "language_review": {
+        "baseline_revision": "384898df8408125a3eb714ff0eb435cf09cce954",
+        "decision": "retained",
+        "primary_form": "reference",
+        "reader_question": "Understand and correct the ETH-drain example.",
+        "reason": "Local failure evidence and state-selection limitation are important."
       }
     },
     {
       "id": "DOC-023",
       "path": "assertions-book/assertions/ass22-erc20-inflow-breaker.mdx",
       "title": "ERC-20 Cumulative Inflow Breaker",
-      "reader_question": "How is net inflow compared with the rolling baseline?",
+      "reader_question": "Constrain ERC-20 inflows while recognizing false positives.",
       "document_form": "reference",
       "v4_action": "keep",
       "medium": "Markdown table",
@@ -665,13 +821,20 @@
         "prose_words_before": 399,
         "prose_words_after": 399,
         "reason": "Retain: the page-specific configuration, scenarios, code, test evidence, and coverage limits support independent lookup or execution."
+      },
+      "language_review": {
+        "baseline_revision": "384898df8408125a3eb714ff0eb435cf09cce954",
+        "decision": "retained",
+        "primary_form": "reference",
+        "reader_question": "Constrain ERC-20 inflows while recognizing false positives.",
+        "reason": "Flow accounting and rebasing caveats are concise."
       }
     },
     {
       "id": "DOC-024",
       "path": "assertions-book/assertions/ass28-intra-tx-oracle-deviation.mdx",
       "title": "In-Transaction Oracle Changes",
-      "reader_question": "What does the synthetic slot0 fixture reject across updates?",
+      "reader_question": "Check intra-transaction oracle movement.",
       "document_form": "reference",
       "v4_action": "keep",
       "medium": "Markdown table",
@@ -689,13 +852,20 @@
         "prose_words_before": 251,
         "prose_words_after": 251,
         "reason": "Retain: the page-specific configuration, scenarios, code, test evidence, and coverage limits support independent lookup or execution."
+      },
+      "language_review": {
+        "baseline_revision": "384898df8408125a3eb714ff0eb435cf09cce954",
+        "decision": "retained",
+        "primary_form": "reference",
+        "reader_question": "Check intra-transaction oracle movement.",
+        "reason": "Illustrative bound and zero-price behavior are qualified."
       }
     },
     {
       "id": "DOC-025",
       "path": "assertions-book/assertions/balancer-outflow.mdx",
       "title": "Balancer Vault Outflow Breaker",
-      "reader_question": "Which custody, token, threshold, and window are configured?",
+      "reader_question": "Adapt a Balancer outflow check.",
       "document_form": "reference",
       "v4_action": "keep",
       "medium": "Markdown table",
@@ -715,13 +885,20 @@
         "prose_words_before": 366,
         "prose_words_after": 366,
         "reason": "Retain: the page-specific configuration, scenarios, code, test evidence, and coverage limits support independent lookup or execution."
+      },
+      "language_review": {
+        "baseline_revision": "384898df8408125a3eb714ff0eb435cf09cce954",
+        "decision": "retained",
+        "primary_form": "reference",
+        "reader_question": "Adapt a Balancer outflow check.",
+        "reason": "Pool assumptions and measurement boundaries are explicit."
       }
     },
     {
       "id": "DOC-026",
       "path": "assertions-book/assertions/circuit-breakers.mdx",
       "title": "Flow-Limit and Anomaly-Gated Policies",
-      "reader_question": "How do flow breakers reconstruct a transaction window?",
+      "reader_question": "Understand rolling-window circuit-breaker behavior.",
       "document_form": "explanation",
       "v4_action": "keep",
       "medium": "Mintlify Cards",
@@ -741,13 +918,20 @@
         "prose_words_before": 757,
         "prose_words_after": 757,
         "reason": "Retain: the page-specific configuration, scenarios, code, test evidence, and coverage limits support independent lookup or execution."
+      },
+      "language_review": {
+        "baseline_revision": "384898df8408125a3eb714ff0eb435cf09cce954",
+        "decision": "retained",
+        "primary_form": "explanation",
+        "reader_question": "Understand rolling-window circuit-breaker behavior.",
+        "reason": "Conceptual explanation and operational limits fit the page."
       }
     },
     {
       "id": "DOC-027",
       "path": "assertions-book/assertions/optimism-fma-suite.mdx",
       "title": "Optimism FMA Catalog",
-      "reader_question": "Which FMA collection covers each Optimism subsystem?",
+      "reader_question": "Inspect the historical Optimism FMA catalog and limits.",
       "document_form": "reference",
       "v4_action": "improve",
       "medium": "Markdown table",
@@ -774,13 +958,20 @@
         "prose_words_before": 177,
         "prose_words_after": 177,
         "reason": "Retain: the page-specific configuration, scenarios, code, test evidence, and coverage limits support independent lookup or execution."
+      },
+      "language_review": {
+        "baseline_revision": "384898df8408125a3eb714ff0eb435cf09cce954",
+        "decision": "retained",
+        "primary_form": "reference",
+        "reader_question": "Inspect the historical Optimism FMA catalog and limits.",
+        "reason": "Historical status and source limitations are bounded."
       }
     },
     {
       "id": "DOC-028",
       "path": "assertions-book/assertions/rate-of-change-circuit-breakers.mdx",
       "title": "outflowRate and inflowRate",
-      "reader_question": "How are peak/latest/mean rates derived from retained history?",
+      "reader_question": "Understand rate-of-change breaker measurements.",
       "document_form": "reference",
       "v4_action": "improve",
       "medium": "Markdown table",
@@ -809,13 +1000,20 @@
         "prose_words_before": 939,
         "prose_words_after": 939,
         "reason": "Retain: the page-specific configuration, scenarios, code, test evidence, and coverage limits support independent lookup or execution."
+      },
+      "language_review": {
+        "baseline_revision": "384898df8408125a3eb714ff0eb435cf09cce954",
+        "decision": "retained",
+        "primary_form": "reference",
+        "reader_question": "Understand rate-of-change breaker measurements.",
+        "reason": "Per-block versus window-rate terminology is necessary."
       }
     },
     {
       "id": "DOC-029",
       "path": "assertions-book/assertions/reusable-patterns.mdx",
       "title": "Reusable Patterns",
-      "reader_question": "Which reusable policy shape matches my measured state?",
+      "reader_question": "Reuse tested assertion patterns with correct boundaries.",
       "document_form": "reference",
       "v4_action": "improve",
       "medium": "Markdown table",
@@ -843,13 +1041,20 @@
         "prose_words_before": 1247,
         "prose_words_after": 1247,
         "reason": "Retain: the page-specific configuration, scenarios, code, test evidence, and coverage limits support independent lookup or execution."
+      },
+      "language_review": {
+        "baseline_revision": "384898df8408125a3eb714ff0eb435cf09cce954",
+        "decision": "retained",
+        "primary_form": "reference",
+        "reader_question": "Reuse tested assertion patterns with correct boundaries.",
+        "reason": "Pattern table and warnings provide a compact reference."
       }
     },
     {
       "id": "DOC-030",
       "path": "assertions-book/assertions/run-an-example.mdx",
       "title": "Test the Limits of an Ownership Policy",
-      "reader_question": "How do I run and interpret the local example?",
+      "reader_question": "Run the ownership example and interpret its tests.",
       "document_form": "tutorial",
       "v4_action": "keep",
       "medium": "Mintlify Steps",
@@ -867,13 +1072,20 @@
         "prose_words_before": 393,
         "prose_words_after": 393,
         "reason": "Retain: the page-specific configuration, scenarios, code, test evidence, and coverage limits support independent lookup or execution."
+      },
+      "language_review": {
+        "baseline_revision": "384898df8408125a3eb714ff0eb435cf09cce954",
+        "decision": "retained",
+        "primary_form": "tutorial",
+        "reader_question": "Run the ownership example and interpret its tests.",
+        "reason": "Linear tutorial flow and endpoint limitation are appropriate."
       }
     },
     {
       "id": "DOC-031",
       "path": "assertions-book/assertions/use-cases-index.mdx",
       "title": "Assertion Pattern Catalog",
-      "reader_question": "Which pattern should I choose for a risk domain?",
+      "reader_question": "Find a pattern by risk, trigger, and evidence.",
       "document_form": "reference",
       "v4_action": "improve",
       "medium": "Markdown table",
@@ -902,13 +1114,20 @@
         "prose_words_before": 894,
         "prose_words_after": 859,
         "reason": "Condensed catalog introduction, evidence limitations, and case-study test qualification; retained pinned revision, counts, versions, and noncoverage."
+      },
+      "language_review": {
+        "baseline_revision": "384898df8408125a3eb714ff0eb435cf09cce954",
+        "decision": "retained",
+        "primary_form": "reference",
+        "reader_question": "Find a pattern by risk, trigger, and evidence.",
+        "reason": "Catalog facets and source/evidence distinctions are clear."
       }
     },
     {
       "id": "DOC-032",
       "path": "assertions-book/assertions/vault-policies.mdx",
       "title": "ERC-4626 Policies",
-      "reader_question": "How are vault checks composed?",
+      "reader_question": "Compose ERC-4626 vault checks.",
       "document_form": "reference",
       "v4_action": "improve",
       "medium": "Markdown table",
@@ -926,13 +1145,20 @@
         "prose_words_before": 519,
         "prose_words_after": 519,
         "reason": "Retain: the page-specific configuration, scenarios, code, test evidence, and coverage limits support independent lookup or execution."
+      },
+      "language_review": {
+        "baseline_revision": "384898df8408125a3eb714ff0eb435cf09cce954",
+        "decision": "retained",
+        "primary_form": "reference",
+        "reader_question": "Compose ERC-4626 vault checks.",
+        "reason": "Component boundaries and example limitations are explicit."
       }
     },
     {
       "id": "DOC-033",
       "path": "assertions-book/previous-hacks/abracadabra-gmx-v2-exploit.mdx",
       "title": "Abracadabra GMX V2 Order Accounting",
-      "reader_question": "How did the GMX position accounting create the failure?",
+      "reader_question": "Understand the GMX V2/Abracadabra valuation failure.",
       "document_form": "explanation",
       "v4_action": "add",
       "medium": "Mermaid",
@@ -957,13 +1183,20 @@
         "prose_words_before": 277,
         "prose_words_after": 277,
         "reason": "Retain: the case-specific attack mechanism, inline example, figures, historical sources, and prevention limits answer this page without a catalog detour."
+      },
+      "language_review": {
+        "baseline_revision": "384898df8408125a3eb714ff0eb435cf09cce954",
+        "decision": "retained",
+        "primary_form": "explanation",
+        "reader_question": "Understand the GMX V2/Abracadabra valuation failure.",
+        "reason": "Attack mechanism and policy noncoverage are self-contained."
       }
     },
     {
       "id": "DOC-034",
       "path": "assertions-book/previous-hacks/abracadabra-hack-3.mdx",
       "title": "Abracadabra Cook Solvency Flag",
-      "reader_question": "How did the Abracadabra attack move through the affected accounting path?",
+      "reader_question": "Understand composed cook-action solvency bypass.",
       "document_form": "explanation",
       "v4_action": "add",
       "medium": "Mermaid",
@@ -988,13 +1221,20 @@
         "prose_words_before": 283,
         "prose_words_after": 283,
         "reason": "Retain: the case-specific attack mechanism, inline example, figures, historical sources, and prevention limits answer this page without a catalog detour."
+      },
+      "language_review": {
+        "baseline_revision": "384898df8408125a3eb714ff0eb435cf09cce954",
+        "decision": "retained",
+        "primary_form": "explanation",
+        "reader_question": "Understand composed cook-action solvency bypass.",
+        "reason": "Worked sequence is essential to the mechanism."
       }
     },
     {
       "id": "DOC-035",
       "path": "assertions-book/previous-hacks/abracadabra-rounding-error.mdx",
       "title": "Abracadabra Debt-Share Rounding",
-      "reader_question": "Where did rounding change the Abracadabra accounting result?",
+      "reader_question": "Understand rounding-driven accounting loss.",
       "document_form": "explanation",
       "v4_action": "add",
       "medium": "Mermaid",
@@ -1019,13 +1259,20 @@
         "prose_words_before": 282,
         "prose_words_after": 282,
         "reason": "Retain: the case-specific attack mechanism, inline example, figures, historical sources, and prevention limits answer this page without a catalog detour."
+      },
+      "language_review": {
+        "baseline_revision": "384898df8408125a3eb714ff0eb435cf09cce954",
+        "decision": "retained",
+        "primary_form": "explanation",
+        "reader_question": "Understand rounding-driven accounting loss.",
+        "reason": "Numeric mechanics and evidence limits are clear."
       }
     },
     {
       "id": "DOC-036",
       "path": "assertions-book/previous-hacks/balancer-v2-stable-rate-exploit.mdx",
       "title": "Balancer V2 Stable Pool Rate Manipulation",
-      "reader_question": "How did stable-rate accounting diverge from the expected invariant?",
+      "reader_question": "Understand rate manipulation and the proposed check.",
       "document_form": "explanation",
       "v4_action": "add",
       "medium": "Mermaid",
@@ -1050,13 +1297,20 @@
         "prose_words_before": 314,
         "prose_words_after": 314,
         "reason": "Retain: the case-specific attack mechanism, inline example, figures, historical sources, and prevention limits answer this page without a catalog detour."
+      },
+      "language_review": {
+        "baseline_revision": "384898df8408125a3eb714ff0eb435cf09cce954",
+        "decision": "retained",
+        "primary_form": "explanation",
+        "reader_question": "Understand rate manipulation and the proposed check.",
+        "reason": "Source facts and policy noncoverage are bounded."
       }
     },
     {
       "id": "DOC-037",
       "path": "assertions-book/previous-hacks/bunni-xyz-rounding-error.mdx",
       "title": "Bunni Withdrawal Rounding",
-      "reader_question": "How did Bunni rounding affect the position accounting?",
+      "reader_question": "Understand rounding error in Bunni accounting.",
       "document_form": "explanation",
       "v4_action": "add",
       "medium": "Mermaid",
@@ -1081,13 +1335,20 @@
         "prose_words_before": 342,
         "prose_words_after": 342,
         "reason": "Retain: the case-specific attack mechanism, inline example, figures, historical sources, and prevention limits answer this page without a catalog detour."
+      },
+      "language_review": {
+        "baseline_revision": "384898df8408125a3eb714ff0eb435cf09cce954",
+        "decision": "retained",
+        "primary_form": "explanation",
+        "reader_question": "Understand rounding error in Bunni accounting.",
+        "reason": "Worked arithmetic and limitations should remain on page."
       }
     },
     {
       "id": "DOC-038",
       "path": "assertions-book/previous-hacks/bybit-safe-ui.mdx",
       "title": "Bybit Safe Wallet Compromise",
-      "reader_question": "How did the Safe UI and multisig signing path permit the incident?",
+      "reader_question": "Understand Safe UI/signing-path compromise.",
       "document_form": "explanation",
       "v4_action": "add",
       "medium": "Mermaid",
@@ -1114,13 +1375,20 @@
         "prose_words_before": 226,
         "prose_words_after": 226,
         "reason": "Retain: the case-specific attack mechanism, inline example, figures, historical sources, and prevention limits answer this page without a catalog detour."
+      },
+      "language_review": {
+        "baseline_revision": "384898df8408125a3eb714ff0eb435cf09cce954",
+        "decision": "retained",
+        "primary_form": "explanation",
+        "reader_question": "Understand Safe UI/signing-path compromise.",
+        "reason": "Authority-path explanation is direct."
       }
     },
     {
       "id": "DOC-039",
       "path": "assertions-book/previous-hacks/compound-upgrade-bug.mdx",
       "title": "Compound Reward Accrual Upgrade Bug",
-      "reader_question": "How did the upgrade path change Compound behavior?",
+      "reader_question": "Understand upgrade/admin failure mechanics.",
       "document_form": "explanation",
       "v4_action": "add",
       "medium": "Mermaid",
@@ -1145,13 +1413,20 @@
         "prose_words_before": 235,
         "prose_words_after": 235,
         "reason": "Retain: the case-specific attack mechanism, inline example, figures, historical sources, and prevention limits answer this page without a catalog detour."
+      },
+      "language_review": {
+        "baseline_revision": "384898df8408125a3eb714ff0eb435cf09cce954",
+        "decision": "retained",
+        "primary_form": "explanation",
+        "reader_question": "Understand upgrade/admin failure mechanics.",
+        "reason": "Historical mechanism and policy scope are separated."
       }
     },
     {
       "id": "DOC-040",
       "path": "assertions-book/previous-hacks/cream-finance-2.mdx",
       "title": "Cream Vault-Share Valuation",
-      "reader_question": "How did Cream's accounting and oracle path produce the loss?",
+      "reader_question": "Understand Cream price/manipulation mechanics.",
       "document_form": "explanation",
       "v4_action": "add",
       "medium": "Mermaid",
@@ -1176,13 +1451,20 @@
         "prose_words_before": 249,
         "prose_words_after": 249,
         "reason": "Retain: the case-specific attack mechanism, inline example, figures, historical sources, and prevention limits answer this page without a catalog detour."
+      },
+      "language_review": {
+        "baseline_revision": "384898df8408125a3eb714ff0eb435cf09cce954",
+        "decision": "retained",
+        "primary_form": "explanation",
+        "reader_question": "Understand Cream price/manipulation mechanics.",
+        "reason": "Valuation boundary and case evidence are readable."
       }
     },
     {
       "id": "DOC-041",
       "path": "assertions-book/previous-hacks/drift-security-council-takeover.mdx",
       "title": "Drift Admin Takeover",
-      "reader_question": "Which Drift governance controls and outflow boundaries matter?",
+      "reader_question": "Understand authority takeover and configuration controls.",
       "document_form": "explanation",
       "v4_action": "improve",
       "medium": "Markdown table",
@@ -1209,13 +1491,20 @@
         "prose_words_before": 700,
         "prose_words_after": 700,
         "reason": "Retain: the case-specific attack mechanism, inline example, figures, historical sources, and prevention limits answer this page without a catalog detour."
+      },
+      "language_review": {
+        "baseline_revision": "384898df8408125a3eb714ff0eb435cf09cce954",
+        "decision": "retained",
+        "primary_form": "explanation",
+        "reader_question": "Understand authority takeover and configuration controls.",
+        "reason": "Solana-specific context is qualified."
       }
     },
     {
       "id": "DOC-042",
       "path": "assertions-book/previous-hacks/euler-finance-donation-hack.mdx",
       "title": "Euler Donation and Account Health",
-      "reader_question": "How did donation accounting alter Euler's retained state?",
+      "reader_question": "Understand donation/accounting effects and assertion limits.",
       "document_form": "explanation",
       "v4_action": "add",
       "medium": "Mermaid",
@@ -1240,13 +1529,20 @@
         "prose_words_before": 235,
         "prose_words_after": 235,
         "reason": "Retain: the case-specific attack mechanism, inline example, figures, historical sources, and prevention limits answer this page without a catalog detour."
+      },
+      "language_review": {
+        "baseline_revision": "384898df8408125a3eb714ff0eb435cf09cce954",
+        "decision": "retained",
+        "primary_form": "explanation",
+        "reader_question": "Understand donation/accounting effects and assertion limits.",
+        "reason": "Subaccount and liquidation caveats are precise."
       }
     },
     {
       "id": "DOC-043",
       "path": "assertions-book/previous-hacks/first-depositor.mdx",
       "title": "First-Depositor Share Inflation",
-      "reader_question": "Why is the first depositor state special?",
+      "reader_question": "Understand first-depositor dilution and backing checks.",
       "document_form": "explanation",
       "v4_action": "keep",
       "medium": "text/code only",
@@ -1264,13 +1560,20 @@
         "prose_words_before": 289,
         "prose_words_after": 289,
         "reason": "Retain: the case-specific attack mechanism, inline example, figures, historical sources, and prevention limits answer this page without a catalog detour."
+      },
+      "language_review": {
+        "baseline_revision": "384898df8408125a3eb714ff0eb435cf09cce954",
+        "decision": "retained",
+        "primary_form": "explanation",
+        "reader_question": "Understand first-depositor dilution and backing checks.",
+        "reason": "Numeric example and cToken caveats are needed."
       }
     },
     {
       "id": "DOC-044",
       "path": "assertions-book/previous-hacks/gma-aum-jul25-hack.mdx",
       "title": "GMX V1 AUM Manipulation",
-      "reader_question": "How did global-short PnL affect AUM?",
+      "reader_question": "Understand AUM/short-position valuation inconsistency.",
       "document_form": "explanation",
       "v4_action": "improve",
       "medium": "Markdown table",
@@ -1295,13 +1598,20 @@
         "prose_words_before": 320,
         "prose_words_after": 320,
         "reason": "Retain: the case-specific attack mechanism, inline example, figures, historical sources, and prevention limits answer this page without a catalog detour."
+      },
+      "language_review": {
+        "baseline_revision": "384898df8408125a3eb714ff0eb435cf09cce954",
+        "decision": "retained",
+        "primary_form": "explanation",
+        "reader_question": "Understand AUM/short-position valuation inconsistency.",
+        "reason": "Accounting mechanism and illustrative bound are clear."
       }
     },
     {
       "id": "DOC-045",
       "path": "assertions-book/previous-hacks/hack1-radiant-capital.mdx",
       "title": "Radiant Capital Ownership Takeover",
-      "reader_question": "How did the Radiant market state and callback path fail?",
+      "reader_question": "Understand compromised administration and role coverage.",
       "document_form": "explanation",
       "v4_action": "add",
       "medium": "Mermaid",
@@ -1326,13 +1636,20 @@
         "prose_words_before": 221,
         "prose_words_after": 221,
         "reason": "Retain: the case-specific attack mechanism, inline example, figures, historical sources, and prevention limits answer this page without a catalog detour."
+      },
+      "language_review": {
+        "baseline_revision": "384898df8408125a3eb714ff0eb435cf09cce954",
+        "decision": "retained",
+        "primary_form": "explanation",
+        "reader_question": "Understand compromised administration and role coverage.",
+        "reason": "Multi-role example and legitimate-transfer caveat are necessary."
       }
     },
     {
       "id": "DOC-046",
       "path": "assertions-book/previous-hacks/hack2-vestra-dao.mdx",
       "title": "Vestra DAO Repeated Unstake",
-      "reader_question": "How did Vestra governance and execution state combine?",
+      "reader_question": "Understand repeated unstaking and per-call state checks.",
       "document_form": "explanation",
       "v4_action": "add",
       "medium": "Mermaid",
@@ -1357,24 +1674,31 @@
         "prose_words_before": 235,
         "prose_words_after": 235,
         "reason": "Retain: the case-specific attack mechanism, inline example, figures, historical sources, and prevention limits answer this page without a catalog detour."
+      },
+      "language_review": {
+        "baseline_revision": "384898df8408125a3eb714ff0eb435cf09cce954",
+        "decision": "retained",
+        "primary_form": "explanation",
+        "reader_question": "Understand repeated unstaking and per-call state checks.",
+        "reason": "Two-call sequence teaches the mechanism clearly."
       }
     },
     {
       "id": "DOC-047",
       "path": "assertions-book/previous-hacks/kelpdao-rseth-layerzero-configuration.mdx",
       "title": "KelpDAO / rsETH LayerZero Configuration Incident",
-      "reader_question": "Which cross-chain configuration boundaries affect Kelp rseth?",
+      "reader_question": "Understand the single-verifier trust failure and local policy boundaries.",
       "document_form": "explanation",
       "v4_action": "add",
       "medium": "Markdown table",
       "diagram_type": "N/A",
       "status": "changed",
-      "implementation": "Added a control/boundary/noncoverage matrix for cross-chain inflow, backing/supply, and message-security configuration.",
+      "implementation": "Added a control/boundary/noncoverage matrix for cross-chain inflow, backing/supply, and message-security configuration. Language pass: Removed awkward repetition in the verifier-infrastructure sentence.",
       "second_pass": [
         "R2-010"
       ],
       "third_pass": [],
-      "render_verification": "Route rendered in the official local Mintlify client at 1280–1440px desktop and 390px mobile. Focused visual/interaction checks are described in verification.rendered_qa; this is not full accessibility acceptance.",
+      "render_verification": "Strict Mintlify prebuild and source preservation checks pass. Current browser results are recorded in diataxis_language_pass.validation.",
       "review_owner": "examples",
       "readability_review": {
         "reviewer": "examples",
@@ -1390,13 +1714,20 @@
         "prose_words_before": 736,
         "prose_words_after": 736,
         "reason": "Retain: the case-specific attack mechanism, inline example, figures, historical sources, and prevention limits answer this page without a catalog detour."
+      },
+      "language_review": {
+        "baseline_revision": "384898df8408125a3eb714ff0eb435cf09cce954",
+        "decision": "edited",
+        "primary_form": "explanation",
+        "reader_question": "Understand the single-verifier trust failure and local policy boundaries.",
+        "reason": "Removed awkward repetition in the verifier-infrastructure sentence."
       }
     },
     {
       "id": "DOC-048",
       "path": "assertions-book/previous-hacks/kiloex-price-manipulation-hack.mdx",
       "title": "KiloEx Forwarder and Price Manipulation",
-      "reader_question": "How did price state and leveraged positions amplify the KiloEx incident?",
+      "reader_question": "Understand forwarder authorization and temporary price manipulation.",
       "document_form": "explanation",
       "v4_action": "add",
       "medium": "Mermaid",
@@ -1421,14 +1752,21 @@
         "prose_words_before": 299,
         "prose_words_after": 299,
         "reason": "Retain: the case-specific attack mechanism, inline example, figures, historical sources, and prevention limits answer this page without a catalog detour."
+      },
+      "language_review": {
+        "baseline_revision": "384898df8408125a3eb714ff0eb435cf09cce954",
+        "decision": "retained",
+        "primary_form": "explanation",
+        "reader_question": "Understand forwarder authorization and temporary price manipulation.",
+        "reason": "Access-control and snapshot interaction is clear."
       }
     },
     {
       "id": "DOC-049",
       "path": "assertions-book/previous-hacks/prev-hacks-index.mdx",
       "title": "Hack Case Studies",
-      "reader_question": "Which historical case study matches this failure domain?",
-      "document_form": "reference",
+      "reader_question": "Choose a historical case and understand evidence limits.",
+      "document_form": "explanation",
       "v4_action": "improve",
       "medium": "Markdown table",
       "diagram_type": "N/A",
@@ -1453,13 +1791,20 @@
         "prose_words_before": 224,
         "prose_words_after": 198,
         "reason": "Condensed index framing and prevention-claim evidence requirements; retained source/policy distinction, Solana analogy, loss-value caveat, and all case links."
+      },
+      "language_review": {
+        "baseline_revision": "384898df8408125a3eb714ff0eb435cf09cce954",
+        "decision": "retained",
+        "primary_form": "explanation",
+        "reader_question": "Choose a historical case and understand evidence limits.",
+        "reason": "Landing-page scope and prevention-claim requirements are direct."
       }
     },
     {
       "id": "DOC-050",
       "path": "assertions-book/previous-hacks/uxlink-multisig-hack.mdx",
       "title": "UxLink Multisig Compromise",
-      "reader_question": "How did the multisig signer and transaction path fail?",
+      "reader_question": "Understand multisig configuration compromise and controls.",
       "document_form": "explanation",
       "v4_action": "add",
       "medium": "Mermaid",
@@ -1484,13 +1829,20 @@
         "prose_words_before": 223,
         "prose_words_after": 223,
         "reason": "Retain: the case-specific attack mechanism, inline example, figures, historical sources, and prevention limits answer this page without a catalog detour."
+      },
+      "language_review": {
+        "baseline_revision": "384898df8408125a3eb714ff0eb435cf09cce954",
+        "decision": "retained",
+        "primary_form": "explanation",
+        "reader_question": "Understand multisig configuration compromise and controls.",
+        "reason": "Policy examples are concrete and self-contained."
       }
     },
     {
       "id": "DOC-051",
       "path": "assertions-book/previous-hacks/vicuna-finance-hack.mdx",
       "title": "Vicuna LP Token Valuation",
-      "reader_question": "How did Vicuna's accounting state lead to loss?",
+      "reader_question": "Understand LP valuation manipulation and snapshot coverage.",
       "document_form": "explanation",
       "v4_action": "add",
       "medium": "Mermaid",
@@ -1515,13 +1867,20 @@
         "prose_words_before": 247,
         "prose_words_after": 247,
         "reason": "Retain: the case-specific attack mechanism, inline example, figures, historical sources, and prevention limits answer this page without a catalog detour."
+      },
+      "language_review": {
+        "baseline_revision": "384898df8408125a3eb714ff0eb435cf09cce954",
+        "decision": "retained",
+        "primary_form": "explanation",
+        "reader_question": "Understand LP valuation manipulation and snapshot coverage.",
+        "reason": "Mechanism, illustrative bound, and noncoverage are clear."
       }
     },
     {
       "id": "DOC-052",
       "path": "assertions-book/previous-hacks/visor-finance-unrestricted-mint.mdx",
       "title": "Visor Unbacked Share Minting",
-      "reader_question": "How did unrestricted minting change supply and ownership state?",
+      "reader_question": "Understand unbacked share minting and backing/dilution checks.",
       "document_form": "explanation",
       "v4_action": "add",
       "medium": "Mermaid",
@@ -1546,22 +1905,29 @@
         "prose_words_before": 273,
         "prose_words_after": 273,
         "reason": "Retain: the case-specific attack mechanism, inline example, figures, historical sources, and prevention limits answer this page without a catalog detour."
+      },
+      "language_review": {
+        "baseline_revision": "384898df8408125a3eb714ff0eb435cf09cce954",
+        "decision": "retained",
+        "primary_form": "explanation",
+        "reader_question": "Understand unbacked share minting and backing/dilution checks.",
+        "reason": "Ratio derivation and worked numbers are essential."
       }
     },
     {
       "id": "DOC-053",
       "path": "credible/agentic-pcl-create-project.mdx",
       "title": "Create a Policy Project with an AI Agent",
-      "reader_question": "What does create a policy project with an ai agent require or return?",
+      "reader_question": "How do I create and test a policy project with an AI agent?",
       "document_form": "how-to",
       "v4_action": "no visual",
       "medium": "Mintlify Steps / labeled checklist",
       "diagram_type": "N/A",
       "status": "changed",
-      "implementation": "Use six native Steps with explicit published IDs; group the policy review into four labeled bullets and separate new/existing project chain choices. Preserve every prompt, command and project tree; keep review and deployment caveats visible.",
+      "implementation": "Use six native Steps with explicit published IDs; group the policy review into four labeled bullets and separate new/existing project chain choices. Preserve every prompt, command and project tree; keep review and deployment caveats visible. Language pass: Expanded compressed coverage, observations, trigger, and test checklist items into clear questions; retained exact prompts and setup.",
       "second_pass": [],
       "third_pass": [],
-      "render_verification": "Earlier revision rendered in the official local client. This prose pass passed strict Mintlify prebuild and source preservation checks; fresh browser rendering is unverified because the client download failed.",
+      "render_verification": "Strict Mintlify prebuild and source preservation checks pass. Current browser results are recorded in diataxis_language_pass.validation.",
       "review_owner": "root",
       "review_pass": "untouched_pages_pass",
       "concision_review": {
@@ -1570,24 +1936,31 @@
         "prose_words_before": 594,
         "prose_words_after": 588,
         "reason": "Shortened local-project setup wording without changing the agent prompts or review sequence."
+      },
+      "language_review": {
+        "baseline_revision": "384898df8408125a3eb714ff0eb435cf09cce954",
+        "decision": "edited",
+        "primary_form": "how-to",
+        "reader_question": "How do I create and test a policy project with an AI agent?",
+        "reason": "Expanded compressed coverage, observations, trigger, and test checklist items into clear questions; retained exact prompts and setup."
       }
     },
     {
       "id": "DOC-054",
       "path": "credible/agentic-pcl-deploy.mdx",
       "title": "Deploy Policies with an AI Agent",
-      "reader_question": "What evidence and human authorization must precede an agent-assisted deployment?",
-      "document_form": "explanation",
+      "reader_question": "How do I review and authorize an agent-assisted policy deployment?",
+      "document_form": "how-to",
       "v4_action": "reuse/link",
       "medium": "text/code only",
       "diagram_type": "N/A",
       "status": "changed",
-      "implementation": "Condense dry-run evidence into a short boundary statement and two-column checklist. Keep authentication, chain state, authority, activation, and route verification separate.",
+      "implementation": "Condense dry-run evidence into a short boundary statement and two-column checklist. Keep authentication, chain state, authority, activation, and route verification separate. Language pass: Classified the ordered deployment procedure as how-to; clarified project selection, manager handling, and activation evidence.",
       "second_pass": [
         "R2-003"
       ],
       "third_pass": [],
-      "render_verification": "Earlier revision rendered in the official local client. This prose pass passed strict Mintlify prebuild and source preservation checks; fresh browser rendering is unverified because the client download failed.",
+      "render_verification": "Strict Mintlify prebuild and source preservation checks pass. Current browser results are recorded in diataxis_language_pass.validation.",
       "review_owner": "guides",
       "readability_review": {
         "reviewer": "root",
@@ -1603,22 +1976,29 @@
         "prose_words_before": 577,
         "prose_words_after": 570,
         "reason": "Removed repeated platform/session wording and compressed the deployment-result explanation."
+      },
+      "language_review": {
+        "baseline_revision": "384898df8408125a3eb714ff0eb435cf09cce954",
+        "decision": "edited",
+        "primary_form": "how-to",
+        "reader_question": "How do I review and authorize an agent-assisted policy deployment?",
+        "reason": "Classified the ordered deployment procedure as how-to; clarified project selection, manager handling, and activation evidence."
       }
     },
     {
       "id": "DOC-055",
       "path": "credible/agentic-pcl.mdx",
       "title": "Build and Manage Policies with AI",
-      "reader_question": "What does build and manage policies with ai require or return?",
+      "reader_question": "How do I install and choose the agent workflow for policy work?",
       "document_form": "how-to",
       "v4_action": "keep",
       "medium": "Mintlify Cards",
       "diagram_type": "N/A",
       "status": "changed",
-      "implementation": "Use one compact two-card workflow chooser with exact skill names; remove duplicate destination cards and redundant setup prose. Keep prompts, pinned install commands, authentication and approval requirements.",
+      "implementation": "Use one compact two-card workflow chooser with exact skill names; remove duplicate destination cards and redundant setup prose. Keep prompts, pinned install commands, authentication and approval requirements. Language pass: Replaced remote-mutation and project-resolution shorthand with concrete platform, blockchain, and project actions.",
       "second_pass": [],
       "third_pass": [],
-      "render_verification": "Earlier revision rendered in the official local client. This prose pass passed strict Mintlify prebuild and source preservation checks; fresh browser rendering is unverified because the client download failed.",
+      "render_verification": "Strict Mintlify prebuild and source preservation checks pass. Current browser results are recorded in diataxis_language_pass.validation.",
       "review_owner": "root",
       "review_pass": "untouched_pages_pass",
       "concision_review": {
@@ -1627,13 +2007,20 @@
         "prose_words_before": 369,
         "prose_words_after": 364,
         "reason": "Tightened repeated workflow and prerequisite wording while retaining agent-skill installation, approval boundaries, and deployment cautions."
+      },
+      "language_review": {
+        "baseline_revision": "384898df8408125a3eb714ff0eb435cf09cce954",
+        "decision": "edited",
+        "primary_form": "how-to",
+        "reader_question": "How do I install and choose the agent workflow for policy work?",
+        "reason": "Replaced remote-mutation and project-resolution shorthand with concrete platform, blockchain, and project actions."
       }
     },
     {
       "id": "DOC-056",
       "path": "credible/apply-assertions.mdx",
       "title": "How to Prepare a Policy Release",
-      "reader_question": "What does pcl apply prepare, and where does its responsibility end?",
+      "reader_question": "How do I prepare a release for platform review with pcl apply?",
       "document_form": "how-to",
       "v4_action": "add",
       "medium": "Sequence diagram and Mintlify Note",
@@ -1664,13 +2051,20 @@
         "prose_words_before": 594,
         "prose_words_after": 590,
         "reason": "Merged duplicate confirmation wording around pcl apply."
+      },
+      "language_review": {
+        "baseline_revision": "384898df8408125a3eb714ff0eb435cf09cce954",
+        "decision": "retained",
+        "primary_form": "how-to",
+        "reader_question": "How do I prepare a release for platform review with pcl apply?",
+        "reason": "Retained the task sequence, complete replacement-set requirement, exact commands, and distinction between preparation and deployment."
       }
     },
     {
       "id": "DOC-057",
       "path": "credible/approve-transaction-bypass.mdx",
       "title": "How to Approve a Transaction Bypass",
-      "reader_question": "Is bypass available for this contract?",
+      "reader_question": "How do I approve an eligible transaction bypass and verify it before retrying?",
       "document_form": "how-to",
       "v4_action": "improve",
       "medium": "real screenshot",
@@ -1697,13 +2091,20 @@
         "prose_words_before": 706,
         "prose_words_after": 706,
         "reason": "Retain: preparation, approval, confirmation, and retry each require separate authority and settlement checks."
+      },
+      "language_review": {
+        "baseline_revision": "384898df8408125a3eb714ff0eb435cf09cce954",
+        "decision": "retained",
+        "primary_form": "how-to",
+        "reader_question": "How do I approve an eligible transaction bypass and verify it before retrying?",
+        "reason": "Retained explicit eligibility, manager authority, reusable matching, confirmation, and settlement checks; each is needed at the point of action."
       }
     },
     {
       "id": "DOC-058",
       "path": "credible/architecture-overview.mdx",
       "title": "Ethereum Architecture",
-      "reader_question": "Where can an operation be excluded or reverted?",
+      "reader_question": "How do builders, assertions, guards, routing, and validators fit together?",
       "document_form": "explanation",
       "v4_action": "improve",
       "medium": "Flowchart and Mintlify Cards / Columns",
@@ -1737,13 +2138,20 @@
         "prose_words_before": 585,
         "prose_words_after": 585,
         "reason": "Tightened the opening coordination sentence without changing its consensus boundary."
+      },
+      "language_review": {
+        "baseline_revision": "384898df8408125a3eb714ff0eb435cf09cce954",
+        "decision": "retained",
+        "primary_form": "explanation",
+        "reader_question": "How do builders, assertions, guards, routing, and validators fit together?",
+        "reason": "Conceptual system flow and separate offchain/onchain diagrams match an architecture explanation."
       }
     },
     {
       "id": "DOC-059",
       "path": "credible/assertion-da.mdx",
       "title": "Assertion Data Availability",
-      "reader_question": "How do Ethereum registration bytes become an integrity-checked local assertion artifact?",
+      "reader_question": "Where does assertion creation data come from, and how is its integrity checked?",
       "document_form": "explanation",
       "v4_action": "add",
       "medium": "Mermaid",
@@ -1770,25 +2178,32 @@
         "prose_words_before": 478,
         "prose_words_after": 478,
         "reason": "Retained: mainnet and Linea paths contain distinct availability, verification, and security details."
+      },
+      "language_review": {
+        "baseline_revision": "384898df8408125a3eb714ff0eb435cf09cce954",
+        "decision": "retained",
+        "primary_form": "explanation",
+        "reader_question": "Where does assertion creation data come from, and how is its integrity checked?",
+        "reason": "The explanation follows Ethereum and Linea data paths and explains hashes, events, and local stores."
       }
     },
     {
       "id": "DOC-060",
       "path": "credible/assertion-enforcer.mdx",
       "title": "Assertion Enforcer",
-      "reader_question": "What does the enforcer consume and what does it return?",
+      "reader_question": "What role does the Assertion Enforcer play, where can it run, and how do its results affect inclusion?",
       "document_form": "explanation",
       "v4_action": "improve",
       "medium": "Mermaid",
       "diagram_type": "flowchart TB",
       "status": "changed",
-      "implementation": "Split the oversized diagram into simulation/snapshots and assertion-evaluation views; replace repeated step prose and resource paragraphs with a control/evidence table, preserving old anchors.",
+      "implementation": "Split the oversized diagram into simulation/snapshots and assertion-evaluation views; replace repeated step prose and resource paragraphs with a control/evidence table, preserving old anchors. Language pass: The page primarily explains architecture, deployment patterns, process boundaries, and operational constraints; linked references hold exact APIs.",
       "second_pass": [
         "R2-001",
         "R2-004"
       ],
       "third_pass": [],
-      "render_verification": "Earlier revision rendered in the official local client. This prose pass passed strict Mintlify prebuild and source preservation checks; fresh browser rendering is unverified because the client download failed.",
+      "render_verification": "Strict Mintlify prebuild and source preservation checks pass. Current browser results are recorded in diataxis_language_pass.validation.",
       "review_owner": "root",
       "readability_review": {
         "reviewer": "systems",
@@ -1806,22 +2221,29 @@
         "prose_words_before": 405,
         "prose_words_after": 383,
         "reason": "Merged the role summary into the opening and removed a redundant step heading; enforcement responsibilities and caveats remain."
+      },
+      "language_review": {
+        "baseline_revision": "384898df8408125a3eb714ff0eb435cf09cce954",
+        "decision": "edited",
+        "primary_form": "explanation",
+        "reader_question": "What role does the Assertion Enforcer play, where can it run, and how do its results affect inclusion?",
+        "reason": "The page primarily explains architecture, deployment patterns, process boundaries, and operational constraints; linked references hold exact APIs."
       }
     },
     {
       "id": "DOC-061",
       "path": "credible/assertions-overview.mdx",
       "title": "Assertions Overview",
-      "reader_question": "What are the actors, states, or handoffs in assertions overview?",
+      "reader_question": "What is an assertion, and how does it implement a policy?",
       "document_form": "explanation",
       "v4_action": "no visual",
       "medium": "text/code only",
       "diagram_type": "N/A",
-      "status": "retained",
-      "implementation": "Concepts, lifecycle, constraints, and next steps were accurate and already structured with headings, a warning, and related cards.",
+      "status": "changed",
+      "implementation": "Retained the existing page structure. Language pass: Explained precompiles as built-in functions and replaced abstract policy noun stacks with concrete checks without narrowing the supported patterns.",
       "second_pass": [],
       "third_pass": [],
-      "render_verification": "Passed in the official local Mintlify client at desktop (1280–1440px) and mobile (390px) widths; no document overflow or error page. Focused visual checks supplement route checks, not full accessibility acceptance.",
+      "render_verification": "Strict Mintlify prebuild and source preservation checks pass. Current browser results are recorded in diataxis_language_pass.validation.",
       "review_owner": "systems",
       "review_pass": "untouched_pages_pass",
       "concision_review": {
@@ -1830,13 +2252,20 @@
         "prose_words_before": 537,
         "prose_words_after": 537,
         "reason": "Retained: already concise; specification compatibility, boundary example, gas limits, and evidence caveats answer distinct questions."
+      },
+      "language_review": {
+        "baseline_revision": "384898df8408125a3eb714ff0eb435cf09cce954",
+        "decision": "edited",
+        "primary_form": "explanation",
+        "reader_question": "What is an assertion, and how does it implement a policy?",
+        "reason": "Explained precompiles as built-in functions and replaced abstract policy noun stacks with concrete checks without narrowing the supported patterns."
       }
     },
     {
       "id": "DOC-062",
       "path": "credible/assign-protocol-manager.mdx",
       "title": "Assign a protocol manager",
-      "reader_question": "What must I approve in the wallet?",
+      "reader_question": "How do I assign and verify the Protocol Manager before creating a release?",
       "document_form": "how-to",
       "v4_action": "improve",
       "medium": "real screenshot",
@@ -1861,22 +2290,29 @@
         "prose_words_before": 481,
         "prose_words_after": 482,
         "reason": "Use “Return” for the final address-verification step; retain project context and all authorization checks."
+      },
+      "language_review": {
+        "baseline_revision": "384898df8408125a3eb714ff0eb435cf09cce954",
+        "decision": "retained",
+        "primary_form": "how-to",
+        "reader_question": "How do I assign and verify the Protocol Manager before creating a release?",
+        "reason": "Retained the ordered setup and wallet branches; platform access, signatures, and onchain authority remain distinct."
       }
     },
     {
       "id": "DOC-063",
       "path": "credible/availability-and-denial-of-service.mdx",
       "title": "Availability and Recovery",
-      "reader_question": "Is this a missing-marker outage or an exclusion while markers stay fresh?",
+      "reader_question": "Why can protected operations become unavailable, and how do authority, timing, markers, and guard exits affect recovery?",
       "document_form": "explanation",
       "v4_action": "add",
       "medium": "Mermaid",
       "diagram_type": "flowchart TD",
       "status": "changed",
-      "implementation": "retain flowchart; explicit non-guarantee sentence prevents the visual from overstating recovery",
+      "implementation": "retain flowchart; explicit non-guarantee sentence prevents the visual from overstating recovery Language pass: The page explains outage causes, authority/timing tradeoffs, and guard-dependent exits, then links to integration and recovery procedures.",
       "second_pass": [],
       "third_pass": [],
-      "render_verification": "Earlier revision rendered in the official local client. This prose pass passed strict Mintlify prebuild and source preservation checks; fresh browser rendering is unverified because the client download failed.",
+      "render_verification": "Strict Mintlify prebuild and source preservation checks pass. Current browser results are recorded in diataxis_language_pass.validation.",
       "review_owner": "guides",
       "readability_review": {
         "reviewer": "systems",
@@ -1893,13 +2329,20 @@
         "prose_words_before": 852,
         "prose_words_after": 818,
         "reason": "Shorten framing and final planning recap; retain distinct outage paths, authority, timing, executable recovery, and proposed-version controls."
+      },
+      "language_review": {
+        "baseline_revision": "384898df8408125a3eb714ff0eb435cf09cce954",
+        "decision": "edited",
+        "primary_form": "explanation",
+        "reader_question": "Why can protected operations become unavailable, and how do authority, timing, markers, and guard exits affect recovery?",
+        "reason": "The page explains outage causes, authority/timing tradeoffs, and guard-dependent exits, then links to integration and recovery procedures."
       }
     },
     {
       "id": "DOC-064",
       "path": "credible/backtesting.mdx",
       "title": "How to Review Backtesting Results",
-      "reader_question": "Did this selected historical run complete without detected issues?",
+      "reader_question": "How do I investigate the historical transactions flagged by a release backtest?",
       "document_form": "how-to",
       "v4_action": "improve",
       "medium": "real screenshot",
@@ -1924,14 +2367,21 @@
         "prose_words_before": 537,
         "prose_words_after": 509,
         "reason": "Merge overlapping purpose and release-next-step prose; retain history range and evidence limits."
+      },
+      "language_review": {
+        "baseline_revision": "384898df8408125a3eb714ff0eb435cf09cce954",
+        "decision": "retained",
+        "primary_form": "how-to",
+        "reader_question": "How do I investigate the historical transactions flagged by a release backtest?",
+        "reason": "Retained the task flow and report fields; replay evidence limits are needed before a deployment decision."
       }
     },
     {
       "id": "DOC-065",
       "path": "credible/cheatcodes-overview.mdx",
       "title": "Cheatcodes",
-      "reader_question": "Which inspection capability do I need?",
-      "document_form": "reference",
+      "reader_question": "What can assertion cheatcodes inspect, and when should each capability be used?",
+      "document_form": "explanation",
       "v4_action": "reuse/link",
       "medium": "text/code only",
       "diagram_type": "N/A",
@@ -1955,13 +2405,20 @@
         "prose_words_before": 410,
         "prose_words_after": 364,
         "reason": "Merged the duplicate why-cheatcodes explanation into the opening capability summary; retained all capability bullets and compatibility guidance."
+      },
+      "language_review": {
+        "baseline_revision": "384898df8408125a3eb714ff0eb435cf09cce954",
+        "decision": "retained",
+        "primary_form": "explanation",
+        "reader_question": "What can assertion cheatcodes inspect, and when should each capability be used?",
+        "reason": "The capability overview provides orientation while API details remain linked to reference pages."
       }
     },
     {
       "id": "DOC-066",
       "path": "credible/cheatcodes-reference.mdx",
       "title": "Cheatcodes API Reference",
-      "reader_question": "Which cheatcodes api reference options, fields, or outcomes do I compare?",
+      "reader_question": "What are the cheatcode signatures, snapshot rules, and return values?",
       "document_form": "reference",
       "v4_action": "keep",
       "medium": "Markdown table",
@@ -1979,13 +2436,20 @@
         "prose_words_before": 1769,
         "prose_words_after": 1769,
         "reason": "Retained: repeated signatures and constraints are intentional point-of-use reference entries."
+      },
+      "language_review": {
+        "baseline_revision": "384898df8408125a3eb714ff0eb435cf09cce954",
+        "decision": "retained",
+        "primary_form": "reference",
+        "reader_question": "What are the cheatcode signatures, snapshot rules, and return values?",
+        "reason": "Retained API-oriented headings, exact identifiers, signatures, compatibility limits, and examples; technical terminology is necessary for lookup."
       }
     },
     {
       "id": "DOC-067",
       "path": "credible/ci-cd-integration.mdx",
       "title": "CI/CD Integration",
-      "reader_question": "Which test profile should I select, and what does the example CI job actually run?",
+      "reader_question": "How do I run assertion checks in CI with the correct Foundry profile?",
       "document_form": "how-to",
       "v4_action": "improve",
       "medium": "Markdown table",
@@ -2010,13 +2474,20 @@
         "prose_words_before": 350,
         "prose_words_after": 347,
         "reason": "Reduced repeated pull-request coverage wording."
+      },
+      "language_review": {
+        "baseline_revision": "384898df8408125a3eb714ff0eb435cf09cce954",
+        "decision": "retained",
+        "primary_form": "how-to",
+        "reader_question": "How do I run assertion checks in CI with the correct Foundry profile?",
+        "reason": "Retained exact configuration and commands, build/test distinctions, and failure handling; no additional conceptual digression needed."
       }
     },
     {
       "id": "DOC-068",
       "path": "credible/cli-reference.mdx",
       "title": "pcl CLI Reference",
-      "reader_question": "Which pcl cli reference options, fields, or outcomes do I compare?",
+      "reader_question": "What commands, flags, configuration fields, and outputs does pcl support?",
       "document_form": "reference",
       "v4_action": "keep",
       "medium": "Existing command reference / concise prose",
@@ -2036,13 +2507,20 @@
         "prose_words_before": 1933,
         "prose_words_after": 1933,
         "reason": "Retained: command sections require independent options, behavior, examples, and configuration fields."
+      },
+      "language_review": {
+        "baseline_revision": "384898df8408125a3eb714ff0eb435cf09cce954",
+        "decision": "retained",
+        "primary_form": "reference",
+        "reader_question": "What commands, flags, configuration fields, and outputs does pcl support?",
+        "reason": "Command tables and examples are lookup material."
       }
     },
     {
       "id": "DOC-069",
       "path": "credible/credible-install.mdx",
       "title": "Installation",
-      "reader_question": "What does installation require or return?",
+      "reader_question": "How do I install PCL and verify the local toolchain?",
       "document_form": "how-to",
       "v4_action": "no visual",
       "medium": "Mintlify Tabs and Cards",
@@ -2073,22 +2551,29 @@
         "prose_words_before": 301,
         "prose_words_after": 300,
         "reason": "Remove the redundant Installation heading; preserve its fragment with an explicit span."
+      },
+      "language_review": {
+        "baseline_revision": "384898df8408125a3eb714ff0eb435cf09cce954",
+        "decision": "retained",
+        "primary_form": "how-to",
+        "reader_question": "How do I install PCL and verify the local toolchain?",
+        "reason": "Retained platform-specific install commands, prerequisites, and verification outputs as actionable how-to content."
       }
     },
     {
       "id": "DOC-070",
       "path": "credible/credible-introduction.mdx",
       "title": "Credible Layer Overview",
-      "reader_question": "Which starting page matches my role and task?",
+      "reader_question": "What protection does Phylax provide, and where should I start?",
       "document_form": "explanation",
       "v4_action": "keep",
       "medium": "Mintlify Cards / Columns and semantic table",
       "diagram_type": "N/A",
       "status": "changed",
-      "implementation": "Use compact horizontal task Cards; retain the concise task-first introduction and policy-goal table.",
+      "implementation": "Use compact horizontal task Cards; retain the concise task-first introduction and policy-goal table. Language pass: Expanded LP and cumulative-flow shorthand; clarified the dependencies that together establish protection.",
       "second_pass": [],
       "third_pass": [],
-      "render_verification": "Route rendered in the official local Mintlify client at 1280–1440px desktop and 390px mobile. Focused visual/interaction checks are described in verification.rendered_qa; this is not full accessibility acceptance.",
+      "render_verification": "Strict Mintlify prebuild and source preservation checks pass. Current browser results are recorded in diataxis_language_pass.validation.",
       "review_owner": "guides",
       "mintlify_polish": {
         "baseline_revision": "581bdcce59560d78791d9b481a08e35ee42c5282",
@@ -2110,13 +2595,20 @@
         "prose_words_before": 307,
         "prose_words_after": 307,
         "reason": "Retain: the compact navigation hub routes distinct reader tasks and keeps scope boundaries visible."
+      },
+      "language_review": {
+        "baseline_revision": "384898df8408125a3eb714ff0eb435cf09cce954",
+        "decision": "edited",
+        "primary_form": "explanation",
+        "reader_question": "What protection does Phylax provide, and where should I start?",
+        "reason": "Expanded LP and cumulative-flow shorthand; clarified the dependencies that together establish protection."
       }
     },
     {
       "id": "DOC-071",
       "path": "credible/credible-layer-contracts.mdx",
       "title": "Credible Layer Contracts",
-      "reader_question": "Which deployed contract or proposed control should I inspect, and what does it do?",
+      "reader_question": "Which contracts, methods, lifecycle states, guards, and thresholds exist?",
       "document_form": "reference",
       "v4_action": "keep",
       "medium": "Markdown table",
@@ -2144,22 +2636,29 @@
         "prose_words_before": 2290,
         "prose_words_after": 2290,
         "reason": "Retained: contract-by-contract authority, monitoring, and fallback details are not safely collapsible."
+      },
+      "language_review": {
+        "baseline_revision": "384898df8408125a3eb714ff0eb435cf09cce954",
+        "decision": "retained",
+        "primary_form": "reference",
+        "reader_question": "Which contracts, methods, lifecycle states, guards, and thresholds exist?",
+        "reason": "Contract-by-contract reference preserves exact identifiers, authority rules, and edge cases."
       }
     },
     {
       "id": "DOC-072",
       "path": "credible/credible-layer-overview.mdx",
       "title": "How Ethereum Enforcement Works",
-      "reader_question": "What are the separate parts of Ethereum enforcement?",
+      "reader_question": "How do transaction checks, Ethereum integration, and policy inputs fit together?",
       "document_form": "explanation",
       "v4_action": "reuse/link",
       "medium": "Mintlify Cards / Columns, tables and callouts",
       "diagram_type": "N/A; native components",
       "status": "changed",
-      "implementation": "Use compact horizontal conceptual Cards; retain distinct policy, candidate-check, and execution-gate roles and local caveats.",
+      "implementation": "Use compact horizontal conceptual Cards; retain distinct policy, candidate-check, and execution-gate roles and local caveats. Language pass: Changed gate/candidate shorthand to explicit transaction actions and clarified fresh versus unexpired inputs.",
       "second_pass": [],
       "third_pass": [],
-      "render_verification": "Route rendered in the official local Mintlify client at 1280–1440px desktop and 390px mobile. Focused visual/interaction checks are described in verification.rendered_qa; this is not full accessibility acceptance.",
+      "render_verification": "Strict Mintlify prebuild and source preservation checks pass. Current browser results are recorded in diataxis_language_pass.validation.",
       "review_owner": "guides",
       "mintlify_polish": {
         "baseline_revision": "581bdcce59560d78791d9b481a08e35ee42c5282",
@@ -2181,13 +2680,20 @@
         "prose_words_before": 570,
         "prose_words_after": 570,
         "reason": "Retain: overview-level summaries distinguish assertion checks, guard coverage, activation, and recovery."
+      },
+      "language_review": {
+        "baseline_revision": "384898df8408125a3eb714ff0eb435cf09cce954",
+        "decision": "edited",
+        "primary_form": "explanation",
+        "reader_question": "How do transaction checks, Ethereum integration, and policy inputs fit together?",
+        "reason": "Changed gate/candidate shorthand to explicit transaction actions and clarified fresh versus unexpired inputs."
       }
     },
     {
       "id": "DOC-073",
       "path": "credible/credible-std-overview.mdx",
       "title": "credible-std Library",
-      "reader_question": "What does credible-std library require or return?",
+      "reader_question": "What contracts, helpers, specifications, and test APIs does credible-std provide?",
       "document_form": "reference",
       "v4_action": "keep",
       "medium": "Markdown table",
@@ -2205,13 +2711,20 @@
         "prose_words_before": 2395,
         "prose_words_after": 2395,
         "reason": "Retained: helper families and exact API links form a navigational reference; removing repetition risks losing lookup context."
+      },
+      "language_review": {
+        "baseline_revision": "384898df8408125a3eb714ff0eb435cf09cce954",
+        "decision": "retained",
+        "primary_form": "reference",
+        "reader_question": "What contracts, helpers, specifications, and test APIs does credible-std provide?",
+        "reason": "Retained reference tables, exact signatures, source pin, runtime compatibility, and local-backtest limitations; examples support lookup."
       }
     },
     {
       "id": "DOC-074",
       "path": "credible/dapp-explorer.mdx",
       "title": "Security Posture in the Explorer",
-      "reader_question": "Where do I inspect the featured project’s scope and authority?",
+      "reader_question": "How do I inspect a protocol’s published protection in the Explorer?",
       "document_form": "how-to",
       "v4_action": "improve",
       "medium": "real screenshot",
@@ -2236,25 +2749,32 @@
         "prose_words_before": 194,
         "prose_words_after": 192,
         "reason": "Combine the public-project introduction; preserve active-policy and availability qualifications."
+      },
+      "language_review": {
+        "baseline_revision": "384898df8408125a3eb714ff0eb435cf09cce954",
+        "decision": "retained",
+        "primary_form": "how-to",
+        "reader_question": "How do I inspect a protocol’s published protection in the Explorer?",
+        "reason": "Retained the inspection workflow and public/private evidence distinction; a badge alone does not establish coverage."
       }
     },
     {
       "id": "DOC-075",
       "path": "credible/dapp-integration.mdx",
       "title": "How to Plan an Ethereum Integration",
-      "reader_question": "Which owner must produce which evidence before a protected operation is considered integrated?",
+      "reader_question": "How do I plan owners, guard coverage, transaction routes, and recovery?",
       "document_form": "how-to",
       "v4_action": "add",
       "medium": "Semantic responsibility table",
       "diagram_type": "N/A",
       "status": "changed",
-      "implementation": "Replace the authority-lane diagram with a two-column owner/evidence table. Keep the combined rollout boundary and submission-route checklist explicit.",
+      "implementation": "Replace the authority-lane diagram with a two-column owner/evidence table. Keep the combined rollout boundary and submission-route checklist explicit. Language pass: Replaced authority lanes, effective assignments, and input-repair noun stacks with concrete owners and actions; preserved the old heading anchor.",
       "second_pass": [
         "R2-002",
         "R2-005"
       ],
       "third_pass": [],
-      "render_verification": "Earlier revision rendered in the official local client. This prose pass passed strict Mintlify prebuild and source preservation checks; fresh browser rendering is unverified because the client download failed.",
+      "render_verification": "Strict Mintlify prebuild and source preservation checks pass. Current browser results are recorded in diataxis_language_pass.validation.",
       "review_owner": "guides",
       "readability_review": {
         "reviewer": "root",
@@ -2270,22 +2790,29 @@
         "prose_words_before": 1414,
         "prose_words_after": 1299,
         "reason": "Merge duplicate coverage and Safe-module warnings; tighten routing, fee, and input-recovery guidance while retaining point-of-action constraints."
+      },
+      "language_review": {
+        "baseline_revision": "384898df8408125a3eb714ff0eb435cf09cce954",
+        "decision": "edited",
+        "primary_form": "how-to",
+        "reader_question": "How do I plan owners, guard coverage, transaction routes, and recovery?",
+        "reason": "Replaced authority lanes, effective assignments, and input-repair noun stacks with concrete owners and actions; preserved the old heading anchor."
       }
     },
     {
       "id": "DOC-076",
       "path": "credible/dapp-overview.mdx",
       "title": "Platform Overview",
-      "reader_question": "What does each status on the project overview mean?",
-      "document_form": "how-to",
+      "reader_question": "Where are release controls and status fields in the platform?",
+      "document_form": "reference",
       "v4_action": "improve",
       "medium": "real screenshot",
       "diagram_type": "N/A",
       "status": "changed",
-      "implementation": "Remove redundant introductory prose and numbered overlays. Use a native Frame, semantic field/check legend, and compact horizontal task Cards.",
+      "implementation": "Remove redundant introductory prose and numbered overlays. Use a native Frame, semantic field/check legend, and compact horizontal task Cards. Language pass: Classified the dashboard navigation/status lookup as reference; explained assignment windows as when assertions start and stop applying.",
       "second_pass": [],
       "third_pass": [],
-      "render_verification": "Route rendered in the official local Mintlify client at 1280–1440px desktop and 390px mobile. Focused visual/interaction checks are described in verification.rendered_qa; this is not full accessibility acceptance.",
+      "render_verification": "Strict Mintlify prebuild and source preservation checks pass. Current browser results are recorded in diataxis_language_pass.validation.",
       "review_owner": "root",
       "readability_review": {
         "reviewer": "root",
@@ -2301,13 +2828,20 @@
         "prose_words_before": 264,
         "prose_words_after": 264,
         "reason": "Terminology-only wording was not necessary; the existing page is already a concise navigation hub."
+      },
+      "language_review": {
+        "baseline_revision": "384898df8408125a3eb714ff0eb435cf09cce954",
+        "decision": "edited",
+        "primary_form": "reference",
+        "reader_question": "Where are release controls and status fields in the platform?",
+        "reason": "Classified the dashboard navigation/status lookup as reference; explained assignment windows as when assertions start and stop applying."
       }
     },
     {
       "id": "DOC-077",
       "path": "credible/deploy-assertions-dapp.mdx",
       "title": "Review and Deploy Policies",
-      "reader_question": "What remains after verification succeeds?",
+      "reader_question": "How do I review, authorize, and verify a release in the platform?",
       "document_form": "how-to",
       "v4_action": "improve",
       "medium": "Real screenshot in Mintlify Frame and semantic table",
@@ -2340,22 +2874,29 @@
         "prose_words_before": 1236,
         "prose_words_after": 1225,
         "reason": "Compressed opening and reviewer handoff without changing deployment steps."
+      },
+      "language_review": {
+        "baseline_revision": "384898df8408125a3eb714ff0eb435cf09cce954",
+        "decision": "retained",
+        "primary_form": "how-to",
+        "reader_question": "How do I review, authorize, and verify a release in the platform?",
+        "reason": "Retained numbered steps, exact UI labels, mode selection, and separate Alerting and Enforcement verification."
       }
     },
     {
       "id": "DOC-078",
       "path": "credible/development-effort.mdx",
       "title": "Development Effort",
-      "reader_question": "What drives authoring, testing and integration effort?",
+      "reader_question": "What work and dependencies determine the effort of an integration?",
       "document_form": "explanation",
       "v4_action": "no visual",
       "medium": "text/code only",
       "diagram_type": "N/A",
       "status": "changed",
-      "implementation": "Replaced repeated defined/not-defined subsections with one two-row policy-requirements table; retained testing and integration caveats.",
+      "implementation": "Replaced repeated defined/not-defined subsections with one two-row policy-requirements table; retained testing and integration caveats. Language pass: Expanded FDE and replaced abstract scoping language with failures, relationships, and timing that teams must define.",
       "second_pass": [],
       "third_pass": [],
-      "render_verification": "Earlier revision rendered in the official local client. This prose pass passed strict Mintlify prebuild and source preservation checks; fresh browser rendering is unverified because the client download failed.",
+      "render_verification": "Strict Mintlify prebuild and source preservation checks pass. Current browser results are recorded in diataxis_language_pass.validation.",
       "review_owner": "guides",
       "readability_review": {
         "reviewer": "systems",
@@ -2372,13 +2913,20 @@
         "prose_words_before": 276,
         "prose_words_after": 267,
         "reason": "Merged overlapping effort-introduction sentences."
+      },
+      "language_review": {
+        "baseline_revision": "384898df8408125a3eb714ff0eb435cf09cce954",
+        "decision": "edited",
+        "primary_form": "explanation",
+        "reader_question": "What work and dependencies determine the effort of an integration?",
+        "reason": "Expanded FDE and replaced abstract scoping language with failures, relationships, and timing that teams must define."
       }
     },
     {
       "id": "DOC-079",
       "path": "credible/ethereum-builder-integration.mdx",
       "title": "For Ethereum Builders",
-      "reader_question": "Where do offchain candidate enforcement and onchain marker/guard checks occur?",
+      "reader_question": "How should an Ethereum builder integrate enforcement and handle artifacts, markers, failures, and special sources?",
       "document_form": "how-to",
       "v4_action": "add",
       "medium": "Mermaid",
@@ -2408,22 +2956,29 @@
         "prose_words_before": 1232,
         "prose_words_after": 1232,
         "reason": "Retained: procedural ordering, operational ownership, forced-inclusion caveats, and failure handling are required for safe integration."
+      },
+      "language_review": {
+        "baseline_revision": "384898df8408125a3eb714ff0eb435cf09cce954",
+        "decision": "retained",
+        "primary_form": "how-to",
+        "reader_question": "How should an Ethereum builder integrate enforcement and handle artifacts, markers, failures, and special sources?",
+        "reason": "Operational sequence and decision points make this a builder how-to."
       }
     },
     {
       "id": "DOC-080",
       "path": "credible/evaluate-credible-layer.mdx",
       "title": "Prepare for Your Integration",
-      "reader_question": "What information should the team bring to an integration evaluation?",
+      "reader_question": "How do I prepare protocol context and failures to prevent before integration?",
       "document_form": "how-to",
       "v4_action": "no visual",
       "medium": "text/code only",
       "diagram_type": "N/A",
       "status": "changed",
-      "implementation": "Replace numbered merged headings with direct section names and preserve aliases. Tighten the six-field preparation table and readiness prose.",
+      "implementation": "Replace numbered merged headings with direct section names and preserve aliases. Tighten the six-field preparation table and readiness prose. Language pass: Replaced protocol-context and open-gap shorthand with concrete preparation and unknowns to record.",
       "second_pass": [],
       "third_pass": [],
-      "render_verification": "Earlier revision rendered in the official local client. This prose pass passed strict Mintlify prebuild and source preservation checks; fresh browser rendering is unverified because the client download failed.",
+      "render_verification": "Strict Mintlify prebuild and source preservation checks pass. Current browser results are recorded in diataxis_language_pass.validation.",
       "review_owner": "guides",
       "readability_review": {
         "reviewer": "root",
@@ -2439,13 +2994,20 @@
         "prose_words_before": 241,
         "prose_words_after": 231,
         "reason": "Removed repeated “bring what you have” phrasing."
+      },
+      "language_review": {
+        "baseline_revision": "384898df8408125a3eb714ff0eb435cf09cce954",
+        "decision": "edited",
+        "primary_form": "how-to",
+        "reader_question": "How do I prepare protocol context and failures to prevent before integration?",
+        "reason": "Replaced protocol-context and open-gap shorthand with concrete preparation and unknowns to record."
       }
     },
     {
       "id": "DOC-081",
       "path": "credible/execution-model.mdx",
       "title": "Local Testing vs. Enforcement",
-      "reader_question": "What does a live enforcer do when triggers do or do not match?",
+      "reader_question": "Why do local tests, Alerting, backtesting, and Enforcement produce different evidence?",
       "document_form": "explanation",
       "v4_action": "improve",
       "medium": "Mermaid",
@@ -2476,22 +3038,29 @@
         "prose_words_before": 449,
         "prose_words_after": 449,
         "reason": "Retained: local testing, enforcement, alerting, and backtesting compare different semantics and need separate caveats."
+      },
+      "language_review": {
+        "baseline_revision": "384898df8408125a3eb714ff0eb435cf09cce954",
+        "decision": "retained",
+        "primary_form": "explanation",
+        "reader_question": "Why do local tests, Alerting, backtesting, and Enforcement produce different evidence?",
+        "reason": "The page compares execution contexts and bounds what each result proves."
       }
     },
     {
       "id": "DOC-082",
       "path": "credible/faq.mdx",
       "title": "Common Questions",
-      "reader_question": "What does common questions require or return?",
+      "reader_question": "What are the supported behaviors, limits, and recovery options?",
       "document_form": "reference",
       "v4_action": "no visual",
       "medium": "Mintlify Cards and Accordions",
       "diagram_type": "N/A",
       "status": "changed",
-      "implementation": "Use compact horizontal task Cards. Retain separate question Accordions, canonical links, critical prerequisites, and legacy IDs.",
+      "implementation": "Use compact horizontal task Cards. Retain separate question Accordions, canonical links, critical prerequisites, and legacy IDs. Language pass: Retained independent question answers; clarified that Alerting observations and simulated outcomes do not prove live execution was blocked.",
       "second_pass": [],
       "third_pass": [],
-      "render_verification": "Earlier revision rendered in the official local client. This prose pass passed strict Mintlify prebuild and source preservation checks; fresh browser rendering is unverified because the client download failed.",
+      "render_verification": "Strict Mintlify prebuild and source preservation checks pass. Current browser results are recorded in diataxis_language_pass.validation.",
       "review_owner": "guides",
       "mintlify_polish": {
         "baseline_revision": "581bdcce59560d78791d9b481a08e35ee42c5282",
@@ -2513,14 +3082,21 @@
         "prose_words_before": 3021,
         "prose_words_after": 2593,
         "reason": "Tighten 22 independent answers; consolidate the duplicated opening protection warning into its exact question. Retain every question, approval/recovery condition, and link destination."
+      },
+      "language_review": {
+        "baseline_revision": "384898df8408125a3eb714ff0eb435cf09cce954",
+        "decision": "edited",
+        "primary_form": "reference",
+        "reader_question": "What are the supported behaviors, limits, and recovery options?",
+        "reason": "Retained independent question answers; clarified that Alerting observations and simulated outcomes do not prove live execution was blocked."
       }
     },
     {
       "id": "DOC-083",
       "path": "credible/fuzz-testing.mdx",
       "title": "Fuzz Testing",
-      "reader_question": "What does fuzz testing require or return?",
-      "document_form": "how-to guide",
+      "reader_question": "How do I add constrained fuzz cases to assertion tests?",
+      "document_form": "how-to",
       "v4_action": "keep",
       "medium": "Labeled recommendations",
       "diagram_type": "N/A",
@@ -2537,13 +3113,20 @@
         "prose_words_before": 313,
         "prose_words_after": 283,
         "reason": "Remove the duplicate vm.assume callout; retain selected-profile runs, exclusion effects, and separate violation/exception tests."
+      },
+      "language_review": {
+        "baseline_revision": "384898df8408125a3eb714ff0eb435cf09cce954",
+        "decision": "retained",
+        "primary_form": "how-to",
+        "reader_question": "How do I add constrained fuzz cases to assertion tests?",
+        "reason": "Retained the worked test, input bounds, profile, run count, and interpretation; how-to structure supports adapting a real test suite."
       }
     },
     {
       "id": "DOC-084",
       "path": "credible/glossary.mdx",
       "title": "Glossary",
-      "reader_question": "What are the actors, states, or handoffs in glossary?",
+      "reader_question": "What do Credible Layer terms mean, and which similar terms must remain distinct?",
       "document_form": "reference",
       "v4_action": "no visual",
       "medium": "text/code only",
@@ -2568,14 +3151,21 @@
         "prose_words_before": 3129,
         "prose_words_after": 3129,
         "reason": "Retained: definitions are independent lookup answers; collapsing entries would blur lifecycle, architecture, trigger, and authority distinctions."
+      },
+      "language_review": {
+        "baseline_revision": "384898df8408125a3eb714ff0eb435cf09cce954",
+        "decision": "retained",
+        "primary_form": "reference",
+        "reader_question": "What do Credible Layer terms mean, and which similar terms must remain distinct?",
+        "reason": "Definitions are independent lookup answers covering lifecycle, authority, and observation distinctions."
       }
     },
     {
       "id": "DOC-085",
       "path": "credible/integrate-risk-signals.mdx",
       "title": "How to Integrate Risk Signals",
-      "reader_question": "When can a newly restricted asset affect a build?",
-      "document_form": "tutorial",
+      "reader_question": "How do I publish and use a Risk Signal for my integration?",
+      "document_form": "how-to",
       "v4_action": "keep",
       "medium": "Mintlify Steps and operator decision table",
       "diagram_type": "sequenceDiagram",
@@ -2608,14 +3198,21 @@
         "prose_words_before": 1077,
         "prose_words_after": 1077,
         "reason": "Retain: runnable example, encoding table, builder-snapshot exercise, and failure cases teach distinct requirements."
+      },
+      "language_review": {
+        "baseline_revision": "384898df8408125a3eb714ff0eb435cf09cce954",
+        "decision": "retained",
+        "primary_form": "how-to",
+        "reader_question": "How do I publish and use a Risk Signal for my integration?",
+        "reason": "Classified as how-to: requires an available environment and operator choices, rather than a self-contained learning fixture; retained all schema and failure branches."
       }
     },
     {
       "id": "DOC-086",
       "path": "credible/interfaces-overview.mdx",
       "title": "Interface Overview",
-      "reader_question": "Which interfaces exchange control data and runtime evidence?",
-      "document_form": "explanation",
+      "reader_question": "Which actors and interfaces exchange policy, artifacts, markers, signals, and transactions?",
+      "document_form": "reference",
       "v4_action": "improve",
       "medium": "Mermaid",
       "diagram_type": "flowchart TB",
@@ -2644,24 +3241,31 @@
         "prose_words_before": 261,
         "prose_words_after": 261,
         "reason": "Tightened the opening and made the interface-map relationship grammatical; no interface responsibilities or boundaries changed."
+      },
+      "language_review": {
+        "baseline_revision": "384898df8408125a3eb714ff0eb435cf09cce954",
+        "decision": "retained",
+        "primary_form": "reference",
+        "reader_question": "Which actors and interfaces exchange policy, artifacts, markers, signals, and transactions?",
+        "reason": "Interface maps and responsibility tables are neutral reference material."
       }
     },
     {
       "id": "DOC-087",
       "path": "credible/investigate-rejected-transaction.mdx",
       "title": "How to Investigate an Invalidation",
-      "reader_question": "Does this record mean an operation was blocked, observed or simulated?",
+      "reader_question": "How do I determine why a transaction was invalidated and what to do next?",
       "document_form": "how-to",
       "v4_action": "improve",
       "medium": "real screenshot",
       "diagram_type": "N/A",
       "status": "changed",
-      "implementation": "Use a native event-list Frame with category names in its adjacent table. Preserve the distinction between blocked, alert-only, and simulated results.",
+      "implementation": "Use a native event-list Frame with category names in its adjacent table. Preserve the distinction between blocked, alert-only, and simulated results. Language pass: Replaced enforcement-boundary and outcome-pill shorthand; made the submitter’s retry responsibility explicit.",
       "second_pass": [
         "R2-006"
       ],
       "third_pass": [],
-      "render_verification": "Route rendered in the official local Mintlify client at 1280–1440px desktop and 390px mobile. Focused visual/interaction checks are described in verification.rendered_qa; this is not full accessibility acceptance.",
+      "render_verification": "Strict Mintlify prebuild and source preservation checks pass. Current browser results are recorded in diataxis_language_pass.validation.",
       "review_owner": "root",
       "readability_review": {
         "reviewer": "root",
@@ -2677,13 +3281,20 @@
         "prose_words_before": 688,
         "prose_words_after": 688,
         "reason": "Retain: UI labels, evidence interpretation, and response choices are needed in sequence."
+      },
+      "language_review": {
+        "baseline_revision": "384898df8408125a3eb714ff0eb435cf09cce954",
+        "decision": "edited",
+        "primary_form": "how-to",
+        "reader_question": "How do I determine why a transaction was invalidated and what to do next?",
+        "reason": "Replaced enforcement-boundary and outcome-pill shorthand; made the submitter’s retry responsibility explicit."
       }
     },
     {
       "id": "DOC-088",
       "path": "credible/l2-integrations/architecture-linea.mdx",
       "title": "Linea / Besu Integration",
-      "reader_question": "Where are candidate validation and assertion data handled in the Linea design?",
+      "reader_question": "How does the Linea/Besu plugin-to-sidecar design pass candidates, artifacts, and results?",
       "document_form": "explanation",
       "v4_action": "improve",
       "medium": "Mermaid",
@@ -2713,22 +3324,29 @@
         "prose_words_before": 194,
         "prose_words_after": 194,
         "reason": "Retained: plugin, sidecar, artifact, and enforcement flow details are distinct."
+      },
+      "language_review": {
+        "baseline_revision": "384898df8408125a3eb714ff0eb435cf09cce954",
+        "decision": "retained",
+        "primary_form": "explanation",
+        "reader_question": "How does the Linea/Besu plugin-to-sidecar design pass candidates, artifacts, and results?",
+        "reason": "Architecture diagrams explain the integration boundaries and data flow."
       }
     },
     {
       "id": "DOC-089",
       "path": "credible/l2-integrations/architecture-op-stack.mdx",
       "title": "OP Stack Integration Planning",
-      "reader_question": "What does op stack integration planning require or return?",
+      "reader_question": "What must be agreed before planning an OP Stack sequencer integration?",
       "document_form": "explanation",
       "v4_action": "no visual",
       "medium": "text/code only",
       "diagram_type": "N/A",
-      "status": "retained",
-      "implementation": "Already a short compatibility bridge with one warning, canonical planning link and preserved bookmarks.",
+      "status": "changed",
+      "implementation": "Retained the existing page structure. Language pass: Current planning explanation warns that the pinned Rollup-Boost setup is not a verified implementation guide and points to general planning.",
       "second_pass": [],
       "third_pass": [],
-      "render_verification": "Passed in the official local Mintlify client at desktop (1280–1440px) and mobile (390px) widths; no document overflow or error page. Focused visual checks supplement route checks, not full accessibility acceptance.",
+      "render_verification": "Strict Mintlify prebuild and source preservation checks pass. Current browser results are recorded in diataxis_language_pass.validation.",
       "review_owner": "root",
       "review_pass": "untouched_pages_pass",
       "concision_review": {
@@ -2737,13 +3355,20 @@
         "prose_words_before": 86,
         "prose_words_after": 86,
         "reason": "Retained: concise network-specific boundary description."
+      },
+      "language_review": {
+        "baseline_revision": "384898df8408125a3eb714ff0eb435cf09cce954",
+        "decision": "edited",
+        "primary_form": "explanation",
+        "reader_question": "What must be agreed before planning an OP Stack sequencer integration?",
+        "reason": "Current planning explanation warns that the pinned Rollup-Boost setup is not a verified implementation guide and points to general planning."
       }
     },
     {
       "id": "DOC-090",
       "path": "credible/l2-integrations/manual-verification.mdx",
       "title": "How to Verify an L2 Protocol Manually",
-      "reader_question": "What must a team supply for manual adopter verification?",
+      "reader_question": "How do I manually verify an L2 protocol registration and its authority/recovery path?",
       "document_form": "how-to",
       "v4_action": "no visual",
       "medium": "Mintlify Steps / evidence table / Warning",
@@ -2761,25 +3386,32 @@
         "prose_words_before": 287,
         "prose_words_after": 287,
         "reason": "Retained: each verification step has separate evidence and authority checks."
+      },
+      "language_review": {
+        "baseline_revision": "384898df8408125a3eb714ff0eb435cf09cce954",
+        "decision": "retained",
+        "primary_form": "how-to",
+        "reader_question": "How do I manually verify an L2 protocol registration and its authority/recovery path?",
+        "reason": "Ordered evidence and authority checks make this a focused how-to with prerequisites."
       }
     },
     {
       "id": "DOC-091",
       "path": "credible/l2-integrations/network-integration.mdx",
       "title": "How to Plan an L2 Integration",
-      "reader_question": "Where can each transaction source be checked and excluded?",
+      "reader_question": "How do I plan source coverage, assignment/artifact inputs, bounded work, and failure policy for an L2 sequencer?",
       "document_form": "how-to",
       "v4_action": "improve",
       "medium": "Mermaid",
       "diagram_type": "flowchart TB",
       "status": "changed",
-      "implementation": "Split source policy/inclusion and enforcement-data diagrams; replace integration-surface prose with shared dependency/evidence table plus source coverage matrix. Preserve forced-inclusion, timeout and operational rules.",
+      "implementation": "Split source policy/inclusion and enforcement-data diagrams; replace integration-surface prose with shared dependency/evidence table plus source coverage matrix. Preserve forced-inclusion, timeout and operational rules. Language pass: Planning matrices and decision fields are action-oriented and do not claim support for every client.",
       "second_pass": [
         "R2-001",
         "R2-004"
       ],
       "third_pass": [],
-      "render_verification": "Earlier revision rendered in the official local client. This prose pass passed strict Mintlify prebuild and source preservation checks; fresh browser rendering is unverified because the client download failed.",
+      "render_verification": "Strict Mintlify prebuild and source preservation checks pass. Current browser results are recorded in diataxis_language_pass.validation.",
       "review_owner": "root",
       "readability_review": {
         "reviewer": "systems",
@@ -2798,22 +3430,29 @@
         "prose_words_before": 492,
         "prose_words_after": 488,
         "reason": "Removed a one-line audience section that repeated the title and surrounding integration-planning context."
+      },
+      "language_review": {
+        "baseline_revision": "384898df8408125a3eb714ff0eb435cf09cce954",
+        "decision": "edited",
+        "primary_form": "how-to",
+        "reader_question": "How do I plan source coverage, assignment/artifact inputs, bounded work, and failure policy for an L2 sequencer?",
+        "reason": "Planning matrices and decision fields are action-oriented and do not claim support for every client."
       }
     },
     {
       "id": "DOC-092",
       "path": "credible/l2-integrations/overview.mdx",
       "title": "L2 and Sequencer Integrations",
-      "reader_question": "Where should I go for network integration design and source coverage?",
+      "reader_question": "What is different about L2 sequencer enforcement, and where should I go next?",
       "document_form": "explanation",
       "v4_action": "reuse/link",
       "medium": "Mintlify Cards / Note",
       "diagram_type": "N/A",
       "status": "changed",
-      "implementation": "Use two compact card groups for planning and network designs; promote the existing support qualification into a Note. Retain the sequencer trust, inclusion-path, manual-authorization and Ethereum distinctions.",
+      "implementation": "Use two compact card groups for planning and network designs; promote the existing support qualification into a Note. Retain the sequencer trust, inclusion-path, manual-authorization and Ethereum distinctions. Language pass: The overview explains the inclusion boundary and routes readers to planning, pipeline, platform, and design pages.",
       "second_pass": [],
       "third_pass": [],
-      "render_verification": "Passed in the official local Mintlify client at desktop (1280–1440px) and mobile (390px) widths; no document overflow or error page. Focused visual checks supplement route checks, not full accessibility acceptance.",
+      "render_verification": "Strict Mintlify prebuild and source preservation checks pass. Current browser results are recorded in diataxis_language_pass.validation.",
       "review_owner": "root",
       "review_pass": "untouched_pages_pass",
       "concision_review": {
@@ -2822,13 +3461,20 @@
         "prose_words_before": 262,
         "prose_words_after": 262,
         "reason": "Retained: overview separates boundary, designs, policy management, and network workflows."
+      },
+      "language_review": {
+        "baseline_revision": "384898df8408125a3eb714ff0eb435cf09cce954",
+        "decision": "edited",
+        "primary_form": "explanation",
+        "reader_question": "What is different about L2 sequencer enforcement, and where should I go next?",
+        "reason": "The overview explains the inclusion boundary and routes readers to planning, pipeline, platform, and design pages."
       }
     },
     {
       "id": "DOC-093",
       "path": "credible/l2-integrations/platform-and-compatibility.mdx",
       "title": "L2 Platform and Compatibility Notes",
-      "reader_question": "What does l2 platform and compatibility notes require or return?",
+      "reader_question": "Which platform, runtime revision, and assertion specification must an L2 deployment use?",
       "document_form": "reference",
       "v4_action": "no visual",
       "medium": "Compatibility table / Mintlify Note",
@@ -2846,14 +3492,21 @@
         "prose_words_before": 152,
         "prose_words_after": 152,
         "reason": "Retained: compatibility constraints are already compact and deployment-specific."
+      },
+      "language_review": {
+        "baseline_revision": "384898df8408125a3eb714ff0eb435cf09cce954",
+        "decision": "retained",
+        "primary_form": "reference",
+        "reader_question": "Which platform, runtime revision, and assertion specification must an L2 deployment use?",
+        "reason": "Commands, compatibility table, and deployment caveats are concise reference material."
       }
     },
     {
       "id": "DOC-094",
       "path": "credible/l2-integrations/validation-pipeline.mdx",
       "title": "Sequencer Enforcement Pipelines",
-      "reader_question": "Where can the sequencer publish, and what must it undo after speculative rejection?",
-      "document_form": "how-to",
+      "reader_question": "How should a sequencer order speculative execution, assertion checks, rollback, replay, timeouts, and backpressure?",
+      "document_form": "explanation",
       "v4_action": "add",
       "medium": "Mermaid",
       "diagram_type": "flowchart TB",
@@ -2879,13 +3532,20 @@
         "prose_words_before": 305,
         "prose_words_after": 299,
         "reason": "Combined the two paragraphs repeating synchronous/speculative execution ownership while retaining checkpoint, rollback, replay, timeout, and backlog constraints."
+      },
+      "language_review": {
+        "baseline_revision": "384898df8408125a3eb714ff0eb435cf09cce954",
+        "decision": "retained",
+        "primary_form": "explanation",
+        "reader_question": "How should a sequencer order speculative execution, assertion checks, rollback, replay, timeouts, and backpressure?",
+        "reason": "The pipeline explanation covers alternatives and bounded response tradeoffs without promising universal latency."
       }
     },
     {
       "id": "DOC-095",
       "path": "credible/managing-policy-deployments.mdx",
       "title": "Managing Policy Deployments",
-      "reader_question": "Which authority performs each action, and when do additions/removals take effect?",
+      "reader_question": "How do project permissions, manager authority, and assertion timing differ?",
       "document_form": "explanation",
       "v4_action": "improve",
       "medium": "Markdown table",
@@ -2912,22 +3572,29 @@
         "prose_words_before": 504,
         "prose_words_after": 500,
         "reason": "Shortened a redundant definition of Protocol Manager authority."
+      },
+      "language_review": {
+        "baseline_revision": "384898df8408125a3eb714ff0eb435cf09cce954",
+        "decision": "retained",
+        "primary_form": "explanation",
+        "reader_question": "How do project permissions, manager authority, and assertion timing differ?",
+        "reason": "Retained the explanation and role comparison; the lifecycle diagram answers timing without replacing operational guides."
       }
     },
     {
       "id": "DOC-096",
       "path": "credible/managing-your-circuit-breakers.mdx",
       "title": "Inspect, replace, or remove a release",
-      "reader_question": "Where are the current window, threshold and action?",
+      "reader_question": "How do I inspect, replace, or remove my active policy release?",
       "document_form": "how-to",
       "v4_action": "improve",
       "medium": "real screenshot",
       "diagram_type": "N/A",
       "status": "changed",
-      "implementation": "Replace crop overlays with native Frames and concise captions; preserve replacement/removal, activation, and reduced-protection requirements.",
+      "implementation": "Replace crop overlays with native Frames and concise captions; preserve replacement/removal, activation, and reduced-protection requirements. Language pass: Explained indexed deactivation blocks as the blocks shown by the platform; kept confirmation that removal took effect.",
       "second_pass": [],
       "third_pass": [],
-      "render_verification": "Route rendered in the official local Mintlify client at 1280–1440px desktop and 390px mobile. Focused visual/interaction checks are described in verification.rendered_qa; this is not full accessibility acceptance.",
+      "render_verification": "Strict Mintlify prebuild and source preservation checks pass. Current browser results are recorded in diataxis_language_pass.validation.",
       "review_owner": "root",
       "readability_review": {
         "reviewer": "root",
@@ -2943,13 +3610,20 @@
         "prose_words_before": 338,
         "prose_words_after": 338,
         "reason": "Already dense and operational; removing prose would risk the complete-release, delay, and recovery semantics."
+      },
+      "language_review": {
+        "baseline_revision": "384898df8408125a3eb714ff0eb435cf09cce954",
+        "decision": "edited",
+        "primary_form": "how-to",
+        "reader_question": "How do I inspect, replace, or remove my active policy release?",
+        "reason": "Explained indexed deactivation blocks as the blocks shown by the platform; kept confirmation that removal took effect."
       }
     },
     {
       "id": "DOC-097",
       "path": "credible/neutrality.mdx",
       "title": "Policy Control and Decentralization",
-      "reader_question": "Where are authority and trust boundaries explained?",
+      "reader_question": "What authority and decentralization tradeoffs affect protection and recovery?",
       "document_form": "explanation",
       "v4_action": "reuse/link",
       "medium": "Role and responsibility table",
@@ -2967,14 +3641,21 @@
         "prose_words_before": 263,
         "prose_words_after": 263,
         "reason": "Retain: short explanation separates protocol, builder, and administrative authority."
+      },
+      "language_review": {
+        "baseline_revision": "384898df8408125a3eb714ff0eb435cf09cce954",
+        "decision": "retained",
+        "primary_form": "explanation",
+        "reader_question": "What authority and decentralization tradeoffs affect protection and recovery?",
+        "reason": "The page connects platform, protocol, builder, guardian, and recovery powers."
       }
     },
     {
       "id": "DOC-098",
       "path": "credible/pcl-quickstart.mdx",
       "title": "Run an Example Policy Locally",
-      "reader_question": "What does run an example policy locally require or return?",
-      "document_form": "how-to",
+      "reader_question": "Can you teach me to run a policy example and recognize its result?",
+      "document_form": "tutorial",
       "v4_action": "no visual",
       "medium": "Mintlify Steps and Cards",
       "diagram_type": "N/A",
@@ -3004,13 +3685,20 @@
         "prose_words_before": 341,
         "prose_words_after": 341,
         "reason": "Already concise for a runnable tutorial; further cuts risk removing expected outputs, pinned revision, or the full-suite failure caveat."
+      },
+      "language_review": {
+        "baseline_revision": "384898df8408125a3eb714ff0eb435cf09cce954",
+        "decision": "retained",
+        "primary_form": "tutorial",
+        "reader_question": "Can you teach me to run a policy example and recognize its result?",
+        "reason": "Classified the pinned, guided starter exercise as tutorial; commands, expected outputs, and local-only scope already form a complete learning path."
       }
     },
     {
       "id": "DOC-099",
       "path": "credible/phevm.mdx",
       "title": "PhEVM",
-      "reader_question": "How do transaction and call snapshots differ from pinned Risk Signals?",
+      "reader_question": "What execution snapshots and capabilities does PhEVM provide to assertions?",
       "document_form": "explanation",
       "v4_action": "reuse/link",
       "medium": "text/code only",
@@ -3035,13 +3723,20 @@
         "prose_words_before": 305,
         "prose_words_after": 296,
         "reason": "Merged the Purpose section into the lead because it repeated the opening sentence."
+      },
+      "language_review": {
+        "baseline_revision": "384898df8408125a3eb714ff0eb435cf09cce954",
+        "decision": "retained",
+        "primary_form": "explanation",
+        "reader_question": "What execution snapshots and capabilities does PhEVM provide to assertions?",
+        "reason": "The runtime explanation distinguishes boundaries, snapshots, offchain execution, and limits."
       }
     },
     {
       "id": "DOC-100",
       "path": "credible/policy-design.mdx",
       "title": "Policy Design and Coverage",
-      "reader_question": "Why can a pool balance hide a repayment shortfall?",
+      "reader_question": "How should policy rules account for thresholds, exceptions, and missing inputs?",
       "document_form": "explanation",
       "v4_action": "add",
       "medium": "deterministic diagram/chart",
@@ -3069,13 +3764,20 @@
         "prose_words_before": 997,
         "prose_words_after": 997,
         "reason": "Retain: numeric examples, calibration criteria, observation boundaries, and exception accounting carry distinct signal."
+      },
+      "language_review": {
+        "baseline_revision": "384898df8408125a3eb714ff0eb435cf09cce954",
+        "decision": "retained",
+        "primary_form": "explanation",
+        "reader_question": "How should policy rules account for thresholds, exceptions, and missing inputs?",
+        "reason": "Retained explanation organized around tradeoffs and worked accounting; task-specific implementation remains linked."
       }
     },
     {
       "id": "DOC-101",
       "path": "credible/policy-inputs-and-coverage.mdx",
       "title": "What Policies Can Check",
-      "reader_question": "Can the assertion observe and trust the fact this policy needs?",
+      "reader_question": "What evidence can a policy inspect, and what coverage or data limits apply?",
       "document_form": "explanation",
       "v4_action": "add",
       "medium": "Mintlify Accordions and existing reference content",
@@ -3107,22 +3809,29 @@
         "prose_words_before": 1775,
         "prose_words_after": 1737,
         "reason": "Shorten repeated evidence-selection, mapping-key, and allowlist-update explanations; retain source, boundary, and failure semantics."
+      },
+      "language_review": {
+        "baseline_revision": "384898df8408125a3eb714ff0eb435cf09cce954",
+        "decision": "retained",
+        "primary_form": "explanation",
+        "reader_question": "What evidence can a policy inspect, and what coverage or data limits apply?",
+        "reason": "The page connects evidence choices to coverage, external data, accounting, privacy, and failure behavior."
       }
     },
     {
       "id": "DOC-102",
       "path": "credible/recover-protocol-manager.mdx",
       "title": "How to Transfer or Recover a Protocol Manager",
-      "reader_question": "Which recovery procedure and reconciliation route applies to the current manager state?",
+      "reader_question": "How do I transfer or recover manager authority and restore the intended policies?",
       "document_form": "how-to",
       "v4_action": "add",
       "medium": "Mermaid",
       "diagram_type": "flowchart TD",
       "status": "changed",
-      "implementation": "Reduce the branching diagram to signer availability and transfer/recovery routes. Keep all full procedures, guardian checks, cooldown, and chain/platform agreement below.",
+      "implementation": "Reduce the branching diagram to signer availability and transfer/recovery routes. Keep all full procedures, guardian checks, cooldown, and chain/platform agreement below. Language pass: Replaced effective lifecycle changes with assertion additions and removals taking effect; retained version-specific delays and recovery authority.",
       "second_pass": [],
       "third_pass": [],
-      "render_verification": "Earlier revision rendered in the official local client. This prose pass passed strict Mintlify prebuild and source preservation checks; fresh browser rendering is unverified because the client download failed.",
+      "render_verification": "Strict Mintlify prebuild and source preservation checks pass. Current browser results are recorded in diataxis_language_pass.validation.",
       "review_owner": "guides",
       "readability_review": {
         "reviewer": "root",
@@ -3138,13 +3847,20 @@
         "prose_words_before": 971,
         "prose_words_after": 939,
         "reason": "Remove a framing paragraph repeated in the version warning and transfer/recovery steps; retain all operational branches."
+      },
+      "language_review": {
+        "baseline_revision": "384898df8408125a3eb714ff0eb435cf09cce954",
+        "decision": "edited",
+        "primary_form": "how-to",
+        "reader_question": "How do I transfer or recover manager authority and restore the intended policies?",
+        "reason": "Replaced effective lifecycle changes with assertion additions and removals taking effect; retained version-specific delays and recovery authority."
       }
     },
     {
       "id": "DOC-103",
       "path": "credible/risk-signals-api.mdx",
       "title": "Risk Signals API Reference",
-      "reader_question": "How does a published signal become an assertion input?",
+      "reader_question": "How do providers publish, read, paginate, and verify Risk Signal data?",
       "document_form": "reference",
       "v4_action": "keep",
       "medium": "Mermaid",
@@ -3172,13 +3888,20 @@
         "prose_words_before": 1684,
         "prose_words_after": 1684,
         "reason": "Retained: endpoint schemas, limits, atomicity, pagination, and retry semantics are independent lookup facts."
+      },
+      "language_review": {
+        "baseline_revision": "384898df8408125a3eb714ff0eb435cf09cce954",
+        "decision": "retained",
+        "primary_form": "reference",
+        "reader_question": "How do providers publish, read, paginate, and verify Risk Signal data?",
+        "reason": "Endpoint schemas, fields, limits, errors, and examples require API reference form."
       }
     },
     {
       "id": "DOC-104",
       "path": "credible/risk-signals-reference.mdx",
       "title": "Risk Signals Runtime Reference",
-      "reader_question": "How should a policy classify a signal read?",
+      "reader_question": "What runtime methods, snapshots, limits, and compatibility rules govern Risk Signal reads?",
       "document_form": "reference",
       "v4_action": "keep",
       "medium": "Mintlify Accordions and visible decision diagram",
@@ -3214,13 +3937,20 @@
         "prose_words_before": 1055,
         "prose_words_after": 1055,
         "reason": "Retained: runtime semantics distinguish row age, feed age, expiry, eviction, and synchronization; collapsing would lose signal."
+      },
+      "language_review": {
+        "baseline_revision": "384898df8408125a3eb714ff0eb435cf09cce954",
+        "decision": "retained",
+        "primary_form": "reference",
+        "reader_question": "What runtime methods, snapshots, limits, and compatibility rules govern Risk Signal reads?",
+        "reason": "Method and semantic constraints are point-of-use runtime reference facts."
       }
     },
     {
       "id": "DOC-105",
       "path": "credible/risk-signals.mdx",
       "title": "Risk Signals",
-      "reader_question": "Why can the same borrow pass one builder and fail another?",
+      "reader_question": "How do Risk Signals move from provider computation to builder snapshots and policy decisions?",
       "document_form": "explanation",
       "v4_action": "keep",
       "medium": "Mintlify Accordions and concept diagrams",
@@ -3256,13 +3986,20 @@
         "prose_words_before": 1967,
         "prose_words_after": 1943,
         "reason": "Consolidate three duplicate navigation bullets into the opening guide/API/runtime links, including their scope labels."
+      },
+      "language_review": {
+        "baseline_revision": "384898df8408125a3eb714ff0eb435cf09cce954",
+        "decision": "retained",
+        "primary_form": "explanation",
+        "reader_question": "How do Risk Signals move from provider computation to builder snapshots and policy decisions?",
+        "reason": "The explanation covers data flow, freshness, failure tradeoffs, workload ownership, and compromise implications."
       }
     },
     {
       "id": "DOC-106",
       "path": "credible/setting-up-alerting.mdx",
       "title": "How to Set Up Notifications",
-      "reader_question": "Where do I start Slack setup?",
+      "reader_question": "How do I connect and test policy notifications?",
       "document_form": "how-to",
       "v4_action": "improve",
       "medium": "real screenshot",
@@ -3287,22 +4024,29 @@
         "prose_words_before": 298,
         "prose_words_after": 295,
         "reason": "Compressed the opening notification/environment distinction."
+      },
+      "language_review": {
+        "baseline_revision": "384898df8408125a3eb714ff0eb435cf09cce954",
+        "decision": "retained",
+        "primary_form": "how-to",
+        "reader_question": "How do I connect and test policy notifications?",
+        "reason": "Retained Slack/PagerDuty context and exact UI procedure; notification setup remains separate from Alerting mode."
       }
     },
     {
       "id": "DOC-107",
       "path": "credible/should-you-use-phylax.mdx",
       "title": "Should you use Phylax?",
-      "reader_question": "What are the actors, states, or handoffs in should you use phylax??",
+      "reader_question": "Is Phylax a fit for our protocol, and what work would adoption require?",
       "document_form": "explanation",
       "v4_action": "no visual",
       "medium": "Responsibility table / Mintlify Card / concise explanation",
       "diagram_type": "N/A",
       "status": "changed",
-      "implementation": "Shorten repeated explanations, compare responsibilities in a two-column table, and expose live-protection evidence beside a compact next-task card. Preserve the existing contract compatibility table, timings, authority limits, routing, fallback and evidence distinctions.",
+      "implementation": "Shorten repeated explanations, compare responsibilities in a two-column table, and expose live-protection evidence beside a compact next-task card. Preserve the existing contract compatibility table, timings, authority limits, routing, fallback and evidence distinctions. Language pass: Replaced compressed onboarding, fork-replica, signer, and evidence phrasing with complete natural sentences; kept estimates and conditions.",
       "second_pass": [],
       "third_pass": [],
-      "render_verification": "Earlier revision rendered in the official local client. This prose pass passed strict Mintlify prebuild and source preservation checks; fresh browser rendering is unverified because the client download failed.",
+      "render_verification": "Strict Mintlify prebuild and source preservation checks pass. Current browser results are recorded in diataxis_language_pass.validation.",
       "review_owner": "root",
       "review_pass": "untouched_pages_pass",
       "concision_review": {
@@ -3311,13 +4055,20 @@
         "prose_words_before": 1517,
         "prose_words_after": 1381,
         "reason": "Tighten answers about scope, trust, timing, signers, and evidence; retain onchain configuration, allowed activity, exceptions, and approval navigation."
+      },
+      "language_review": {
+        "baseline_revision": "384898df8408125a3eb714ff0eb435cf09cce954",
+        "decision": "edited",
+        "primary_form": "explanation",
+        "reader_question": "Is Phylax a fit for our protocol, and what work would adoption require?",
+        "reason": "Replaced compressed onboarding, fork-replica, signer, and evidence phrasing with complete natural sentences; kept estimates and conditions."
       }
     },
     {
       "id": "DOC-108",
       "path": "credible/system-requirements.mdx",
       "title": "System Requirements",
-      "reader_question": "What does system requirements require or return?",
+      "reader_question": "What capacity, dependencies, and operational measurements are needed to run enforcement?",
       "document_form": "reference",
       "v4_action": "keep",
       "medium": "Markdown table",
@@ -3343,22 +4094,29 @@
         "prose_words_before": 228,
         "prose_words_after": 228,
         "reason": "Retained: concise table already expresses workload-dependent requirements and explicit limits."
+      },
+      "language_review": {
+        "baseline_revision": "384898df8408125a3eb714ff0eb435cf09cce954",
+        "decision": "retained",
+        "primary_form": "reference",
+        "reader_question": "What capacity, dependencies, and operational measurements are needed to run enforcement?",
+        "reason": "The requirements table is direct reference and retains workload-dependent caveats."
       }
     },
     {
       "id": "DOC-109",
       "path": "credible/test-policy-behavior.mdx",
       "title": "Test a Policy’s Allowed and Rejected Cases",
-      "reader_question": "What do the current tests prove, and which legitimate exception is still missing?",
-      "document_form": "how-to",
+      "reader_question": "Can you teach me to distinguish allowed, rejected, and legitimate-exception cases?",
+      "document_form": "tutorial",
       "v4_action": "keep",
       "medium": "Mintlify Steps and Cards",
       "diagram_type": "N/A",
       "status": "changed",
-      "implementation": "Reduce the outcome table to two columns while keeping observed test results separate from predicted governance behavior.",
+      "implementation": "Reduce the outcome table to two columns while keeping observed test results separate from predicted governance behavior. Language pass: Classified as tutorial and moved the production approval discussion after the guided exercise; kept all learning outcomes and requirements.",
       "second_pass": [],
       "third_pass": [],
-      "render_verification": "Route rendered in the official local Mintlify client at 1280–1440px desktop and 390px mobile. Focused visual/interaction checks are described in verification.rendered_qa; this is not full accessibility acceptance.",
+      "render_verification": "Strict Mintlify prebuild and source preservation checks pass. Current browser results are recorded in diataxis_language_pass.validation.",
       "review_owner": "guides",
       "mintlify_polish": {
         "baseline_revision": "581bdcce59560d78791d9b481a08e35ee42c5282",
@@ -3380,13 +4138,20 @@
         "prose_words_before": 411,
         "prose_words_after": 411,
         "reason": "Retain: tutorial repetition connects commands, expected outputs, observed results, and the untested governance exception."
+      },
+      "language_review": {
+        "baseline_revision": "384898df8408125a3eb714ff0eb435cf09cce954",
+        "decision": "edited",
+        "primary_form": "tutorial",
+        "reader_question": "Can you teach me to distinguish allowed, rejected, and legitimate-exception cases?",
+        "reason": "Classified as tutorial and moved the production approval discussion after the guided exercise; kept all learning outcomes and requirements."
       }
     },
     {
       "id": "DOC-110",
       "path": "credible/test-safe-integration.mdx",
       "title": "How to Test a Safe Integration",
-      "reader_question": "How do Safe signing, submission, pre-inclusion enforcement and observed outcomes differ?",
+      "reader_question": "How do I test a Safe integration without exposing an existing treasury?",
       "document_form": "how-to",
       "v4_action": "add",
       "medium": "Mermaid",
@@ -3411,13 +4176,20 @@
         "prose_words_before": 908,
         "prose_words_after": 878,
         "reason": "Merge duplicate broadcaster setup guidance; keep actual submission before guard activation and read/simulation limits."
+      },
+      "language_review": {
+        "baseline_revision": "384898df8408125a3eb714ff0eb435cf09cce954",
+        "decision": "retained",
+        "primary_form": "how-to",
+        "reader_question": "How do I test a Safe integration without exposing an existing treasury?",
+        "reason": "Retained separate pilot setup, route before guard installation, activation evidence, and cleanup; production decisions belong in this how-to."
       }
     },
     {
       "id": "DOC-111",
       "path": "credible/testing-assertions.mdx",
       "title": "How to Test Assertions",
-      "reader_question": "How do I register and verify a local assertion test?",
+      "reader_question": "How do I register and verify assertion tests in my project?",
       "document_form": "how-to",
       "v4_action": "reuse/link",
       "medium": "Mintlify Warning and Cards",
@@ -3448,14 +4220,21 @@
         "prose_words_before": 794,
         "prose_words_after": 784,
         "reason": "Shorten test-framework framing and link repeated mock guidance to the complete example on the same page."
+      },
+      "language_review": {
+        "baseline_revision": "384898df8408125a3eb714ff0eb435cf09cce954",
+        "decision": "retained",
+        "primary_form": "how-to",
+        "reader_question": "How do I register and verify assertion tests in my project?",
+        "reason": "Retained adaptable patterns and clear prerequisite handoff to the tutorial; local revert behavior remains distinct from live enforcement."
       }
     },
     {
       "id": "DOC-112",
       "path": "credible/testing-credible-block-guard.mdx",
       "title": "How to Test the Credible Block Guard",
-      "reader_question": "What evidence distinguishes marker order, strict block-gap fallback and simulation?",
-      "document_form": "how-to guide",
+      "reader_question": "How do I test marker order, paid-call rejection, and block-gap fallback?",
+      "document_form": "how-to",
       "v4_action": "keep",
       "medium": "Existing result table / concise introduction",
       "diagram_type": "N/A",
@@ -3472,22 +4251,29 @@
         "prose_words_before": 545,
         "prose_words_after": 545,
         "reason": "Retain: guard variants, specific test cases, and simulation limitations cannot be collapsed into policy tests."
+      },
+      "language_review": {
+        "baseline_revision": "384898df8408125a3eb714ff0eb435cf09cce954",
+        "decision": "retained",
+        "primary_form": "how-to",
+        "reader_question": "How do I test marker order, paid-call rejection, and block-gap fallback?",
+        "reason": "Retained exact fixture and custom-target paths, expected outputs, and simulation limitations; branches serve a concrete test goal."
       }
     },
     {
       "id": "DOC-113",
       "path": "credible/testing-strategy.mdx",
       "title": "How to Plan Testing Before Your Protocol Opts Into Ethereum Enforcement",
-      "reader_question": "What evidence must be collected across local tests and live integration?",
+      "reader_question": "How do I plan evidence and recovery tests before enabling Ethereum Enforcement?",
       "document_form": "how-to",
       "v4_action": "add",
       "medium": "Mintlify Steps and Note",
       "diagram_type": "N/A; native components",
       "status": "changed",
-      "implementation": "Replace the duplicate six-node ladder diagram with six native Steps carrying the existing anchors and headings. Keep all readiness checks, recovery cases and backtest limitations.",
+      "implementation": "Replace the duplicate six-node ladder diagram with six native Steps carrying the existing anchors and headings. Keep all readiness checks, recovery cases and backtest limitations. Language pass: Replaced evidence gates with steps and made the regression-test instruction a direct action; preserved each distinct readiness check.",
       "second_pass": [],
       "third_pass": [],
-      "render_verification": "Route rendered in the official local Mintlify client at 1280–1440px desktop and 390px mobile. Focused visual/interaction checks are described in verification.rendered_qa; this is not full accessibility acceptance.",
+      "render_verification": "Strict Mintlify prebuild and source preservation checks pass. Current browser results are recorded in diataxis_language_pass.validation.",
       "review_owner": "guides",
       "mintlify_polish": {
         "baseline_revision": "581bdcce59560d78791d9b481a08e35ee42c5282",
@@ -3509,13 +4295,20 @@
         "prose_words_before": 945,
         "prose_words_after": 945,
         "reason": "Retain: local, historical, Alerting, live, and recovery evidence answer different assurance questions."
+      },
+      "language_review": {
+        "baseline_revision": "384898df8408125a3eb714ff0eb435cf09cce954",
+        "decision": "edited",
+        "primary_form": "how-to",
+        "reader_question": "How do I plan evidence and recovery tests before enabling Ethereum Enforcement?",
+        "reason": "Replaced evidence gates with steps and made the regression-test instruction a direct action; preserved each distinct readiness check."
       }
     },
     {
       "id": "DOC-114",
       "path": "credible/transaction-approvals.mdx",
       "title": "Transaction Approvals",
-      "reader_question": "How long is one registry approval usable, and which actions change its lifetime?",
+      "reader_question": "What does a transaction approval authorize, and what registry, digest, authority, and expiry rules apply?",
       "document_form": "reference",
       "v4_action": "add",
       "medium": "Mermaid",
@@ -3542,13 +4335,20 @@
         "prose_words_before": 813,
         "prose_words_after": 813,
         "reason": "Retain: matching fields, authority rotation, cap, lifetime, reuse, and settlement evidence are independent reference facts."
+      },
+      "language_review": {
+        "baseline_revision": "384898df8408125a3eb714ff0eb435cf09cce954",
+        "decision": "retained",
+        "primary_form": "reference",
+        "reader_question": "What does a transaction approval authorize, and what registry, digest, authority, and expiry rules apply?",
+        "reason": "Approval behavior and exact matching/state rules are implementation reference facts."
       }
     },
     {
       "id": "DOC-115",
       "path": "credible/transaction-experience.mdx",
       "title": "Transaction Outcomes and Retries",
-      "reader_question": "How should an application distinguish pending, excluded, reverted and successful operations?",
+      "reader_question": "What outcome can a user see after signing, and who should investigate or retry it?",
       "document_form": "explanation",
       "v4_action": "keep",
       "medium": "Markdown table",
@@ -3575,24 +4375,31 @@
         "prose_words_before": 936,
         "prose_words_after": 900,
         "reason": "Shorten the opening and repeated incident-ownership recap; retain all outcome rows, fees, retry conditions, and privacy/routing caveats."
+      },
+      "language_review": {
+        "baseline_revision": "384898df8408125a3eb714ff0eb435cf09cce954",
+        "decision": "retained",
+        "primary_form": "explanation",
+        "reader_question": "What outcome can a user see after signing, and who should investigate or retry it?",
+        "reason": "The outcome table and operational explanations support status handling."
       }
     },
     {
       "id": "DOC-116",
       "path": "credible/triage-invalidations-in-slack.mdx",
       "title": "How to Triage Invalidations in Slack with Phai",
-      "reader_question": "What does this example establish about the operation?",
+      "reader_question": "How do I use Phai’s Slack analysis to investigate an invalidation?",
       "document_form": "how-to",
       "v4_action": "keep",
       "medium": "real screenshot",
       "diagram_type": "N/A",
       "status": "changed",
-      "implementation": "Retain the four existing tabbed split captures and full-size links as required by R3-003; replace repeated evidence definitions with a link to the investigation guide, preserving the local outcome examples.",
+      "implementation": "Retain the four existing tabbed split captures and full-size links as required by R3-003; replace repeated evidence definitions with a link to the investigation guide, preserving the local outcome examples. Language pass: Named the builder or network integration that enforces a check; retained mode examples, settlement evidence, bot limitations, and response authority.",
       "second_pass": [],
       "third_pass": [
         "R3-003"
       ],
-      "render_verification": "Earlier revision rendered in the official local client. This prose pass passed strict Mintlify prebuild and source preservation checks; fresh browser rendering is unverified because the client download failed.",
+      "render_verification": "Strict Mintlify prebuild and source preservation checks pass. Current browser results are recorded in diataxis_language_pass.validation.",
       "review_owner": "root",
       "readability_review": {
         "reviewer": "root",
@@ -3608,13 +4415,20 @@
         "prose_words_before": 958,
         "prose_words_after": 911,
         "reason": "Shorten screenshot instructions and consolidate bypass navigation; retain Enforcement eligibility, settlement checks, authority, and response targets."
+      },
+      "language_review": {
+        "baseline_revision": "384898df8408125a3eb714ff0eb435cf09cce954",
+        "decision": "edited",
+        "primary_form": "how-to",
+        "reader_question": "How do I use Phai’s Slack analysis to investigate an invalidation?",
+        "reason": "Named the builder or network integration that enforces a check; retained mode examples, settlement evidence, bot limitations, and response authority."
       }
     },
     {
       "id": "DOC-117",
       "path": "credible/triggers.mdx",
       "title": "Triggers",
-      "reader_question": "Which trigger matches the policy’s observation boundary?",
+      "reader_question": "Which trigger types select assertions, and how should they be scoped?",
       "document_form": "reference",
       "v4_action": "improve",
       "medium": "Markdown table",
@@ -3640,14 +4454,21 @@
         "prose_words_before": 331,
         "prose_words_after": 328,
         "reason": "Merged trigger rationale and enforcement behavior into one section without removing trigger coverage guidance."
+      },
+      "language_review": {
+        "baseline_revision": "384898df8408125a3eb714ff0eb435cf09cce954",
+        "decision": "retained",
+        "primary_form": "reference",
+        "reader_question": "Which trigger types select assertions, and how should they be scoped?",
+        "reason": "Trigger taxonomy, signatures, and optimization guidance are API/reference content."
       }
     },
     {
       "id": "DOC-118",
       "path": "credible/troubleshooting.mdx",
       "title": "Troubleshooting",
-      "reader_question": "Which first evidence check matches the symptom?",
-      "document_form": "explanation",
+      "reader_question": "How do I diagnose a platform, submission, activation, or assertion-test failure?",
+      "document_form": "how-to",
       "v4_action": "improve",
       "medium": "Mintlify Accordions",
       "diagram_type": "N/A",
@@ -3677,13 +4498,20 @@
         "prose_words_before": 2022,
         "prose_words_after": 2022,
         "reason": "Retained: symptom-specific diagnosis, commands, examples, and recovery caveats are independently actionable."
+      },
+      "language_review": {
+        "baseline_revision": "384898df8408125a3eb714ff0eb435cf09cce954",
+        "decision": "retained",
+        "primary_form": "how-to",
+        "reader_question": "How do I diagnose a platform, submission, activation, or assertion-test failure?",
+        "reason": "Classified symptom-led diagnosis as how-to; retained each independently actionable error, command, and recovery branch."
       }
     },
     {
       "id": "DOC-119",
       "path": "credible/trust-model.mdx",
       "title": "Trust Model",
-      "reader_question": "Which independent authority can change each protection boundary?",
+      "reader_question": "What must be trusted for assertions, builders, guards, routing, and recovery to provide protection?",
       "document_form": "explanation",
       "v4_action": "add",
       "medium": "Mermaid",
@@ -3711,22 +4539,29 @@
         "prose_words_before": 990,
         "prose_words_after": 990,
         "reason": "Retain: each assumption, authority boundary, outage path, and evidence limitation must remain independently inspectable."
+      },
+      "language_review": {
+        "baseline_revision": "384898df8408125a3eb714ff0eb435cf09cce954",
+        "decision": "retained",
+        "primary_form": "explanation",
+        "reader_question": "What must be trusted for assertions, builders, guards, routing, and recovery to provide protection?",
+        "reason": "Trust assumptions and failure boundaries are organized by system responsibility."
       }
     },
     {
       "id": "DOC-120",
       "path": "credible/upgrade-protected-contracts.mdx",
       "title": "How to Upgrade Protected Contracts",
-      "reader_question": "How do policy and protocol authorities coordinate the interval of reduced protection?",
-      "document_form": "reference",
+      "reader_question": "How do I upgrade a protected contract and restore its policies?",
+      "document_form": "how-to",
       "v4_action": "add",
       "medium": "Mermaid",
       "diagram_type": "flowchart TD",
       "status": "changed",
-      "implementation": "Replace the six-party sequence with a four-step vertical maintenance flow. Preserve effective policy changes, administrator authority, reduced protection, and rollback restoration.",
+      "implementation": "Replace the six-party sequence with a four-step vertical maintenance flow. Preserve effective policy changes, administrator authority, reduced protection, and rollback restoration. Language pass: Classified the ordered maintenance procedure as how-to; clarified when protection is reduced and which policies need adjustment.",
       "second_pass": [],
       "third_pass": [],
-      "render_verification": "Route rendered in the official local Mintlify client at 1280–1440px desktop and 390px mobile. Focused visual/interaction checks are described in verification.rendered_qa; this is not full accessibility acceptance.",
+      "render_verification": "Strict Mintlify prebuild and source preservation checks pass. Current browser results are recorded in diataxis_language_pass.validation.",
       "review_owner": "guides",
       "readability_review": {
         "reviewer": "root",
@@ -3742,13 +4577,20 @@
         "prose_words_before": 848,
         "prose_words_after": 848,
         "reason": "Retain: ordered maintenance and restoration steps need point-of-use activation, review, and recovery caveats."
+      },
+      "language_review": {
+        "baseline_revision": "384898df8408125a3eb714ff0eb435cf09cce954",
+        "decision": "edited",
+        "primary_form": "how-to",
+        "reader_question": "How do I upgrade a protected contract and restore its policies?",
+        "reason": "Classified the ordered maintenance procedure as how-to; clarified when protection is reduced and which policies need adjustment."
       }
     },
     {
       "id": "DOC-121",
       "path": "credible/use-case-mappings/call-frame-context.mdx",
       "title": "Call Frame Context",
-      "reader_question": "Which snapshots bracket a matched call and its nested execution?",
+      "reader_question": "Which snapshot boundary and matched call context should an assertion inspect?",
       "document_form": "reference",
       "v4_action": "add",
       "medium": "Mermaid",
@@ -3775,13 +4617,20 @@
         "prose_words_before": 324,
         "prose_words_after": 324,
         "reason": "Retained: snapshot boundaries and coverage limits are distinct and supported by diagram and examples."
+      },
+      "language_review": {
+        "baseline_revision": "384898df8408125a3eb714ff0eb435cf09cce954",
+        "decision": "retained",
+        "primary_form": "reference",
+        "reader_question": "Which snapshot boundary and matched call context should an assertion inspect?",
+        "reason": "API mapping, boundary table, and examples answer a focused lookup question with limits."
       }
     },
     {
       "id": "DOC-122",
       "path": "credible/use-case-mappings/function-call-inputs.mdx",
       "title": "Function Call Inputs",
-      "reader_question": "Which recorded calls and arguments belong in the check?",
+      "reader_question": "How can an assertion inspect recorded call arguments and relate them to state changes?",
       "document_form": "reference",
       "v4_action": "reuse/link",
       "medium": "text/code only",
@@ -3799,13 +4648,20 @@
         "prose_words_before": 275,
         "prose_words_after": 275,
         "reason": "Retained: interface, tested example, and coverage limits each answer a different lookup need."
+      },
+      "language_review": {
+        "baseline_revision": "384898df8408125a3eb714ff0eb435cf09cce954",
+        "decision": "retained",
+        "primary_form": "reference",
+        "reader_question": "How can an assertion inspect recorded call arguments and relate them to state changes?",
+        "reason": "The reference example and test evidence illustrate the API and unsupported paths."
       }
     },
     {
       "id": "DOC-123",
       "path": "credible/use-case-mappings/intro-use-case-mapping.mdx",
       "title": "Transaction Data APIs",
-      "reader_question": "Which transaction data API matches my observation task?",
+      "reader_question": "Which transaction-data API should I use for calls, logs, storage, state changes, or snapshots?",
       "document_form": "reference",
       "v4_action": "keep",
       "medium": "Markdown table",
@@ -3823,13 +4679,20 @@
         "prose_words_before": 142,
         "prose_words_after": 142,
         "reason": "Retained: compact task-to-reference map with constraints."
+      },
+      "language_review": {
+        "baseline_revision": "384898df8408125a3eb714ff0eb435cf09cce954",
+        "decision": "retained",
+        "primary_form": "reference",
+        "reader_question": "Which transaction-data API should I use for calls, logs, storage, state changes, or snapshots?",
+        "reason": "The compact task-to-API map is navigation/reference and avoids duplication."
       }
     },
     {
       "id": "DOC-124",
       "path": "credible/use-case-mappings/modified-keys.mdx",
       "title": "Modified Key Discovery",
-      "reader_question": "What can changed-mapping-key discovery actually enumerate?",
+      "reader_question": "How can an assertion discover storage keys changed during a transaction, and what are the limits?",
       "document_form": "reference",
       "v4_action": "reuse/link",
       "medium": "text/code only",
@@ -3854,13 +4717,20 @@
         "prose_words_before": 271,
         "prose_words_after": 271,
         "reason": "Retained: discovery behavior and limits require separate examples and warnings."
+      },
+      "language_review": {
+        "baseline_revision": "384898df8408125a3eb714ff0eb435cf09cce954",
+        "decision": "retained",
+        "primary_form": "reference",
+        "reader_question": "How can an assertion discover storage keys changed during a transaction, and what are the limits?",
+        "reason": "API shape, compatibility, example, and discovery caveats are reference material."
       }
     },
     {
       "id": "DOC-125",
       "path": "credible/use-case-mappings/read-logs.mdx",
       "title": "Read Logs",
-      "reader_question": "How do logs support a state check?",
+      "reader_question": "How can an assertion inspect emitted logs, and what events or paths are outside the example?",
       "document_form": "reference",
       "v4_action": "reuse/link",
       "medium": "text/code only",
@@ -3878,13 +4748,20 @@
         "prose_words_before": 275,
         "prose_words_after": 275,
         "reason": "Retained: log query semantics and coverage constraints are concise and distinct."
+      },
+      "language_review": {
+        "baseline_revision": "384898df8408125a3eb714ff0eb435cf09cce954",
+        "decision": "retained",
+        "primary_form": "reference",
+        "reader_question": "How can an assertion inspect emitted logs, and what events or paths are outside the example?",
+        "reason": "The API example and explicit coverage limitations serve point-of-use reference needs."
       }
     },
     {
       "id": "DOC-126",
       "path": "credible/use-case-mappings/state-changes.mdx",
       "title": "State Change Tracking",
-      "reader_question": "Which state change tracking options, fields, or outcomes do I compare?",
+      "reader_question": "What value history does state-change tracking return, and how should a policy interpret it?",
       "document_form": "reference",
       "v4_action": "keep",
       "medium": "Markdown table",
@@ -3904,13 +4781,20 @@
         "prose_words_before": 401,
         "prose_words_after": 401,
         "reason": "Retained: worked table and slot-level caveats carry essential signal."
+      },
+      "language_review": {
+        "baseline_revision": "384898df8408125a3eb714ff0eb435cf09cce954",
+        "decision": "retained",
+        "primary_form": "reference",
+        "reader_question": "What value history does state-change tracking return, and how should a policy interpret it?",
+        "reason": "The reference table and examples explain ordering, omitted writes, and boundary limitations."
       }
     },
     {
       "id": "DOC-127",
       "path": "credible/use-case-mappings/storage-lookups.mdx",
       "title": "Storage Lookup",
-      "reader_question": "What inputs make a storage read meaningful?",
+      "reader_question": "How do I read a storage slot at the correct snapshot, and what layout assumptions apply?",
       "document_form": "reference",
       "v4_action": "reuse/link",
       "medium": "text/code only",
@@ -3928,13 +4812,20 @@
         "prose_words_before": 263,
         "prose_words_after": 263,
         "reason": "Retained: storage layout and snapshot caveats are point-of-use requirements."
+      },
+      "language_review": {
+        "baseline_revision": "384898df8408125a3eb714ff0eb435cf09cce954",
+        "decision": "retained",
+        "primary_form": "reference",
+        "reader_question": "How do I read a storage slot at the correct snapshot, and what layout assumptions apply?",
+        "reason": "Reference tables and the worked slot example preserve API, decoding, and layout caveats."
       }
     },
     {
       "id": "DOC-128",
       "path": "credible/use-the-platform.mdx",
       "title": "Use the Phylax Platform",
-      "reader_question": "Which operating task should I do next?",
+      "reader_question": "How do I operate releases, invalidations, and alerts with my team?",
       "document_form": "how-to",
       "v4_action": "reuse/link",
       "medium": "Mintlify Steps and Notes",
@@ -3965,13 +4856,20 @@
         "prose_words_before": 497,
         "prose_words_after": 495,
         "reason": "Removed repeated team-context wording while preserving role boundaries."
+      },
+      "language_review": {
+        "baseline_revision": "384898df8408125a3eb714ff0eb435cf09cce954",
+        "decision": "retained",
+        "primary_form": "how-to",
+        "reader_question": "How do I operate releases, invalidations, and alerts with my team?",
+        "reason": "Retained the end-to-end operational steps and links to detailed tasks; exact labels and distinct signing requirements remain local."
       }
     },
     {
       "id": "DOC-129",
       "path": "credible/verify-protection.mdx",
       "title": "Check a Protocol’s Protection",
-      "reader_question": "Which scope and evidence support a protocol’s protection claim?",
+      "reader_question": "How do I check a protocol’s actual protection scope and evidence?",
       "document_form": "how-to",
       "v4_action": "no visual",
       "medium": "Mintlify Steps / comparison table / Note",
@@ -3989,22 +4887,29 @@
         "prose_words_before": 325,
         "prose_words_after": 325,
         "reason": "Retain: concise verification procedure connects scope, effective rules, route coverage, and operating ownership."
+      },
+      "language_review": {
+        "baseline_revision": "384898df8408125a3eb714ff0eb435cf09cce954",
+        "decision": "retained",
+        "primary_form": "how-to",
+        "reader_question": "How do I check a protocol’s actual protection scope and evidence?",
+        "reason": "Retained four concrete verification steps and network branches; claims require matching operations, rules, routes, and evidence."
       }
     },
     {
       "id": "DOC-130",
       "path": "credible/work-with-phylax.mdx",
       "title": "Work with Phylax",
-      "reader_question": "Which work with phylax options, fields, or outcomes do I compare?",
+      "reader_question": "How do I work with Phylax engineers to define, activate, and operate protection?",
       "document_form": "how-to",
       "v4_action": "keep",
       "medium": "Mintlify Steps, responsibility table and callouts",
       "diagram_type": "N/A",
       "status": "changed",
-      "implementation": "Use four engagement Steps and one compact responsibility table; remove repeated process prose while keeping Alerting, authorization and recovery ownership visible.",
+      "implementation": "Use four engagement Steps and one compact responsibility table; remove repeated process prose while keeping Alerting, authorization and recovery ownership visible. Language pass: Made the first-call preparation, issue ownership, and Alerting review criteria concrete; kept signing and recovery responsibilities.",
       "second_pass": [],
       "third_pass": [],
-      "render_verification": "Earlier revision rendered in the official local client. This prose pass passed strict Mintlify prebuild and source preservation checks; fresh browser rendering is unverified because the client download failed.",
+      "render_verification": "Strict Mintlify prebuild and source preservation checks pass. Current browser results are recorded in diataxis_language_pass.validation.",
       "review_owner": "guides",
       "mintlify_polish": {
         "baseline_revision": "581bdcce59560d78791d9b481a08e35ee42c5282",
@@ -4026,13 +4931,20 @@
         "prose_words_before": 322,
         "prose_words_after": 317,
         "reason": "Merged the independent-policy option into the opening sentence."
+      },
+      "language_review": {
+        "baseline_revision": "384898df8408125a3eb714ff0eb435cf09cce954",
+        "decision": "edited",
+        "primary_form": "how-to",
+        "reader_question": "How do I work with Phylax engineers to define, activate, and operate protection?",
+        "reason": "Made the first-call preparation, issue ownership, and Alerting review criteria concrete; kept signing and recovery responsibilities."
       }
     },
     {
       "id": "DOC-131",
       "path": "credible/writing-your-own-policies.mdx",
       "title": "How to Write Your Own Policies",
-      "reader_question": "How do I go from a policy requirement to tested code and deployment?",
+      "reader_question": "How do I turn a policy requirement into tested assertions and a reviewed release?",
       "document_form": "how-to",
       "v4_action": "reuse/link",
       "medium": "Mintlify Cards and existing procedure",
@@ -4063,6 +4975,13 @@
         "prose_words_before": 501,
         "prose_words_after": 492,
         "reason": "Shortened the opening without changing the independent/FDE options."
+      },
+      "language_review": {
+        "baseline_revision": "384898df8408125a3eb714ff0eb435cf09cce954",
+        "decision": "retained",
+        "primary_form": "how-to",
+        "reader_question": "How do I turn a policy requirement into tested assertions and a reviewed release?",
+        "reason": "Retained the authoring how-to and technical identifiers; beginner practice, exact reference APIs, and deployment procedures are linked separately."
       }
     }
   ],
@@ -4853,7 +5772,8 @@
         "Desktop/mobile route rendering is not a full pixel-by-pixel, all-theme, screen-reader or accessibility acceptance audit.",
         "Not every screenshot/tab/video interaction was exercised. The optional video and complete keyboard/screen-reader behavior remain unverified.",
         "Local Markdown export route returned 404."
-      ]
+      ],
+      "revision_scope": "Historical evidence from the two readability passes; current language-pass rendering is recorded separately in diataxis_language_pass.validation."
     },
     "strict_prebuild": {
       "result": "pass",
@@ -6411,6 +7331,56 @@
       "normal_pnpm_test": "Test, accessibility, and link stages pass; standard validation remains blocked by Mintlify connectivity/update bootstrap.",
       "browser": "No fresh visual check: official client 0.0.4620 download failed. Earlier rendered results remain evidence for earlier revisions only.",
       "review": "Separate authors audited the Book, technical/reference, onboarding/platform, and reader journeys; root edits received independent semantic review, and root reviewed agent edits."
+    }
+  },
+  "diataxis_language_pass": {
+    "baseline_revision": "384898df8408125a3eb714ff0eb435cf09cce954",
+    "reviewed_pages": 131,
+    "edited_pages": 27,
+    "retained_pages": 104,
+    "method": "No named Diataxis skill was available in the session, local skill directories, or live skill catalog. Applied the repository AGENTS.md Diataxis rules and official Diataxis guidance, with separate Book, technical/reference, and onboarding/reader-journey reviews followed by cross-review.",
+    "sources": [
+      "https://diataxis.fr/start-here/",
+      "https://diataxis.fr/tutorials/",
+      "https://diataxis.fr/map/"
+    ],
+    "changes": [
+      "Assign one primary form and reader question to every page; correct tutorial/how-to/reference misclassifications in the ledger.",
+      "Keep the policy-testing tutorial focused on the guided exercise; place production review decisions after its steps.",
+      "Replace compressed jargon with explicit actors, actions, evidence and timing; expand FDE and LP where needed.",
+      "Preserve terms that carry technical meaning, including Alerting versus Enforcement, exclusion versus onchain reversion, activation versus confirmation, and builder versus sequencer."
+    ],
+    "prose_words": {
+      "edited_before": 17686,
+      "edited_after": 17932,
+      "net_added": 246,
+      "site_after": 75675
+    },
+    "count_note": "Same source-prose method as the concision pass. This pass restores natural sentences and explicit actors; it does not claim another word-count reduction.",
+    "preservation": [
+      "All fenced examples and Mermaid blocks byte-identical to the baseline.",
+      "No route, navigation, dependency, snippet, asset, or unique page link destination changed.",
+      "Legacy heading fragments retained.",
+      "Cross-review checked sensitivity ordering, enforcement actors, required evidence, unresolved review items, retry behavior, and tutorial scope."
+    ],
+    "validation": {
+      "repository_tests": "30/30 passed",
+      "media_alt": "133 MDX files passed; existing palette advisories remain",
+      "internal_links": "passed",
+      "strict_mintlify_prebuild": "passed with installed official @mintlify/prebuild, localSchema:true and strict:true",
+      "normal_pnpm_test": "Test, media-alt and link stages pass. Standard Mintlify validation still fails in CLI network/update bootstrap with onCancel handler attached after promise settled.",
+      "browser": {
+        "renderer": "Official Mintlify client 0.0.4620 with installed prebuild and previewing.run",
+        "checks": 54,
+        "edited_routes": 27,
+        "viewports": [
+          1440,
+          390
+        ],
+        "result": "All edited routes render a nonempty main region and expected page title, with no error screen or document-level horizontal overflow. Targeted rendered checks confirm tutorial order, narrowed trigger guidance and retained renamed-section fragments.",
+        "scope": "DOM and accessibility snapshots of the current content, plus desktop/mobile layout measurements; not a full visual or accessibility audit."
+      },
+      "limitations": "Hosted preview, Card icon loading, all-theme screen-reader/accessibility-tree coverage and every media interaction are not verified."
     }
   }
 }

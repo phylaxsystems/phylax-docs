@@ -15,7 +15,7 @@ Open **All invalidations**, filter by assertion name, and select an event. Check
 
 | Category | Meaning |
 | --- | --- |
-| Prevented | Reported exclusion at the integrated enforcement boundary. Confirm the transaction status and protected state before concluding what was prevented. |
+| Prevented | A reported exclusion by a participating builder or integrated sequencer. Confirm the transaction status and protected state before concluding what was prevented. |
 | Alert-only | Assertion failures observed without blocking live transactions. |
 | Simulated | Simulation results. |
 
@@ -27,7 +27,7 @@ Open **All invalidations**, filter by assertion name, and select an event. Check
 
 ## 2. Check the Outcome and Transaction
 
-Open the invalidation details and read the outcome pill. For an **Alert-only** finding, **Invalidation observed** means an assertion failure was flagged; Alerting did not block the transaction. If the transaction is confirmed onchain, the headline can show **Landed on chain**. Check the receipt separately from the assertion result.
+Open the invalidation details and read the outcome label. For an **Alert-only** finding, **Invalidation observed** means an assertion failure was flagged; Alerting did not block the transaction. If the transaction is confirmed onchain, the headline can show **Landed on chain**. Check the receipt separately from the assertion result.
 
 Review **Attempted transaction** and **Transaction details** to confirm the sender, recipient, hash, and network. Expand **Replay activity** for transfers and other events from the replay.
 
@@ -58,7 +58,7 @@ For a confirmed Enforcement rejection, choose an exception or policy change belo
 | The assertion failed to execute correctly | Identify the execution error and test the fix before replacing the release. |
 | There is no matching assertion invalidation | Check the actual submission route, receipt, and [builder priority-fee requirement](./troubleshooting#check-for-a-low-priority-fee), including manual fee overrides. A pending transaction or onchain guard revert needs a different investigation from an assertion failure. |
 
-Approval leaves retries to the submitter. Confirm whether the approved operation still counts toward the rolling limit, then [check nonce, expiry, state, and receipt before retrying](./transaction-experience#withdrawal-queues-batches-and-retries). Only the authorized manager can approve; see [transaction approval scope and requirements](./transaction-approvals).
+Approval does not retry the transaction; a submitter, such as a wallet, relayer, or service, must send it again. Confirm whether the approved operation still counts toward the rolling limit, then [check nonce, expiry, state, and receipt before retrying](./transaction-experience#withdrawal-queues-batches-and-retries). Only the authorized manager can approve; see [transaction approval scope and requirements](./transaction-approvals).
 
 If legitimate operations remain blocked, use [availability and recovery](./availability-and-denial-of-service#who-can-restore-access) to identify the available response and its authorized owner.
 

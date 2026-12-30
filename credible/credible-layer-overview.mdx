@@ -11,11 +11,11 @@ Phylax checks your policies before settlement. Solidity assertions define the ch
   <Card horizontal title="1. Define the rule" icon="code" href="./assertions-overview">
     Assertions inspect state, calls, and relationships across contracts.
   </Card>
-  <Card horizontal title="2. Check candidates" icon="filter" href="./assertion-enforcer">
-    Participating builders exclude candidates that fail active Enforcement assertions.
+  <Card horizontal title="2. Check transactions" icon="filter" href="./assertion-enforcer">
+    Participating builders exclude candidate transactions that fail active Enforcement assertions.
   </Card>
-  <Card horizontal title="3. Gate execution" icon="shield-halved" href="./credible-layer-contracts">
-    Guards require a credible-block marker while their enforcement gate is active.
+  <Card horizontal title="3. Restrict execution" icon="shield-halved" href="./credible-layer-contracts">
+    While active, guards require a credible-block marker before allowing protected operations.
   </Card>
 </Columns>
 
@@ -23,7 +23,7 @@ The **Credible RPC** routes transactions to participating builders. The **guard*
 
 ### When a Rule Uses Offchain Data
 
-[Risk Signals](./risk-signals) supplies provider results through a local snapshot at each builder. Builders synchronize independently, so a withdrawn clearance may remain in an older snapshot. Your assertion must check [freshness and expiry](./risk-signals#freshness-expiry-and-availability); a credible-block marker alone establishes neither.
+[Risk Signals](./risk-signals) supplies provider results through a local snapshot at each builder. Builders synchronize independently, so a withdrawn clearance may remain in an older snapshot. Your assertion must check [freshness and expiry](./risk-signals#freshness-expiry-and-availability); the credible-block marker does not establish that the data is fresh or unexpired.
 
 ## What Rules Can Protect
 
@@ -37,7 +37,7 @@ An assertion failure can mean a policy violation, missing context for a legitima
 
 ## What Integration Requires
 
-| Required boundary | What to verify |
+| Part of the integration | What to verify |
 | --- | --- |
 | Protected operations | An unavoidable contract guard, supported wallet guard, or existing hook. Immutable contracts also need a suitable gate. |
 | Transaction submission | Route the actual wallet, multisig executor, keeper, bot, or relayer. An internally called contract cannot select an RPC. |
@@ -56,7 +56,7 @@ Phylax engineers can prepare and test the integration; you can also develop asse
 
 **Alerting** observes assertion behavior without dropping live transactions. **Enforcement** affects inclusion at participating builders. Neither mode installs guards or configures routing.
 
-All applicable active Enforcement assertions must pass, including when a transaction touches several protected contracts. One failure excludes the whole candidate, including its batch. Passing permits consideration for inclusion; selection and finality remain separate.
+All applicable active Enforcement assertions must pass, including when a transaction touches several protected contracts. One failure excludes the whole candidate transaction, including all operations in its batch. Passing makes it eligible for inclusion; the builder must still select it, and the block must reach finality.
 
 ## Availability and Recovery
 
