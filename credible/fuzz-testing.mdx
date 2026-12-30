@@ -36,15 +36,11 @@ function testAssertionAllowsValidWithdrawalFuzz(uint256 withdrawalAmount) public
 }
 ```
 
-With `runs = 256`, the runner targets 256 accepted fuzz cases within the `vm.assume()` constraints. The selected profile controls the run count; rejected inputs do not count as policy tests. This example checks allowed withdrawals only. Add separate tests for intended violations and legitimate exceptions.
-
-<Note>
-Use `vm.assume()` to filter out invalid inputs that would cause the test to fail for reasons unrelated to your assertion logic.
-</Note>
+With `runs = 256`, the selected profile targets 256 accepted cases within the `vm.assume()` constraints. Filtered inputs do not count as policy tests. This example checks allowed withdrawals only.
 
 ## Best Practices
 
-- Constrain inputs to realistic ranges with `vm.assume()`.
+- Use `vm.assume()` to constrain inputs to realistic ranges and exclude failures unrelated to the assertion.
 - Include valid boundary cases and combinations of inputs that affect the policy.
 - Add separate tests for intended violations and legitimate exceptions; a passing fuzz run covers only the cases it accepts.
 

@@ -3,7 +3,7 @@ title: 'Transaction Outcomes and Retries'
 description: 'What users see when a transaction is checked, excluded, reverted, or waiting for inclusion, and how applications should handle retries.'
 ---
 
-A protected transaction still follows the familiar path: a wallet signs it, an RPC submits it, and a builder considers it for a block. Participating builders also check applicable assertions before inclusion. Understanding each outcome helps your frontend explain what happened and your operators choose the next step.
+A wallet signs a protected transaction, an RPC submits it, and a builder considers it for inclusion. Participating builders also check applicable assertions. Use the outcomes below for frontend status messages and operational responses.
 
 ## Simulation and Gas Estimation
 
@@ -58,4 +58,4 @@ Privacy depends on the route's forwarding, logging, and retention settings. Agre
 
 The protocol team decides whether an operation is legitimate and authorizes policy changes. Builders or sequencer operators investigate enforcement, routing, and infrastructure failures. Phylax supports investigation and integration work under the operating arrangement agreed with your team.
 
-Before launch, name the contact for each role and the person responsible for user updates. On an L2, the network's forced-inclusion rules determine the available response time. Incident ownership follows the team's operating agreement. Use [Work with Phylax](./work-with-phylax#who-does-what) to establish ownership and [Availability and Recovery](./availability-and-denial-of-service) to choose the appropriate response.
+Before launch, [agree on contacts and ownership](./work-with-phylax#who-does-what), including user updates. On an L2, forced-inclusion rules determine the available response time. Use [Availability and Recovery](./availability-and-denial-of-service) to choose the response.

@@ -13,9 +13,7 @@ Review a release backtest to find assertion failures in historical transactions 
 
 ## What backtesting checks
 
-The platform evaluates release assertions against a historical block range. Findings identify transactions that fail assertion checks under the proposed release. Use the block range reported by the backtest to assess its coverage.
-
-Use the results to check policy behavior against real activity. A passing result does not cover untested operations or future exploits.
+The platform evaluates release assertions against the reported historical block range and identifies failing transactions. This checks policy behavior against real activity; passing does not cover untested operations or future exploits.
 
 ## Open the release
 
@@ -53,7 +51,7 @@ Inspect **Matched Incident Payload** to map the revert data to the assertion fun
 - **False positive:** revise the policy and add a regression test. Create a new release with `pcl apply` to repeat the checks.
 - **Unexplained result:** investigate the payload and replay context before deployment. See [Troubleshooting](./troubleshooting).
 
-Return to the [remaining release checks](./deploy-assertions-dapp#step-4-review-release-checks) before authorizing deployment. For an Alerting release, then [verify observation](./deploy-assertions-dapp#verify-alerting-observation) and follow the agreed test plan.
+Complete the [remaining release checks](./deploy-assertions-dapp#step-4-review-release-checks) before deployment. For Alerting, then [verify observation](./deploy-assertions-dapp#verify-alerting-observation) against the agreed test plan.
 
 ## Backtesting Before a Network Integration
 

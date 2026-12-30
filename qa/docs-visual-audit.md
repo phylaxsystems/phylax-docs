@@ -234,3 +234,29 @@ The 13 revised pages decrease from **8,024 to 7,577 prose words: 447 removed (5.
 - Normal command limitation: `pnpm test` passes Node, media-alt and link stages, then its final Mint validate stage fails with `The onCancel handler was attached after the promise settled`. This command is not reported as passing.
 - Preview limitations: Card icon masks are blank locally, hosted rendering remains unverified, and local Markdown export routes return 404. Palette contrast and the pre-existing pnpm-setting advisories remain.
 - Remaining acceptance: all-theme/accessibility-tree/screen-reader coverage and complete screenshot/tab/video interactions. Keep the PR in draft while these and hosted validation remain open.
+
+## Repetition and concision pass
+
+Baseline: `7abf825046db12452904fec19bdefea1145d3ce7`. Live GitHub PR/tree lookup confirmed the 131-page inventory. All pages received a second concision decision in the JSON ledger: **39 edited, 92 retained** in this pass.
+
+The edited pages drop from **27,194 to 25,951 prose words: 1,243 removed (4.6%)**. Across all 131 pages, that is **76,672 to 75,429 (1.6%)**. The FAQ drops from **3,021 to 2,593 (14.2%)**. This does not claim a tenfold reduction; removing that much would discard examples, caveats, or independently usable reference answers.
+
+Counts include collapsed content, link labels, inline identifiers, and component titles/captions. They exclude frontmatter, code/Mermaid fences, imports, tags, and URLs. The JSON records the tokenization method and each page's before/after count. No content was hidden to manufacture a reduction.
+
+### Where repetition was removed
+
+| Area | Consolidation | Signal retained |
+| --- | --- | --- |
+| FAQ | Tighten 22 answers; remove the opening warning duplicated in its exact question. | Every question, eligibility condition, fee bound, recovery distinction, and destination link. |
+| Integration and fit | Merge repeated Safe-module, routing, signer, and evidence framing. | Owner/module boundary, actual broadcaster, 10 gwei total-tip minimum, base-fee cap, recovery authority and delay. |
+| Architecture and reference | Merge role/purpose paragraphs into the lead. | Execution ownership, coverage, speculative window, compatibility, and legacy heading fragments. |
+| Onboarding and operations | Remove repeated confirmation and preparation wording. | Commands, prerequisites, UI labels, project/platform context, manager authorization, full-release and activation semantics. |
+| Testing | Consolidate repeated mock, fuzz-filter, and broadcaster guidance. | Examples, outputs, run count, test interpretation, violations, and simulation limits. |
+| Book | Tighten index framing and navigation. | All worked cases, code, figures, evidence limits, and historical qualifications. |
+
+### Verification and remaining limits
+
+- 30 repository tests, media-alt checks on 133 MDX files, internal link checks, and official strict Mintlify content prebuild pass.
+- Fenced code and Mermaid remain byte-identical. Unique per-page link destinations and legacy fragment IDs are preserved. No navigation, dependency, snippet, or media changes.
+- Independent semantic review checked the larger edits; final review restored qualifiers where shorter wording weakened the original meaning.
+- Normal `pnpm test` remains blocked at Mintlify's connectivity/update bootstrap. A fresh client download also failed, so **current browser rendering is unverified**. Earlier rendering results above apply to earlier revisions. Hosted preview, icons, and full accessibility acceptance remain open.

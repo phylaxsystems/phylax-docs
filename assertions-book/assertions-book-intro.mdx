@@ -3,22 +3,22 @@ title: Using the Use Cases Book
 description: Choose a local tutorial, assertion pattern reference, or historical exploit explanation.
 ---
 
-Run a policy, choose a pattern, or study an exploit. A case study is not a deployable policy, and compilation alone does not demonstrate protection.
+Run a policy, choose a pattern, or study an exploit. Case studies are not deployable policies; compilation alone does not demonstrate protection.
 
 ## How to Use This Book
 
 <Columns cols={2}>
   <Card title="Test an Ownership Policy" icon="flask-vial" href="./assertions/run-an-example">
-    Follow a local tutorial with three expected results, including a temporary ownership change that escapes an endpoint check.
+    Run three local tests, including a temporary ownership change that escapes an endpoint check.
   </Card>
   <Card title="Browse Assertion Patterns" icon="book-open" href="./assertions/use-cases-index">
-    Look up a pattern's measured property, configuration, and limitations by risk domain.
+    Look up measured properties, configuration, and limits by risk domain.
   </Card>
   <Card title="Study Historical Exploits" icon="bug" href="./previous-hacks/prev-hacks-index">
-    Understand a failure mechanism and the assumptions behind a proposed policy.
+    Understand a failure mechanism and a proposed policy's assumptions.
   </Card>
   <Card title="Inspect a Composed Vault Policy" icon="sitemap" href="./assertions/vault-policies">
-    See how an ERC-4626 example combines operation checks with a rolling outflow limit.
+    See an ERC-4626 policy combine operation checks with a rolling outflow limit.
   </Card>
 </Columns>
 
@@ -30,11 +30,11 @@ Run a policy, choose a pattern, or study an exploit. A case study is not a deplo
 
 ## Find the Right Reference
 
-The **Patterns** sidebar groups entries by risk. Each reference states its measured property, configuration, and limits. Read the [catalog facets](./assertions/use-cases-index#read-the-catalog-facets) for protocol family, triggers, adaptation requirements, and evidence; legacy entries identify required corrections.
+The **Patterns** sidebar groups entries by risk. Each reference states its measured property, configuration, and limits. Use the [catalog facets](./assertions/use-cases-index#read-the-catalog-facets) to filter by protocol family, triggers, adaptation, and evidence; legacy entries list required corrections.
 
-**Protocol-specific Policies** contains the [ERC-4626 composition](./assertions/vault-policies), the [experimental Aave V3 catalog](./assertions/aave-v3-suite), and the [historical Optimism FMA catalog](./assertions/optimism-fma-suite). Their status and coverage differ; read each reference's source and limits before adapting it.
+**Protocol-specific Policies** contains the [ERC-4626 composition](./assertions/vault-policies), [experimental Aave V3 catalog](./assertions/aave-v3-suite), and [historical Optimism FMA catalog](./assertions/optimism-fma-suite). Read each source and limits before adapting it; status and coverage differ.
 
-Imported examples and mocks come from the [reviewed credible-std revision](https://github.com/phylaxsystems/credible-std/tree/fe49de6dcddb8ea1f77ea2828a0c9d7d5f923db0/examples/assertions-book). Pages identify separate local fixtures and their test evidence.
+Imported examples and mocks come from the [reviewed credible-std revision](https://github.com/phylaxsystems/credible-std/tree/fe49de6dcddb8ea1f77ea2828a0c9d7d5f923db0/examples/assertions-book); each page identifies its local fixtures and test evidence.
 
 ## Ethereum Deployment Scope
 
@@ -42,6 +42,6 @@ Imported examples and mocks come from the [reviewed credible-std revision](https
 Ethereum protection requires active assertions at participating builders, an unavoidable guard on each protected path, and transaction routing. A local example or exploit replay proves behavior only under its test conditions. See [Integration Planning](../credible/dapp-integration).
 </Warning>
 
-Historical examples retain the networks on which the incidents occurred. Sequencer infrastructure designs live separately in [L2 and Sequencer Integrations](../credible/l2-integrations/overview).
+Historical examples retain their incident networks. Sequencer infrastructure designs live in [L2 and Sequencer Integrations](../credible/l2-integrations/overview).
 
-For your own policy, follow [Write Your Own Policies](../credible/writing-your-own-policies) and agree the scope with [Phylax](../credible/work-with-phylax). Custom development includes reviewing protocol assumptions, legitimate exceptions, and integration coverage.
+For your own policy, follow [Write Your Own Policies](../credible/writing-your-own-policies) and agree scope with [Phylax](../credible/work-with-phylax), including protocol assumptions, legitimate exceptions, and integration coverage.

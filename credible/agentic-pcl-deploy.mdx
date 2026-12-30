@@ -36,7 +36,7 @@ pcl auth -u https://ethereum.phylax.systems login
 
 Use the Ethereum platform explicitly. L2 platform selection is documented under [L2 Platform Notes](./l2-integrations/platform-and-compatibility).
 
-After login, `pcl` remembers the selected platform and uses it as the default for subsequent platform commands. Confirm the session before starting the agent:
+After login, `pcl` remembers the selected platform as the default for subsequent platform commands. Confirm the session before starting the agent:
 
 ```bash
 pcl auth status
@@ -114,7 +114,7 @@ Deploy the project according to the credible.toml specification and broadcast
 the deployment transactions to the specified RPC endpoints.
 ```
 
-The command resolves the project and manager, builds the release, and waits for required checks. It then broadcasts the deployment transaction and confirms the result. Confirmation does not remove the configured activation delay.
+The command resolves the project and manager, builds the release, waits for required checks, then broadcasts and confirms the deployment transaction. Confirmation does not remove the configured activation delay.
 
 `pcl deploy` checks existing state before each step. After an interruption, inspect the structured error and rerun the command to resume.
 

@@ -15,7 +15,7 @@ Agree on the policy scope and review responsibilities. Identify the protected co
 
 Your team approves policies and exceptions. Engineers implement and test the assertions, then prepare a release with `pcl apply`. Your signers authorize activation. [Work with Phylax](./work-with-phylax#the-integration-process) describes responsibilities. [Ethereum Architecture](./architecture-overview#transaction-flow) explains the enforcement flow.
 
-Use the sections below to record contract coverage, authorization, submission routes, and recovery. Policy deployment authority is separate from project membership and protocol administration.
+Policy deployment authority is separate from project membership and protocol administration.
 
 ## Authority lanes and evidence
 
@@ -26,7 +26,7 @@ Use the sections below to record contract coverage, authorization, submission ro
 | Broadcaster or executor | Tested submission route and transaction receipts. |
 | Monitoring and recovery owner | Incident response and rehearsed recovery. |
 
-Review these responsibilities together; no single row establishes enforcement. The sections below cover each requirement.
+Verify all four responsibilities; no single row establishes enforcement.
 
 ## Map Coverage and Required Contract Changes
 
@@ -41,9 +41,7 @@ Choose the integration path that fits the contract:
 | Operations use Safe owner transactions | Install [Credible Safe Guard](./credible-layer-contracts#credible-safe-guard) after verifying its owner-only starting-state requirements. Existing module authorization is unsupported. |
 | The protocol exposes an unavoidable hook | Call an [Assertion Adapter](./credible-layer-contracts#assertion-adapter) and attach assertions to it. |
 
-Include alternative entry points, internal dispatch, and wallet modules. A guarded selector covers only its own path; trace every selector that reaches the same operation. Resolve unguarded paths before claiming coverage.
-
-For automation through a Safe roles module, trace the module execution separately from owner-signed transactions. Existing module authorization is unsupported by the Credible Safe Guard. Review an integration with an unavoidable guard on the protected contract before including that route in the protection scope.
+Trace alternative entry points, internal dispatch, and wallet modules: a guarded selector covers only its own path. Resolve unguarded paths before claiming coverage. Safe roles-module automation needs a separate trace from owner-signed transactions and a reviewed, unavoidable guard on the protected contract.
 
 For each failure you want to prevent, record the affected asset or state, every execution path, its unavoidable guard, the assertion target, the top-level submitter, and the recovery owner. For a withdrawal system, the paths might include:
 
@@ -55,7 +53,7 @@ For each failure you want to prevent, record the affected asset or state, every 
 | An approved spender calls the token's `transferFrom` | Can funds move without calling the vault at all? A guard on vault functions cannot intercept that path. |
 | An administrator upgrades the outer proxy | Does this path bypass the implementation's guard? A `CredibleProxy` hop does not intercept the outer proxy's administration. |
 
-Protecting an owner Safe covers its owner transaction path. Review the [contract source and integration guides](./credible-layer-contracts#source-and-integration-guides) to cover public withdrawals and keeper calls with the appropriate guard.
+Use the [contract source and integration guides](./credible-layer-contracts#source-and-integration-guides) to cover public withdrawals and keeper calls beyond the owner Safe's transaction path.
 
 Assign responsibility for contract changes and review the deployed version. Include guard replacement, proxy configuration, and bypass permissions. These remain separate from the Protocol Manager wallet that signs policy releases.
 
@@ -69,7 +67,7 @@ Confirm the Protocol Manager for each contract through [Managing Policy Deployme
 
 ## Configure Transaction Submission
 
-Configure the Credible RPC on each top-level submitter of protected transactions. This includes automated submitters and multisig executors. Off-chain signers and internally called contracts do not select the route.
+Configure the Credible RPC on each top-level submitter, including automation and multisig executors. Off-chain signers and internally called contracts do not select the route.
 
 | Submission path | Configure the route on |
 | --- | --- |
@@ -79,11 +77,11 @@ Configure the Credible RPC on each top-level submitter of protected transactions
 
 Switch and test these submitters before enabling the guard. If a configuration assertion locks the guard address or forbids `setGuard`, install the intended guard before activating that assertion.
 
-Use the Credible RPC's fee estimates in the submitting wallet or tool. If you manually override fees, keep the effective total priority fee at or above the supported builder path's **10 gwei per transaction** minimum, and allow for the base fee in the fee cap. Review the [builder fee requirement](./transaction-experience#builder-fee-requirement) before setting custom fees. Test the actual submitter's default estimation path as well as any overrides your integration uses.
+Use the Credible RPC's fee estimates. Manual overrides must meet the supported builder path's **10 gwei per transaction** effective total priority-fee minimum and leave room for the base fee in the fee cap. Review the [builder fee requirement](./transaction-experience#builder-fee-requirement); test the actual submitter's default estimates and any overrides.
 
 Ordinary reads and unprotected traffic can retain their existing providers. Test actual submission separately from RPC simulation. The Registry permits [zero-gas-price simulations](./credible-layer-contracts#zero-gas-price-calls), so simulation success does not establish that a paid transaction passes the guard or active assertions.
 
-For RPC compatibility and throughput, test the endpoint with your actual transaction types, methods, concurrency, and peak submission rate. Agree rate limits and retry behavior with the operator; measure them separately from assertion execution cost.
+Test RPC compatibility and throughput with your transaction types, methods, concurrency, and peak submission rate. Agree rate limits and retries with the operator; measure these separately from assertion execution cost.
 
 For L2 queues and forced inclusion, see [L2 Integration Planning](./l2-integrations/network-integration#transaction-source-coverage).
 
@@ -98,7 +96,7 @@ Follow the [testing strategy](./testing-strategy) and [guard tests](./testing-cr
 
 If credible blocks keep arriving within the guard's threshold, the block-gap fallback stays closed even when a policy rejects a transaction. Define how submitters investigate exclusions and retry; resubmission requires an explicit integration path.
 
-Also specify what happens when required policy data cannot be read or is stale. Use the [input failure guidance](./policy-inputs-and-coverage#unavailable-or-invalid-inputs) and test the chosen behavior independently of builder availability. Record who repairs the input, who may change or remove the assertion, the applicable delays, and how excluded operations are reconciled after recovery.
+Specify and test [missing or stale input behavior](./policy-inputs-and-coverage#unavailable-or-invalid-inputs) independently of builder availability. Record input-repair and assertion-change owners, their delays, and how excluded operations are reconciled after recovery.
 
 Rehearse legitimate pauses, policy changes, and [upgrades under active protections](./upgrade-protected-contracts). If a rejected payout blocks settlement, test whether the protocol's native pause or token-disable path can stop payouts while allowing batch progress. Your contracts must provide that behavior.
 

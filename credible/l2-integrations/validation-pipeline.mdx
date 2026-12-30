@@ -37,9 +37,7 @@ Define the window, publication boundary, timeout and worker-backlog response for
 
 ## Synchronous and Speculative Enforcement
 
-A sequencer integration can wait for assertion enforcement before inclusion. Alternatively, it can use bounded speculative execution: create a checkpoint, execute candidate transactions, and run assertions in parallel workers before the publication boundary.
-
-If an assertion rejects a candidate, the integration rolls back to the checkpoint before that transaction, excludes it, and replays later transactions within the speculative window. The Assertion Enforcer returns the report; the sequencer integration owns inclusion, rollback, and replay.
+A sequencer integration can wait for assertion enforcement before inclusion or use bounded speculative execution: create a checkpoint, execute candidates, and run assertions in parallel workers before publication. If a candidate is rejected, the integration rolls back to the checkpoint before that candidate, excludes it, and replays later transactions within the speculative window; the Assertion Enforcer returns the report while the sequencer owns inclusion, rollback, and replay.
 
 Define the speculative window, publication boundary, enforcement timeout, and response to worker backlog. Rollback and replay costs must stay bounded under repeated invalid submissions. Parallel workers do not establish a universal zero-latency-overhead guarantee.
 

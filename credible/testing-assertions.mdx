@@ -15,7 +15,7 @@ For a complete first exercise, use [Run an Example Policy Locally](./pcl-quickst
 
 ## Register an Assertion for the Next External Call
 
-The interface below explains the harness mechanism. In your test project, import `CredibleTest` from your pinned `credible-std` dependency, as the next example does; do not create a second local definition.
+This interface illustrates the harness. In tests, import `CredibleTest` from your pinned `credible-std`, as the next example does; do not redefine it locally.
 
 ```solidity
 // SPDX-License-Identifier: MIT
@@ -142,9 +142,7 @@ See [Deposit Supply Delta](../assertions-book/assertions/ass08-sum-of-all-positi
 
 ### Protocol Mocking
 
-Use a mock protocol to create states that the real protocol's checks prevent. For example, expose a balance change that should make the assertion fail.
-
-See the [credible-std examples](https://github.com/phylaxsystems/credible-std/tree/fe49de6dcddb8ea1f77ea2828a0c9d7d5f923db0/examples/assertions-book) for mocks.
+Use mocks to create states the real protocol prevents, such as a balance change that should fail the assertion. See [Testing Complex Protocol State](#testing-complex-protocol-state) and the [credible-std mocks](https://github.com/phylaxsystems/credible-std/tree/fe49de6dcddb8ea1f77ea2828a0c9d7d5f923db0/examples/assertions-book).
 
 ## Gas Limits
 

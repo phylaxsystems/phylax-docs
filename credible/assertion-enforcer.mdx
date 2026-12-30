@@ -3,11 +3,9 @@ title: 'Assertion Enforcer'
 description: 'Assertion selection and enforcement within the block-building pipeline'
 ---
 
-The Assertion Enforcer enforces assertions on candidate transactions for participating Ethereum builders. It runs [assertions](./assertions-overview) through [PhEVM](./phevm) and reports failures to the builder.
+The Assertion Enforcer selects and runs applicable [assertions](./assertions-overview) through [PhEVM](./phevm) for participating Ethereum builders, then returns the results for the builder to apply before block publication.
 
-## Role in the System
-
-The enforcer selects applicable assertions, executes them, and returns assertion results. The builder applies the results before publishing its block.
+<span id="role-in-the-system" />
 
 Sequencer-specific execution and rollback designs are covered in [L2 Enforcement Pipelines](./l2-integrations/validation-pipeline).
 
@@ -37,7 +35,7 @@ flowchart TB
     P --> R["Pass/fail report to builder"]
 ```
 
-### Step-by-Step
+<span id="step-by-step" />
 
 Read active assignments from indexed State Oracle data, load prepared bytecode, and evaluate matching assertions against the transaction’s recorded snapshots. Return the report to the builder; the report does not select a block.
 

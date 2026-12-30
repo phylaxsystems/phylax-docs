@@ -3,11 +3,9 @@ title: 'Cheatcodes'
 description: 'Understanding cheatcodes in the Phylax Credible Layer and why they exist'
 ---
 
-Cheatcodes are native Rust functions exposed to assertions through PhEVM. They provide state snapshots, call traces, storage changes, and transaction logs.
+Cheatcodes expose PhEVM’s native Rust functions to assertions for capabilities unavailable or impractical in standard Solidity.
 
 ## Main Capabilities
-
-Cheatcodes enable functionality that would be impossible or impractical with standard Solidity:
 
 - **Snapshot state access**: Access blockchain state before or after a transaction or call with explicit `ForkId` snapshots
 - **Call trace inspection**: Inspect call traces and execution flow in ways not possible with standard EVM tools
@@ -16,11 +14,9 @@ Cheatcodes enable functionality that would be impossible or impractical with sta
 - **Cumulative flow tracking**: Register circuit-breaker triggers that collect ERC20 inflows or outflows into one bucket per block and evaluate the buckets over rolling windows
 - **[Risk Signals](./risk-signals-reference#assertion-reads)** let an assertion read an offchain result and check when the builder last synchronized its feed. Confirm [runtime and library support](./risk-signals-reference#compatibility) for both reads.
 
-## Why Cheatcodes Exist
+The implementation uses native precompiles; these docs use **cheatcodes** for the assertion APIs.
 
-Standard Solidity cannot read earlier transaction snapshots or call traces. PhEVM cheatcodes expose this execution context so assertions can compare states and inspect calls.
-
-The implementation uses native precompiles. These docs use the term **cheatcodes** for the assertion APIs.
+<span id="why-cheatcodes-exist" />
 
 ## When to Use Cheatcodes
 

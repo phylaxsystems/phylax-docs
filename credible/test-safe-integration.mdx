@@ -44,9 +44,7 @@ Have your FDE or developer prepare a release for the test Safe and agreed enviro
 
 ## 2. Configure the Executor’s Route
 
-Configure and test the Credible RPC on the wallet or relayer that broadcasts the outer Safe transaction **before enabling the guard**. Confirm which wallet or relayer broadcasts the transaction after the owners sign it. Follow [transaction submission setup](./dapp-integration#configure-transaction-submission).
-
-Identify the broadcaster of the outer `execTransaction` and submit a harmless transaction through the agreed endpoint. Use actual submissions to test the guard and assertions; an RPC read or simulation does not verify the submission route.
+**Before enabling the guard**, configure the Credible RPC on the wallet or relayer broadcasting the outer `execTransaction` after the owners sign. Follow [transaction submission setup](./dapp-integration#configure-transaction-submission) and send a harmless transaction through that endpoint. Reads and simulations do not verify submission, guard behavior, or assertions.
 
 Use the executor's Credible RPC fee estimates for this test. Check that wallet settings or command-line flags do not override them with a tip below the [builder minimum](./transaction-experience#builder-fee-requirement). Verify the fees on the outer Ethereum transaction that executes the Safe operation, then confirm its receipt before continuing. If it times out, follow the [fee troubleshooting checks](./troubleshooting#check-for-a-low-priority-fee).
 

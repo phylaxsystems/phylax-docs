@@ -5,7 +5,7 @@ description: 'External data, cross-chain state, private information, cumulative 
 
 A policy describes a condition that a transaction must satisfy. Its assertion checks that condition using the transaction's execution and the data available to PhEVM. For example, a lending policy can check that a withdrawal leaves enough assets to cover liabilities.
 
-The useful starting question is: **what evidence would distinguish an allowed operation from the failure we want to stop?** The answer determines both the assertion and its inputs.
+Start with the evidence that distinguishes allowed operations from the failure to stop; it determines the assertion and its inputs.
 
 ## Select an evidence source
 
@@ -30,7 +30,7 @@ Assertions can inspect transaction state, call inputs, logs, storage changes, an
 
 The trigger and observed contract determine coverage for a wrapper or indirect call. Solidity internal functions are not separate EVM calls, so call triggers belong on external entry points. Delegatecalls also require care about the address whose storage changes. See [Triggers](./triggers) and [Call Frame Context](./use-case-mappings/call-frame-context).
 
-Assertions can read known mapping keys or use [Modified Keys](./use-case-mappings/modified-keys) to inspect keys touched by the transaction. Solidity mappings do not expose a list of every account, so these checks operate on known or modified keys.
+Solidity mappings do not list every account. Assertions can read known keys or use [Modified Keys](./use-case-mappings/modified-keys) to inspect keys touched by the transaction.
 
 ## External APIs, Oracles, and Risk Feeds
 
@@ -59,7 +59,7 @@ This is separate from a guard's Registry-read failure or block-gap fallback. If 
 
 ### Updating an Allowlist
 
-An allowlist update changes the input data read by the assertion. Onchain allowlists can be updated programmatically through their own authorized contracts. Changing assertion code or constructor parameters follows the [policy release lifecycle](./managing-policy-deployments). Those are different kinds of updates.
+Update onchain allowlist data programmatically through its authorized contract. Changes to assertion code or constructor parameters instead follow the [policy release lifecycle](./managing-policy-deployments).
 
 <Accordion title="Cross-chain assets and global solvency" id="cross-chain-and-offchain-assets">
 <span id="cross-chain-assets-and-global-solvency" />

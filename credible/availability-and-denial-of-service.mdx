@@ -3,7 +3,7 @@ title: 'Availability and Recovery'
 description: 'How protected operations recover from builder outages, restrictive policies, and authority changes.'
 ---
 
-A credible-block guard connects protected operations to participating builders. Your integration should also provide a way to restore access when a builder is unavailable or a policy rejects a legitimate operation. The right response depends on what stopped working.
+A credible-block guard connects protected operations to participating builders. Plan how to restore access when builders are unavailable or a policy rejects legitimate operations.
 
 <Info>
 **Next protocol version:** the State Oracle administration and upgrade timelocks and manager recovery cooldown below are proposed in [contracts PRs #55–#60](https://github.com/phylaxsystems/credible-layer-contracts/pull/60). Verify the deployed implementation before relying on these controls. The [version reference](./credible-layer-contracts#next-state-oracle-version) separates them from the Registry's existing delay and the assertion lifecycle.
@@ -78,6 +78,6 @@ For example, a Safe configured for 75 blocks opens its block-gap fallback at a g
 
 ## Turn These Assumptions into an Integration Plan
 
-A usable recovery path depends on the people who can authorize it, the time their governance process needs, and whether its transactions remain executable. Both missing markers and restrictive rules belong in the integration plan because they exercise different recovery paths.
+Plan recovery for both missing markers and restrictive rules. Record the authorized people, governance delays, and evidence that recovery transactions remain executable.
 
 Use [integration planning](./dapp-integration#test-availability-and-recovery), [recovery tests](./testing-strategy#5-rehearse-recovery), and [manager recovery](./recover-protocol-manager) for the procedures.
