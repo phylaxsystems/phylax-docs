@@ -5,6 +5,19 @@ description: 'Coordinate policy releases, protocol upgrades, lifecycle delays, a
 
 Use this guide when a planned protocol or Safe upgrade conflicts with an active assertion. The Protocol Manager authorizes policy changes; the protocol's existing administrators execute the upgrade.
 
+## Upgrade and restoration phases
+
+```mermaid title="Maintenance and restoration"
+flowchart TD
+    accTitle: Maintenance and restoration
+    accDescr: Wait for the authorized policy adjustment to take effect, execute the upgrade, verify the resulting state, then wait for restored policies to activate. Protection is reduced between effective adjustment and verified restoration, even if a guard remains installed.
+    ADJUST[Wait for policy adjustment] --> UPGRADE[Execute upgrade]
+    UPGRADE --> CHECK[Verify resulting state]
+    CHECK --> RESTORE[Restore and verify policies]
+```
+
+**Protection is reduced from the time a policy removal takes effect until the restored policy becomes active**, even if the guard remains installed. The State Oracle records when assertions apply; protocol administrators execute the upgrade. A rollback also requires verification and restoration.
+
 ## Prerequisites
 
 - Record the network, proxy and implementation addresses, upgrade authority, installed guard, and current assertions.
@@ -25,7 +38,7 @@ Use a policy that permits a specific upgrade destination only if its implementat
 
 Use the [release workflow](./deploy-assertions-dapp) to prepare the smallest required removal or adjustment. Review the complete diff: affected contracts, assertion IDs, constructor arguments, additions, and removals. Keep unrelated protections in place.
 
-If the upgrade spans multiple projects or policy sets, prepare and track each required release. Adjust a transaction-shape policy as well if it would reject the migration's target or delegatecall; removing an implementation lock alone does not bypass other assertions.
+If the upgrade spans multiple projects or policy sets, prepare and track each required release. Also adjust any policy that would reject the migration's target or delegatecall; removing an implementation lock alone does not bypass other assertions.
 
 The Protocol Manager reviews and signs the policy change. Creating a release with `pcl apply`, logging into the platform, or collecting Safe signatures does not complete onchain deployment.
 
@@ -35,7 +48,7 @@ Your FDE or developer can prepare the maintenance and restoration policy sets so
 
 After the deployment transaction confirms, verify the affected assertions' lifecycle state and activation windows. A release marked **Active** does not mean every addition or removal has taken effect. Wait for each required removal to become inactive and each required replacement to be enforced.
 
-Treat the interval from effective removal until restored activation as reduced protection. Record its start and limit activity accordingly. Existing protocol timelocks still apply; a policy change does not waive them, including during an urgent upgrade.
+Protection is reduced from the time a removal takes effect until the restored assertion becomes active. Record when this interval starts and limit activity accordingly. Existing protocol timelocks still apply; a policy change does not waive them, including during an urgent upgrade.
 
 ## 4. Execute and Verify the Upgrade
 

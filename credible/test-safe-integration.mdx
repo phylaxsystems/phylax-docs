@@ -5,6 +5,27 @@ description: 'Run an isolated Safe pilot with an allowed call, a policy-rejected
 
 Use a separate test Safe to exercise the Enforcement path before protecting your operational Safe. Run an allowed call and a policy-rejected candidate, collect their results, then clean up the pilot.
 
+## Live Safe test path
+
+```mermaid title="Submit through the Enforcement route"
+%%{init: {"sequence": {"width": 90, "actorMargin": 20, "mirrorActors": false, "wrap": true}}}%%
+sequenceDiagram
+    accTitle: Submit through the Enforcement route
+    accDescr: The executor submits through Credible RPC. The builder and Assertion Enforcer evaluate the candidate. A rejected candidate is excluded; a passing candidate may be selected for execution through the Safe guard. An included transaction can still revert.
+    participant X as Executor
+    participant B as Builder + Enforcer
+    participant S as Safe + guard
+    X->>B: Submit via Credible RPC
+    alt Assertion fails
+        B-->>X: Invalidation evidence
+    else Passes and is selected
+        B->>S: Execute guarded call
+        S-->>X: Receipt and resulting state
+    end
+```
+
+**Check the outcome:** an assertion rejection excludes the candidate before inclusion. An included guard or protocol revert has a failed receipt. A timeout alone proves neither; check matching evidence and inclusion elsewhere.
+
 ## Before You Start
 
 - Agree the supported network, submission endpoint, release environment, and cleanup with your FDE. The [deployment reference](./credible-layer-contracts#production-deployments) lists mainnet addresses. A mainnet pilot uses real transactions and gas; confirm testnet availability separately.
@@ -23,9 +44,7 @@ Have your FDE or developer prepare a release for the test Safe and agreed enviro
 
 ## 2. Configure the Executor’s Route
 
-Configure and test the Credible RPC on the wallet or relayer that broadcasts the outer Safe transaction **before enabling the guard**. Confirm which wallet or relayer broadcasts the transaction after the owners sign it. Follow [transaction submission setup](./dapp-integration#configure-transaction-submission).
-
-Identify the broadcaster of the outer `execTransaction` and submit a harmless transaction through the agreed endpoint. Use actual submissions to test the guard and assertions; an RPC read or simulation does not verify the submission route.
+**Before enabling the guard**, configure the Credible RPC on the wallet or relayer broadcasting the outer `execTransaction` after the owners sign. Follow [transaction submission setup](./dapp-integration#configure-transaction-submission) and send a harmless transaction through that endpoint. Reads and simulations do not verify submission, guard behavior, or assertions.
 
 Use the executor's Credible RPC fee estimates for this test. Check that wallet settings or command-line flags do not override them with a tip below the [builder minimum](./transaction-experience#builder-fee-requirement). Verify the fees on the outer Ethereum transaction that executes the Safe operation, then confirm its receipt before continuing. If it times out, follow the [fee troubleshooting checks](./troubleshooting#check-for-a-low-priority-fee).
 

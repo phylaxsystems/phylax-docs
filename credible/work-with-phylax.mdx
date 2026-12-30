@@ -1,50 +1,56 @@
 ---
 title: 'Work with Phylax'
-description: 'Work with our engineers to scope, review, test, and activate your protocol protection.'
+description: 'Scope an integration, agree responsibilities, and review the evidence before activation.'
 ---
 
-Our forward deployed engineers (FDEs) help define, implement, and test your policies. You can also [write your own policies](./writing-your-own-policies).
-
-For product fit, see [Should you use Phylax?](./should-you-use-phylax).
+Work with our forward deployed engineers (FDEs) to define, implement, and test protection—or [write your own policies](./writing-your-own-policies). Check [product fit](./should-you-use-phylax) first.
 
 ## Start a Conversation
 
-[Contact us through our website](https://phylax.systems) or your Phylax contact. Our first meeting covers your protocol, the scenarios that concern you, and existing mitigations.
-
-Use the [preparation guide](./evaluate-credible-layer) to gather the context.
+[Contact Phylax](https://phylax.systems) or your existing contact. Bring a description of your protocol’s critical operations, the failures you want to prevent, and your existing safeguards; the [preparation guide](./evaluate-credible-layer) lists what to gather.
 
 ## The Integration Process
 
-When you work with our forward deployed engineers, here's what you get.
+<Steps>
+  <Step title="Scope protection">
+    Agree the first policy, contracts, networks, protected operations, exceptions, and exclusions.
+  </Step>
+  <Step title="Define and test policies">
+    FDEs implement the agreed rules, thresholds, and recovery behavior. Review code, backtests, Ethereum-fork tests, and false-positive findings.
+  </Step>
+  <Step title="Integrate enforcement">
+    Review tested guards, routing changes, and recovery procedures. Your team authorizes the protocol changes.
+  </Step>
+  <Step title="Activate and operate">
+    FDEs prepare and simulate activation; your signers authorize and execute it. Verify live protection and agree monitoring and response ownership.
+  </Step>
+</Steps>
 
-| Stage | What our FDEs deliver | What your team reviews or authorizes |
-| --- | --- | --- |
-| Scope protection | Study your contracts, assets, critical operations, existing mitigations, and failure scenarios. | The first policy, target contracts and networks, protected operations, legitimate exceptions, and coverage exclusions. |
-| Define policies | Translate agreed scenarios into policies, thresholds, and recovery behavior. | Intended policy behavior and acceptable exceptions. |
-| Implement and validate | Write assertions, run backtests, test a replica of your protocol on an Ethereum fork, and investigate false positives. | Assertion code and evidence for legitimate, violating, and exceptional activity. |
-| Integrate enforcement | Prepare tested contract guards, transaction-routing changes, and recovery procedures. | Protocol changes, customer-controlled signing, and integration evidence. |
-| Activate and operate | Prepare and simulate activation transactions, verify live protection, and set up the agreed monitoring and response process. | Enforcement authorization and execution by your signers, plus the operating plan. |
-
-Agree technical approvers, delivery owners, and rollout dependencies with your team. Assign an owner and due date to each open review condition. Use [Development Effort](./development-effort) to include contract changes, signing, audits, and governance delays in the plan.
-
-If the rollout includes Alerting, agree its scope, review owner, and exit criteria before it starts. Alerting observes assertion behavior without blocking live transactions and can precede production guard changes. Advance to Enforcement only after reviewing the evidence and completing the [guard, routing, and recovery checks](./testing-strategy).
+Include contract changes, audits, signing, and governance delays in the [delivery plan](./development-effort). Assign an owner and due date to each unresolved issue raised during review.
 
 ## Who Does What
 
-Your team explains protocol behavior, identifies acceptable exceptions, and approves the policies and test results. Involve the people responsible for contract changes, transaction submission, governance, and incident response.
+| Phylax engineers | Your team |
+| --- | --- |
+| Prepare assertions, integration changes, tests, and activation simulations. | Explain protocol behavior, approve exceptions and evidence, and authorize changes. |
+| Support review and investigation under the agreed scope. | Control production signing and assign governance, submission, and incident-response owners. |
 
-Our FDEs prepare and simulate changes; your signers authorize and execute them. Review your manager and protocol authorities alongside the deployed State Oracle and Registry's administrative powers. See [Managing Policy Deployments](./managing-policy-deployments) and [Authority Boundaries](./trust-model#authority-boundaries).
+Review your [manager authority](./managing-policy-deployments) alongside the deployed State Oracle and Registry's [administrative powers](./trust-model#authority-boundaries).
 
 <span id="before-you-activate-your-first-circuit-breaker" />
 
 ## Before You Activate Your First Policy
 
-Our FDEs run [backtests](./backtesting) and test a replica of your protocol on an Ethereum fork. Review normal activity, policy violations, legitimate exceptions, and recovery behavior with us.
+<Note>
+**Alerting observes without blocking.** Agree what to observe, who will review it, and what results you need before enabling Enforcement. Enforcement still needs completed guard, routing, and recovery checks.
+</Note>
 
-The [testing strategy](./testing-strategy) covers guards and transaction routing. After your signers activate protection, we verify it with you.
+Review [readiness evidence](./testing-strategy) for normal activity, violations, exceptions, and recovery. After activation, verify the live result with your FDE.
 
 ## Fallback paths and recovery
 
-We designed onchain recovery paths to work independently of us. Define who can use them and test them before activation. Use the [availability risk analysis](./availability-and-denial-of-service) to identify dependencies on guardians and builders, and safeguards that require the next State Oracle version.
+Onchain recovery paths are designed to work independently of Phylax, but each path has its own authorities and dependencies. Test who can act before activation. The [availability analysis](./availability-and-denial-of-service) distinguishes manager, guardian, and builder dependencies and proposed next-version safeguards.
 
-During fail-open periods, mandatory assertion protection is reduced, while a restrictive assertion may still block legitimate activity. See the [Enforcement FAQ on recovery](./faq#availability-false-positives-and-recovery).
+<Warning>
+Fail-open periods reduce mandatory assertion protection. A restrictive rule can still reject legitimate activity while credible blocks continue, so test a separate recovery path for that case.
+</Warning>

@@ -5,14 +5,13 @@ description: 'Optional tutorial: run an example assertion and inspect its allowe
 
 Run an example policy that rejects ownership changes. Inspect its passing and failing cases in local tests.
 
-## Prerequisites
+<span id="prerequisites" />
+<Note>
+Prerequisites: [PCL 1.9.0 installed](./credible-install) and Git. The pinned project selects Solidity 0.8.29, which PCL downloads on first use. No wallet or live transaction is required.
+</Note>
 
-- [PCL 1.9.0 installed](./credible-install)
-- Git; the pinned project selects Solidity 0.8.29, which PCL downloads on first use
-
-No wallet or live transaction is required.
-
-## 1. Clone the Starter
+<Steps>
+<Step title="Clone the starter" id="1-clone-the-starter" titleSize="h2">
 
 Clone the example project with its dependencies:
 
@@ -25,7 +24,9 @@ git submodule update --init --recursive
 
 The project contains example protocol contracts in `src`, assertions in `assertions/src`, and tests in `assertions/test`.
 
-## 2. Run the Tests
+</Step>
+
+<Step title="Run the tests" id="2-run-the-tests" titleSize="h2">
 
 From the repository root, run:
 
@@ -42,7 +43,9 @@ The command compiles the project and runs the two ownership tests. Both passed w
 
 The ownership-change test passes because it observes the expected assertion rejection. The other test passes because the owner stays unchanged.
 
-## 3. Inspect the Rule and Its Tests
+</Step>
+
+<Step title="Inspect the rule and its tests" id="3-inspect-the-rule-and-its-tests" titleSize="h2">
 
 Open `assertions/src/OwnableAssertion.a.sol` and `assertions/test/OwnableAssertion.t.sol`.
 
@@ -50,7 +53,9 @@ The rule compares the owner before and after the candidate operation. In the tes
 
 This rule rejects legitimate ownership transfers too. For a real protocol, define which changes should be allowed before adapting the example.
 
-## 4. Understand What You Have Verified
+</Step>
+
+<Step title="Understand what you have verified" id="4-understand-what-you-have-verified" titleSize="h2">
 
 The tests check ownership changes in the local harness. The starter contract has no Ethereum guard, so these tests do not establish production protection.
 
@@ -59,6 +64,9 @@ Use the current [Ethereum integration guide](./dapp-integration) instead of the 
 <Note>
 If you run the full starter suite at this pinned revision, you will also encounter an unrelated failing PhyLock test. This lesson uses the focused Ownable command above.
 </Note>
+
+</Step>
+</Steps>
 
 ## Continue Exploring
 

@@ -1,73 +1,80 @@
 ---
 title: 'How Ethereum Enforcement Works'
-description: 'How Phylax policies protect Ethereum operations through assertions, participating builders, and onchain guards.'
+description: 'How assertions, participating builders, and onchain guards protect Ethereum operations.'
 ---
 
-Phylax enforces the security policies your team defines and approves. The rules are implemented as Solidity assertions and evaluated before settlement by builders that run the [Assertion Enforcer](./assertion-enforcer).
-
-An onchain guard checks that protected functions execute in a credible block. While its enforcement gate is active, calls in a non-participating builder's block revert. This ties successful execution to builders evaluating the transaction against your rules.
+Phylax checks your policies before settlement. Solidity assertions define the checks; participating builders evaluate them; onchain guards restrict where protected operations can execute.
 
 ## The Three Parts of Enforcement
 
-1. **Assertions encode your policies.** A rule can compare state before and after a transaction, inspect calls, or check relationships across contracts.
-2. **Participating builders run the Assertion Enforcer.** They evaluate candidate transactions against your active assertions and exclude violating transactions from the blocks they build.
-3. **Onchain guards enforce the block requirement.** A guard checks the Credible Registry's block marker and makes protected calls revert in a noncredible block while its enforcement gate is active.
+<Columns cols={3}>
+  <Card horizontal title="1. Define the rule" icon="code" href="./assertions-overview">
+    Assertions inspect state, calls, and relationships across contracts.
+  </Card>
+  <Card horizontal title="2. Check transactions" icon="filter" href="./assertion-enforcer">
+    Participating builders exclude candidate transactions that fail active Enforcement assertions.
+  </Card>
+  <Card horizontal title="3. Restrict execution" icon="shield-halved" href="./credible-layer-contracts">
+    While active, guards require a credible-block marker before allowing protected operations.
+  </Card>
+</Columns>
 
-The Credible RPC routes submissions to participating builders. Routing and guarding serve different purposes: a route helps a transaction reach an enforcing builder; a guard constrains where the operation may execute.
-
-The guard checks an authorized builder’s attestation of enforcement. The [Trust Model](./trust-model) explains builder, Registry, guard, and recovery assumptions.
+The **Credible RPC** routes transactions to participating builders. The **guard** checks an authorized builder's attestation; it does not rerun assertions. See the [trust model](./trust-model) for builder, Registry, guard, and recovery assumptions.
 
 ### When a Rule Uses Offchain Data
 
-With [Risk Signals](./risk-signals), a provider publishes a result such as an asset clearance. Each participating builder downloads updates independently and uses a fixed copy while building a block. Your assertion reads that copy. A builder can still be using the previous clearance after the provider withdraws it.
-
-For example, a lending market can require current clearance for new loans while leaving repayments open. The assertion must check [freshness and expiry](./risk-signals#freshness-expiry-and-availability). A credible-block marker alone tells you neither which value the builder read nor how old it was.
+[Risk Signals](./risk-signals) supplies provider results through a local snapshot at each builder. Builders synchronize independently, so a withdrawn clearance may remain in an older snapshot. Your assertion must check [freshness and expiry](./risk-signals#freshness-expiry-and-availability); the credible-block marker does not establish that the data is fresh or unexpired.
 
 ## What Rules Can Protect
 
-Assertions can check administrative changes, asset flows, collateralization, oracle deviations, and relationships between balances or positions. The useful rule describes a harmful effect rather than attempting to enumerate every way it could arise.
+Assertions can constrain administrative changes, asset flows, collateralization, oracle deviations, and accounting relationships. Define the harmful effect and the legitimate exceptions. The [Use Cases Book](../assertions-book/assertions/use-cases-index) shows patterns and limits.
 
-For example, an assertion can detect an unexpected change in a pool's state across a transaction. The [Balancer V2 case study](../assertions-book/previous-hacks/balancer-v2-stable-rate-exploit) discusses a candidate policy using that approach. The policy still needs a Phylax exploit replay. Enforcement protection also requires active rules, matching triggers, and the guarded execution path.
+The [Balancer V2 case study](../assertions-book/previous-hacks/balancer-v2-stable-rate-exploit), for example, checks a pool's state change. Its candidate policy still needs a Phylax exploit replay. Protection also requires active rules, matching triggers, and guarded execution paths.
 
-An assertion can fail because of a policy violation, missing context for a legitimate action, or a runtime error. Inspect the rejection reason and test legitimate migrations, withdrawals, and upgrades alongside known failure cases.
+<Note>
+An assertion failure can mean a policy violation, missing context for a legitimate action, or a runtime error. Investigate the reason before treating it as an attack.
+</Note>
 
 ## What Integration Requires
 
-Our forward deployed engineers (FDEs) work with you to define policies, write assertions, and implement the agreed guard and routing changes. Your team reviews the policies, code, and test evidence and approves protocol changes. You can also develop assertions independently. See [Work with Phylax](./work-with-phylax) for the process and responsibilities.
+| Part of the integration | What to verify |
+| --- | --- |
+| Protected operations | An unavoidable contract guard, supported wallet guard, or existing hook. Immutable contracts also need a suitable gate. |
+| Transaction submission | Route the actual wallet, multisig executor, keeper, bot, or relayer. An internally called contract cannot select an RPC. |
+| Safe coverage | The transaction guard covers owner-authorized execution. Modules need separate review and controls. |
+| Policy and authority | Your team approves code, exceptions, tests, and protocol changes. Review State Oracle administrative, guardian, and upgrade powers too. |
 
-Ethereum enforcement may require contract changes to guard the operations covered by assertions. Protected operations need a suitable gate: a contract guard, a supported wallet guard, or an unavoidable existing hook. An immutable contract needs one of those gates before it can use assertion protection.
-
-The actual transaction submitters need the intended route. This includes user wallets, multisig executors, keepers, bots, and relayers. A contract called internally cannot select an RPC.
-
-A Safe transaction guard covers its owner-authorized execution path. Modules need separate review and controls. See [Integration Planning](./dapp-integration) for coverage and rollout requirements.
+Phylax engineers can prepare and test the integration; you can also develop assertions independently. See [Work with Phylax](./work-with-phylax) for responsibilities and [Integration Planning](./dapp-integration) for the full checklist.
 
 ## From Assertion to Enforcement
 
-Before activation, our FDEs run backtests and test a replica of your protocol on a fork of Ethereum, including legitimate activity, violations, guard behavior, and recovery. Your team reviews the evidence against the intended policies.
+| Stage | Result |
+| --- | --- |
+| Test | Backtests and an Ethereum fork exercise legitimate activity, violations, guards, and recovery. Your team reviews the evidence. |
+| Review and sign | Engineers prepare releases and simulate changes. Your signers authorize and execute policy and protocol changes. |
+| Activate and verify | The State Oracle records assignments and activation/removal timing. Registration publishes bytecode on Ethereum; builders populate their local Assertion Stores. Verify live protection after activation. |
 
-We prepare releases on the [Ethereum platform](https://ethereum.phylax.systems) and simulate the activation transactions. Your signers authorize and execute policy releases and protocol changes, and we verify the live protection. The deployed State Oracle also defines administrative, guardian, and upgrade powers; these can affect your manager or policies. Review the [authority boundaries](./trust-model#authority-boundaries) alongside your own signing policy.
+**Alerting** observes assertion behavior without dropping live transactions. **Enforcement** affects inclusion at participating builders. Neither mode installs guards or configures routing.
 
-The State Oracle records which assertions apply and when additions or removals take effect. Each registration publishes the assertion bytecode on Ethereum mainnet. Builders use that bytecode to populate their local Assertion Stores.
-
-Alerting observes assertion behavior without dropping live transactions. Enforcement rules affect inclusion at participating builders. Neither mode installs missing guards or configures submission routes.
-
-When a transaction touches several protected contracts, all applicable active Enforcement assertions must pass at the enforcing builder. Passing makes the transaction eligible for inclusion; selection and finality remain separate. A Enforcement assertion failure excludes the whole candidate transaction, including a batch containing multiple operations.
+All applicable active Enforcement assertions must pass, including when a transaction touches several protected contracts. One failure excludes the whole candidate transaction, including all operations in its batch. Passing makes it eligible for inclusion; the builder must still select it, and the block must reach finality.
 
 ## Availability and Recovery
 
-Recovery has several paths with different dependencies. Your own manager or governance may be able to act independently; guardian intervention and builder changes require the corresponding operators. Your team defines who can use each path, and we test it before activation.
+<Warning>
+A guard's block-gap fallback can restore access with reduced assertion protection. It cannot resolve every lockout: credible blocks may continue while a restrictive rule rejects your protocol's transactions.
+</Warning>
 
-A guard can fail open after a configured gap in credible blocks. This restores access by allowing execution in blocks whose builders may not run assertions. Existing protocol checks remain in force, but mandatory assertion protection is reduced.
-
-Recovery from a restrictive rule or lost manager key needs its own tested procedure. Builders can keep producing credible blocks while a particular protocol's transactions fail, so a block-gap fallback cannot solve every lockout.
-
-[Availability and Recovery](./availability-and-denial-of-service) explains these failure cases and the proposed next-version State Oracle controls. Check the deployed version before relying on its administration or upgrade notice periods.
+Test separate paths for restrictive rules and lost manager keys. Manager or governance actions, guardian intervention, and builder changes have different authorities and dependencies. [Availability and Recovery](./availability-and-denial-of-service) distinguishes deployed behavior from proposed next-version controls.
 
 ## Choose Your Next Step
 
-- [Ethereum Architecture](./architecture-overview): components, markers, and transaction flow.
-- [Work with Phylax](./work-with-phylax): policy development, responsibilities, and the integration process.
-- [Integration Planning](./dapp-integration): protocol changes, routing, authority, and recovery.
-- [Run an Example Policy Locally](./pcl-quickstart): an optional learning exercise.
-- [Common Questions](./faq): technical questions about builders, guards, routing, and recovery.
-- [L2 and Sequencer Integrations](./l2-integrations/overview): the sequencer-based model and policy-management workflows.
+<Columns cols={2}>
+  <Card horizontal title="Inspect the architecture" icon="diagram-project" href="./architecture-overview">
+    Follow candidate evaluation, block marking, and guarded execution.
+  </Card>
+  <Card horizontal title="Plan your integration" icon="list-check" href="./dapp-integration">
+    Map protected paths, submitters, authority, and recovery.
+  </Card>
+</Columns>
+
+Try a [local policy](./pcl-quickstart), browse [common questions](./faq), or review the separate [L2 model](./l2-integrations/overview).

@@ -3,7 +3,7 @@ title: 'Availability and Recovery'
 description: 'How protected operations recover from builder outages, restrictive policies, and authority changes.'
 ---
 
-A credible-block guard connects protected operations to participating builders. Your integration should also provide a way to restore access when a builder is unavailable or a policy rejects a legitimate operation. The right response depends on what stopped working.
+A credible-block guard connects protected operations to participating builders. Plan how to restore access when builders are unavailable or a policy rejects legitimate operations.
 
 <Info>
 **Next protocol version:** the State Oracle administration and upgrade timelocks and manager recovery cooldown below are proposed in [contracts PRs #55–#60](https://github.com/phylaxsystems/credible-layer-contracts/pull/60). Verify the deployed implementation before relying on these controls. The [version reference](./credible-layer-contracts#next-state-oracle-version) separates them from the Registry's existing delay and the assertion lifecycle.
@@ -11,12 +11,25 @@ A credible-block guard connects protected operations to participating builders. 
 
 ## Why a Protected Operation Can Become Unavailable
 
-Two situations need different responses:
+A Registry marker records a credible block. Markers can remain fresh while a particular protocol's transactions are excluded; the chooser below separates that case from a missing-marker gap.
 
-- **Builders stop marking credible blocks.** The guard's block-gap fallback can reopen the protected path after its configured threshold.
-- **Credible blocks continue, but an operation is excluded.** Investigate the assertion or builder decision and use the corresponding recovery path.
+## Choose the recovery path
 
-A Registry marker records a credible block. Markers can remain fresh while a particular protocol's transactions are excluded. The block-gap fallback addresses missing markers; policy rejections need a response to the rule or builder decision.
+```mermaid title="Diagnose an unavailable protected operation"
+flowchart TD
+    accTitle: Diagnose an unavailable protected operation
+    accDescr: An operator checks marker freshness and block-gap fallback, then chooses evidence collection, recovery, or controlled protection change for an unavailable operation.
+    START[Operation unavailable] --> FRESH{Markers fresh?}
+    FRESH -->|No| GAP{Gap > threshold?}
+    GAP -->|No| CLOSED[Collect timing evidence]
+    GAP -->|Yes| ROUTE[Use eligible fallback]
+    ROUTE --> RECEIPT[Verify inclusion]
+    FRESH -->|Yes| EVIDENCE[Inspect invalidation and authority evidence]
+    CLOSED --> UNKNOWN[Cause not established]
+    EVIDENCE --> TABLE[Apply authorized recovery]
+```
+
+The tree chooses what to investigate; it does not promise that fallback or recovery will succeed or meet a universal deadline.
 
 ## Who Can Restore Access
 
@@ -58,13 +71,13 @@ Choose the smallest change that restores the intended operation, record what pro
 The [guard implementations](./credible-layer-contracts#source-and-integration-guides) have different recovery settings:
 
 - **Contract guard:** a 10-block default threshold that inheriting contracts can override. Bypass authority comes from your contract. Failed Registry reads revert.
-- **Credible Proxy:** gates selected functions and uses the fixed 10-block default. Its configuration admin can change selectors, bypasses, and the delegated implementation.
+- **Credible Proxy:** protects selected functions and uses the fixed 10-block default. Its configuration admin can change selectors, bypasses, and the delegated implementation.
 - **Safe guard:** has a threshold chosen at construction. Failed or malformed Registry reads fail open. Owner transactions, including guard removal, still pass through the current guard and applicable assertions. Existing module authorization is unsupported.
 
 For example, a Safe configured for 75 blocks opens its block-gap fallback at a gap of 76 blocks. Replacing that immutable setting requires replacing the guard. Use a manager that remains usable while the Safe is restricted. Otherwise, changing a rule can require a transaction that the same rule blocks.
 
 ## Turn These Assumptions into an Integration Plan
 
-A usable recovery path depends on the people who can authorize it, the time their governance process needs, and whether its transactions remain executable. Both missing markers and restrictive rules belong in the integration plan because they exercise different recovery paths.
+Plan recovery for both missing markers and restrictive rules. Record the authorized people, governance delays, and evidence that recovery transactions remain executable.
 
 Use [integration planning](./dapp-integration#test-availability-and-recovery), [recovery tests](./testing-strategy#5-rehearse-recovery), and [manager recovery](./recover-protocol-manager) for the procedures.

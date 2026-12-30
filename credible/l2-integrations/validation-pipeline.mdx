@@ -5,11 +5,39 @@ description: 'Integration-specific speculative execution, rollback, response win
 
 These enforcement designs apply to L2 sequencer integrations. Ethereum builders use a [separate integration](../ethereum-builder-integration).
 
+## Pipeline choices
+
+```mermaid title="Synchronous sequencer pipeline"
+flowchart TB
+    accTitle: Synchronous sequencer pipeline
+    accDescr: The synchronous route waits for an assertion report before publication, then applies the integration's inclusion decision.
+    C[Execute candidate] --> W[Wait for assertion report]
+    W --> D[Apply inclusion decision]
+    D --> P[Eligible result may proceed]
+```
+
+```mermaid title="Speculative sequencer pipeline"
+flowchart TB
+    accTitle: Speculative sequencer pipeline
+    accDescr: The speculative route checkpoints state, executes bounded candidates, and rolls back and replays when a candidate is rejected before publication.
+    C[Save checkpoint] --> X[Execute bounded candidates]
+    X --> R{Rejected before publication?}
+    R -->|Yes| RB[Rollback to checkpoint]
+    RB --> EX[Exclude candidate]
+    EX --> RP[Replay later candidates]
+    RP --> V[Validate replay]
+    R -->|No| ALL[Required checks resolved]
+    V --> ALL
+    ALL --> PG[Publication gate]
+```
+
+The sequencer owns rollback, replay, and publication; the Assertion Enforcer returns the report.
+
+Define the window, publication boundary, timeout and worker-backlog response for the target integration; the diagram does not imply automatic success on timeout.
+
 ## Synchronous and Speculative Enforcement
 
-A sequencer integration can wait for assertion enforcement before inclusion. Alternatively, it can use bounded speculative execution: create a checkpoint, execute candidate transactions, and run assertions in parallel workers before the publication boundary.
-
-If an assertion rejects a candidate, the integration rolls back to the checkpoint before that transaction, excludes it, and replays later transactions within the speculative window. The Assertion Enforcer returns the report; the sequencer integration owns inclusion, rollback, and replay.
+A sequencer integration can wait for assertion enforcement before inclusion or use bounded speculative execution: create a checkpoint, execute candidates, and run assertions in parallel workers before publication. If a candidate is rejected, the integration rolls back to the checkpoint before that candidate, excludes it, and replays later transactions within the speculative window; the Assertion Enforcer returns the report while the sequencer owns inclusion, rollback, and replay.
 
 Define the speculative window, publication boundary, enforcement timeout, and response to worker backlog. Rollback and replay costs must stay bounded under repeated invalid submissions. Parallel workers do not establish a universal zero-latency-overhead guarantee.
 

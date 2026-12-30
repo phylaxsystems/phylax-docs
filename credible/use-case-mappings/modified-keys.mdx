@@ -70,6 +70,8 @@ contract ModifiedBalanceAssertion is Assertion {
 
 ## Behavior and Constraints
 
+`mappingValueDiff` compares transaction boundaries, not intermediate call states. See the [snapshot timeline](./call-frame-context#snapshot-selection) for the distinction.
+
 - Discovery is scoped to entries written by the current transaction. It includes same-value `SSTORE` operations, for which `mappingValueDiff` returns `changed` as `false`.
 - The mapping base slot and any struct field offset must be known.
 - Discovery is best effort. Custom inline assembly or precomputed hashed storage slots can prevent the runtime from recovering a key.

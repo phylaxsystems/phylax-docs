@@ -13,9 +13,7 @@ Review a release backtest to find assertion failures in historical transactions 
 
 ## What backtesting checks
 
-The platform evaluates release assertions against a historical block range. Findings identify transactions that fail assertion checks under the proposed release. Use the block range reported by the backtest to assess its coverage.
-
-Use the results to check policy behavior against real activity. A passing result does not cover untested operations or future exploits.
+The platform evaluates release assertions against the reported historical block range and identifies failing transactions. This checks policy behavior against real activity; passing does not cover untested operations or future exploits.
 
 ## Open the release
 
@@ -23,7 +21,7 @@ Open your project and select the release under **Releases**. Review its proposed
 
 Select **Backtesting** and check the block range, watched assertion IDs, and **Transactions With Assertions**. **Passed** reports no violations in the tested activity. **Issue found** means a transaction needs review.
 
-<Frame caption="This backtest passed, but zero transactions exercised its assertions">
+<Frame caption="Passed, but no transactions exercised assertions. This run does not establish policy coverage.">
   <img src="/images/platform/release-review-backtest.png" alt="Release 3 backtest marked Passed, showing its start and end blocks, eight watched assertion IDs, and Transactions With Assertions equal to zero" />
 </Frame>
 
@@ -33,17 +31,17 @@ A zero count does not demonstrate that the policies allow intended behavior or r
 
 For a finding, check **Matched TX Hash**, **Matched Assertion ID**, and **Matched Assertion Adopter**. These identify the transaction, assertion artifact, and assigned contract. An artifact may contain several assertion functions; use the payload and trace to identify the failing function. The result also shows the block number and check history.
 
-<Frame caption="A backtesting finding with the matched transaction, assertion, block, and adopter">
+<Frame caption="A separate run has found an issue at 3% progress; it is not a completed result.">
   <img src="/images/backtesting-ui.png" alt="Backtesting result for a release showing one historical transaction that would have been invalidated" />
 </Frame>
 
 ## Inspect the invalidated transaction
 
-Open **Matched TX Hash** in the network's block explorer. Compare the transaction's calls and state changes with the intended policy. Determine whether the activity should be permitted.
+Open **Matched TX Hash** in the network's block explorer and [compare the execution evidence](./investigate-rejected-transaction#3-compare-execution-evidence) with the intended policy. This is a historical finding, not a live exclusion.
 
 Inspect **Matched Incident Payload** to map the revert data to the assertion function and adopter. For policies with historical context, inspect previous transactions and the block environment. Earlier activity can explain a threshold violation.
 
-<Frame caption="Use the incident payload and preceding transactions to understand why the assertion failed">
+<Frame caption="Use the payload and prior transactions to identify the failing assertion and its execution context.">
   <img src="/images/backtesting-payload.png" alt="Matched incident payload with revert data, assertion metadata, and previous transactions from the backtest" />
 </Frame>
 
@@ -53,7 +51,7 @@ Inspect **Matched Incident Payload** to map the revert data to the assertion fun
 - **False positive:** revise the policy and add a regression test. Create a new release with `pcl apply` to repeat the checks.
 - **Unexplained result:** investigate the payload and replay context before deployment. See [Troubleshooting](./troubleshooting).
 
-Return to the [remaining release checks](./deploy-assertions-dapp#step-4-review-release-checks) before authorizing deployment. For an Alerting release, then [verify observation](./deploy-assertions-dapp#verify-alerting-observation) and follow the agreed test plan.
+Complete the [remaining release checks](./deploy-assertions-dapp#step-4-review-release-checks) before deployment. For Alerting, then [verify observation](./deploy-assertions-dapp#verify-alerting-observation) against the agreed test plan.
 
 ## Backtesting Before a Network Integration
 
@@ -64,13 +62,13 @@ For a chain not offered by the platform backtester, use a supported local fork w
 ## Next steps
 
 <CardGroup cols={2}>
-  <Card title="Test Assertions" icon="flask" href="./testing-assertions">
+  <Card horizontal title="Test Assertions" icon="flask" href="./testing-assertions">
     Add focused and regression tests before creating another release
   </Card>
-  <Card title="Prepare a Policy Release" icon="code-branch" href="./apply-assertions">
+  <Card horizontal title="Prepare a Policy Release" icon="code-branch" href="./apply-assertions">
     Create a new release after tuning an assertion
   </Card>
-  <Card title="Review and Deploy Policies" icon="rocket" href="./deploy-assertions-dapp#step-4-review-release-checks">
+  <Card horizontal title="Review and Deploy Policies" icon="rocket" href="./deploy-assertions-dapp#step-4-review-release-checks">
     Review release checks and authorize deployment.
   </Card>
 </CardGroup>

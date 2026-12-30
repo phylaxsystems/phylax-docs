@@ -50,7 +50,21 @@ The approving wallet sends `approve(bytes32 digest, uint256 maxUsdcOutflow)` to 
 
 The registry's `approvalDuration()` determines the approval window from its onchain approval time. A duration of zero means no automatic expiry. The window is a registry setting, not a duration selected in the approval dialog.
 
-A new approval for the same digest renews it, replaces its cap, and restarts its window. The manager can end it earlier with `revoke`. Clearing the platform's registry configuration does not revoke approvals already stored onchain.
+The states below describe one **chain, registry, and digest**. Approve and revoke mean executed onchain transactions. The labels are conceptual, not a Solidity enum.
+
+```mermaid title="Approval lifetime"
+stateDiagram-v2
+    accTitle: Approval lifetime
+    accDescr: An executed approval activates a digest. Expiry or executed revocation ends it; another executed approval can reactivate it. Matching execution does not consume an approval.
+    [*] --> Absent
+    Absent --> Active: Approve
+    Active --> Expired: Duration ends
+    Active --> Revoked: Revoke
+    Expired --> Active: Approve
+    Revoked --> Active: Approve
+```
+
+Approving an active digest replaces its cap and restarts its window. Clearing the platform's registry configuration does not revoke approvals already stored onchain. Protocol Manager rotation follows the separate [authority rules](#authority-and-configuration).
 
 <Warning>
   An approval is not consumed by a matching execution. More than one transaction with the same matching fields can use it while it remains active. Protocol nonce rules may restrict a particular operation, but the registry approval itself is not single-use.
@@ -58,8 +72,12 @@ A new approval for the same digest renews it, replaces its cap, and restarts its
 
 ## Approval Evidence and Settlement
 
-The platform records an EOA approval transaction hash or a Safe proposal hash as a submission. Indexed registry events establish active, expired, or revoked approval state. A Safe proposal requires execution before it can create an onchain approval.
+Check each evidence source separately:
 
-Approval status is separate from transaction settlement. Check the original operation and any retry onchain. An approved operation must still pass other applicable policies and protocol checks, and builder enforcement remains subject to your integration's [trust model](./trust-model).
+| Evidence | What it proves—and what to check next |
+| --- | --- |
+| EOA transaction or Safe proposal hash | Submission or proposal only. Confirm onchain execution; a proposal creates no approval. |
+| Registry state and events | Approval status. Indexing can lag; an active approval remains reusable and does not prove settlement. |
+| Original and retry receipts, plus protocol state | Settlement and the resulting effect. Other checks and the integration's [trust limits](./trust-model) still apply. |
 
 The [per-transaction approvals article](https://phylax.systems/blog/ethereum-treasury-controls/#how-this-works-technical-explanation) illustrates this flow with a treasury withdrawal limit.

@@ -9,34 +9,19 @@ These requirements are for builder and sequencer operators. Protocol teams using
 
 Sizing depends on network throughput and assertion complexity. Use these guidelines as a starting point and scale based on load testing:
 
-| Component | Guidance |
-|-----------|----------|
-| **CPU** | High-core, modern server CPU |
-| **RAM** | Sufficient memory for state caches and execution |
-| **Storage** | Fast local SSD with headroom for growth |
-| **Network** | Low-latency, high-bandwidth link to the block builder |
+| Workload driver | Measurement or requirement |
+| --- | --- |
+| CPU and workers | Budget assertion workers alongside transaction execution. Measure peak trigger volume and tail latency before setting worker counts or admission limits; there is no workload-independent core count in this guide. |
+| Memory | Allocate enough RAM for state caches and execution overhead. Exact requirements vary by chain size and assertion complexity. |
+| Storage | Use fast local (not networked) SSDs. Measure sustained IOPS and keep headroom for state growth. |
+| Network path | Embedded enforcement does not require a separate hop. For a separate service, measure round-trip latency and state-transfer costs within the block-production budget; prefer private networking over the public internet. |
+| Ethereum mainnet data | Provide access to State Oracle event logs for indexing and rebuilding the local Assertion Store. |
+| Linea data | Provide chain RPC access for assignments and access to the offchain Assertion DA service for bytecode. |
 
-### CPU
-
-Budget assertion workers alongside transaction execution. Measure peak trigger volume and tail latency on the chosen client and hardware before setting worker counts or admission limits; there is no workload-independent core count in this guide.
-
-### Memory
-
-Allocate enough RAM for state caches and execution overhead. Exact requirements vary by chain size and assertion complexity.
-
-### Storage
-
-Use fast local (not networked) SSDs to keep I/O latency low. Budget for sustained IOPS and headroom for state growth.
-
-### Networking
-
-For an embedded library, enforcement does not require a separate network hop from the builder. If maintaining a separate enforcement service, measure round-trip latency and state-transfer costs within the block-production budget.
-
-**Key requirements:**
-- For a separate service, a low-latency link between the node and enforcement workers
-- Prefer private networking; avoid routing over the public internet
-- On Ethereum mainnet, access to State Oracle event logs for indexing and rebuilding the local Assertion Store
-- On Linea, access to the chain RPC for assignments and to the offchain Assertion DA service for bytecode
+<span id="cpu" />
+<span id="memory" />
+<span id="storage" />
+<span id="networking" />
 
 ## Local Development
 

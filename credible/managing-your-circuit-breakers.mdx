@@ -11,14 +11,17 @@ Open **Assertions** to check assertion status and linked contracts. For cumulati
 
 <Tabs>
   <Tab title="Cumulative-Flow Breakers">
-    <Frame caption="Review the pictured cumulative-flow breakers' environments, windows, thresholds, and activity">
-      <img src="/images/platform/assertions.png" alt="Assertions page showing two Enforcement circuit breakers, their outflow windows and thresholds, and the full assertion list" />
-    </Frame>
+    <Frame caption="Compare current activity with each breaker’s window and threshold. Reset changes the allowance.">
+  <img src="/images/platform/assertions.png" alt="Assertions page showing two Enforcement circuit breakers, their outflow windows and thresholds, and the full assertion list" />
+</Frame>
+
+**Reset** is an operational action, not a way to refresh this view. Review its effect on [remaining allowance](./policy-design#exceptions-and-remaining-allowance) before using it.
   </Tab>
   <Tab title="Assertion Details">
-    <Frame caption="Inspect an assertion's configuration and use View source code to read its policy">
-      <img src="/images/platform/assertion-detail.png" alt="Enforced assertion showing its linked contract, constructor arguments, triggers, and View source code action" />
-    </Frame>
+    <Frame caption="Check status, linked contract, and constructor parameters against View source code.">
+  <img src="/images/platform/assertion-detail.png" alt="Enforced assertion showing its linked contract, constructor arguments, triggers, and View source code action" />
+</Frame>
+
   </Tab>
 </Tabs>
 
@@ -37,9 +40,9 @@ To remove the entire release:
 1. Open the active release and select **Remove Release**.
 2. Check the network and the full **Assertions to remove** list.
 3. Confirm **Remove Release** and authorize the onchain transaction with the Protocol Manager.
-4. Wait for the indexed deactivation blocks and confirm that removal has taken effect.
+4. Wait until the deactivation blocks shown by the platform and confirm that removal has taken effect.
 
-<Frame caption="Remove Release schedules removal of all assertions in the release">
+<Frame caption="Removal schedules deactivation; it does not immediately stop enforcement or permit reactivation of this release.">
   <img src="/images/platform/remove-release.png" alt="Remove Release 3 confirmation listing the network and eight assertions to remove, with a notice that enforcement continues until their deactivation blocks" />
 </Frame>
 

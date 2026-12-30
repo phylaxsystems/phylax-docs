@@ -3,16 +3,34 @@ title: "Assertion Pattern Catalog"
 description: "Choose an assertion pattern to implement the policy for the operation you need to protect"
 ---
 
-Choose a pattern by the transaction you need to constrain. Each reference describes the measured quantity, configuration, expected outcomes, and coverage limits.
+Choose a pattern by the transaction to constrain. Each reference gives the measured quantity, configuration, outcomes, and limits.
 
 This edition is reviewed against [credible-std at `fe49de6`](https://github.com/phylaxsystems/credible-std/tree/fe49de6dcddb8ea1f77ea2828a0c9d7d5f923db0), source dated October 28, 2026. Examples are starting points for a policy tied to your deployed contracts. **A contract with no registered triggers enforces nothing.**
 
 ## Choose a starting point
 
-- [Test the limits of an ownership policy](./run-an-example): execute allowed and rejected operations, then observe a temporary change escaping an endpoint check.
-- [ERC-4626 policy reference](./vault-policies): inspect a composition of call-level share-price checks and a rolling outflow cap.
-- [Balancer Vault breaker reference](./balancer-outflow): look up the custody address, token, threshold, and window parameters.
-- [Reusable patterns](./reusable-patterns): accounting, call results, account health, oracle gates, configuration, and tiered limits.
+<Columns cols={2}>
+  <Card title="Compare share price" href="./ass13-erc4626-deposit-withdraw">
+    **Boundary:** pre/post operation; compare asset/share products at the covered call boundary.
+
+    Teaching template. Zero-supply and rounding limits remain local to the example.
+  </Card>
+  <Card title="Limit cumulative token flow" href="./ass20-erc20-drain">
+    **Boundary:** rolling window; net ERC-20 flow against `tvlSnapshot`.
+
+    Scenario rows cover equality and offsetting flow; rolling dispatch still needs adapter tests.
+  </Card>
+  <Card title="Check oracle freshness" href="./ass10-oracle-validation">
+    **Boundary:** relevant call snapshot; update age in seconds.
+
+    Snapshot correction is required. Freshness does not prove price integrity.
+  </Card>
+  <Card title="Limit Balancer custody flow" href="./balancer-outflow">
+    **Boundary:** vault aggregate custody; configured token, threshold, and window.
+
+    Configuration example; supplied tests do not prove rolling aggregation.
+  </Card>
+</Columns>
 
 <span id="limit-token-flow" />
 
@@ -88,7 +106,7 @@ These pages identify specific source limitations beyond configuring a template f
 | [Tick bounds and spacing](./ass15-price-within-ticks) | Apply spacing to initialized ticks, not the current pool tick |
 | [Liquidation health improvement](./ass16-liquidation-health-factor) | Read distinct pre- and post-call states and match liquidation semantics |
 
-For production preparation, follow [Ethereum assertion testing](../../credible/testing-strategy). The [hack case studies](../previous-hacks/prev-hacks-index) provide historical context rather than proof that an example covers every attack path.
+For production preparation, follow [Ethereum assertion testing](../../credible/testing-strategy). [Hack case studies](../previous-hacks/prev-hacks-index) add historical context; they do not prove complete attack-path coverage.
 
 ## Read the catalog facets
 
@@ -101,9 +119,9 @@ For production preparation, follow [Ethereum assertion testing](../../credible/t
 | Adaptation requirements | Contract-specific configuration, source corrections, or experimental components | The correction table above and limitations in each entry |
 | Evidence | Source review, compilation, local behavior tests, exploit replay, or live enforcement | The entry's stated evidence; one level does not imply another |
 
-Imported Book sources compile at the pinned revision; most do not have linked behavioral test results. The ownership tutorial and local observation fixtures identify their executed tests. The Aave fork and Optimism FMA suite are source catalogs; their links follow moving branches rather than pinned tested releases. Aave includes intentional defects and mock contracts. Verify the assertion specification per contract in those forks. Read limitations before copying an example.
+Imported Book sources compile at the pinned revision; most lack linked behavior tests. The ownership tutorial and observation fixtures identify executed tests. Aave and Optimism FMA are source catalogs on moving branches, not pinned releases; Aave includes intentional defects and mocks. Verify each fork's assertion specification and read its limits before copying.
 
 <span id="start-with-a-working-example" />
 <span id="oracle-and-liquidation-examples-that-need-correction" />
 
-The hack case studies include inline Reshiram implementations, mirrored in `examples/docs/src/cases` for compilation and testing. All 13 restored implementations compile against the pinned library, and 38 synthetic case-study tests pass under PCL 1.9.0. These tests check the displayed policies against local fixtures; they do not establish compatibility with a deployed protocol or replay the incidents. Their source and evidence are separate from the imported Book sources above.
+Hack case studies include inline Reshiram implementations, mirrored in `examples/docs/src/cases` for compilation and testing. All 13 restored implementations compile against the pinned library, and 38 synthetic tests pass under PCL 1.9.0. They check displayed policies against local fixtures; they do not establish deployed-protocol compatibility or replay incidents. Their source and evidence are separate from imported Book sources.

@@ -15,6 +15,21 @@ A naive sum of reserves multiplied by component prices is sensitive to the reser
 
 Configure the example's reader/calldata to obtain the LP collateral price and select the lending market's `borrow(uint256)` entry point. The pre-call snapshot then observes the valuation presented to that borrow. The post-call check also catches a lasting change during the operation. A 500-bps limit is an illustrative bound on movement from the transaction-start valuation.
 
+```mermaid title="Vicuna LP Token Valuation"
+---
+title: Temporary LP valuation consumed by borrow
+---
+flowchart TB
+accTitle: Temporary LP valuation consumed by borrow
+accDescr: The historical swap changes LP valuation before borrow and later restoration; a separate proposed check compares saved snapshots.
+H[Historical attacker transaction] --> S[Large swap distorts reserves]
+S --> V[LP valuation rises]
+V --> B[Lending market borrow consumes value]
+B --> R[Pool manipulation reverses]
+P[Saved pre/post LP-price snapshots] --> C[Proposed deviation check]
+C --> O[Proposed allow or reject]
+```
+
 ## Assertion Example
 
 ```solidity

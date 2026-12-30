@@ -3,11 +3,9 @@ title: 'Assertion Enforcer'
 description: 'Assertion selection and enforcement within the block-building pipeline'
 ---
 
-The Assertion Enforcer enforces assertions on candidate transactions for participating Ethereum builders. It runs [assertions](./assertions-overview) through [PhEVM](./phevm) and reports failures to the builder.
+The Assertion Enforcer selects and runs applicable [assertions](./assertions-overview) through [PhEVM](./phevm) for participating Ethereum builders, then returns the results for the builder to apply before block publication.
 
-## Role in the System
-
-The enforcer selects applicable assertions, executes them, and returns assertion results. The builder applies the results before publishing its block.
+<span id="role-in-the-system" />
 
 Sequencer-specific execution and rollback designs are covered in [L2 Enforcement Pipelines](./l2-integrations/validation-pipeline).
 
@@ -15,68 +13,31 @@ Sequencer-specific execution and rollback designs are covered in [L2 Enforcement
 
 ## Integration Architecture
 
-The enforcer is an enforcement role, not a required process boundary. An embedded integration links the assertion-execution library into the builder or sequencer and uses its execution context in the block-building pipeline. A separate-service integration delegates enforcement to a sidecar.
+The enforcer is an enforcement role, not a required deployment pattern. An embedded integration links the assertion-execution library into the builder or sequencer and uses its execution context in the block-building pipeline. A separate-service integration delegates enforcement to a sidecar.
 
-Define where enforcement runs and how its results affect inclusion for the chosen client. Embedded workers share the node's resource budget; a separate service also needs a state-transfer interface and a failure policy for that boundary. Ethereum protocol protection additionally requires guards and transaction routing.
+Define where enforcement runs and how its results affect inclusion for the chosen client. Embedded workers share the node's resource budget; a separate service also needs a state-transfer interface and a failure policy for that service boundary. Ethereum protocol protection additionally requires guards and transaction routing.
 
 ## Enforcement Process
 
-The enforcement process:
-
-```mermaid
----
-title: Assertion Enforcement Detail
----
-flowchart LR
-    TX["Transaction"]
-    STATE1["Pre-Transaction State<br/>(State1)"]
-
-    subgraph simulation["EVM Simulation"]
-        EVM["Execute Transaction"]
-    end
-
-    STATE2["Post-Transaction State<br/>(State2)"]
-
-    subgraph enforcement["PhEVM Assertion Enforcement"]
-        PhEVM["Enforce Assertions"]
-    end
-
-    ASSERTIONS["Applicable Active Assertions"]
-    RESULT["Assertion Pass/Fail"]
-
-    TX --> EVM
-    STATE1 --> EVM
-    EVM --> STATE2
-
-    TX -.-> PhEVM
-    STATE1 -.-> PhEVM
-    STATE2 -.-> PhEVM
-    ASSERTIONS --> PhEVM
-
-    PhEVM --> RESULT
-
-    classDef state fill:#e91e63,stroke:#880e4f,stroke-width:2px,color:#fff
-    classDef evm fill:#0288d1,stroke:#01579b,stroke-width:2px,color:#fff
-    classDef phevm fill:#f57c00,stroke:#e65100,stroke-width:2px,color:#fff
-    classDef assertions fill:#388e3c,stroke:#1b5e20,stroke-width:2px,color:#fff
-    classDef tx fill:#7b1fa2,stroke:#4a148c,stroke-width:2px,color:#fff
-    classDef result fill:#ffa726,stroke:#e65100,stroke-width:2px,color:#fff
-
-    class STATE1,STATE2 state
-    class EVM evm
-    class PhEVM phevm
-    class ASSERTIONS assertions
-    class TX tx
-    class RESULT result
+```mermaid title="Prepare execution snapshots"
+flowchart TB
+    accTitle: Prepare execution snapshots
+    accDescr: EVM simulation uses the transaction and pre-transaction state to produce post-transaction state for assertion reads.
+    I["Transaction + pre-transaction state"] --> E["EVM simulation"] --> O["Post-transaction state"]
 ```
 
-### Step-by-Step
+```mermaid title="Evaluate applicable assertions"
+flowchart TB
+    accTitle: Evaluate applicable assertions
+    accDescr: PhEVM evaluates applicable active assertions using the transaction and recorded pre- and post-transaction state, then returns a pass or fail report. The builder owns inclusion.
+    I["Transaction + recorded state snapshots"] --> P["PhEVM assertion enforcement"]
+    A["Applicable active assertions"] --> P
+    P --> R["Pass/fail report to builder"]
+```
 
-1. Read indexed State Oracle data to identify active assertions for the affected contracts.
-2. Load their bytecode from the local cache.
-3. Execute the transaction to obtain its state snapshots.
-4. Run the matching assertions in PhEVM.
-5. Return assertion results to the builder.
+<span id="step-by-step" />
+
+Read active assignments from indexed State Oracle data, load prepared bytecode, and evaluate matching assertions against the transaction’s recorded snapshots. Return the report to the builder; the report does not select a block.
 
 ## Block Building Integration
 
@@ -88,21 +49,18 @@ The integration reports failures to the platform. Other builders do not inherit 
 
 ## Performance Model
 
-Measure assertion execution against the builder's block-production budget. Monitor trigger frequency, tail latency, worker backlog, and rejected candidates.
+<span id="production-admission-and-resource-limits" />
+<span id="resource-isolation-and-griefing-controls" />
 
-Prepare bytecode before enforcement. Define how timeouts, execution errors, and missing artifacts affect inclusion.
+Measure each control against the builder's block-production budget.
 
-## Production Admission and Resource Limits
-
-Review each assertion before admitting it to production. Check its trigger scope, frequency, runtime, read footprint, and deterministic behavior. Review backtesting and alerting results.
-
-Assertions execute read-only. Scoped triggers and bounded execution limit their cost.
-
-## Resource Isolation and Griefing Controls
-
-Use dedicated worker capacity and explicit execution limits. Publishing an assertion does not grant it production resources.
-
-Ingress filters can suppress repeated invalid submissions through short-lived fingerprints. Use conservative thresholds and expiry times for fingerprints that group different transactions.
+| Control | Purpose and evidence |
+| --- | --- |
+| Trigger scope and admission review | Check frequency, read footprint, deterministic behavior, backtesting and Alerting results before production admission. |
+| Prepared bytecode | Load artifacts before enforcement; define the inclusion policy for missing artifacts. |
+| Worker capacity and execution limits | Bound read-only assertion work; monitor tail latency, backlog and rejected candidates. |
+| Timeout and execution-error policy | Define how each failure affects inclusion; publishing an assertion does not grant production resources. |
+| Ingress fingerprints | Suppress repeated invalid submissions with short expiry and conservative thresholds, especially when grouping different transactions. |
 
 ## Operational Expectations (Public)
 

@@ -3,11 +3,9 @@ title: 'PhEVM'
 description: 'The Phylax EVM - a specialized execution environment for assertion enforcement'
 ---
 
-PhEVM executes assertion bytecode for the [Assertion Enforcer](./assertion-enforcer). It extends the EVM with state snapshots and transaction inspection.
+PhEVM executes assertion bytecode for the [Assertion Enforcer](./assertion-enforcer), extending the EVM with state snapshots and transaction inspection. See [Execution Model](./execution-model) for triggers and snapshots.
 
-## Purpose
-
-PhEVM checks assertions against transaction state changes. See [Execution Model](./execution-model) for triggers and snapshots.
+<span id="purpose" />
 
 ## Key Capabilities
 
@@ -20,7 +18,7 @@ PhEVM can access blockchain state at multiple points during transaction executio
 - **Pre-call state**: State before a specific internal call within the transaction
 - **Post-call state**: State after a specific internal call within the transaction
 
-Assertions can compare values across these execution points.
+Assertions can compare values across these execution points. The [snapshot timeline](./use-case-mappings/call-frame-context#snapshot-selection) shows where each boundary falls.
 
 ### Risk Signals
 

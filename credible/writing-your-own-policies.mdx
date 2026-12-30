@@ -3,17 +3,18 @@ title: 'How to Write Your Own Policies'
 description: 'Define, implement, and test Solidity assertions for your protocol.'
 ---
 
-Write your policies as Solidity assertions with `credible-std`, then test them with `pcl` before deployment. You can develop them independently or work with our [forward deployed engineers](./work-with-phylax) to define and implement the policies.
+Write policies as Solidity assertions with `credible-std`, then test them with `pcl` before deployment. You can work independently or with our [forward deployed engineers](./work-with-phylax).
 
-## Prerequisites
-
-Have the protocol source, contract interfaces or storage layouts, and a local project with [PCL installed](./credible-install). If you are new to assertion testing, first [run the starter tutorial](./pcl-quickstart).
+<span id="prerequisites" />
+<Note>
+Before you start, have the protocol source, contract interfaces or storage layouts, and a local project with [PCL installed](./credible-install). If you are new to assertion testing, first [run the starter tutorial](./pcl-quickstart).
+</Note>
 
 ## Set Up Your Project
 
 Keep assertion contracts in `assertions/src/` and their tests in `assertions/test/`. Pin the `credible-std` version used by your project and confirm that your target deployment supports the assertion specification you choose. See the [library reference](./credible-std-overview) and [published releases](https://github.com/phylaxsystems/credible-std/releases).
 
-## Define the Policy and Its Exceptions
+## Define the policy and its exceptions
 
 Describe the behavior your policy should reject and the legitimate operations it must allow. Identify:
 
@@ -23,7 +24,7 @@ Describe the behavior your policy should reject and the legitimate operations it
 
 For example, rejecting every ownership change also rejects an approved transfer. The policy needs enough context to distinguish those cases. The [Use Cases Book](../assertions-book/assertions-book-intro) provides patterns to adapt to your protocol.
 
-## Implement the Assertion
+## Implement the assertion
 
 Inherit from `Assertion` and register the assertion functions in `triggers()`. For Reshiram assertions, call `registerAssertionSpec(AssertionSpec.Reshiram)` in the constructor.
 
@@ -37,7 +38,7 @@ Use explicit snapshots when comparing state. `_preTx()` and `_postTx()` identify
 
 Keep each assertion focused on one property. Check helper mutability when calling it from a `view` function, and decode events and calldata according to the protocol's interfaces. Use [Triggers](./triggers), the [Cheatcodes Reference](./cheatcodes-reference), and your pinned library source for exact signatures.
 
-## Test Allowed and Rejected Transactions
+## Test allowed and rejected transactions
 
 Use `CredibleTest` and register the assertion with `cl.assertion(...)` immediately before the monitored external call. Select the assertion test profile defined in your project's `foundry.toml`; see [profile configuration](./ci-cd-integration#foundry-profile-configuration). With that profile selected, run:
 
@@ -49,7 +50,7 @@ Cover ordinary activity, intended violations, approved exceptions, and threshold
 
 See [Testing Assertions](./testing-assertions) for the test harness and [Testing Strategy](./testing-strategy) for backtests, fork tests, and recovery checks.
 
-## Review and Deploy
+## Review and deploy
 
 After the local tests pass, [prepare a release with `pcl apply`](./apply-assertions). Choose the intended environment explicitly, then [review and authorize the prepared release](./deploy-assertions-dapp#step-4-review-release-checks). Use Alerting to observe policy behavior, investigate unexpected rejections, and retest changes before enabling Enforcement.
 

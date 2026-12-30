@@ -18,6 +18,28 @@ Assertion ID = Keccak256(Creation_Bytecode ++ Encoded_Constructor_Arguments)
 
 For an assertion without constructor arguments, the ID is the hash of the creation bytecode alone. The State Oracle records which adopter the artifact applies to and when it becomes active.
 
+## Artifact path
+
+```mermaid title="Register assertion data"
+flowchart TB
+    accTitle: Register assertion data
+    accDescr: The Protocol Manager registers assertion creation data in the State Oracle. The verifier checks that its hash matches the assertion ID.
+    M[Protocol Manager] -->|creation data| O[State Oracle]
+    O -->|verify| V[DA verifier]
+    V --> OK[Hash verified]
+```
+
+```mermaid title="Prepare assertion data for building"
+flowchart TB
+    accTitle: Prepare assertion data for building
+    accDescr: A builder consumes the registration event, verifies the creation data, stores it for the assigned active window, and supplies it to the Assertion Enforcer.
+    O[State Oracle] -->|event| B[Builder]
+    B -->|verify and assign| S[Local Assertion Store]
+    E[Assertion Enforcer] -->|read artifact| S
+```
+
+The event supplies the same creation bytes whose hash was verified; the builder still decides when the artifact is assigned and usable.
+
 <span id="current-implementation" />
 <span id="how-it-works" />
 

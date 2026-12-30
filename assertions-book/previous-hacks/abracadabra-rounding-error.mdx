@@ -17,6 +17,18 @@ Consider a state with no debt amount but a large outstanding share count. If the
 
 The narrow assertion below rejects the zero-amount/nonzero-shares state. It uses `staticcallAt` to read `totalBorrow()` at transaction end.
 
+```mermaid title="Abracadabra Debt-Share Rounding"
+---
+title: Narrow debt-share invariant
+---
+flowchart TB
+accTitle: Narrow debt-share invariant
+accDescr: A proposed transaction-end check rejects zero elastic debt with nonzero base shares; other rounding states remain outside coverage.
+S[Transaction-end totalBorrow] --> Q{elastic = 0 and base > 0?}
+Q -->|Yes| X[Proposed control rejects]
+Q -->|No| O[Outside this narrow check]
+```
+
 ## Assertion Example
 
 ```solidity

@@ -3,47 +3,27 @@ title: Hack Case Studies
 description: Historical failure mechanisms grouped by risk domain, with proposed policies and evidence limits.
 ---
 
-These explanations separate the historical source from the policy it suggests. The EVM case pages include inline Reshiram examples and describe their assumptions and coverage limits. Protocol-specific readers and configuration still need to match the deployed contracts. None supplies a pinned Phylax replay of the historical exploit. Drift is a Solana analogy, and First Depositor describes a general vulnerability pattern.
+These explanations separate historical sources from suggested policies. EVM cases include inline Reshiram examples, assumptions, and coverage limits; adapt readers and configuration to deployed contracts. None includes a pinned Phylax replay. Drift is a Solana analogy; First Depositor is a general vulnerability pattern.
 
-Choose a case by **risk domain** below. Protocol family, assertion specification, and dispatch mechanism are separate facets in the [Catalog](../assertions/use-cases-index). Loss figures stay in the sourced case pages because stolen value, exposed value, recovery, and token notional are not interchangeable.
+Choose a case by **risk domain**. Protocol family, assertion specification, and dispatch mechanism are separate [Catalog](../assertions/use-cases-index) facets. Loss figures stay in sourced pages because stolen, exposed, recovered, and token-notional values are not interchangeable.
 
-## Cross-chain verification
+<span id="cross-chain-verification" />
+<span id="authority-and-configuration" />
+<span id="accounting-and-rounding" />
+<span id="oracle-and-valuation" />
+<span id="solvency-and-operation-results" />
 
-- [KelpDAO / rsETH Verification Incident](./kelpdao-rseth-layerzero-configuration)
-
-## Authority and configuration
-
-- [Drift Administrative Takeover](./drift-security-council-takeover)
-- [Bybit Safe Wallet Compromise](./bybit-safe-ui)
-- [Radiant Capital Ownership Takeover](./hack1-radiant-capital)
-- [UxLink Multisig Compromise](./uxlink-multisig-hack)
-
-## Accounting and rounding
-
-- [Balancer V2 Stable Pool Rate Manipulation](./balancer-v2-stable-rate-exploit)
-- [Bunni Withdrawal Rounding](./bunni-xyz-rounding-error)
-- [Abracadabra Debt-Share Rounding](./abracadabra-rounding-error)
-- [Vestra DAO Repeated Unstake](./hack2-vestra-dao)
-- [Compound Reward Accrual Upgrade Bug](./compound-upgrade-bug)
-- [Abracadabra GMX V2 Order Accounting](./abracadabra-gmx-v2-exploit)
-- [First-Depositor Share Inflation](./first-depositor)
-
-## Oracle and valuation
-
-- [GMX V1 AUM Manipulation](./gma-aum-jul25-hack)
-- [KiloEx Forwarder and Price Manipulation](./kiloex-price-manipulation-hack)
-- [Vicuna LP Token Valuation](./vicuna-finance-hack)
-- [Cream Vault-Share Valuation](./cream-finance-2)
-
-## Solvency and operation results
-
-- [Abracadabra Cook Solvency Flag](./abracadabra-hack-3)
-- [Euler Donation and Account Health](./euler-finance-donation-hack)
-- [Visor Unbacked Share Minting](./visor-finance-unrestricted-mint)
+| Domain | Choose when you need to inspect | Cases |
+| --- | --- | --- |
+| Cross-chain verification | Message configuration and verification boundaries | [KelpDAO / rsETH](./kelpdao-rseth-layerzero-configuration) |
+| Authority and configuration | Signer, ownership, or upgrade-control failures | [Drift](./drift-security-council-takeover), [Bybit](./bybit-safe-ui), [Radiant](./hack1-radiant-capital), [UxLink](./uxlink-multisig-hack) |
+| Accounting and rounding | Share, debt, reward, or pool accounting failures | [Balancer](./balancer-v2-stable-rate-exploit), [Bunni](./bunni-xyz-rounding-error), [Abracadabra rounding](./abracadabra-rounding-error), [Vestra](./hack2-vestra-dao), [Compound](./compound-upgrade-bug), [GMX V2](./abracadabra-gmx-v2-exploit), [First depositor](./first-depositor) |
+| Oracle and valuation | Price, AUM, LP-token, or vault-share valuation | [GMX V1](./gma-aum-jul25-hack), [KiloEx](./kiloex-price-manipulation-hack), [Vicuna](./vicuna-finance-hack), [Cream](./cream-finance-2) |
+| Solvency and operation results | Health, solvency flags, or unbacked issuance | [Abracadabra Cook](./abracadabra-hack-3), [Euler](./euler-finance-donation-hack), [Visor](./visor-finance-unrestricted-mint) |
 
 ## Evidence required for a prevention claim
 
-Record the source chain and block, affected contract revisions, assertion code and specification, CLI/runtime versions, covered call paths, replay result, and legitimate counterexamples. Then verify deployment routing and control authority. Passing a historical replay alone does not establish live protection.
+For a prevention claim, record the source chain/block, contract revisions, assertion code/specification, CLI/runtime versions, covered paths, replay result, and legitimate counterexamples; then verify routing and control authority. A historical replay alone does not establish live protection.
 
 <span id="cross-chain-runtime-and-operational-risk" />
 

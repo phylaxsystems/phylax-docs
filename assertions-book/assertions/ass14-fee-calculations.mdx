@@ -18,11 +18,13 @@ Replace both slots, the flag decoding, and the allowed values. Confirm the fee d
 
 ## Scenarios
 
-| Transaction | Result |
-| --- | --- |
-| Stable pool stores 15 | Accepted |
-| Stable pool stores 30 | Rejected |
-| Volatile pool stores 30 but sends fees to the wrong recipient | Accepted by this configuration check |
+| Pool type | Raw stored fee | Configuration result | Not checked here |
+| --- | ---: | --- | --- |
+| Stable | `15` | Accepted | Fee calculation and recipient |
+| Stable | `30` | Rejected | Fee calculation and recipient |
+| Volatile | `30` | Accepted | Recipient and fee distribution |
+
+The last row remains accepted even if the recipient is wrong: this assertion checks only the raw allowlist and pool-type flag.
 
 ## Coverage limits
 

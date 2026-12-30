@@ -18,7 +18,18 @@ An assertion can compare a transaction's financial result with an independently 
 | Lender withdrawals | Assets paid respect lender entitlements, available reserves, and queue rules. | Valid settlements, repayments, and wind-down behavior need explicit treatment; a blanket outflow restriction can block them. |
 | Administrative changes | Only approved ownership, implementation, or configuration transitions are allowed. | Check every relevant write when temporary changes are forbidden; checking only final state can miss a change that is restored. |
 
-For example, if debt falls by 100 units but only 80 units of repayment arrive and no loss is recognized, the unexplained difference is 20 units. A simultaneous 20-unit lender deposit should not make that repayment valid. The assertion needs to distinguish those flows rather than compare only the pool's total balance.
+<Frame caption="A lender deposit does not cover a repayment shortfall. All amounts use the same asset units; no loss is recognized.">
+  <img src="/images/policy-repayment-shortfall.svg" alt="Debt falls by 100 units, but repayment contributes only 80, leaving a 20-unit shortfall. A separate lender deposit of 20 makes aggregate inflow 100 without satisfying the repayment rule." />
+</Frame>
+
+| Flow | Units | Counts toward this repayment? |
+| --- | ---: | --- |
+| Borrower debt reduction | 100 | Amount to explain |
+| Fresh repayment assets | 80 | Yes: 20 units remain unexplained |
+| Separate lender deposit | 20 | No |
+| Recognized loss | 0 | No loss offsets the shortfall |
+
+Aggregate inflow is `80 + 20 = 100`, but the repayment still fails the rule. The assertion must distinguish those flows.
 
 For a redemption promising 100 units, delivery of 99 units violates that quote even if the contract successfully burned the shares. Conversely, observing the recipient with fewer than 100 units at transaction end is insufficient if the recipient received the full amount and then spent it. The [execution model](./execution-model) and [call-frame context](./use-case-mappings/call-frame-context) explain the available observation boundaries.
 
@@ -36,20 +47,24 @@ For external APIs, private data, cross-chain state, and reused assertions, see [
 
 Thresholds balance permitted activity against the failure you want to contain. A historical replay without rejected transactions is useful evidence for that sample; it does not guarantee that future legitimate activity will pass.
 
-Keep these measurements separate:
+Use one calibration record for each policy:
 
-- A configured false-positive target is a calibration choice. Report the observed rate on labeled legitimate activity, with the time range and population tested.
-- An unlabeled historical flag rate counts flagged samples; it cannot establish that every flag was a false positive.
-- Detection rate requires labeled attacks or defined adversarial scenarios. Without them, normal-traffic replay does not establish attack detection.
-- A policy violation, an assertion execution error, and an incorrectly rejected legitimate operation need different investigation and remediation.
-
-A [cumulative-flow circuit breaker](../assertions-book/assertions/circuit-breakers) limits the configured flow over its rolling window. It does not impose a lifetime loss cap: repeated withdrawals can occur as the window advances, and replenishment can permit further outflow depending on the rule. Record the window, units, aggregation scope, and treatment of deposits in the specification.
-
-Compare the remaining permitted outflow with actual liquid reserves as well as total assets or lender supply. A limit that rarely flags historical activity can still permit most available cash to leave. If separate budgets cover different kinds of withdrawals, evaluate their combined allowance.
+- Record the false-positive target and observed rate on **labeled legitimate activity**, including its time range and population. An unlabeled historical flag rate cannot establish false positives.
+- Measure detection with labeled attacks or defined adversarial scenarios. Normal-traffic replay alone does not establish attack detection.
+- Classify each finding as a policy violation, assertion execution error, or incorrectly rejected legitimate operation before choosing remediation.
+- For a [cumulative-flow circuit breaker](../assertions-book/assertions/circuit-breakers), record window, units, aggregation scope, and treatment of deposits. A rolling-window limit is not a lifetime loss cap: later windows and replenishment can permit more outflow.
+- Compare remaining and combined withdrawal budgets with liquid reserves, total assets, and lender supply. A low historical flag rate can coexist with permission to withdraw most available cash.
 
 ## Exceptions and Remaining Allowance
 
-For a gross-outflow limit of 10 units per window with 8 units already counted, 2 units remain available. A further 3-unit withdrawal exceeds the limit, while a 1-unit withdrawal stays within it, assuming no buckets expire and no other rules fail. The limit can therefore permit some harmful activity below the remaining allowance. Whether it would stop a particular incident requires replaying that incident with the actual prior window state and policy.
+For a gross-outflow limit of 10 units with 8 already counted, the remaining allowance is `10 − 8 = 2`. Each row below starts from that same window state; assume no buckets expire and no other rules fail.
+
+| Next withdrawal | New counted outflow | Limit result |
+| --- | --- | --- |
+| 1 unit | 9 units | Within the 10-unit limit |
+| 3 units | 11 units | Exceeds the 10-unit limit |
+
+A limit can still permit harmful activity within the remaining allowance. Replay an incident with the actual prior window state to establish whether it would be stopped.
 
 Approving a legitimate large operation and excluding it from accounting are different changes. If an approved withdrawal remains counted, later withdrawals can still exceed the limit. Excluding it changes the measured flow; resetting the counter can grant additional allowance to unrelated operations. Define and test exception authorization, expiry, accounting, and subsequent ordinary activity together. A [transaction approval](./faq#can-i-greenlight-a-false-positive-with-one-click-slack-or-a-passkey) is not an implicit counter reset.
 

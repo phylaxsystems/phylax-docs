@@ -5,7 +5,24 @@ description: 'External data, cross-chain state, private information, cumulative 
 
 A policy describes a condition that a transaction must satisfy. Its assertion checks that condition using the transaction's execution and the data available to PhEVM. For example, a lending policy can check that a withdrawal leaves enough assets to cover liabilities.
 
-The useful starting question is: **what evidence would distinguish an allowed operation from the failure we want to stop?** The answer determines both the assertion and its inputs.
+Start with the evidence that distinguishes allowed operations from the failure to stop; it determines the assertion and its inputs.
+
+## Select an evidence source
+
+```mermaid title="Choose an input for a policy"
+flowchart TD
+    accTitle: Choose an input for a policy
+    accDescr: Start with local transaction data, then choose a supported signal when the observation is available; if no supported source covers the requirement, qualify or redesign the policy.
+    NEED[Needed fact] --> LOCAL{Local state?}
+    LOCAL -->|Yes| API[Choose API and boundary]
+    LOCAL -->|No| SUPPORTED{Supported signal or onchain data?}
+    SUPPORTED -->|Yes| QUALIFY[Document authority, freshness, and outage policy]
+    SUPPORTED -->|No| REDESIGN[Redesign scope or establish trusted data]
+    CROSS[Cross-chain or private state] -.-> QUALIFY
+    CROSS -.-> REDESIGN
+```
+
+Do not treat an external HTTP request as an assertion input. The source and its authority, freshness, meaning and correction path must be documented.
 
 ## Transaction State, Calls, and Mappings
 
@@ -13,7 +30,7 @@ Assertions can inspect transaction state, call inputs, logs, storage changes, an
 
 The trigger and observed contract determine coverage for a wrapper or indirect call. Solidity internal functions are not separate EVM calls, so call triggers belong on external entry points. Delegatecalls also require care about the address whose storage changes. See [Triggers](./triggers) and [Call Frame Context](./use-case-mappings/call-frame-context).
 
-Assertions can read known mapping keys or use [Modified Keys](./use-case-mappings/modified-keys) to inspect keys touched by the transaction. Solidity mappings do not expose a list of every account, so these checks operate on known or modified keys.
+Solidity mappings do not list every account. Assertions can read known keys or use [Modified Keys](./use-case-mappings/modified-keys) to inspect keys touched by the transaction.
 
 ## External APIs, Oracles, and Risk Feeds
 
@@ -42,19 +59,19 @@ This is separate from a guard's Registry-read failure or block-gap fallback. If 
 
 ### Updating an Allowlist
 
-An allowlist update changes the input data read by the assertion. Onchain allowlists can be updated programmatically through their own authorized contracts. Changing assertion code or constructor parameters follows the [policy release lifecycle](./managing-policy-deployments). Those are different kinds of updates.
+Update onchain allowlist data programmatically through its authorized contract. Changes to assertion code or constructor parameters instead follow the [policy release lifecycle](./managing-policy-deployments).
 
-<span id="cross-chain-and-offchain-assets" />
-
-## Cross-Chain Assets and Global Solvency
+<Accordion title="Cross-chain assets and global solvency" id="cross-chain-and-offchain-assets">
+<span id="cross-chain-assets-and-global-solvency" />
 
 An assertion observes the execution state supplied by its network integration. Positions on another chain, in a custodian's books, or in a centralized exchange account need an authenticated representation in that state. A global solvency rule depends on how that representation stays current and reconciles with the original positions.
 
 The same distinction applies to contagion protection. A rule can restrict exposure to another protocol when an observable condition changes, such as a price deviation or a published risk signal. It needs that signal in time to affect the candidate transaction. Token quantity, backing, and market value are separate inputs to that assessment.
 
 Coverage follows the protected contracts. Transfers to an EOA or offchain custodian move funds beyond that boundary; later movements need their own contract or issuer controls. Each chain also needs its own [enforcement integration](./l2-integrations/overview).
+</Accordion>
 
-## Private State, TEEs, and Relayers
+<Accordion title="Private state, TEEs, and relayers" id="private-state-tees-and-relayers">
 
 Checks can use information visible to the execution environment. Encrypted balances or private positions need an approved disclosure or verifiable representation before a policy can reason about them. A zero-knowledge proof exposes its specified statement through a verifier while keeping the underlying data private.
 
@@ -63,18 +80,21 @@ A signature from an approved key proves use of that key. To distinguish an appro
 For relayers, smart accounts, and privacy systems, the transaction sender may differ from the user or asset owner. An identity rule therefore needs the authenticated participant associated with the operation. These integrations need a policy tailored to the data they expose.
 
 Assertion confidentiality is separate from transaction privacy. Ethereum assertion creation data is published in registration events; see [Assertion Data Availability](./assertion-da). Project access controls govern platform information; the registered code is public onchain.
+</Accordion>
 
-## Cumulative Limits and Split Transactions
+<Accordion title="Cumulative limits and split transactions" id="cumulative-limits-and-split-transactions">
 
 A per-transaction limit can allow an attacker to split an operation into smaller transfers. A [cumulative-flow circuit breaker](../assertions-book/assertions/circuit-breakers) instead accounts for activity across its configured rolling window. It needs the history and accounting supported by that pattern; ordinary local variables in an assertion are not a persistent counter across transactions.
 
 Aggregation can apply per account, asset, vault, or protocol. That choice determines which operations share a budget. For example, a factory with permissionless pool creation needs a way to keep an unrelated pool from consuming another vault's allowance. [Policy Design](./policy-design) covers this scope, thresholds, and exception accounting; [Testing Assertions](./testing-assertions) covers repeated transfers, boundaries, and batches.
+</Accordion>
 
-## Numeric Tolerances and Legitimate Activity
+<Accordion title="Numeric tolerances and legitimate activity" id="numeric-tolerances-and-legitimate-activity">
 
 Interest accrual, rounding, fees, and share conversions can produce small differences between mathematically equivalent quantities. The policy's units, rounding direction, and tolerance need to match the protocol calculation. Boundary amounts and low liquidity are particularly relevant to liquidations and emergency withdrawals.
 
 A useful tolerance accommodates expected arithmetic differences while preserving the rule's intended limit. [Testing Assertions](./testing-assertions) and [Backtesting](./backtesting) show how to compare calculations and exercise allowed and violating cases.
+</Accordion>
 
 ### Example: Comparing Settlement Price with NAV per Share
 

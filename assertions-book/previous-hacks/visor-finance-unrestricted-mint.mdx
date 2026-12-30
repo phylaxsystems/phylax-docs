@@ -17,6 +17,20 @@ For balances `B` and supply `S`, preserving the pre-deposit ratio means `B_after
 
 For example, starting with 100 assets and 100 shares, minting another 100 shares without receiving assets leaves only 0.5 assets per share. The example rejects both the missing asset increase and the dilution.
 
+```mermaid title="Visor Unbacked Share Minting"
+---
+title: Unbacked share mint
+---
+flowchart TB
+accTitle: Unbacked share mint
+accDescr: A historical attacker-controlled transfer implementation succeeds without moving assets; separate proposed balance and dilution checks reject the resulting state.
+H[Historical attacker-controlled transfer] --> N[No custody asset increase]
+N --> M[Reward shares minted]
+M --> D[Assets per share falls]
+B[Saved custody balances and share supply] --> C[Proposed backing and dilution checks]
+C --> R[Proposed reject or allow]
+```
+
 ## Assertion Example
 
 ```solidity

@@ -22,6 +22,21 @@ A transaction-end-only test can inspect the wrong state: liquidation has already
 
 There is no `getModifiedAccounts` cheatcode. The donating account is derived from each call's caller and Euler subaccount ID, using Euler's XOR subaccount convention, then queried through the Exec liquidity view.
 
+```mermaid title="Euler Donation and Account Health"
+---
+title: Donation before liquidation check
+---
+flowchart TB
+accTitle: Donation before liquidation check
+accDescr: The historical donation reduces collateral before later liquidation; a separate proposed check derives the caller from saved input and evaluates post-donation liquidity.
+H[Historical attacker and subaccount] --> D[donateToReserves]
+D --> C[Collateral falls without required health check]
+C --> L[Later liquidation changes accounts]
+I[Saved donation input] --> P[Proposed XOR caller/subaccount derivation]
+P --> Q[Proposed post-call liquidity check]
+Q --> R[Proposed allow or reject]
+```
+
 ## Assertion Example
 
 ```solidity

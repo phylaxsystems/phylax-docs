@@ -3,55 +3,64 @@ title: 'How to Plan an L2 Integration'
 description: 'High-level integration path for networks and sequencers adopting the Credible Layer'
 ---
 
-Plan an embedded assertion-library integration in the sequencer's block-building pipeline. The sequencer fills the builder role: it executes candidates, enforces assertions on their effects, and decides what to include. Each L2 needs its own coverage and failure policy.
+L2 sequencer, infrastructure, and security teams: plan an embedded assertion-library integration in the sequencer's block-building pipeline. The sequencer fills the builder role: it executes candidates, enforces assertions on their effects, and decides what to include. Each L2 needs its own coverage and failure policy.
+
+<span id="who-this-is-for" />
 
 This is an integration planning guide, not a declaration of support for every L2 client. Confirm the client revision and supported assertion specification before implementation.
 
 Ethereum block builders should use [For Ethereum Builders](../ethereum-builder-integration).
 
-## Who This Is For
-
-L2 sequencer, infrastructure, and security teams.
-
 ## High-Level Flow
 
-```mermaid
----
-title: Network Integration Flow
----
-flowchart LR
-  Users[Users + Applications] --> RPC[Network RPC]
-  System[Bridge, System, or Delayed Queues] --> Policy[Integration Policy]
-  RPC --> Policy
-  Policy --> Builder[Block Builder or Sequencer]
-  Builder --> Enforcer[Embedded Assertion Enforcement]
-  Enforcer --> Report[Assertion Result]
-  Report --> Decision[Sequencer Inclusion Decision]
-  Policy --> Decision
-  Decision -->|eligible under source and mode policy| Block[Block Candidate]
-  Decision -->|exclusion permitted and required| Drop[Excluded Candidate]
-  State[Assertion Assignments and Effective Times] -.-> Enforcer
-  DA[Assertion DA] -.-> Enforcer
+```mermaid title="Source policy and inclusion decision"
+flowchart TB
+    accTitle: Source policy and inclusion decision
+    accDescr: User RPC and bridge, system or delayed inputs enter source-specific policy. The sequencer supplies candidates to enforcement and applies the result together with that policy, admitting eligible candidates or excluding only when permitted and required.
+    U["Users and applications"] --> RPC["Network RPC"]
+    RPC --> P["Transaction-source policy"]
+    S["Bridge / system / delayed sources"] --> P
+    P --> B["Builder or sequencer"]
+    B --> E["Embedded assertion enforcement"]
+    E -->|Result| D{"Sequencer inclusion decision"}
+    P -->|Source and mode rules| D
+    D -->|Eligible under policy| C["Block candidate"]
+    D -->|Exclusion permitted and required| X["Excluded candidate"]
+```
+
+```mermaid title="Enforcement data inputs"
+flowchart TB
+    accTitle: Enforcement data inputs
+    accDescr: Assignments and effective times identify active policies. Assertion DA supplies artifacts to enforcement; neither input replaces transaction-source inclusion policy.
+    A["Assignments and effective times"] --> E["Embedded assertion enforcement"]
+    DA["Assertion DA"] --> E
 ```
 
 ## Integration Surfaces
 
-Networks provide the following integration surfaces:
+Record the integration contract in these two tables. The source matrix below owns hook placement and inclusion decisions; this table owns shared dependencies and operations.
 
-- **Block-building hook**: the block builder or sequencer invokes the assertion library within its execution pipeline before including a transaction
-- **Transaction-source policy**: the integration defines how user-submitted, system-originated, bridge-originated, delayed, or forced-inclusion-style transaction paths are covered by enforcement
-- **Result routing**: enforcement results are routed back into the block-building or sequencing policy that decides whether a candidate transaction can be included
-- **Assertion-state access**: the enforcer consumes assertion assignments and their effective times from the deployment's on-chain state, such as the State Oracle; this is separate from Ethereum's Credible Registry block markers
-- **Assertion data access**: identify where the enforcer obtains bytecode for its local Assertion Store. [Linea](./architecture-linea) uses the offchain Assertion DA service.
-- **Operational monitoring**: invalidations, assertion status, alerting, and audit-log events are surfaced via the Phylax platform
+| Surface | Decision and evidence to record |
+| --- | --- |
+| Assignment state | Source of active assignments and the times when they take effect, such as the deployment's State Oracle. Ethereum Credible Registry block markers are not this state. |
+| Assertion artifacts | Source of bytecode for the local Assertion Store. [Linea](./architecture-linea) uses offchain Assertion DA. |
+| Continuity | Behavior during maintenance, dependency failures, and enforcement timeouts. |
+| Bounded work | Admission review, trigger scope, and [runtime limits](../assertion-enforcer#production-admission-and-resource-limits). |
+| Monitoring | Platform invalidations, assertion status, alerting, and audit-log events; name the response owner. |
 
 ## Integration Policy Decisions
 
 ### Transaction Source Coverage
 
-For each transaction source, record the enforcement boundary, inclusion rules, timeout behavior, and invalidation metadata. Include bridge, system, delayed, and forced-inclusion transactions.
+Complete this matrix for the target network; “record” fields require a deployment decision, not a default permission to exclude.
 
-If a response window exists, define the protocol actions it permits before inclusion.
+| Source | Enforcement boundary | Inclusion / exclusion rule | Timeout or failure policy | Owner and validation evidence |
+| --- | --- | --- | --- | --- |
+| User RPC | Record hook and covered calls | Record effective mode and inclusion conditions | Record behavior | Name owner; link test |
+| Bridge or system | Record source-specific hook | Record protocol constraints | Record behavior | Name owner; link test |
+| Delayed or forced inclusion | Record boundary and response window | Record permitted actions before mandatory inclusion | Record deadline and expiry behavior | Name owner; link test |
+
+Keep assignment/effective-time access and artifact preparation separate from the source policy. An Ethereum Credible Registry marker is not a substitute for L2 assignment state.
 
 ### Bounded Response Windows
 
@@ -66,12 +75,10 @@ Cache repeated invalid submissions or use short-lived fingerprints and sender bu
 - The embedded enforcer runs within the block-building pipeline; assertion acceptance is an inclusion policy, not a new consensus rule
 - Enforcement is deterministic for the same assertion, state, and execution context
 - Protocol teams choose Alerting or Enforcement mode; the integration applies the effective assertion state and its transaction-source policy. An Alerting failure does not exclude a live transaction
-- Network operators define continuity behavior for maintenance windows, degraded dependencies, and enforcement timeouts
-- Production integrations keep assertion work bounded through admission review, trigger scoping, runtime limits, and operational monitoring
 
 ## Review the Integration Plan
 
-Record the covered transaction sources, enforcement boundaries, timeout decisions, supported assertion specification, and operational owners. Review them with Phylax before implementation. Confirm the network-specific policy-management and investigation workflow; the main platform guides describe Ethereum.
+Review the completed source matrix, supported assertion specification and integration surfaces with Phylax before implementation. Confirm the network-specific policy-management and investigation workflow; the main platform guides describe Ethereum.
 
 ## Next Steps
 

@@ -17,6 +17,23 @@ The assertion ignores the internal flag and evaluates the caller's position at t
 
 For each caller with debt, the permitted collateral amount must cover the debt valued at that rate. Iterating all calls avoids the previous fragment's mistake of checking only the first caller in a transaction.
 
+```mermaid title="Abracadabra Cook Solvency Flag"
+---
+title: Per-caller post-cook solvency check
+---
+flowchart TB
+accTitle: Per-caller post-cook solvency check
+accDescr: The historical cook operation is separate from a proposed check that reads saved callers and evaluates debt and collateral after the call.
+H[Historical cook callers] --> S[Cauldron and BentoBox state]
+I[Saved cook inputs] --> C[Proposed caller loop]
+S --> C
+C --> D[Round debt up]
+D --> R[Apply collateralization ratio]
+R --> Q{Caller solvent?}
+Q -->|Yes| P[Proposed control passes]
+Q -->|No| X[Proposed control rejects]
+```
+
 ## Assertion Example
 
 ```solidity

@@ -17,6 +17,21 @@ Event signatures and layouts differ from function selectors. The example inspect
 
 Set `reader` to the deployed price oracle and `query` to the calldata for its market-price getter. Attach the assertion to that market and select `borrow(uint256)`. The pre-call snapshot detects a price raised earlier in the same transaction, even if it is restored after borrowing.
 
+```mermaid title="Cream Vault-Share Valuation"
+---
+title: Vault donation and collateral valuation
+---
+flowchart TB
+accTitle: Vault donation and collateral valuation
+accDescr: The historical donation raises assets per share and reported collateral value; a separate proposed reader bounds the configured price around borrow.
+H[Historical leveraged vault shares] --> D[Direct donation]
+D --> V[Assets per share rises]
+V --> L[Reported lending collateral rises]
+L --> B[Borrow available assets]
+S[Saved price snapshots around borrow] --> C[Proposed deviation bound]
+C --> R[Proposed allow or reject]
+```
+
 ## Assertion Example
 
 ```solidity

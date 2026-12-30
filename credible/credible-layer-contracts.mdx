@@ -167,6 +167,13 @@ Configuration is stored at the `CredibleProxy` address. Its admin must call that
 
 Keep `queueNonCredibleCalls` false unless the application explicitly supports deferred calls. When true, a disallowed guarded call with no ETH emits `CredibleCallQueued` and returns success with no state effect or return data. A retry executes as the resubmitter, not the original caller. There is no onchain queue, deduplication, or automatic retry. Contract callers can mistake the successful return for a completed action.
 
+| Queue setting and outcome | What the caller must verify |
+| --- | --- |
+| `queueNonCredibleCalls = false` | The guarded call follows the normal rejection path; treat a failed submission as not executed. |
+| `queueNonCredibleCalls = true`, disallowed call with no ETH | `CredibleCallQueued` and a successful return do **not** prove execution: no state effect or return data is produced, and any retry is a new attempt by the resubmitter. |
+
+Use the [transaction outcome guidance](./transaction-experience#pending-excluded-and-reverted) to distinguish pending, excluded, reverted, and completed operations before updating application state.
+
 See the [proxy integration reference](https://github.com/phylaxsystems/credible-layer-contracts/blob/aee1973c540f397a753a41ad5db7bfce10b902f2/docs/ethereum/CREDIBLE_PROXY.md) for installation and configuration details.
 
 ### Assertion Adapter

@@ -26,6 +26,19 @@ Call context identifies the function call that dispatched an assertion. Use its 
 
 ## Snapshot Selection
 
+```mermaid title="Snapshots around a matched call"
+flowchart TB
+    accTitle: Snapshots around a matched call
+    accDescr: Transaction start precedes callStart. The protected call can make nested calls; their effects are included at callEnd. Transaction end can include later operations. These are recorded snapshots, not assertion callbacks.
+    T[Transaction start] --> S[callStart: before matched call]
+    S --> C[Matched external call]
+    C --> N[Nested calls]
+    N --> E[callEnd: includes nested effects]
+    E --> F[Later operations, then transaction end]
+```
+
+The assertion reads these **recorded snapshots**. The labels do not imply that it runs as a callback inside the protected call.
+
 | Boundary | `forkType` | `callIndex` |
 | --- | --- | --- |
 | Before the matched call | `2` | `context().callStart` |

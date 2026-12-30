@@ -13,7 +13,12 @@ GMX V1 valued GLP using assets under management, including the effect of global 
 
 Reentrancy exposed a window in which position accounting used for valuation was inconsistent. The attacker could move through that window, affect the apparent value of GLP, and redeem against the inflated value. The relevant failure was the accounting state visible during the callback; accepting a contract caller is not itself a vulnerability.
 
-<img src="/images/gmx-aum-hack-screenshot-getAum-func.png" alt="GMX AUM calculation and global-short accounting" />
+| Global-short state | AUM contribution |
+| --- | --- |
+| Shorts lose | The pool's claim against the short position can increase AUM. |
+| Shorts profit | The liability can reduce AUM. |
+
+Position sizes and average prices must be consistent in either case. The 500-bps value below is a proposed policy bound, not a measured operating limit.
 
 The example reads `getAumInUsdg(true)` on the configured GLP manager, both before and after each selected value-sensitive operation. Set `query` to `abi.encodeWithSignature("getAumInUsdg(bool)", true)` and `operation` to the deployed mint/redemption entry point. A 500-bps bound represents a proposed 5% policy, not a measured normal-operation limit.
 

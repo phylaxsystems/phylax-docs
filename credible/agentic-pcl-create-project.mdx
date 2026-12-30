@@ -1,6 +1,6 @@
 ---
 title: 'Create a Policy Project with an AI Agent'
-description: 'Guide an AI coding agent through creating and testing a Credible Layer assertion project'
+description: 'Create and test a local assertion project with an AI coding agent.'
 ---
 
 Use `pcl-assertion-workflow` to create and test an assertion project in your protocol repository.
@@ -12,112 +12,112 @@ Use `pcl-assertion-workflow` to create and test an assertion project in your pro
 - A Foundry-based protocol repository
 - Agreed policy requirements and review responsibilities
 
-## 1. Start the agent in the protocol repository
+<Steps>
+  <Step title="Start the agent in the protocol repository" titleSize="h2" id="1-start-the-agent-in-the-protocol-repository">
+    Start in the protocol repository. Keep deployment credentials out of this local task.
 
-Give the agent access to the repository that contains the protocol contracts. Do not give it deployment credentials for this task; project creation and testing are local operations.
+    Ask it to inspect the existing Foundry configuration, dependency layout, contracts, tests, and policy or invariant documentation before proposing changes.
+  </Step>
+  <Step title="Request the project" titleSize="h2" id="2-request-the-project">
+    Use a prompt like this:
 
-Ask it to inspect the existing Foundry configuration, dependency layout, contracts, tests, and policy or invariant documentation before proposing changes.
+    ```text
+    Use the pcl-assertion-workflow skill to create a Credible Layer assertion
+    project in this repository.
 
-## 2. Request the project
+    The policy requirements approved by our team are in: <path>
+    The protected contracts are: <contract paths or names>
 
-Use a prompt like this:
+    Before editing:
+    1. Inspect the repository and current Foundry configuration.
+    2. Map the failure scenarios and policy requirements to assertion checks,
+       including the required observations, boundaries, and legitimate exceptions.
+    3. Propose the smallest project structure and test plan.
+    4. Ask before making any choice that changes the intended policy.
 
-```text
-Use the pcl-assertion-workflow skill to create a Credible Layer assertion
-project in this repository.
+    Create the assertion contracts, focused positive and negative tests, required
+    Foundry profiles, remappings, and assertions/credible.toml. Run the relevant
+    pcl tests and report the exact results.
 
-The policy requirements approved by our team are in: <path>
-The protected contracts are: <contract paths or names>
+    Do not authenticate, create platform resources, or deploy anything.
+    ```
+  </Step>
+  <Step title="Review the proposed policy checks" titleSize="h2" id="3-review-the-proposed-policy-checks">
+    <span id="3-review-the-proposed-invariants" />
 
-Before editing:
-1. Inspect the repository and current Foundry configuration.
-2. Map the failure scenarios and policy requirements to assertion checks,
-   including the required observations, boundaries, and legitimate exceptions.
-3. Propose the smallest project structure and test plan.
-4. Ask before making any choice that changes the intended policy.
+    Before implementation, review each proposed assertion:
 
-Create the assertion contracts, focused positive and negative tests, required
-Foundry profiles, remappings, and assertions/credible.toml. Run the relevant
-pcl tests and report the exact results.
+    - **Coverage:** which security property the assertion checks beyond the protocol’s existing checks, and which contracts and state changes it covers.
+    - **Observations:** which state, calls, or logs it needs, and when it reads them.
+    - **Triggers:** which activity should cause the assertion to run, limited to what the check needs.
+    - **Tests:** cases that run the check and demonstrate both passing and failing results.
 
-Do not authenticate, create platform resources, or deploy anything.
-```
+    If a policy requirement is ambiguous, refine it before the agent writes Solidity.
+  </Step>
+  <Step title="Review the generated project" titleSize="h2" id="4-review-the-generated-project">
+    Follow the host repository structure. A typical project contains:
 
-<span id="3-review-the-proposed-invariants" />
+    ```text
+    assertions/
+    ├── credible.toml
+    ├── src/
+    │   └── ExampleAssertion.a.sol
+    └── test/
+        └── ExampleAssertion.t.sol
+    ```
 
-## 3. Review the proposed policy checks
+    The agent may also update `foundry.toml`, `remappings.txt`, or dependency files. Review those changes for overlap with existing profiles and remappings.
+  </Step>
+  <Step title="Verify the project" titleSize="h2" id="5-verify-the-project">
+    Give the agent this verification prompt:
 
-Before allowing implementation, confirm that each proposed assertion:
+    ```text
+    Run the complete assertion test suite through pcl, not Forge alone. Report the
+    exact command, exit status, passing and failing tests, and any warnings. Do not
+    continue to deployment.
+    ```
 
-- Protects a security-relevant property
-- Uses the state, calls, or logs needed to check the policy, with explicit observation boundaries
-- Adds coverage beyond checks already enforced by the protocol
-- Names the contracts and state transitions it covers
-- Has a narrow trigger strategy
-- Can be exercised by both passing and failing tests
+    Review the test output and ask the agent to summarize:
 
-If a policy requirement is ambiguous, refine it before the agent writes Solidity.
+    - Which assertion functions executed
+    - Which protected calls were tested
+    - How each negative test proves the assertion invalidates a transaction
+    - Any policy requirement or execution path that remains untested
 
-## 4. Review the generated project
+    <Warning>
+    Passing tests do not prove that the chosen policy is correct or complete. Review the assertion logic and threat model before moving to deployment.
+    </Warning>
+  </Step>
+  <Step title="Prepare for deployment" titleSize="h2" id="6-prepare-for-deployment">
+    Review the implementation and test evidence against your requirements. Before deployment:
 
-Follow the host repository structure. A typical project contains:
+    - Commit or otherwise preserve the reviewed local changes
+    - Confirm that `assertions/credible.toml` names every protected contract and assertion
+    - Decide on the Alerting or Enforcement environment
+    - Choose the target network for the release: record its name and chain ID, platform URL, and RPC endpoint
+    - Identify the Protocol Manager wallet for that network; assign it after platform project creation and before release creation
 
-```text
-assertions/
-├── credible.toml
-├── src/
-│   └── ExampleAssertion.a.sol
-└── test/
-    └── ExampleAssertion.t.sol
-```
+    Carry the network into the deployment request:
 
-The agent may also update `foundry.toml`, `remappings.txt`, or dependency files. Review those changes for overlap with existing profiles and remappings.
+    - **New project:** pass the selected chain ID through `pcl deploy --chain-id <chain-id>`.
+    - **Existing project:** the CLI reads its chain from the platform; verify it matches your choice.
 
-## 5. Verify the project
+    Platform login, Alerting/Enforcement environment, and project chain are separate choices.
 
-Give the agent this verification prompt:
+    Before creating the release, ask the agent to confirm:
 
-```text
-Run the complete assertion test suite through pcl, not Forge alone. Report the
-exact command, exit status, passing and failing tests, and any warnings. Do not
-continue to deployment.
-```
+    ```text
+    Selected network: <network name and chain ID>
+    Target platform: <platform URL>
+    RPC: <RPC endpoint or approved configuration reference>
+    Project: <existing project ID, or new project name>
+    Environment: <alerting or production> # Alerting or Enforcement
 
-Review the test output and ask the agent to summarize:
+    Confirm the project chain, RPC chain, protected contract addresses, and Protocol
+    Manager wallet all match this network. Use the selected chain ID when creating
+    a new project. Do not create the release if any of these values disagree.
+    ```
 
-- Which assertion functions executed
-- Which protected calls were tested
-- How each negative test proves the assertion invalidates a transaction
-- Any policy requirement or execution path that remains untested
-
-<Warning>
-Passing tests do not prove that the chosen policy is correct or complete. Review the assertion logic and threat model before moving to deployment.
-</Warning>
-
-## 6. Prepare for deployment
-
-Review the implementation and test evidence against your requirements. Before deployment:
-
-- Commit or otherwise preserve the reviewed local changes
-- Confirm that `assertions/credible.toml` names every protected contract and assertion
-- Decide on the Alerting or Enforcement environment
-- Choose the target network for the release: record its name and chain ID, platform URL, and RPC endpoint
-- Identify the Protocol Manager wallet for that network; assign it after platform project creation and before release creation
-
-Carry the network choice into the deployment request. For a new project, pass the selected chain ID through `pcl deploy --chain-id <chain-id>`. For an existing project, the CLI reads its chain from the platform; verify that the project belongs to the network you selected. A platform login and the Alerting/Enforcement environment are separate from choosing the project's chain.
-
-Before creating the release, ask the agent to confirm:
-
-```text
-Selected network: <network name and chain ID>
-Target platform: <platform URL>
-RPC: <RPC endpoint or approved configuration reference>
-Project: <existing project ID, or new project name>
-Environment: <alerting or production> # Alerting or Enforcement
-
-Confirm the project chain, RPC chain, protected contract addresses, and Protocol
-Manager wallet all match this network. Use the selected chain ID when creating
-a new project. Do not create the release if any of these values disagree.
-```
-
-Continue with [Deploy Policies with an AI Agent](./agentic-pcl-deploy).
+    Continue with [Deploy Policies with an AI Agent](./agentic-pcl-deploy).
+  </Step>
+</Steps>

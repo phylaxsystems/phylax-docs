@@ -5,50 +5,52 @@ description: 'Find the guides for preparing, reviewing, deploying, and operating
 
 Use the [Phylax platform](https://ethereum.phylax.systems) to review circuit breakers, authorize changes, and investigate assertion failures.
 
-<Tip>
-Interested in deploying policies? Phylax engineering support helps you define, implement, test, and deploy them. This support is included in the price of enforcement. [Work with our engineers](./work-with-phylax) to get started.
-</Tip>
+[Engineering support](./work-with-phylax) is included in enforcement pricing. Your FDE helps define, test, and deploy policies.
 
-Create your project first. Assign its Protocol Manager when you are ready to prepare a release, before creating that release; manager assignment is not part of initial project creation.
+Create a project, then assign its Protocol Manager **before creating the first release**.
 
-<Frame caption="Your project overview shows releases, contracts, and assertion status">
+<Frame caption="Check release state, environment, and assertion status separately.">
   <img src="/images/platform/project-overview.png" alt="Project overview showing the Protocol Manager, Ethereum network, active release, contracts, and enforced assertions" />
 </Frame>
 
+| Field | Check |
+| --- | --- |
+| Release **Active / Inactive** | [When assertions start and stop applying](./managing-policy-deployments). |
+| **Production** | UI label for Enforcement; [confirm the selected mode](./deploy-assertions-dapp#step-5-authorize-deployment). |
+| Assertion **Enforced** | [The assertion and its linked contract](./managing-your-circuit-breakers#check-active-policies). |
+
 ## Prepare and Manage Releases
 
-Choose the guide for the release or signing decision you need to make.
-
 <CardGroup cols={2}>
-  <Card title="Assign a protocol manager" icon="wallet" href="./assign-protocol-manager">
+  <Card horizontal title="Assign a protocol manager" icon="wallet" href="./assign-protocol-manager">
     Before creating a release, assign the signing account that authorizes deployment.
   </Card>
-  <Card title="Review and deploy changes" icon="sliders" href="./deploy-assertions-dapp">
+  <Card horizontal title="Review and deploy changes" icon="sliders" href="./deploy-assertions-dapp">
     Review releases and authorize policy changes.
   </Card>
-  <Card title="Review Backtesting Results" icon="clock-rotate-left" href="./backtesting">
+  <Card horizontal title="Review Backtesting Results" icon="clock-rotate-left" href="./backtesting">
     Check historical coverage and investigate unexpected rejections before signing.
   </Card>
-  <Card title="Inspect or Replace a Release" icon="sliders" href="./managing-your-circuit-breakers">
+  <Card horizontal title="Inspect or Replace a Release" icon="sliders" href="./managing-your-circuit-breakers">
     Inspect active policies, replace their complete policy set, or schedule removal.
   </Card>
 </CardGroup>
 
 ## Monitor and Respond
 
-Start with notification setup or an existing invalidation. Investigation establishes what happened; an approval or policy change is a separate authorized action.
+Investigate the event before approving an exception or changing a policy.
 
 <CardGroup cols={2}>
-  <Card title="Set Up Notifications" icon="bell" href="./setting-up-alerting">
+  <Card horizontal title="Set Up Notifications" icon="bell" href="./setting-up-alerting">
     Send notifications through Slack or PagerDuty. This is separate from deploying a release to Alerting.
   </Card>
-  <Card title="Investigate an Invalidation" icon="magnifying-glass" href="./investigate-rejected-transaction">
+  <Card horizontal title="Investigate an Invalidation" icon="magnifying-glass" href="./investigate-rejected-transaction">
     Read rejection reasons and compare execution traces.
   </Card>
-  <Card title="Triage in Slack with Phai" icon="comments" href="./triage-invalidations-in-slack">
+  <Card horizontal title="Triage in Slack with Phai" icon="comments" href="./triage-invalidations-in-slack">
     Read automated analysis and ask follow-up questions in the alert thread.
   </Card>
-  <Card title="Approve a Transaction Bypass" icon="wallet" href="./approve-transaction-bypass">
+  <Card horizontal title="Approve a Transaction Bypass" icon="wallet" href="./approve-transaction-bypass">
     Review an eligible Enforcement exception and authorize it with the Protocol Manager.
   </Card>
 </CardGroup>

@@ -3,27 +3,30 @@ title: 'Use the Phylax Platform'
 description: 'Find your project, review releases and backtests, monitor invalidations, and configure alerts.'
 ---
 
-Use the [Phylax platform](https://ethereum.phylax.systems) to review the work prepared with your FDE and manage your protection.
-
-Review and authorize prepared releases in your browser. Your FDE or developer uses the CLI to write assertions and prepare releases. For signer, scope, and activation questions, see the [onboarding FAQ](./faq#getting-started-and-policy-scope).
+Use the [Phylax platform](https://ethereum.phylax.systems) to review releases, authorize policies, and investigate invalidations.
 
 ## Operate Policies with Your Team
 
-Developers prepare and test releases; project members review them; your Protocol Manager authorizes onchain changes. FDEs can help with preparation and review. Use [Writing Your Own Policies](./writing-your-own-policies) for independent development.
+Developers or FDEs prepare and test releases, project members review them, and your Protocol Manager authorizes onchain changes. See the [onboarding FAQ](./faq#getting-started-and-policy-scope) for role and scope questions.
 
 ## Before You Start
 
 Ask your FDE or project admin for access. Have the target contracts and approved policies available for review.
 
+<Note>
 Project access permits review. Signing requires the Protocol Manager account.
+</Note>
 
-## 1. Open Your Project
+<Steps>
+<Step title="Open Your Project" id="1-open-your-project" titleSize="h2">
 
-Sign in to [ethereum.phylax.systems](https://ethereum.phylax.systems). Open your protocol under **Projects** and check its network and contract addresses.
+Sign in to [ethereum.phylax.systems](https://ethereum.phylax.systems). Open your protocol under **Projects** and check its network and contract addresses. Use the [project dashboard guide](./dapp-overview) to locate releases, invalidations and settings.
 
 If needed, [create the project](./deploy-assertions-dapp#step-2-create-a-project) with your FDE.
 
-## 2. Review a Release
+</Step>
+
+<Step title="Review a Release" id="2-review-a-release" titleSize="h2">
 
 After creating the project and before creating a release, [assign the Protocol Manager](./assign-protocol-manager) and confirm the signing account.
 
@@ -31,37 +34,51 @@ Your FDE or developer prepares a release with [`pcl apply`](./apply-assertions).
 
 Check the proposed policies against your requirements. Review the [release checks](./deploy-assertions-dapp#step-4-review-release-checks) and [backtesting results](./backtesting) with your FDE.
 
-## 3. Deploy to Alerting and Observe
+</Step>
+
+<Step title="Deploy to Alerting and Observe" id="3-deploy-to-alerting-and-observe" titleSize="h2">
 
 [Authorize the release](./deploy-assertions-dapp#step-5-authorize-deployment) targeting **Alerting** through your signing process. Wait for its activation delay, then [verify Alerting observation](./deploy-assertions-dapp#verify-alerting-observation).
 
 Review **Invalidations → Alert-only** with your FDE. Exercise the operations in your [test plan](./testing-strategy). Investigate false positives and retest policy changes.
 
+<Note>
 Alerting records violations without blocking live transactions. Enforcement requires a separate release.
+</Note>
 
+</Step>
+
+<Step title="Authorize Enforcement and Verify Protection" id="4-authorize-enforcement-and-verify-protection" titleSize="h2">
 <span id="4-authorize-production-and-verify-protection" />
-
-## 4. Authorize Enforcement and Verify Protection
 
 Complete the integration tests and recovery rehearsal with your FDE. Have your FDE or developer [prepare a separate Enforcement release](./apply-assertions#step-2-configure-credible-toml), then [review its checks](./deploy-assertions-dapp#step-4-review-release-checks) and [authorize deployment](./deploy-assertions-dapp#step-5-authorize-deployment).
 
 After the activation delay, [verify live enforcement](./deploy-assertions-dapp#verify-ethereum-enforcement) with your FDE. Check the active policies, guard coverage, and transaction routes.
 
-## 5. Investigate an Invalidation
+</Step>
+
+<Step title="Investigate an Invalidation" id="5-investigate-an-invalidation" titleSize="h2">
 
 Open **All invalidations** and select an event. Follow the [transaction investigation walkthrough](./investigate-rejected-transaction).
 
 Review unexpected findings with your FDE. Policy changes require a reviewed release and your signing process.
 
-## 6. Configure and Test Alerts
+</Step>
+
+<Step title="Configure and Test Alerts" id="6-configure-and-test-alerts" titleSize="h2">
 
 Phylax supports Slack and PagerDuty notifications. See [Set Up Notifications](./setting-up-alerting) for integration context and the Slack setup walkthrough. Agree with your FDE who investigates alerts and who can authorize recovery.
 
-## 7. Keep Access and Project Information Current
+</Step>
+
+<Step title="Keep Access and Project Information Current" id="7-keep-access-and-project-information-current" titleSize="h2">
 
 Manage collaborators and project details under **Settings**. Use **Audit Log** to review project changes.
 
 When policies change, [replace the release](./managing-your-circuit-breakers#replace-or-remove-a-release) with the complete policy set to retain. Review and authorize it, then verify the resulting protection. Use your agreed [recovery procedures](./work-with-phylax#fallback-paths-and-recovery) during an incident.
+
+</Step>
+</Steps>
 
 ## Connect Your Own Tools
 

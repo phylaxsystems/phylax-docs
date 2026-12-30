@@ -18,6 +18,15 @@ The CLI can remember the selected platform. Check the platform, chain, and proje
 
 ## L2 Runtime Compatibility
 
-Confirm the assertion specification accepted by the target L2 enforcer before deployment. A Legacy-only runtime cannot run Reshiram assertions; a deployment supporting Reshiram can use its explicit snapshot APIs. Specification support depends on that deployment’s runtime revision, not on being an L2. Confirm the supported precompiles and triggers with the integration team.
+Before deployment, confirm the target enforcer’s accepted assertion specification, runtime revision, precompiles, and triggers with the integration team.
+
+| Runtime supports | Assertion compatibility |
+| --- | --- |
+| Legacy only | Cannot run Reshiram assertions. |
+| Reshiram | Can use Reshiram’s explicit snapshot APIs. |
+
+<Note>
+Specification support depends on the deployed runtime revision, not on the network being an L2.
+</Note>
 
 The [Assertion Specifications reference](../credible-std-overview#assertion-specifications) covers Legacy and Reshiram APIs, constructor registration, migration, and compatibility checks for every integration.
