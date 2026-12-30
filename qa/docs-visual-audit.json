@@ -4,11 +4,12 @@
   "source_audit": "https://phylaxsystems.slack.com/files/U0B6E02HZ7G/F0D1V5RC55W/phylax-docs-audit-v4.json",
   "scope": {
     "reviewed_pages": 131,
-    "changed_pages": 84,
-    "retained_pages": 47,
-    "existing_media": 37
+    "changed_pages": 91,
+    "retained_pages": 40,
+    "existing_media": 37,
+    "mintlify_polish_pages": 20
   },
-  "status": "Source implementation reviewed; Mintlify build and rendered QA pending",
+  "status": "Source checks and official strict prebuild passed; sampled rendered QA passed with icon-loading limitation; full rendering acceptance pending",
   "pages": [
     {
       "id": "DOC-001",
@@ -17,14 +18,20 @@
       "reader_question": "Where should I start?",
       "document_form": "reference",
       "v4_action": "improve",
-      "medium": "Markdown table",
+      "medium": "Mintlify Cards / Columns",
       "diagram_type": "N/A",
       "status": "changed",
-      "implementation": "Added a compact task-to-page routing table below Find the Right Reference.",
+      "implementation": "Use the existing four task cards in two columns; remove the duplicate routing table and shorten introductory prose. Keep the deployment boundary visible.",
       "second_pass": [],
       "third_pass": [],
-      "render_verification": "pending Mintlify preview",
-      "review_owner": "examples"
+      "render_verification": "Sampled official Mintlify local preview: responsive layout and selected native-component interactions checked; not a full accessibility audit. See verification.rendered_qa.",
+      "review_owner": "examples",
+      "mintlify_polish": {
+        "baseline_revision": "581bdcce59560d78791d9b481a08e35ee42c5282",
+        "prose_words_before": 371,
+        "prose_words_after": 269,
+        "decision": "Use the existing four task cards in two columns; remove the duplicate routing table and shorten introductory prose. Keep the deployment boundary visible."
+      }
     },
     {
       "id": "DOC-002",
@@ -932,14 +939,20 @@
       "reader_question": "What does pcl apply prepare, and where does its responsibility end?",
       "document_form": "how-to",
       "v4_action": "add",
-      "medium": "Mermaid",
+      "medium": "Sequence diagram and Mintlify Note",
       "diagram_type": "sequenceDiagram",
       "status": "changed",
-      "implementation": "Added titled sequence for Developer\u2192CLI\u2192Platform pending-release handoff; retained the separate guard, route, signing and activation boundary.",
+      "implementation": "Retain the CLI-to-platform pending-release sequence and exact commands; surface deployment prerequisites in a Note.",
       "second_pass": [],
       "third_pass": [],
-      "render_verification": "pending Mintlify preview",
-      "review_owner": "guides"
+      "render_verification": "Sampled official Mintlify local preview: responsive layout and selected native-component interactions checked; not a full accessibility audit. See verification.rendered_qa.",
+      "review_owner": "guides",
+      "mintlify_polish": {
+        "baseline_revision": "581bdcce59560d78791d9b481a08e35ee42c5282",
+        "prose_words_before": 609,
+        "prose_words_after": 607,
+        "decision": "Retain the CLI-to-platform pending-release sequence and exact commands; surface deployment prerequisites in a Note."
+      }
     },
     {
       "id": "DOC-057",
@@ -966,16 +979,22 @@
       "reader_question": "Where can an operation be excluded or reverted?",
       "document_form": "explanation",
       "v4_action": "improve",
-      "medium": "Mermaid",
+      "medium": "Flowchart and Mintlify Cards / Columns",
       "diagram_type": "flowchart TB",
       "status": "changed",
-      "implementation": "Separate offchain exclusion from onchain guard outcomes in a vertical flow; reflow report distribution, name both diagrams accessibly, and replace repeated gas prose with its reference.",
+      "implementation": "Split candidate evaluation and onchain guard decisions into two focused flowcharts with shorter labels for mobile reading; replace the duplicate reporting diagram with a short explanation and use cards for the three integration paths.",
       "second_pass": [
         "R2-004"
       ],
       "third_pass": [],
-      "render_verification": "pending Mintlify preview",
-      "review_owner": "root"
+      "render_verification": "Sampled official Mintlify local preview: responsive layout and selected native-component interactions checked; not a full accessibility audit. See verification.rendered_qa.",
+      "review_owner": "root",
+      "mintlify_polish": {
+        "baseline_revision": "581bdcce59560d78791d9b481a08e35ee42c5282",
+        "prose_words_before": 671,
+        "prose_words_after": 585,
+        "decision": "Split candidate evaluation and onchain guard decisions into two focused flowcharts with shorter labels for mobile reading; replace the duplicate reporting diagram with a short explanation and use cards for the three integration paths."
+      }
     },
     {
       "id": "DOC-059",
@@ -1149,14 +1168,20 @@
       "reader_question": "What does installation require or return?",
       "document_form": "how-to",
       "v4_action": "no visual",
-      "medium": "text/code only",
+      "medium": "Mintlify Tabs and Cards",
       "diagram_type": "N/A",
-      "status": "retained",
-      "implementation": "Kept the install commands, Release asset/System table, and tested-combinations table because version and operating-system limits must remain adjacent to copyable commands.",
+      "status": "changed",
+      "implementation": "Put Homebrew and pinned-release installation in native Tabs with legacy IDs; preserve all platform, version and command details and add next-task cards.",
       "second_pass": [],
       "third_pass": [],
-      "render_verification": "pending Mintlify preview",
-      "review_owner": "guides"
+      "render_verification": "Sampled official Mintlify local preview: responsive layout and selected native-component interactions checked; not a full accessibility audit. See verification.rendered_qa.",
+      "review_owner": "guides",
+      "mintlify_polish": {
+        "baseline_revision": "581bdcce59560d78791d9b481a08e35ee42c5282",
+        "prose_words_before": 296,
+        "prose_words_after": 302,
+        "decision": "Put Homebrew and pinned-release installation in native Tabs with legacy IDs; preserve all platform, version and command details and add next-task cards."
+      }
     },
     {
       "id": "DOC-070",
@@ -1165,14 +1190,20 @@
       "reader_question": "Which starting page matches my role and task?",
       "document_form": "explanation",
       "v4_action": "keep",
-      "medium": "existing task cards",
+      "medium": "Mintlify Cards / Columns and semantic table",
       "diagram_type": "N/A",
       "status": "changed",
-      "implementation": "Trimmed repeated enforcement and FDE/process prose to a concise definition with links to the canonical mechanics, trust and evaluation pages.",
+      "implementation": "Make the introduction a task chooser with four cards and a compact policy-goal table; link to canonical enforcement and engagement explanations instead of repeating them.",
       "second_pass": [],
       "third_pass": [],
-      "render_verification": "pending Mintlify preview",
-      "review_owner": "guides"
+      "render_verification": "Sampled official Mintlify local preview: responsive layout and selected native-component interactions checked; not a full accessibility audit. See verification.rendered_qa.",
+      "review_owner": "guides",
+      "mintlify_polish": {
+        "baseline_revision": "581bdcce59560d78791d9b481a08e35ee42c5282",
+        "prose_words_before": 701,
+        "prose_words_after": 307,
+        "decision": "Make the introduction a task chooser with four cards and a compact policy-goal table; link to canonical enforcement and engagement explanations instead of repeating them."
+      }
     },
     {
       "id": "DOC-071",
@@ -1199,14 +1230,20 @@
       "reader_question": "What are the separate parts of Ethereum enforcement?",
       "document_form": "explanation",
       "v4_action": "reuse/link",
-      "medium": "text/code only",
-      "diagram_type": "N/A",
-      "status": "retained",
-      "implementation": "Kept the overview\u2019s component descriptions and links because they route readers to canonical architecture and integration pages without introducing a second process model.",
+      "medium": "Mintlify Cards / Columns, tables and callouts",
+      "diagram_type": "N/A; native components",
+      "status": "changed",
+      "implementation": "Use three cards for rule, candidate check and execution gate; compact integration and lifecycle explanations into tables while keeping route, authority, Alerting and recovery boundaries visible.",
       "second_pass": [],
       "third_pass": [],
-      "render_verification": "pending Mintlify preview",
-      "review_owner": "guides"
+      "render_verification": "Sampled official Mintlify local preview: responsive layout and selected native-component interactions checked; not a full accessibility audit. See verification.rendered_qa.",
+      "review_owner": "guides",
+      "mintlify_polish": {
+        "baseline_revision": "581bdcce59560d78791d9b481a08e35ee42c5282",
+        "prose_words_before": 952,
+        "prose_words_after": 570,
+        "decision": "Use three cards for rule, candidate check and execution gate; compact integration and lifecycle explanations into tables while keeping route, authority, Alerting and recovery boundaries visible."
+      }
     },
     {
       "id": "DOC-073",
@@ -1272,7 +1309,7 @@
       "implementation": "Focus the release/assertion view with numbered statuses and a searchable legend; preserve environment and enforcement distinctions.",
       "second_pass": [],
       "third_pass": [],
-      "render_verification": "pending Mintlify preview",
+      "render_verification": "Sampled official Mintlify local preview at desktop/mobile widths: screenshot and legend checked.",
       "review_owner": "root"
     },
     {
@@ -1282,16 +1319,22 @@
       "reader_question": "What remains after verification succeeds?",
       "document_form": "how-to",
       "v4_action": "improve",
-      "medium": "real screenshot",
+      "medium": "Real screenshot in Mintlify Frame and semantic table",
       "diagram_type": "N/A",
       "status": "changed",
-      "implementation": "Focus the existing release review on Passed checks, inactive release and wallet action; add a semantic status legend while keeping signing, activation and route verification steps.",
+      "implementation": "Put the verification capture in a native Frame with a full-size link; replace the custom viewport and numbered overlays with a field/action table. Keep release review and activation requirements.",
       "second_pass": [
         "R2-003"
       ],
       "third_pass": [],
-      "render_verification": "pending Mintlify preview",
-      "review_owner": "root"
+      "render_verification": "Sampled official Mintlify local preview: responsive layout and selected native-component interactions checked; not a full accessibility audit. See verification.rendered_qa.",
+      "review_owner": "root",
+      "mintlify_polish": {
+        "baseline_revision": "581bdcce59560d78791d9b481a08e35ee42c5282",
+        "prose_words_before": 1246,
+        "prose_words_after": 1239,
+        "decision": "Put the verification capture in a native Frame with a full-size link; replace the custom viewport and numbered overlays with a field/action table. Keep release review and activation requirements."
+      }
     },
     {
       "id": "DOC-078",
@@ -1369,14 +1412,20 @@
       "reader_question": "What does common questions require or return?",
       "document_form": "reference",
       "v4_action": "no visual",
-      "medium": "text/code only",
+      "medium": "Mintlify Cards and Accordions",
       "diagram_type": "N/A",
-      "status": "retained",
-      "implementation": "Kept FAQ answers as links to canonical sections so the FAQ does not create a competing architecture explanation or stale duplicate.",
+      "status": "changed",
+      "implementation": "Replace duplicate routing lists with three task cards and independent question accordions; preserve legacy IDs and shorten answers by linking canonical guides. Keep the protection prerequisite visible above the answers.",
       "second_pass": [],
       "third_pass": [],
-      "render_verification": "pending Mintlify preview",
-      "review_owner": "guides"
+      "render_verification": "Sampled official Mintlify local preview: responsive layout and selected native-component interactions checked; not a full accessibility audit. See verification.rendered_qa.",
+      "review_owner": "guides",
+      "mintlify_polish": {
+        "baseline_revision": "581bdcce59560d78791d9b481a08e35ee42c5282",
+        "prose_words_before": 3471,
+        "prose_words_after": 3021,
+        "decision": "Replace duplicate routing lists with three task cards and independent question accordions; preserve legacy IDs and shorten answers by linking canonical guides. Keep the protection prerequisite visible above the answers."
+      }
     },
     {
       "id": "DOC-083",
@@ -1417,17 +1466,23 @@
       "reader_question": "When can a newly restricted asset affect a build?",
       "document_form": "tutorial",
       "v4_action": "keep",
-      "medium": "Mermaid",
+      "medium": "Mintlify Steps and operator decision table",
       "diagram_type": "sequenceDiagram",
       "status": "changed",
-      "implementation": "Give the pinned-snapshot sequence an accessible title/description; replace failed-update bullets with six operator decision rows including propagation, lost receipt, retry, correction, removal and expiry.",
+      "implementation": "Use five native Steps with explicit IDs and heading titles for the existing integration tutorial; retain all code, freshness checks and operator failure branches.",
       "second_pass": [
         "R2-004",
         "R2-007"
       ],
       "third_pass": [],
-      "render_verification": "pending Mintlify preview",
-      "review_owner": "root"
+      "render_verification": "Sampled official Mintlify local preview: responsive layout and selected native-component interactions checked; not a full accessibility audit. See verification.rendered_qa.",
+      "review_owner": "root",
+      "mintlify_polish": {
+        "baseline_revision": "581bdcce59560d78791d9b481a08e35ee42c5282",
+        "prose_words_before": 1087,
+        "prose_words_after": 1082,
+        "decision": "Use five native Steps with explicit IDs and heading titles for the existing integration tutorial; retain all code, freshness checks and operator failure branches."
+      }
     },
     {
       "id": "DOC-086",
@@ -1640,14 +1695,20 @@
       "reader_question": "What does run an example policy locally require or return?",
       "document_form": "how-to",
       "v4_action": "no visual",
-      "medium": "text/code only",
+      "medium": "Mintlify Steps and Cards",
       "diagram_type": "N/A",
-      "status": "retained",
-      "implementation": "Kept copyable commands and explicit expected pass/fail output because cloning and test execution are linear and the output caveat is the useful information.",
+      "status": "changed",
+      "implementation": "Use four native Steps with explicit IDs and heading titles, then next-task cards; preserve commands, expected test outcomes and what the tutorial does not verify.",
       "second_pass": [],
       "third_pass": [],
-      "render_verification": "pending Mintlify preview",
-      "review_owner": "guides"
+      "render_verification": "Sampled official Mintlify local preview: responsive layout and selected native-component interactions checked; not a full accessibility audit. See verification.rendered_qa.",
+      "review_owner": "guides",
+      "mintlify_polish": {
+        "baseline_revision": "581bdcce59560d78791d9b481a08e35ee42c5282",
+        "prose_words_before": 344,
+        "prose_words_after": 341,
+        "decision": "Use four native Steps with explicit IDs and heading titles, then next-task cards; preserve commands, expected test outcomes and what the tutorial does not verify."
+      }
     },
     {
       "id": "DOC-099",
@@ -1688,14 +1749,20 @@
       "reader_question": "Can the assertion observe and trust the fact this policy needs?",
       "document_form": "explanation",
       "v4_action": "add",
-      "medium": "Mermaid",
+      "medium": "Mintlify Accordions and existing reference content",
       "diagram_type": "flowchart TD",
       "status": "changed",
-      "implementation": "Added titled input-source decision tree with local, supported-signal and redesign branches; retained authority/freshness caveats.",
+      "implementation": "Use independent accordions for four optional edge-case explanations; retain the main coverage model, constraints and exact reference content.",
       "second_pass": [],
       "third_pass": [],
-      "render_verification": "pending Mintlify preview",
-      "review_owner": "guides"
+      "render_verification": "Sampled official Mintlify local preview: responsive layout and selected native-component interactions checked; not a full accessibility audit. See verification.rendered_qa.",
+      "review_owner": "guides",
+      "mintlify_polish": {
+        "baseline_revision": "581bdcce59560d78791d9b481a08e35ee42c5282",
+        "prose_words_before": 1775,
+        "prose_words_after": 1775,
+        "decision": "Use independent accordions for four optional edge-case explanations; retain the main coverage model, constraints and exact reference content."
+      }
     },
     {
       "id": "DOC-102",
@@ -1739,17 +1806,23 @@
       "reader_question": "How should a policy classify a signal read?",
       "document_form": "reference",
       "v4_action": "keep",
-      "medium": "Mermaid",
+      "medium": "Mintlify Accordions and visible decision diagram",
       "diagram_type": "flowchart TD",
       "status": "changed",
-      "implementation": "Name and describe the existing absence/expiry decision tree. Keep exact encoding, ABI, runtime compatibility, retention and freshness distinctions; endpoint walkthroughs already link to their owning API page.",
+      "implementation": "Collapse optional encoding and reader-health examples; keep the lookup interpretation decision diagram visible and retain exact schema and freshness semantics.",
       "second_pass": [
         "R2-004",
         "R2-007"
       ],
       "third_pass": [],
-      "render_verification": "pending Mintlify preview",
-      "review_owner": "root"
+      "render_verification": "Sampled official Mintlify local preview: responsive layout and selected native-component interactions checked; not a full accessibility audit. See verification.rendered_qa.",
+      "review_owner": "root",
+      "mintlify_polish": {
+        "baseline_revision": "581bdcce59560d78791d9b481a08e35ee42c5282",
+        "prose_words_before": 1094,
+        "prose_words_after": 1079,
+        "decision": "Collapse optional encoding and reader-health examples; keep the lookup interpretation decision diagram visible and retain exact schema and freshness semantics."
+      }
     },
     {
       "id": "DOC-105",
@@ -1758,16 +1831,22 @@
       "reader_question": "Why can the same borrow pass one builder and fail another?",
       "document_form": "explanation",
       "v4_action": "keep",
-      "medium": "Mermaid",
+      "medium": "Mintlify Accordions and concept diagrams",
       "diagram_type": "flowchart TD",
       "status": "changed",
-      "implementation": "Name and describe the three existing diagrams; replace generic enforcement and gas retelling with links while retaining pinned snapshots, workload authority, feed/provider failure and freshness examples.",
+      "implementation": "Use four independent use-case accordions and shorter introductory/interface prose; keep snapshot, synchronization and freshness explanations visible.",
       "second_pass": [
         "R2-004"
       ],
       "third_pass": [],
-      "render_verification": "pending Mintlify preview",
-      "review_owner": "root"
+      "render_verification": "Sampled official Mintlify local preview: responsive layout and selected native-component interactions checked; not a full accessibility audit. See verification.rendered_qa.",
+      "review_owner": "root",
+      "mintlify_polish": {
+        "baseline_revision": "581bdcce59560d78791d9b481a08e35ee42c5282",
+        "prose_words_before": 1985,
+        "prose_words_after": 1968,
+        "decision": "Use four independent use-case accordions and shorter introductory/interface prose; keep snapshot, synchronization and freshness explanations visible."
+      }
     },
     {
       "id": "DOC-106",
@@ -1824,14 +1903,20 @@
       "reader_question": "What do the current tests prove, and which legitimate exception is still missing?",
       "document_form": "how-to",
       "v4_action": "keep",
-      "medium": "Markdown table",
+      "medium": "Mintlify Steps and Cards",
       "diagram_type": "N/A",
-      "status": "retained",
-      "implementation": "Kept the existing policy-behavior table and adjacent requirement because the table already maps behavior to expected outcomes without a second outcome matrix.",
+      "status": "changed",
+      "implementation": "Use four native Steps with explicit IDs and heading titles; retain all commands, accepted/rejected outcomes and fixture limitations.",
       "second_pass": [],
       "third_pass": [],
-      "render_verification": "pending Mintlify preview",
-      "review_owner": "guides"
+      "render_verification": "Sampled official Mintlify local preview: responsive layout and selected native-component interactions checked; not a full accessibility audit. See verification.rendered_qa.",
+      "review_owner": "guides",
+      "mintlify_polish": {
+        "baseline_revision": "581bdcce59560d78791d9b481a08e35ee42c5282",
+        "prose_words_before": 443,
+        "prose_words_after": 439,
+        "decision": "Use four native Steps with explicit IDs and heading titles; retain all commands, accepted/rejected outcomes and fixture limitations."
+      }
     },
     {
       "id": "DOC-110",
@@ -1856,14 +1941,20 @@
       "reader_question": "How do I register and verify a local assertion test?",
       "document_form": "how-to",
       "v4_action": "reuse/link",
-      "medium": "text/code only",
+      "medium": "Mintlify Warning and Cards",
       "diagram_type": "N/A",
-      "status": "retained",
-      "implementation": "Kept the local assertion test commands and caveats because they are directly executable and distinguish test registration from deployment.",
+      "status": "changed",
+      "implementation": "Shorten repeated test recommendations, expose the gas-budget limit in a Warning and use next-task cards; preserve all executable examples.",
       "second_pass": [],
       "third_pass": [],
-      "render_verification": "pending Mintlify preview",
-      "review_owner": "guides"
+      "render_verification": "Sampled official Mintlify local preview: responsive layout and selected native-component interactions checked; not a full accessibility audit. See verification.rendered_qa.",
+      "review_owner": "guides",
+      "mintlify_polish": {
+        "baseline_revision": "581bdcce59560d78791d9b481a08e35ee42c5282",
+        "prose_words_before": 841,
+        "prose_words_after": 792,
+        "decision": "Shorten repeated test recommendations, expose the gas-budget limit in a Warning and use next-task cards; preserve all executable examples."
+      }
     },
     {
       "id": "DOC-112",
@@ -1888,14 +1979,20 @@
       "reader_question": "What evidence must be collected across local tests and live integration?",
       "document_form": "how-to",
       "v4_action": "add",
-      "medium": "Mermaid",
-      "diagram_type": "flowchart TB",
+      "medium": "Mintlify Steps and Note",
+      "diagram_type": "N/A; native components",
       "status": "changed",
-      "implementation": "Added titled six-gate readiness map with evidence labels and regression loop.",
+      "implementation": "Replace the duplicate six-node ladder diagram with six native Steps carrying the existing anchors and headings. Keep all readiness checks, recovery cases and backtest limitations.",
       "second_pass": [],
       "third_pass": [],
-      "render_verification": "pending Mintlify preview",
-      "review_owner": "guides"
+      "render_verification": "Sampled official Mintlify local preview: responsive layout and selected native-component interactions checked; not a full accessibility audit. See verification.rendered_qa.",
+      "review_owner": "guides",
+      "mintlify_polish": {
+        "baseline_revision": "581bdcce59560d78791d9b481a08e35ee42c5282",
+        "prose_words_before": 943,
+        "prose_words_after": 945,
+        "decision": "Replace the duplicate six-node ladder diagram with six native Steps carrying the existing anchors and headings. Keep all readiness checks, recovery cases and backtest limitations."
+      }
     },
     {
       "id": "DOC-114",
@@ -1974,14 +2071,20 @@
       "reader_question": "Which first evidence check matches the symptom?",
       "document_form": "explanation",
       "v4_action": "improve",
-      "medium": "Markdown table",
+      "medium": "Mintlify Accordions",
       "diagram_type": "N/A",
       "status": "changed",
-      "implementation": "Made Quick Reference the single symptom router with first-check and detailed-section columns; added release-status and backtesting rows.",
+      "implementation": "Keep symptom-category headings visible and put each independent diagnosis in its own accordion with a legacy ID; preserve exact commands and error strings.",
       "second_pass": [],
       "third_pass": [],
-      "render_verification": "pending Mintlify preview",
-      "review_owner": "guides"
+      "render_verification": "Sampled official Mintlify local preview: responsive layout and selected native-component interactions checked; not a full accessibility audit. See verification.rendered_qa.",
+      "review_owner": "guides",
+      "mintlify_polish": {
+        "baseline_revision": "581bdcce59560d78791d9b481a08e35ee42c5282",
+        "prose_words_before": 2086,
+        "prose_words_after": 2086,
+        "decision": "Keep symptom-category headings visible and put each independent diagnosis in its own accordion with a legacy ID; preserve exact commands and error strings."
+      }
     },
     {
       "id": "DOC-119",
@@ -2136,14 +2239,20 @@
       "reader_question": "Which operating task should I do next?",
       "document_form": "how-to",
       "v4_action": "reuse/link",
-      "medium": "text/code only",
+      "medium": "Mintlify Steps and Notes",
       "diagram_type": "N/A",
       "status": "changed",
-      "implementation": "Reused the canonical dashboard screenshots through a contextual link in Open Your Project; retained the operating task sequence.",
+      "implementation": "Use seven native Steps with legacy IDs and heading titles; surface authorization and Alerting boundaries in Notes and retain the dashboard handoff.",
       "second_pass": [],
       "third_pass": [],
-      "render_verification": "pending Mintlify preview",
-      "review_owner": "guides"
+      "render_verification": "Sampled official Mintlify local preview: responsive layout and selected native-component interactions checked; not a full accessibility audit. See verification.rendered_qa.",
+      "review_owner": "guides",
+      "mintlify_polish": {
+        "baseline_revision": "581bdcce59560d78791d9b481a08e35ee42c5282",
+        "prose_words_before": 540,
+        "prose_words_after": 497,
+        "decision": "Use seven native Steps with legacy IDs and heading titles; surface authorization and Alerting boundaries in Notes and retain the dashboard handoff."
+      }
     },
     {
       "id": "DOC-129",
@@ -2168,14 +2277,20 @@
       "reader_question": "Which work with phylax options, fields, or outcomes do I compare?",
       "document_form": "how-to",
       "v4_action": "keep",
-      "medium": "Markdown table",
+      "medium": "Mintlify Steps, responsibility table and callouts",
       "diagram_type": "N/A",
       "status": "changed",
-      "implementation": "Kept the canonical stage/responsibility table; shortened repeated pre-activation narrative into one readiness-evidence link and the live verification handoff.",
+      "implementation": "Use four engagement Steps and one compact responsibility table; remove repeated process prose while keeping Alerting, authorization and recovery ownership visible.",
       "second_pass": [],
       "third_pass": [],
-      "render_verification": "pending Mintlify preview",
-      "review_owner": "guides"
+      "render_verification": "Sampled official Mintlify local preview: responsive layout and selected native-component interactions checked; not a full accessibility audit. See verification.rendered_qa.",
+      "review_owner": "guides",
+      "mintlify_polish": {
+        "baseline_revision": "581bdcce59560d78791d9b481a08e35ee42c5282",
+        "prose_words_before": 460,
+        "prose_words_after": 322,
+        "decision": "Use four engagement Steps and one compact responsibility table; remove repeated process prose while keeping Alerting, authorization and recovery ownership visible."
+      }
     },
     {
       "id": "DOC-131",
@@ -2184,14 +2299,20 @@
       "reader_question": "How do I go from a policy requirement to tested code and deployment?",
       "document_form": "how-to",
       "v4_action": "reuse/link",
-      "medium": "text/code only",
+      "medium": "Mintlify Cards and existing procedure",
       "diagram_type": "N/A",
-      "status": "retained",
-      "implementation": "Kept the policy-writing procedure and local code/test caveats because it is a linear authoring how-to whose value is executable detail, not another lifecycle graphic.",
+      "status": "changed",
+      "implementation": "Use native next-task cards after the authoring procedure; retain exact code, local test caveats and legacy headings.",
       "second_pass": [],
       "third_pass": [],
-      "render_verification": "pending Mintlify preview",
-      "review_owner": "guides"
+      "render_verification": "Sampled official Mintlify local preview: responsive layout and selected native-component interactions checked; not a full accessibility audit. See verification.rendered_qa.",
+      "review_owner": "guides",
+      "mintlify_polish": {
+        "baseline_revision": "581bdcce59560d78791d9b481a08e35ee42c5282",
+        "prose_words_before": 499,
+        "prose_words_after": 501,
+        "decision": "Use native next-task cards after the authoring procedure; retain exact code, local test caveats and legacy headings."
+      }
     }
   ],
   "existing_media": [
@@ -2203,19 +2324,19 @@
       "selected_medium": "Mermaid",
       "selected_type": "flowchart TB",
       "action": "improve",
-      "implementation": "source improved",
-      "render_verification": "pending Mintlify preview"
+      "implementation": "Split the original combined transaction flow into two focused diagrams: offchain candidate evaluation and onchain guard decisions. Preserve boundaries in adjacent prose.",
+      "render_verification": "Actual official Mintlify preview checked: both diagrams readable at 390px in light/dark themes and at desktop width; no horizontal overflow."
     },
     {
       "asset_id": "M-02",
       "path": "credible/architecture-overview.mdx",
       "source_locator": "Mermaid block 2",
       "kind": "Mermaid",
-      "selected_medium": "Mermaid",
-      "selected_type": "flowchart TB",
-      "action": "keep",
-      "implementation": "relationships retained; accessible naming added",
-      "render_verification": "pending Mintlify preview"
+      "selected_medium": "text and link",
+      "selected_type": "N/A",
+      "action": "replace with concise prose",
+      "implementation": "Replace the original invalidation-distribution diagram with a short permissions-aware explanation and canonical investigation link. Source locator refers to the original audited block, not the current second flowchart.",
+      "render_verification": "Architecture page checked in actual official Mintlify preview."
     },
     {
       "asset_id": "M-03",
@@ -2467,8 +2588,8 @@
       "selected_medium": "real screenshot",
       "selected_type": "N/A",
       "action": "improve",
-      "implementation": "focused MDX viewport over unchanged real capture; callouts/legend and full-size link",
-      "render_verification": "pending Mintlify preview"
+      "implementation": "Unchanged real capture in native Mintlify Frame; field/action legend and full-size link replace custom viewport and numbered overlays.",
+      "render_verification": "Actual local preview checked: image, alt text and field/action legend visible; no page overflow at 390px."
     },
     {
       "asset_id": "I-12",
@@ -2490,7 +2611,7 @@
       "selected_type": "N/A",
       "action": "improve",
       "implementation": "focused MDX viewport over unchanged real capture; callouts/legend and full-size link",
-      "render_verification": "pending Mintlify preview"
+      "render_verification": "Actual local preview checked at desktop/mobile widths: capture and legend visible."
     },
     {
       "asset_id": "I-14",
@@ -2652,7 +2773,7 @@
     {
       "id": "REP-10",
       "title": "Testing and readiness",
-      "disposition": "Testing Strategy owns the readiness ladder. Individual fixture, guard, Safe, fuzz and quickstart pages retain their unique commands and expected results."
+      "disposition": "Testing Strategy owns the six-stage readiness ladder as native Steps. Individual fixture, guard, Safe, fuzz and quickstart pages retain their unique commands and expected results."
     },
     {
       "id": "REP-11",
@@ -2717,7 +2838,7 @@
     {
       "id": "R2-004",
       "title": "Give every existing Mermaid a diagram-specific accessible name",
-      "disposition": "All 48 current Mermaid blocks have fence titles, accTitle and accDescr. Rendered wrapper names, accessibility-tree associations and screen-reader behavior remain unverified."
+      "disposition": "All 47 current Mermaid blocks have fence titles, accTitle and accDescr. Full rendered accessibility-tree and screen-reader acceptance remains open."
     },
     {
       "id": "R2-005",
@@ -2784,7 +2905,7 @@
     "mermaid_syntax": {
       "result": "pass",
       "parser": "mermaid 13.0.0",
-      "blocks": 48,
+      "blocks": 47,
       "note": "Independent syntax check; the Mintlify hosted renderer version was not verified."
     },
     "media_alt_check": {
@@ -2798,8 +2919,8 @@
     },
     "new_fragments": {
       "result": "pass",
-      "checked": 27,
-      "method": "Static heading and explicit-id check; no DOM verification."
+      "checked": 28,
+      "method": "27 original PR links plus 1 new link in this pass checked statically; sampled FAQ, Tab and Step legacy deep links also verified in the actual preview."
     },
     "old_fragments": {
       "result": "pass",
@@ -2807,20 +2928,99 @@
     },
     "code_fences": {
       "result": "pass",
-      "note": "Non-Mermaid code fences match the base revision; imported snippets and fixtures unchanged."
+      "note": "Non-Mermaid code fences match the base revision after normalizing component indentation; imported snippets and fixtures unchanged."
     },
     "whitespace": {
       "result": "pass",
       "command": "git diff --check"
     },
     "full_test_command": {
-      "result": "blocked at validate",
+      "result": "fails during CLI network/update check",
       "command": "pnpm test",
-      "error": "running mint validate-build after updating requires an internet connection."
+      "error": "Error: The `onCancel` handler was attached after the promise settled.",
+      "passed_before_failure": [
+        "30/30 Node tests",
+        "media-alt check",
+        "broken-links check"
+      ]
     },
     "rendered_qa": {
-      "result": "not verified",
-      "reason": "Mint client download unavailable; local Chromium lacks system libraries; cloud browser authorization failed. Desktop/mobile and light/dark checks remain open."
+      "result": "sampled pass with limitation",
+      "renderer": "Official Mintlify client 0.0.4620, local @mintlify/prebuild + previewing.run",
+      "viewports": [
+        "1440px desktop",
+        "390px mobile"
+      ],
+      "themes": "Light theme with representative dark-theme checks; not every page/theme combination.",
+      "pages": [
+        "assertions-book/assertions-book-intro.mdx",
+        "credible/apply-assertions.mdx",
+        "credible/architecture-overview.mdx",
+        "credible/credible-install.mdx",
+        "credible/credible-introduction.mdx",
+        "credible/credible-layer-overview.mdx",
+        "credible/deploy-assertions-dapp.mdx",
+        "credible/faq.mdx",
+        "credible/integrate-risk-signals.mdx",
+        "credible/pcl-quickstart.mdx",
+        "credible/policy-inputs-and-coverage.mdx",
+        "credible/risk-signals-reference.mdx",
+        "credible/risk-signals.mdx",
+        "credible/test-policy-behavior.mdx",
+        "credible/testing-assertions.mdx",
+        "credible/testing-strategy.mdx",
+        "credible/troubleshooting.mdx",
+        "credible/use-the-platform.mdx",
+        "credible/work-with-phylax.mdx",
+        "credible/writing-your-own-policies.mdx",
+        "credible/dapp-overview.mdx"
+      ],
+      "passed": [
+        "Page-width checks for the 20 polished pages",
+        "Step numbering and TOC headings",
+        "FAQ fragment auto-opens the answer",
+        "Pinned-release fragment selects the installation tab",
+        "Sampled legacy Step links scroll to the intended target",
+        "Deployment Frame and field/action legend",
+        "Sampled screenshot wrappers and full-context image sizing",
+        "No browser runtime errors in sampled pages; obsolete Steps-child warnings fixed",
+        "Troubleshooting legacy fragments open the correct answer and the code-copy UI responds",
+        "Split architecture diagrams readable in mobile light/dark and desktop dark layouts",
+        "Risk-signal interpretation diagram renders as an SVG without page overflow"
+      ],
+      "limitations": [
+        "Card icon mask boxes render but icons are blank in the sandbox preview; CloudFront mask requests show no transfer. Confirm icons in a hosted/network-enabled preview.",
+        "All-PR Mermaid label/theme/accessibility acceptance remains open.",
+        "Optional video, all screenshot interactions and repayment SVG still need complete acceptance coverage.",
+        "Local Markdown export route returned 404."
+      ]
+    },
+    "strict_prebuild": {
+      "result": "pass",
+      "method": "Invoked the installed official @mintlify/prebuild with strict:true and the downloaded official client 0.0.4620; the normal CLI network/update check was not part of this run.",
+      "repository_dependency_changes": false
     }
+  },
+  "mintlify_polish": {
+    "baseline_revision": "581bdcce59560d78791d9b481a08e35ee42c5282",
+    "pages": 20,
+    "prose_measurement": {
+      "method": "Counts all prose, including collapsed contents and component titles/captions; excludes frontmatter, fenced code, URLs and markup. Hidden accordion/tab prose is not counted as removed.",
+      "before": 20414,
+      "after": 18727,
+      "removed": 1687,
+      "reduction_pct": 8.3
+    },
+    "component_sources": {
+      "cards": "https://www.mintlify.com/docs/components/cards",
+      "columns": "https://www.mintlify.com/docs/components/columns",
+      "steps": "https://www.mintlify.com/docs/components/steps",
+      "tabs": "https://www.mintlify.com/docs/components/tabs",
+      "accordions": "https://www.mintlify.com/docs/components/accordions",
+      "frames": "https://www.mintlify.com/docs/components/frames",
+      "callouts": "https://www.mintlify.com/docs/components/callouts"
+    },
+    "agent_consumption": "Component contents remain in MDX; titles and links are semantic. Mintlify documents Markdown export support, but local .md preview routes returned 404, so actual exported output was not verified.",
+    "markdown_export_reference": "https://www.mintlify.com/docs/ai/markdown-export"
   }
 }

@@ -9,7 +9,8 @@ Run the ownership policy's allowed and rejected cases. Then identify a legitimat
 
 Complete [Run an Example Policy Locally](./pcl-quickstart). Use the same starter checkout and run commands from its root.
 
-## 1. Run the Allowed Case
+<Steps>
+<Step title="Run the allowed case" id="1-run-the-allowed-case" titleSize="h2">
 
 ```bash
 pcl test --match-contract TestOwnableAssertion --match-test test_assertionOwnershipNotChanged
@@ -23,7 +24,9 @@ The test calls `transferOwnership` with the current owner. The owner remains unc
 
 Open `assertions/test/OwnableAssertion.t.sol` and locate this test. Notice that it registers the assertion before making the external call.
 
-## 2. Run the Rejected Case
+</Step>
+
+<Step title="Run the rejected case" id="2-run-the-rejected-case" titleSize="h2">
 
 ```bash
 pcl test --match-contract TestOwnableAssertion --match-test test_assertionOwnershipChanged
@@ -63,7 +66,9 @@ The output should include:
 
 The test passes because the assertion rejected the ownership transfer as expected.
 
-## 3. Examine a Legitimate Exception
+</Step>
+
+<Step title="Examine a legitimate exception" id="3-examine-a-legitimate-exception" titleSize="h2">
 
 Now consider a planned transfer to a replacement governance contract. The owner would still change, so the same rule would reject it. The example has no input that represents governance approval or an approved destination.
 
@@ -77,11 +82,15 @@ Record the results:
 
 The first two rows are test results; the third is a prediction from the rule's logic.
 
-## 4. Record the Requirement to Review
+</Step>
+
+<Step title="Record the requirement to review" id="4-record-the-requirement-to-review" titleSize="h2">
 
 Add this requirement to your behavior table: “An approved governance transfer must be permitted, while an unapproved owner change must be rejected.” Record the missing inputs: approver, permitted destination, timing, and proof of approval.
 
 Before adapting the rule, agree on those inputs and how to handle unverifiable approval with your reviewers or FDE.
+</Step>
+</Steps>
 
 ## What You Have Verified
 

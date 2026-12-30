@@ -61,17 +61,16 @@ This is separate from a guard's Registry-read failure or block-gap fallback. If 
 
 An allowlist update changes the input data read by the assertion. Onchain allowlists can be updated programmatically through their own authorized contracts. Changing assertion code or constructor parameters follows the [policy release lifecycle](./managing-policy-deployments). Those are different kinds of updates.
 
-<span id="cross-chain-and-offchain-assets" />
-
-## Cross-Chain Assets and Global Solvency
+<Accordion title="Cross-chain assets and global solvency" id="cross-chain-and-offchain-assets">
 
 An assertion observes the execution state supplied by its network integration. Positions on another chain, in a custodian's books, or in a centralized exchange account need an authenticated representation in that state. A global solvency rule depends on how that representation stays current and reconciles with the original positions.
 
 The same distinction applies to contagion protection. A rule can restrict exposure to another protocol when an observable condition changes, such as a price deviation or a published risk signal. It needs that signal in time to affect the candidate transaction. Token quantity, backing, and market value are separate inputs to that assessment.
 
 Coverage follows the protected contracts. Transfers to an EOA or offchain custodian move funds beyond that boundary; later movements need their own contract or issuer controls. Each chain also needs its own [enforcement integration](./l2-integrations/overview).
+</Accordion>
 
-## Private State, TEEs, and Relayers
+<Accordion title="Private state, TEEs, and relayers" id="private-state-tees-and-relayers">
 
 Checks can use information visible to the execution environment. Encrypted balances or private positions need an approved disclosure or verifiable representation before a policy can reason about them. A zero-knowledge proof exposes its specified statement through a verifier while keeping the underlying data private.
 
@@ -80,18 +79,21 @@ A signature from an approved key proves use of that key. To distinguish an appro
 For relayers, smart accounts, and privacy systems, the transaction sender may differ from the user or asset owner. An identity rule therefore needs the authenticated participant associated with the operation. These integrations need a policy tailored to the data they expose.
 
 Assertion confidentiality is separate from transaction privacy. Ethereum assertion creation data is published in registration events; see [Assertion Data Availability](./assertion-da). Project access controls govern platform information; the registered code is public onchain.
+</Accordion>
 
-## Cumulative Limits and Split Transactions
+<Accordion title="Cumulative limits and split transactions" id="cumulative-limits-and-split-transactions">
 
 A per-transaction limit can allow an attacker to split an operation into smaller transfers. A [cumulative-flow circuit breaker](../assertions-book/assertions/circuit-breakers) instead accounts for activity across its configured rolling window. It needs the history and accounting supported by that pattern; ordinary local variables in an assertion are not a persistent counter across transactions.
 
 Aggregation can apply per account, asset, vault, or protocol. That choice determines which operations share a budget. For example, a factory with permissionless pool creation needs a way to keep an unrelated pool from consuming another vault's allowance. [Policy Design](./policy-design) covers this scope, thresholds, and exception accounting; [Testing Assertions](./testing-assertions) covers repeated transfers, boundaries, and batches.
+</Accordion>
 
-## Numeric Tolerances and Legitimate Activity
+<Accordion title="Numeric tolerances and legitimate activity" id="numeric-tolerances-and-legitimate-activity">
 
 Interest accrual, rounding, fees, and share conversions can produce small differences between mathematically equivalent quantities. The policy's units, rounding direction, and tolerance need to match the protocol calculation. Boundary amounts and low liquidity are particularly relevant to liquidations and emergency withdrawals.
 
 A useful tolerance accommodates expected arithmetic differences while preserving the rule's intended limit. [Testing Assertions](./testing-assertions) and [Backtesting](./backtesting) show how to compare calculations and exercise allowed and violating cases.
+</Accordion>
 
 ### Example: Comparing Settlement Price with NAV per Share
 

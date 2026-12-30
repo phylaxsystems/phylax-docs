@@ -31,7 +31,7 @@ Choose the symptom in the Quick Reference, then open the linked section for the 
 
 Use [Ethereum Integration Planning](./dapp-integration) and [Guard Testing](./testing-credible-block-guard) to isolate coverage from assertion-logic issues.
 
-### Check for a Low Priority Fee
+<Accordion title="Check for a low priority fee" id="check-for-a-low-priority-fee">
 
 If a protected transaction has no receipt, check its fees even when there is no assertion invalidation or explicit builder rejection reason:
 
@@ -42,9 +42,11 @@ If a protected transaction has no receipt, check its fees even when there is no 
 
 A timeout alone does not establish a fee failure. If the fees satisfy the requirement, continue checking routing, nonce, builder availability, and assertion evidence.
 
+</Accordion>
+
 ## Assertion Not Executing
 
-### "Expected 1 assertion to be executed, but 0 were executed"
+<Accordion title="Expected 1 assertion to be executed, but 0 were executed" id="expected-1-assertion-to-be-executed-but-0-were-executed">
 
 In the local harness, this error means the expected assertion function did not run on the monitored call. Missing coverage in Alerting, Enforcement, or a release backtest is a separate observation; do not assume those environments emit this test-harness message.
 
@@ -106,8 +108,9 @@ function testAssertion() public {
 - Verify the function selector in the trigger matches the function being called
 - In testing, write a test without `cl.assertion()` to check if the protocol function reverts
 - Use `pcl test -vvv` to see detailed execution traces
+</Accordion>
 
-### Internal Calls Not Triggering Assertions
+<Accordion title="Internal calls not triggering assertions" id="internal-calls-not-triggering-assertions">
 
 **Problem:** Assertion doesn't trigger when a protocol uses internal function calls.
 
@@ -129,11 +132,13 @@ contract Protocol {
 
 **Solution:** Register triggers on the external entry points, not internal functions. Only external calls (including `this.functionName()`) generate `CallInputs` and can trigger assertions.
 
+</Accordion>
+
 ## Assertion Code Issues
 
 These errors occur when the assertion executes but fails due to issues in the assertion code.
 
-### Gas Limit Exceeded
+<Accordion title="Gas limit exceeded" id="gas-limit-exceeded">
 
 Assertion execution has a **runtime-configured gas budget**. Confirm the active value with the deployment operator. If an assertion exceeds the active limit, it reverts with `OutOfGas` and the Enforcer returns an invalid result even if there's no actual violation. The network then applies its inclusion policy.
 
@@ -162,7 +167,9 @@ Assertion execution has a **runtime-configured gas budget**. Confirm the active 
 
 Use `pcl test -vvv` to see detailed gas usage per operation.
 
-### Storage Access Errors
+</Accordion>
+
+<Accordion title="Storage access errors" id="storage-access-errors">
 
 **Error:** `vm.load()` is not available in assertions
 
@@ -178,7 +185,9 @@ bytes32 data = ph.loadStateAt(target, slot, _postTx());
 
 The Phylax helper `ph` provides storage access, not the standard Forge `vm` cheatcode. New assertions should prefer Reshiram snapshot reads instead of legacy global fork switching.
 
-### Constructor Limitations
+</Accordion>
+
+<Accordion title="Constructor limitations" id="constructor-limitations">
 
 **Problem:** Cheatcodes fail or return unexpected values in assertion constructors.
 
@@ -202,7 +211,9 @@ function assertionFunction() external {
 }
 ```
 
-### Function Selector Errors
+</Accordion>
+
+<Accordion title="Function selector errors" id="function-selector-errors">
 
 **Problem:** Wrong function selector in trigger registration causes the assertion to not trigger or trigger on the wrong function.
 
@@ -226,7 +237,9 @@ registerFnCallTrigger(
 - Ensure the trigger is registered in the `triggers()` function
 - Each assertion function needs its own trigger registration
 
-### Call Input Double-Counting
+</Accordion>
+
+<Accordion title="Call input double-counting" id="call-input-double-counting">
 
 **Problem:** Using `getAllCallInputs()` may include duplicate calls from proxy contracts.
 
@@ -248,11 +261,13 @@ PhEvm.CallInputs[] memory calls = ph.getCallInputs(target, selector);
 - `ph.getCallCodeInputs()` - CALLCODE inputs
 - `ph.getAllCallInputs()` - All call types (may include duplicates from proxy contracts)
 
+</Accordion>
+
 ## Test-Specific Issues
 
 These issues only occur during testing, not in production.
 
-### Inline Function Calls Consuming `vm.prank()`
+<Accordion title="Inline function calls consuming vm.prank()" id="inline-function-calls-consuming-vm-prank">
 
 When you pass a function call as a parameter, that inner call executes first and consumes the `vm.prank()`.
 
@@ -287,7 +302,9 @@ protocol.withdraw(balance);
 
 Run tests with `-vvv` to see call traces. Look for unexpected addresses in error messages (test contract address where user expected).
 
-### Can't Distinguish Protocol vs Assertion Revert
+</Accordion>
+
+<Accordion title="Can't distinguish protocol vs assertion revert" id="cant-distinguish-protocol-vs-assertion-revert">
 
 **Problem:** When a test reverts, it's not clear whether the protocol function or the assertion caused it.
 
@@ -308,9 +325,11 @@ function testProtocolFunctionIsolation() public {
 }
 ```
 
+</Accordion>
+
 ## pcl Command Issues
 
-### Build and Test Failures
+<Accordion title="Build and test failures" id="build-and-test-failures">
 
 **Common Causes:**
 
@@ -349,6 +368,8 @@ FOUNDRY_PROFILE=assertions pcl test --match-contract ContractName
 - Check `foundry.toml` has assertions profile configured
 - Verify `remappings.txt` includes `credible-std/=lib/credible-std/src/`
 
+</Accordion>
+
 ## Release backtesting findings
 
 The platform runs backtesting automatically when you create a release. An **Issue found** result means at least one historical transaction in the run’s reported block range would have been invalidated by the release.
@@ -357,7 +378,7 @@ Open **Backtesting** in the release and review the matched transaction hash, ass
 
 ## Debugging
 
-### Using Verbose Output
+<Accordion title="Using verbose output" id="using-verbose-output">
 
 Use `pcl test -vvv` to get detailed information:
 
@@ -373,7 +394,9 @@ Use `pcl test -vvv` to get detailed information:
 - Wrong addresses in call traces (indicates `vm.prank()` issues)
 - Revert locations to identify assertion vs protocol failures
 
-### Console Logging
+</Accordion>
+
+<Accordion title="Console logging" id="console-logging">
 
 Add `console.log()` statements to your assertion functions for debugging. Note that `console.log()` only accepts a single string argument, so use string concatenation for values:
 
@@ -393,6 +416,8 @@ function assertionFunction() external {
 ```
 
 Console logs only appear when running `pcl test`, not in production.
+
+</Accordion>
 
 ## Getting Help
 
@@ -420,24 +445,32 @@ If you've tried the solutions above and still can't resolve your issue:
 
 ## Platform and Wallet Setup
 
-### A Safe signature succeeded but the platform shows an error
+<Accordion title="A Safe signature succeeded but the platform shows an error" id="a-safe-signature-succeeded-but-the-platform-shows-an-error">
 
 Check which action you signed: login, manager verification, a Safe proposal, or an executed transaction. These have different completion conditions. Confirm the connected account and chain match the intended Protocol Manager. Project membership and a wallet connection alone do not authorize deployment.
 
 For an onchain action, inspect the Safe proposal and transaction receipt before retrying. If it executed successfully, check the State Oracle assignment and the platform's indexed status. Record the project, network, transaction hash, and visible error for your FDE; never share a signing key. See [Assign a Protocol Manager](./assign-protocol-manager).
 
-### A release is missing or still Activating
+</Accordion>
+
+<Accordion title="A release is missing or still Activating" id="a-release-is-missing-or-still-activating">
 
 Open the correct project and environment. Confirm that `pcl apply` completed and returned a release, or that the deployment transaction was actually executed rather than only proposed in a Safe. Compare its receipt and the assertion's effective block with the current chain height.
 
 If the onchain action succeeded but the UI has not caught up, refresh the project and ask your FDE to investigate indexing with the transaction hash. Repeating a successful action can create confusing duplicate attempts. Follow the [deployment status checks](./deploy-assertions-dapp#troubleshooting).
 
-### An unfinished draft disappeared on another computer
+</Accordion>
+
+<Accordion title="An unfinished draft disappeared on another computer" id="an-unfinished-draft-disappeared-on-another-computer">
 
 Finish creating the project or release and confirm that it appears in the platform before switching devices. Unsaved form entries are not a shared project record. Keep assertion source and `credible.toml` in your team's repository; local files do not move with your platform login.
 
 If a saved item is missing, verify the account, project membership, network, and environment before recreating it.
 
-### Importing many contract addresses
+</Accordion>
+
+<Accordion title="Importing many contract addresses" id="importing-many-contract-addresses">
 
 Use the named contract entries in [`credible.toml`](./cli-reference#credible-toml-configuration) to prepare multiple assignments in a release. Include each address once and review its assertions and parameters. The documented workflow uses this configuration and `pcl apply`; it does not require a CSV importer. For a large existing address list, convert it into the configuration with your FDE and review the resulting scope before signing.
+
+</Accordion>

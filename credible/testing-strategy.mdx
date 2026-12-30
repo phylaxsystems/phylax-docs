@@ -7,25 +7,14 @@ Plan tests for your policies, builders, guards, routing, and recovery before ena
 
 ## Readiness plan
 
-```mermaid title="Testing readiness path"
-flowchart TB
-    accTitle: Testing readiness path
-    accDescr: Readiness proceeds through six evidence gates from policy tests to live recovery rehearsal; an unexpected result returns the team to a regression test before release.
-    L[1. Test rules locally<br/>allowed, failure and exception cases] --> R[2. Review release evidence<br/>target, diff and replay findings]
-    R --> A[3. Observe Alerting behavior<br/>exercised assertions and invalidations]
-    A --> I[4. Test guards and submission path<br/>route, receipt and coverage]
-    I --> REC[5. Rehearse recovery<br/>authorized restoration path]
-    REC --> READY[6. Review production readiness<br/>unresolved gaps and ownership]
-    A -.->|Unexpected result| L
-```
-
-Each node links to the detailed section below. The path organizes evidence; it is not a certification guarantee or fixed production schedule.
+Work through the six evidence gates below. An unexpected result returns to a regression test before release. This is a review plan, not a certification guarantee or fixed production schedule.
 
 ## Prerequisites
 
 Identify the protected contracts and entry points, assertion specification, intended guard implementation, transaction submitters, Protocol Manager, and recovery roles. Confirm the available test environment. Alerting mirrors transaction execution; end-to-end testing needs a supported deployment environment.
 
-## 1. Test Rules Locally
+<Steps>
+<Step title="Test Rules Locally" id="1-test-rules-locally" titleSize="h2">
 
 Use [local assertion tests](./testing-assertions) for allowed actions and intended failures. Cover trigger matching, snapshot selection, boundary values, gas limits, and exceptional legitimate operations such as migrations and upgrades.
 
@@ -33,17 +22,23 @@ A local mainnet fork lets you test deployed protocol code without moving product
 
 Include a failure case that the protocol would allow but the assertion rejects. Reuse protocol fixtures and add focused regression tests for findings from alerting or historical replay.
 
-## 2. Review the Release Evidence
+</Step>
+
+<Step title="Review the Release Evidence" id="2-review-the-release-evidence" titleSize="h2">
 
 Creating a release with `pcl apply` starts the platform's verification, source-code, and backtesting checks. Review the actual target contracts and assertion changes, then investigate each backtesting finding before deployment.
 
+<Note>
 A clean backtest applies only to the tested history and replay conditions. See [Backtesting](./backtesting) and [Review and Deploy Policies](./deploy-assertions-dapp#step-4-review-release-checks).
+</Note>
 
 ### Record the Test Configuration
 
 Record the network and block or replay range, contract addresses and versions, assertion release and parameters, data sources, and transaction submission path for each result. Retest differences from the intended deployment, including [assertion gas usage](./testing-assertions#gas-limits) with the intended inputs. Keep the evidence and unresolved gaps with the release review.
 
-## 3. Observe Alerting Behavior
+</Step>
+
+<Step title="Observe Alerting Behavior" id="3-observe-alerting-behavior" titleSize="h2">
 
 Deploy the reviewed release to alerting on the [Ethereum platform](https://ethereum.phylax.systems). Wait for the configured activation time and monitor matching activity and invalidations.
 
@@ -51,7 +46,9 @@ Test ordinary activity and legitimate exceptions. Check that transactions exerci
 
 Investigate false positives, add local regression cases, and review a new release after changes. Alerting observes rule behavior; test Enforcement rejection and recovery in the end-to-end environment.
 
-## 4. Test Guards and the Submission Path
+</Step>
+
+<Step title="Test Guards and the Submission Path" id="4-test-guards-and-the-submission-path" titleSize="h2">
 
 Use local or fork-based guard tests, then the approved end-to-end environment with the real integration path.
 
@@ -75,7 +72,9 @@ For a proxy guard, test guarded and unguarded selectors, selector collisions, an
 
 Use [How to Test a Safe Integration](./test-safe-integration) to run an allowed call and a policy-rejected candidate through a separate Safe. The guide covers the independent manager, routing before guard installation, activation checks, evidence, and cleanup. Keep live pilot results separate from local fallback tests.
 
-## 5. Rehearse Recovery
+</Step>
+
+<Step title="Rehearse Recovery" id="5-rehearse-recovery" titleSize="h2">
 
 Test the configured fail-open boundary, Registry-read failures, authorized bypasses, assertion changes, and manager recovery. Use the exact guard implementation: Safe and generic contract guards handle Registry failures differently.
 
@@ -90,8 +89,12 @@ Rehearse the [availability scenarios](./availability-and-denial-of-service) agai
 - Simulate an adverse builder change or proposed oracle upgrade notice. Measure the complete governance exit, including signer coordination and your own timelocks, against the available notice. A local time advance alone does not establish operational readiness.
 - Verify the reduced-protection state and restoration procedure after guard removal, bypass, or assertion removal. Distinguish local contract behavior from an agreed and tested builder intervention.
 
-## 6. Review Production Readiness
+</Step>
+
+<Step title="Review Production Readiness" id="6-review-production-readiness" titleSize="h2">
 
 Resolve findings from the tests above before enabling Enforcement. Record coverage gaps, activation delays, and conditions that reduce enforcement.
 
 Complete the [integration plan](./dapp-integration), including monitoring and recovery responsibilities.
+</Step>
+</Steps>

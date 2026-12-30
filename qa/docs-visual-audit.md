@@ -8,7 +8,7 @@ This ledger tracks all 131 audited pages and 37 existing media items. A retained
 
 | Audit ID | Page | Disposition | Implementation / retention reason |
 | --- | --- | --- | --- |
-| DOC-001 | [Using the Use Cases Book](../assertions-book/assertions-book-intro.mdx) | changed | Added a compact task-to-page routing table below Find the Right Reference. |
+| DOC-001 | [Using the Use Cases Book](../assertions-book/assertions-book-intro.mdx) | changed | Use the existing four task cards in two columns; remove the duplicate routing table and shorten introductory prose. Keep the deployment boundary visible. |
 | DOC-002 | [Aave V3 Assertion Catalog (Experimental)](../assertions-book/assertions/aave-v3-suite.mdx) | changed | Added a two-row production/showcase scope table before detailed collections. |
 | DOC-003 | [Anomaly-Gated Policies](../assertions-book/assertions/anomaly-gated-policies.mdx) | retained | Existing explanation and table already expose trigger, gate, and limitation without a second diagram. |
 | DOC-004 | [Implementation Address Lock](../assertions-book/assertions/ass01-impl-addr-change.mdx) | retained | Existing code and explanation are the shortest faithful representation of the single-slot invariant. |
@@ -63,9 +63,9 @@ This ledger tracks all 131 audited pages and 37 existing media items. A retained
 | DOC-053 | [Create a Policy Project with an AI Agent](../credible/agentic-pcl-create-project.mdx) | retained | Kept the numbered project-creation prompt and review procedure because its copyable command/prompt and verification checklist are the page’s task-critical artifact; the deployment handoff remains a separate guide. |
 | DOC-054 | [Deploy Policies with an AI Agent](../credible/agentic-pcl-deploy.mdx) | changed | Replaced dry-run limitation prose with check/proves/remaining-evidence table covering local payload, authentication/project, chain, manager, activation and route evidence; preserved approval prompts and activation warning. |
 | DOC-055 | [Build and Manage Policies with AI](../credible/agentic-pcl.mdx) | retained | Kept the existing two-row workflow table because Goal, Skill, and agent action already provide the role chooser without duplicating deployment steps. |
-| DOC-056 | [How to Prepare a Policy Release](../credible/apply-assertions.mdx) | changed | Added titled sequence for Developer→CLI→Platform pending-release handoff; retained the separate guard, route, signing and activation boundary. |
+| DOC-056 | [How to Prepare a Policy Release](../credible/apply-assertions.mdx) | changed | Retain the CLI-to-platform pending-release sequence and exact commands; surface deployment prerequisites in a Note. |
 | DOC-057 | [How to Approve a Transaction Bypass](../credible/approve-transaction-bypass.mdx) | changed | Focus the two existing captures on the unavailable/available cards and preserve full-size links; link exact matching rules while retaining wallet, Safe, retry and revocation steps. |
-| DOC-058 | [Ethereum Architecture](../credible/architecture-overview.mdx) | changed | Separate offchain exclusion from onchain guard outcomes in a vertical flow; reflow report distribution, name both diagrams accessibly, and replace repeated gas prose with its reference. |
+| DOC-058 | [Ethereum Architecture](../credible/architecture-overview.mdx) | changed | Split candidate evaluation and onchain guard decisions into two focused flowcharts with shorter labels for mobile reading; replace the duplicate reporting diagram with a short explanation and use cards for the three integration paths. |
 | DOC-059 | [Assertion Data Availability](../credible/assertion-da.mdx) | changed | Added titled sequence for manager registration, DA verification, event retrieval, local store and enforcer use; retained hash and active-assignment caveats. |
 | DOC-060 | [Assertion Enforcer](../credible/assertion-enforcer.mdx) | changed | Split the oversized diagram into simulation/snapshots and assertion-evaluation views; replace repeated step prose and resource paragraphs with a control/evidence table, preserving old anchors. |
 | DOC-061 | [Assertions Overview](../credible/assertions-overview.mdx) | retained | Kept the overview prose and examples because they define assertion vocabulary and route to task-specific examples; no second lifecycle graphic would add distinct information. |
@@ -76,23 +76,23 @@ This ledger tracks all 131 audited pages and 37 existing media items. A retained
 | DOC-066 | [Cheatcodes API Reference](../credible/cheatcodes-reference.mdx) | retained | Kept the API signatures, parameter descriptions, and examples together because the reference is used for exact lookup; splitting them into a summary table would separate names from required caveats. |
 | DOC-067 | [CI/CD Integration](../credible/ci-cd-integration.mdx) | changed | Added profile/test-selection/command table from the existing TOML and commands. |
 | DOC-068 | [pcl CLI Reference](../credible/cli-reference.mdx) | retained | Kept the CLI command/options reference because exact flags, defaults, and command examples are the primary lookup surface; a flow would obscure rather than compress them. |
-| DOC-069 | [Installation](../credible/credible-install.mdx) | retained | Kept the install commands, Release asset/System table, and tested-combinations table because version and operating-system limits must remain adjacent to copyable commands. |
-| DOC-070 | [Credible Layer Overview](../credible/credible-introduction.mdx) | changed | Trimmed repeated enforcement and FDE/process prose to a concise definition with links to the canonical mechanics, trust and evaluation pages. |
+| DOC-069 | [Installation](../credible/credible-install.mdx) | changed | Put Homebrew and pinned-release installation in native Tabs with legacy IDs; preserve all platform, version and command details and add next-task cards. |
+| DOC-070 | [Credible Layer Overview](../credible/credible-introduction.mdx) | changed | Make the introduction a task chooser with four cards and a compact policy-goal table; link to canonical enforcement and engagement explanations instead of repeating them. |
 | DOC-071 | [Credible Layer Contracts](../credible/credible-layer-contracts.mdx) | changed | Added the R2-002 CredibleProxy queued-call conditional outcome table and linked it to transaction-experience#pending-excluded-and-reverted; retained source revisions, deployment provenance, and deferred-call caveats. |
-| DOC-072 | [How Ethereum Enforcement Works](../credible/credible-layer-overview.mdx) | retained | Kept the overview’s component descriptions and links because they route readers to canonical architecture and integration pages without introducing a second process model. |
+| DOC-072 | [How Ethereum Enforcement Works](../credible/credible-layer-overview.mdx) | changed | Use three cards for rule, candidate check and execution gate; compact integration and lifecycle explanations into tables while keeping route, authority, Alerting and recovery boundaries visible. |
 | DOC-073 | [credible-std Library](../credible/credible-std-overview.mdx) | retained | Kept the API signatures and existing BacktestingConfig field/Meaning table with result counters because these are independent reference lookups, not one workflow. |
 | DOC-074 | [Security Posture in the Explorer](../credible/dapp-explorer.mdx) | changed | Focus the existing project view and add a numbered task legend for network, manager, contracts and recent assertions; retain optional video and full-size image. |
 | DOC-075 | [How to Plan an Ethereum Integration](../credible/dapp-integration.mdx) | changed | Added titled authority-lane map ending in combined rollout evidence; retained path-specific tables and caveats. |
 | DOC-076 | [Platform Overview](../credible/dapp-overview.mdx) | changed | Focus the release/assertion view with numbered statuses and a searchable legend; preserve environment and enforcement distinctions. |
-| DOC-077 | [Review and Deploy Policies](../credible/deploy-assertions-dapp.mdx) | changed | Focus the existing release review on Passed checks, inactive release and wallet action; add a semantic status legend while keeping signing, activation and route verification steps. |
+| DOC-077 | [Review and Deploy Policies](../credible/deploy-assertions-dapp.mdx) | changed | Put the verification capture in a native Frame with a full-size link; replace the custom viewport and numbered overlays with a field/action table. Keep release review and activation requirements. |
 | DOC-078 | [Development Effort](../credible/development-effort.mdx) | changed | Replaced repeated defined/not-defined subsections with one two-row policy-requirements table; retained testing and integration caveats. |
 | DOC-079 | [For Ethereum Builders](../credible/ethereum-builder-integration.mdx) | changed | Added two-phase builder/enforcer/guard sequence with exclusion and selected-block branches; retained builder-selection and guard-independence limits. |
 | DOC-080 | [Prepare for Your Integration](../credible/evaluate-credible-layer.mdx) | changed | Replaced repeated preparation bullets with a six-field intake table covering scope, exclusions, changes, owners, evidence and open decisions. |
 | DOC-081 | [Local Testing vs. Enforcement](../credible/execution-model.mdx) | changed | Reflow production and local execution diagrams vertically, distinguish trigger/no-trigger and local assertion consumption, and remove redundant step retelling; preserve the old mental-model anchor. |
-| DOC-082 | [Common Questions](../credible/faq.mdx) | retained | Kept FAQ answers as links to canonical sections so the FAQ does not create a competing architecture explanation or stale duplicate. |
+| DOC-082 | [Common Questions](../credible/faq.mdx) | changed | Replace duplicate routing lists with three task cards and independent question accordions; preserve legacy IDs and shorten answers by linking canonical guides. Keep the protection prerequisite visible above the answers. |
 | DOC-083 | [Fuzz Testing](../credible/fuzz-testing.mdx) | retained | Kept the executable fuzz example and its distinct run-count, violation/exception, and regression caveats because those details govern safe interpretation of the command output. |
 | DOC-084 | [Glossary](../credible/glossary.mdx) | changed | Converted the terminology table into a preferred-term/alias index while retaining canonical definitions and anchors below. |
-| DOC-085 | [How to Integrate Risk Signals](../credible/integrate-risk-signals.mdx) | changed | Give the pinned-snapshot sequence an accessible title/description; replace failed-update bullets with six operator decision rows including propagation, lost receipt, retry, correction, removal and expiry. |
+| DOC-085 | [How to Integrate Risk Signals](../credible/integrate-risk-signals.mdx) | changed | Use five native Steps with explicit IDs and heading titles for the existing integration tutorial; retain all code, freshness checks and operator failure branches. |
 | DOC-086 | [Interface Overview](../credible/interfaces-overview.mdx) | changed | Split artifact/authority, optional risk input, and runtime guard maps; retain responsibility table and clarify that these are independent boundaries rather than one mandatory pipeline. |
 | DOC-087 | [How to Investigate an Invalidation](../credible/investigate-rejected-transaction.mdx) | changed | Focus the real event list and align numbered callouts with category definitions; retain the canonical outcome/evidence ordering and distinct blocked, alert-only and simulated meanings. |
 | DOC-088 | [Linea / Besu Integration](../credible/l2-integrations/architecture-linea.mdx) | changed | Separate candidate/result flow from artifact/assignment preparation and trim repeated pipeline introduction, preserving source-specific integration constraints. |
@@ -105,27 +105,27 @@ This ledger tracks all 131 audited pages and 37 existing media items. A retained
 | DOC-095 | [Managing Policy Deployments](../credible/managing-policy-deployments.mdx) | changed | Expanded the authority matrix with effect and replaced activation prose with an additions/removals lifecycle table. |
 | DOC-096 | [Inspect, replace, or remove a release](../credible/managing-your-circuit-breakers.mdx) | changed | Focus list, detail and removal captures; separate the corresponding outflow row from the first breaker card, explain operational Reset, and preserve complete-release replacement and delays. |
 | DOC-097 | [Policy Control and Decentralization](../credible/neutrality.mdx) | retained | Kept the neutrality explanation and qualifications because they state scope/limits rather than a user workflow needing a visual. |
-| DOC-098 | [Run an Example Policy Locally](../credible/pcl-quickstart.mdx) | retained | Kept copyable commands and explicit expected pass/fail output because cloning and test execution are linear and the output caveat is the useful information. |
+| DOC-098 | [Run an Example Policy Locally](../credible/pcl-quickstart.mdx) | changed | Use four native Steps with explicit IDs and heading titles, then next-task cards; preserve commands, expected test outcomes and what the tutorial does not verify. |
 | DOC-099 | [PhEVM](../credible/phevm.mdx) | changed | Linked the four state-access boundaries to the canonical snapshot timeline instead of adding a duplicate diagram. |
 | DOC-100 | [Policy Design and Coverage](../credible/policy-design.mdx) | changed | Add an exact 100/80/20 repayment SVG and equivalent semantic table; add independent 1/3-unit remaining-allowance cases; consolidate calibration evidence into one checklist. |
-| DOC-101 | [What Policies Can Check](../credible/policy-inputs-and-coverage.mdx) | changed | Added titled input-source decision tree with local, supported-signal and redesign branches; retained authority/freshness caveats. |
+| DOC-101 | [What Policies Can Check](../credible/policy-inputs-and-coverage.mdx) | changed | Use independent accordions for four optional edge-case explanations; retain the main coverage model, constraints and exact reference content. |
 | DOC-102 | [How to Transfer or Recover a Protocol Manager](../credible/recover-protocol-manager.mdx) | changed | Added titled recovery chooser while retaining guardian, cooldown, reconciliation and compromise-specific procedures. |
 | DOC-103 | [Risk Signals API Reference](../credible/risk-signals-api.mdx) | changed | Add a diagram-specific fence title and accessible description to the existing publication/feed sequence. Retain precise endpoints, schemas, nonce/retry, pagination and feed contracts rather than shortening normative rules. |
-| DOC-104 | [Risk Signals Runtime Reference](../credible/risk-signals-reference.mdx) | changed | Name and describe the existing absence/expiry decision tree. Keep exact encoding, ABI, runtime compatibility, retention and freshness distinctions; endpoint walkthroughs already link to their owning API page. |
-| DOC-105 | [Risk Signals](../credible/risk-signals.mdx) | changed | Name and describe the three existing diagrams; replace generic enforcement and gas retelling with links while retaining pinned snapshots, workload authority, feed/provider failure and freshness examples. |
+| DOC-104 | [Risk Signals Runtime Reference](../credible/risk-signals-reference.mdx) | changed | Collapse optional encoding and reader-health examples; keep the lookup interpretation decision diagram visible and retain exact schema and freshness semantics. |
+| DOC-105 | [Risk Signals](../credible/risk-signals.mdx) | changed | Use four independent use-case accordions and shorter introductory/interface prose; keep snapshot, synchronization and freshness explanations visible. |
 | DOC-106 | [How to Set Up Notifications](../credible/setting-up-alerting.mdx) | changed | Focus real connection, copy, enabled-check, test-button and received-message views with numbered instructions; keep webhook-bearing fields outside inline viewports, retain original assets and full-size links. |
 | DOC-107 | [Should you use Phylax?](../credible/should-you-use-phylax.mdx) | retained | Kept the decision prose and qualification list because the choice depends on explicit product constraints; a broad graphic would flatten those caveats. |
 | DOC-108 | [System Requirements](../credible/system-requirements.mdx) | changed | Consolidated Production Guidance and CPU/RAM/storage/network prose into one workload-driver/measurement table while retaining embedded-versus-sidecar, State Oracle and Linea requirements. |
-| DOC-109 | [Test a Policy’s Allowed and Rejected Cases](../credible/test-policy-behavior.mdx) | retained | Kept the existing policy-behavior table and adjacent requirement because the table already maps behavior to expected outcomes without a second outcome matrix. |
+| DOC-109 | [Test a Policy’s Allowed and Rejected Cases](../credible/test-policy-behavior.mdx) | changed | Use four native Steps with explicit IDs and heading titles; retain all commands, accepted/rejected outcomes and fixture limitations. |
 | DOC-110 | [How to Test a Safe Integration](../credible/test-safe-integration.mdx) | changed | Added titled Safe live-route sequence distinguishing exclusion from included revert; retained timeout and coverage caveats. |
-| DOC-111 | [How to Test Assertions](../credible/testing-assertions.mdx) | retained | Kept the local assertion test commands and caveats because they are directly executable and distinguish test registration from deployment. |
+| DOC-111 | [How to Test Assertions](../credible/testing-assertions.mdx) | changed | Shorten repeated test recommendations, expose the gas-budget limit in a Warning and use next-task cards; preserve all executable examples. |
 | DOC-112 | [How to Test the Credible Block Guard](../credible/testing-credible-block-guard.mdx) | retained | Kept the result table and strict-boundary/simulation caveats because those exact distinctions are the operator’s evidence, not a process to redraw. |
-| DOC-113 | [How to Plan Testing Before Your Protocol Opts Into Ethereum Enforcement](../credible/testing-strategy.mdx) | changed | Added titled six-gate readiness map with evidence labels and regression loop. |
+| DOC-113 | [How to Plan Testing Before Your Protocol Opts Into Ethereum Enforcement](../credible/testing-strategy.mdx) | changed | Replace the duplicate six-node ladder diagram with six native Steps carrying the existing anchors and headings. Keep all readiness checks, recovery cases and backtest limitations. |
 | DOC-114 | [Transaction Approvals](../credible/transaction-approvals.mdx) | changed | Add a conceptual approval state diagram scoped to chain/registry/digest, trim duplicate lifetime prose and replace settlement prose with a submission/registry/receipt evidence table. |
 | DOC-115 | [Transaction Outcomes and Retries](../credible/transaction-experience.mdx) | changed | Linked the successful-receipt row to the CredibleProxy queued-call exception and requires resulting-state verification; kept distinct gas, correlation, fee and Alerting qualifications. |
 | DOC-116 | [How to Triage Invalidations in Slack with Phai](../credible/triage-invalidations-in-slack.mdx) | changed | Retain the four existing tabbed split captures and full-size links as required by R3-003; replace repeated evidence definitions with a link to the investigation guide, preserving the local outcome examples. |
 | DOC-117 | [Triggers](../credible/triggers.mdx) | changed | Expanded trigger table with scope/context and limitation/example columns. |
-| DOC-118 | [Troubleshooting](../credible/troubleshooting.mdx) | changed | Made Quick Reference the single symptom router with first-check and detailed-section columns; added release-status and backtesting rows. |
+| DOC-118 | [Troubleshooting](../credible/troubleshooting.mdx) | changed | Keep symptom-category headings visible and put each independent diagnosis in its own accordion with a legacy ID; preserve exact commands and error strings. |
 | DOC-119 | [Trust Model](../credible/trust-model.mdx) | changed | Added titled authority-boundary map while retaining the role table as canonical. |
 | DOC-120 | [How to Upgrade Protected Contracts](../credible/upgrade-protected-contracts.mdx) | changed | Added titled upgrade/removal/restoration sequence with reduced-protection interval and retained authority caveats. |
 | DOC-121 | [Call Frame Context](../credible/use-case-mappings/call-frame-context.mdx) | changed | Add a sequence distinguishing transaction and call snapshots, nested return, and later transaction end; explicitly identify recorded snapshots rather than inline assertion callbacks. Retain API and limits. |
@@ -135,27 +135,39 @@ This ledger tracks all 131 audited pages and 37 existing media items. A retained
 | DOC-125 | [Read Logs](../credible/use-case-mappings/read-logs.mdx) | retained | Kept log-reading fields and interpretation caveats because the page’s value is exact evidence lookup, not a separate state-change process. |
 | DOC-126 | [State Change Tracking](../credible/use-case-mappings/state-changes.mdx) | retained | Kept the six-row state-history table because it already gives exact 10→11→10 transitions and endpoint equality; a timeline would repeat the same evidence. |
 | DOC-127 | [Storage Lookup](../credible/use-case-mappings/storage-lookups.mdx) | retained | Kept storage lookup inputs and warnings because meaningful reads depend on exact slot/key context that a generic diagram cannot express. |
-| DOC-128 | [Use the Phylax Platform](../credible/use-the-platform.mdx) | changed | Reused the canonical dashboard screenshots through a contextual link in Open Your Project; retained the operating task sequence. |
+| DOC-128 | [Use the Phylax Platform](../credible/use-the-platform.mdx) | changed | Use seven native Steps with legacy IDs and heading titles; surface authorization and Alerting boundaries in Notes and retain the dashboard handoff. |
 | DOC-129 | [Check a Protocol’s Protection](../credible/verify-protection.mdx) | retained | Kept the protection-verification checklist because scope and evidence fields are already explicit and must remain copyable for audits. |
-| DOC-130 | [Work with Phylax](../credible/work-with-phylax.mdx) | changed | Kept the canonical stage/responsibility table; shortened repeated pre-activation narrative into one readiness-evidence link and the live verification handoff. |
-| DOC-131 | [How to Write Your Own Policies](../credible/writing-your-own-policies.mdx) | retained | Kept the policy-writing procedure and local code/test caveats because it is a linear authoring how-to whose value is executable detail, not another lifecycle graphic. |
+| DOC-130 | [Work with Phylax](../credible/work-with-phylax.mdx) | changed | Use four engagement Steps and one compact responsibility table; remove repeated process prose while keeping Alerting, authorization and recovery ownership visible. |
+| DOC-131 | [How to Write Your Own Policies](../credible/writing-your-own-policies.mdx) | changed | Use native next-task cards after the authoring procedure; retain exact code, local test caveats and legacy headings. |
+
+## Mintlify component and concision pass
+
+Twenty pages now use native components chosen for their reading task: Cards/Columns for routing, Steps for procedures, Tabs for alternatives, Accordions for independent reference questions, and a Frame for the deployment capture. The introduction and enforcement overview are shorter; the FAQ links to canonical explanations. Required prerequisites, authority boundaries and recovery warnings remain visible.
+
+Against `581bdcce59560d78791d9b481a08e35ee42c5282`, prose across these pages fell from **20,414 to 18,727 words**: **1,687 words removed (8.3%)**. This count includes collapsed content and component titles/captions, and excludes frontmatter, fenced code, URLs and markup. Collapsing text is not counted as removing it. Individual counts and decisions are in the JSON ledger.
+
+Component choices follow Mintlify's [Cards](https://www.mintlify.com/docs/components/cards), [Steps](https://www.mintlify.com/docs/components/steps), [Tabs](https://www.mintlify.com/docs/components/tabs), [Accordions](https://www.mintlify.com/docs/components/accordions), and [Frames](https://www.mintlify.com/docs/components/frames) documentation. The source remains semantic MDX with copyable code. Mintlify documents [Markdown export](https://www.mintlify.com/docs/ai/markdown-export), but local `.md` routes returned 404; actual export output was not verified.
 
 ## Rendering acceptance checks
 
-Source compilation is separate from rendered verification. These checks remain open until an actual Mintlify preview is available:
+The official local Mintlify client now runs. Source validation and sampled visual checks are separate from complete rendering acceptance:
 
-- [ ] Run `pnpm validate` and confirm the hosted preview builds.
-- [ ] Inspect each changed Mermaid at 1440px and 390px, light and dark themes. Check normal article width before fullscreen; reflow any tiny or clipped labels.
-- [ ] Inspect screenshot viewports and numeric callouts for wrapper interference, clipped controls and text overlap. The original raster files are unchanged; viewports are presentation, not redaction.
-- [ ] Confirm full-size image links, tabs and the optional video remain usable.
-- [ ] Inspect diagram accessible names and descriptions in the rendered DOM. Every essential condition and value must also be available in text, a semantic table, or code.
-- [ ] Verify the repayment SVG at narrow widths against its equivalent numeric table.
+- [x] Compile all 131 audited pages and run the installed official strict prebuild with the downloaded client.
+- [x] Check the 20 polished pages at 390px for page overflow; inspect representative desktop and dark-theme layouts.
+- [x] Exercise native Step numbering/TOC and sampled legacy deep links; confirm FAQ fragments open answers and the pinned-release fragment selects its Tab.
+- [x] Inspect the deployment Frame, its field/action legend, and sampled existing screenshot wrappers; exercise troubleshooting expansion and the code-copy UI.
+- [ ] Run the normal `pnpm validate` successfully and confirm a hosted preview builds. The CLI currently fails during its network/update check before validation.
+- [ ] Confirm Card icons load in a hosted/network-enabled preview; mask boxes are blank locally and external requests show no transfer.
+- [x] Recheck the split architecture diagrams at mobile light/dark and desktop widths; inspect the risk-signal lookup diagram in the actual preview.
+- [ ] Inspect every changed Mermaid at 1440px and 390px in both themes for readable labels and clipping.
+- [ ] Finish all screenshot/full-size-link/tab/video interactions across the original PR scope.
+- [ ] Verify rendered diagram accessible names, accessibility-tree associations and screen-reader behavior; inspect the repayment SVG at narrow widths against its numeric table.
 
 ## Scope and implementation choices
 
 - Use flowcharts for branching decisions and component/data boundaries, sequences for interactions over time, and a state diagram for approval lifetime.
 - Keep exact comparisons, units, scenarios and evidence in semantic tables. Keep copyable source code and imported snippets intact.
-- Use real existing UI captures with code-native viewports and numbered legends. No invented UI or AI-generated illustration was needed.
+- Use real existing UI captures with contextual legends and full-size links; the deployment verification image now uses a native Frame. No invented UI or AI-generated illustration was needed.
 - Keep the tabbed Slack examples (R3-003) and six-row storage history table (R3-004); do not duplicate them as new visuals.
 - Preserve old heading anchors when converting prose sections to tables.
 
@@ -172,7 +184,7 @@ Source compilation is separate from rendered verification. These checks remain o
 | REP-07 | L2 resource controls and source coverage | Network integration now separates source coverage from execution and has one dependency/evidence table. Enforcer owns resource controls; Linea and validation retain client-specific order and exceptions. |
 | REP-08 | Within-page glossary and resource repetition | Glossary now indexes distinct concepts without repeating definitions; requirements uses a workload-driver/measurement table and preserves resource anchors. |
 | REP-09 | Platform release lifecycle and authentication | Release preparation has a compact CLI-to-review sequence; deployment and dashboard retain task-specific UI steps. Agent deployment adds the dry-run evidence boundary rather than a second lifecycle. |
-| REP-10 | Testing and readiness | Testing Strategy owns the readiness ladder. Individual fixture, guard, Safe, fuzz and quickstart pages retain their unique commands and expected results. |
+| REP-10 | Testing and readiness | Testing Strategy owns the readiness ladder as six native Steps. Individual fixture, guard, Safe, fuzz and quickstart pages retain their unique commands and expected results. |
 | REP-11 | Authority and protocol manager | Policy-management authority table is the shared reference; recovery and upgrade flows retain effective-delay and reduced-protection conditions. |
 | REP-12 | Invalidation investigation and response | Investigation owns the common evidence vocabulary. Backtesting and Slack now link it while retaining historical-run and notification-specific instructions. |
 | REP-13 | Use-case mapping and snapshot boundaries | Reference headings, signatures and examples are retained. The modified-keys page now links transaction boundaries to the canonical call-frame timeline. |
@@ -185,7 +197,7 @@ Source compilation is separate from rendered verification. These checks remain o
 | R2-001 | Reflow five diagrams whose labels shrink in the page | Source reflow/splits implemented on network integration, enforcer, execution model and Linea. Actual label-size, clipping and theme acceptance remains pending preview. |
 | R2-002 | Call out the queued-call success-without-state-change trap | CredibleProxy has a conditional outcome table with no-ETH, event, no-state-effect and resubmitter constraints; the transaction outcome guide links the exception. |
 | R2-003 | Make the deployment dry-run boundary explicit | Agent deployment has a check/result/remaining-evidence table; approval and final guard/route boundary remain explicit. |
-| R2-004 | Give every existing Mermaid a diagram-specific accessible name | All 48 current Mermaid blocks have fence titles, accTitle and accDescr. Rendered wrapper names, accessibility-tree associations and screen-reader behavior remain unverified. |
+| R2-004 | Give every existing Mermaid a diagram-specific accessible name | All 47 current Mermaid blocks have fence titles, accTitle and accDescr. Rendered wrapper names, accessibility-tree associations and screen-reader behavior remain unverified. |
 | R2-005 | Expose the integration authority and submission-route handoff | The v4 authority-lane diagram, route table and rollout evidence checklist expose distinct managers, administrators, submitters and recovery owners. |
 | R2-006 | Separate approval existence from transaction settlement | Transaction Approvals separates submission, registry state and settlement in an evidence table; its state diagram retains reusable approvals and expiry/revocation. |
 | R2-007 | Turn risk-signal publication failures into an operator decision table | Risk Signal tutorial has six operator failure branches with evidence and action; exact nonce/schema/retry rules stay in the API reference. |
@@ -199,11 +211,14 @@ Source compilation is separate from rendered verification. These checks remain o
 
 ## Verification record
 
-- Passed: 30/30 repository Node tests; compilation of all 131 audited pages with `@mintlify/mdx` 3.0.4; all 48 Mermaid blocks parsed with Mermaid 13.0.0.
-- Passed: media-alt checks on 133 MDX files, `pnpm broken-links`, static checks of 27 new fragment links and removed-heading aliases, and `git diff --check`.
-- Unchanged: all non-Mermaid code fences, imported snippets, executable fixtures, dependency manifests, and site navigation.
-- Existing advisories: the accessibility command reports palette contrast recommendations; pnpm reports the pre-existing unrecognized `packageManagerStrictVersion` setting. Both commands continue.
-- Blocked: `pnpm test` reaches its final Mint validate step, then exits 1 with `running mint validate-build after updating requires an internet connection.` The preview client is unavailable locally.
-- Not verified: actual desktop/mobile or light/dark rendering, label sizes, screenshot wrapper behavior, DOM accessible names, and screen-reader associations. Local Chromium lacks system libraries; the cloud browser authorization request failed.
+- Passed: 30/30 repository Node tests; compilation of all 131 audited pages with `@mintlify/mdx` 3.0.4; all 47 Mermaid blocks parsed with Mermaid 13.0.0.
+- Passed: media-alt checks on 133 MDX files, `pnpm broken-links`, static new-fragment/old-heading checks, and `git diff --check`.
+- Passed: the installed official Mintlify `prebuild(..., {strict: true})` with downloaded client 0.0.4620. A QA-only launcher bypasses the failing update check to serve the actual official renderer; no repository dependencies were changed.
+- Passed in the sampled actual preview: desktop/mobile layouts, representative dark-theme layout, Step numbering and TOC, selected legacy fragment navigation, Tab selection, FAQ expansion, deployment Frame and sampled screenshot wrappers. No browser runtime errors were observed; obsolete Steps-child warnings were fixed.
+- Preserved: non-Mermaid code-fence contents (allowing component indentation), imported snippets, executable fixtures, dependency manifests, and site navigation.
+- Existing advisories: palette contrast recommendations and the pre-existing unrecognized `packageManagerStrictVersion` setting remain.
+- Normal command limitation: `pnpm test` passes Node, media-alt and link stages, then its final Mint validate stage fails during the network/update check with `Error: The onCancel handler was attached after the promise settled.` This command is not reported as passing.
+- Preview limitation: Card icon boxes are blank locally; CloudFront mask requests show no transfer. Hosted/network-enabled icon loading remains unverified. Local Markdown export routes return 404.
+- Remaining acceptance: every original PR diagram at both widths/themes, complete screenshot/video interactions, and rendered accessibility/screen-reader behavior.
 
-The independent Mermaid parser does not establish compatibility with the deployed Mintlify renderer. Keep this PR in draft until a working preview passes the rendering acceptance checks above.
+The independent Mermaid parser does not establish compatibility with every deployed Mintlify rendering path. Keep this PR in draft until the remaining rendering acceptance checks above pass.

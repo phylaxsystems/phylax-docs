@@ -7,7 +7,10 @@ Install `pcl` to build and test assertions and prepare policy releases.
 
 ## Installation
 
-### Install with Homebrew
+Choose one installation path. Both install the `pcl` binary.
+
+<Tabs>
+  <Tab title="Homebrew" id="install-with-homebrew">
 
 This path requires a working Homebrew installation and access to the Phylax tap. Install the CLI:
 
@@ -15,9 +18,9 @@ This path requires a working Homebrew installation and access to the Phylax tap.
 brew install phylax/pcl/phylax
 ```
 
-This will install the `pcl` binary.
+  </Tab>
 
-### Install a specific release
+  <Tab title="Pinned release" id="install-a-specific-release">
 
 Download the archive matching your system from [PCL 1.9.0 releases](https://github.com/phylaxsystems/pcl/releases/tag/1.9.0), extract it, and place the included `pcl/pcl` binary on your `PATH`.
 
@@ -27,7 +30,13 @@ Download the archive matching your system from [PCL 1.9.0 releases](https://gith
 | `pcl-1.9.0-linux-x86_64.tar.gz` | Linux x86-64 |
 | `pcl-1.9.0-macos-arm64.tar.gz` | macOS Apple silicon |
 
-This release does not publish native Windows or macOS Intel archives. Homebrew resolves its own package version; check `pcl --version` rather than assuming it matches this page.
+This release does not publish native Windows or macOS Intel archives.
+  </Tab>
+</Tabs>
+
+<Note>
+Homebrew resolves its own package version. Check `pcl --version` rather than assuming it matches this page.
+</Note>
 
 ## Tested Combinations
 
@@ -54,6 +63,13 @@ You should see the version number of the installed `pcl` CLI.
 
 If you're looking to add the `credible-std` library to your existing project for writing assertions, see the [credible-std Library Overview](./credible-std-overview) for the package name, stable dependency, and remapping reference.
 
-## Next Steps
+## Next steps
 
-Continue to [Writing Your Own Policies](./writing-your-own-policies), or [run an example policy locally](./pcl-quickstart) to try the tools first.
+<CardGroup cols={2}>
+  <Card title="Run an example policy" icon="play" href="./pcl-quickstart">
+    Try the tools with a focused local test.
+  </Card>
+  <Card title="Write your own policies" icon="code" href="./writing-your-own-policies">
+    Define and test Solidity assertions for your protocol.
+  </Card>
+</CardGroup>

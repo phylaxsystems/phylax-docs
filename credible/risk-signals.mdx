@@ -3,7 +3,7 @@ title: 'Risk Signals'
 description: 'How assertions use offchain results, how builders receive updates, and what your policy can do when a result is missing, stale, or wrong.'
 ---
 
-Risk Signals lets an [assertion](./assertions-overview) check a transaction against an offchain result. For example, your account service can publish a borrowing limit for an address. The assertion compares the borrower's debt after the transaction with that limit. Your signup records and credit model can stay in your own systems.
+Risk Signals lets an [assertion](./assertions-overview) check a transaction against an offchain result. An account service can publish a borrowing limit while keeping signup records and its credit model private; the assertion compares debt after borrowing with that limit.
 
 The **provider** is the service that publishes the result. Your **policy** determines what it permits, how long to trust it, and which actions still work if the provider stops publishing. A signal affects an operation only when an applicable assertion reads it.
 
@@ -20,7 +20,7 @@ The store keeps one current result per **dataset** and **subject**. The dataset 
 | Value | A maximum outstanding debt of 5,000 USDC | `5000000000` in six-decimal base units |
 | Validity | The deadline set by the provider | `validUntil` in Unix seconds, checked against the block timestamp |
 
-An assertion calls `ph.riskSignal(dataset, subject)` in [PhEVM](./phevm). It gets a single `uint256` value, the time the store last changed the row, and its expiry. The assertion reads a local copy without making HTTP requests or decoding the provider's internal records.
+`ph.riskSignal(dataset, subject)` returns a `uint256` value, the row's last-change time, and its expiry from a local snapshot. Assertions make no HTTP requests and do not decode the provider's internal records. See the [runtime reference](./risk-signals-reference#assertion-reads).
 
 An account limit can apply to many transactions. An approval for one operation needs a subject derived from the details that matter to the policy, such as the chain, contract, recipient, asset, amount, and operation ID. Reading an approval leaves it available for reuse. One-time execution requires state that records consumption.
 
@@ -53,15 +53,16 @@ The result follows the assertion's effective [Enforcement or Alerting mode](./as
 
 ## Use Cases
 
-### Account Age and Borrowing Limits
+<Accordion title="Account age and borrowing limits" id="account-age-and-borrowing-limits">
 
 Your account service can distinguish the age of a customer relationship from the age of a wallet. In this example, customers may deposit immediately, borrow up to 5,000 USDC after seven days, and borrow up to 20,000 USDC after 30 days.
 
 The service publishes a limit of zero at signup. Each increase takes effect when the service publishes the new limit and the builder uses it. The assertion checks **total debt after borrowing**.
 
 With 4,000 USDC outstanding and a limit of 5,000 USDC, the first 1,000 USDC loan passes. A second one would exceed the limit, even in the same block. The signal stays fixed for the build, but the account's debt reflects earlier loans in block order.
+</Accordion>
 
-### Incident Oracles
+<Accordion title="Incident oracles" id="incident-oracles">
 
 A bridge can report an incident while its token still trades at par. An incident oracle can flag the token so a lending market can stop new deposits and loans against collateral already in the pool. A policy scoped to those actions can leave repayments open.
 
@@ -74,8 +75,9 @@ The [integration guide](./integrate-risk-signals) requires a current clearance f
 | Missing or expired row | Fail | Pass |
 
 A builder can download everything in the store and still lack a result for an asset the provider never evaluated. Check `updatedAt` to tell a missing row from a recorded zero. Requiring clearance can stop legitimate loans during an outage, but it prevents an expired warning from silently reopening borrowing.
+</Accordion>
 
-### Trading Agent Guardrails
+<Accordion title="Trading agent guardrails" id="trading-agent-guardrails">
 
 An agent can choose how to sell 1 ETH while a separate service runs your proprietary pricing strategy. Suppose the service publishes a minimum of 1,980 USDC for that order. The provider and assertion bind the signal to the order, asset pair, sell amount, and recipient. The assertion checks the recipient's actual proceeds after fees.
 
@@ -96,9 +98,11 @@ With a current signal, 1,980 USDC passes the price check. If the policy requires
 
 In this design the agent can submit trades. It cannot change the pricing service, publish a lower minimum, or authorize a different assertion. Those permissions must stay separate across keys, deployment systems, and input sources.
 
+</Accordion>
+
 <span id="example-derive-batch-verification" />
 
-### Derive Batch Verification
+<Accordion title="Derive batch verification" id="derive-batch-verification">
 
 [Derive V3](https://phylax.systems/blog/derive-case-study/#independent-oversight-for-settlement-batches) batches exchange activity for settlement on Ethereum. While Derive generates its proof, Phylax replays the batch on separate infrastructure using a copy of Derive's verifier. The signal conveys the replay result. A defect common to both copies can still produce the same wrong answer.
 
@@ -115,6 +119,7 @@ Both sides skip the four `uint128` arguments. Changing the withdrawal digest cha
 Each call needs a present, unexpired result with value `1`. A present zero reports a failed check. A missing row means the assertion lacks a result. Either condition invalidates the transaction, even if another batch in it has approval. The example checks row expiry. A maximum feed age requires a separate check.
 
 Pending batches can accumulate while settlement pauses. [Capacity planning](./risk-signals-reference#delivery-capacity-and-retention) needs to account for peak arrivals, downtime, and expiry cleanup. Removing settled results also requires a decision about finality, retries, and reorgs.
+</Accordion>
 
 ## Freshness, Expiry, and Availability
 

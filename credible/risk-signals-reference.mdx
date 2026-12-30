@@ -16,7 +16,7 @@ This reference covers assertion lookups, runtime compatibility, and store limits
 
 There is one current row per dataset and subject. A later write to the same subject replaces its current value and validity period. Different subjects retain independent rows.
 
-### Encoding Example
+<Accordion title="Encoding example" id="encoding-example">
 
 The [integration guide](./integrate-risk-signals) uses the following lookup. Hash the exact slug, without a trailing newline. Left-pad the address bytes. Hashing the address text would produce a different key.
 
@@ -26,6 +26,7 @@ Dataset ID     0xbe613fa1749b0eb6b9fd8cf7831f28681da0587fd2c40403a7f48434d7ef23a
 Token address  0xaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
 Subject        0x000000000000000000000000aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
 ```
+</Accordion>
 
 ## Provider Writes
 
@@ -60,7 +61,7 @@ Feed age and row age are separate. A policy imposing a maximum feed age must han
 
 ### Interpreting a Lookup
 
-The runtime returns the row even when its validity period has ended. The following decision tree classifies the lookup before you apply your own feed-age limit and value rules.
+Classify absence and expiry first, then apply the policy's feed-age limit and value rules.
 
 ```mermaid title="Classify absence and expiry before applying value rules"
 flowchart TD
@@ -96,7 +97,7 @@ The store permits up to 10 datasets and 10,000 live rows per dataset. Expired ro
 
 Accepted operations are journaled; removal and purge do not erase history, which has no automatic deletion. A full database can reject writes, including purges. Plan disk capacity, backups, and retention separately from signal expiry.
 
-### Reader Timing and Health
+<Accordion title="Reader timing and health" id="reader-timing-and-health">
 
 The reference reader targets one poll per second and runs one request at a time. A poll can process up to 16 pages. If more pages remain, the reader resumes on a later poll and keeps the last complete snapshot available. The [provider write limit](./risk-signals-api#submit-and-receipt) is independent of this schedule. Neither interval bounds the time from a decision to its first use in a build.
 
@@ -109,6 +110,7 @@ The V1 store and reader expose separate metrics. Confirm the configuration with 
 - `credible_signal_feed_evictions_total` counts capacity evictions since startup, including changes still awaiting publication.
 
 If the sync time advances but a clearance expires, check the provider's observation and the [stored row](./risk-signals-api#read-back-and-pagination). If the store holds a new result but the sync time stalls, check the affected reader's errors. A build in progress can still use an older snapshot. The [assertion reads](#assertion-reads) describe the snapshot used for that decision.
+</Accordion>
 
 ## Integration Validation
 

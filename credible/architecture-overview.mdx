@@ -3,9 +3,9 @@ title: 'Ethereum Architecture'
 description: 'How participating Ethereum builders, assertions, block markers, and contract guards work together.'
 ---
 
-On Ethereum, the Credible Layer combines off-chain assertion enforcement by participating builders with an on-chain guard on protected operations. The Credible RPC routes submissions to those builders. Ethereum validators do not independently execute Phylax assertions as part of consensus.
+Participating Ethereum builders check assertions; onchain guards restrict protected operations; the Credible RPC routes submissions. Ethereum validators do not execute Phylax assertions as part of consensus.
 
-For a shorter introduction, see [How Ethereum Enforcement Works](./credible-layer-overview). Sequencer integration planning and network designs are documented separately under [L2 and Sequencer Integrations](./l2-integrations/overview).
+Start with [the enforcement model](./credible-layer-overview) for an introduction. [L2 integrations](./l2-integrations/overview) have separate designs.
 
 ## System Overview
 
@@ -27,43 +27,42 @@ Assertion registration, guard installation, and transaction routing are separate
 
 ### Release and Activation
 
-Developers create a release with [`pcl apply`](./apply-assertions). The platform stores artifacts and coordinates review. An authorized Protocol Manager signs the change. The State Oracle determines when it takes effect.
-
-The enforcer indexes L1 lifecycle events and populates its local Assertion Store from the creation data in each registration event. It enforces an assignment once the activation block is reached.
+Developers prepare releases with [`pcl apply`](./apply-assertions); the platform stores artifacts for review. The Protocol Manager signs changes and the State Oracle sets their effective time. Enforcers index L1 events, load creation data into their Assertion Stores, and enforce assignments at the activation block.
 
 ### Enforcement During Block Building
 
-A participating builder sends candidate transaction context to the [Assertion Enforcer](./assertion-enforcer). [PhEVM](./phevm) executes matching assertions against the required state snapshots.
+The builder sends candidate execution context to the [Assertion Enforcer](./assertion-enforcer). [PhEVM](./phevm) runs matching assertions against the required snapshots.
 
-For a policy that uses offchain inputs, the builder also pins a [signal snapshot](./risk-signals#one-publication-all-participating-builders) for the build. An update received during the build can affect a later build. The enforcer reads locally without calling the provider during transaction execution.
-
-The builder excludes candidates that fail active Enforcement rules. Passing assertions permits consideration for inclusion. It does not guarantee inclusion or finality.
+Optional [Risk Signals](./risk-signals#one-publication-all-participating-builders) use a snapshot pinned for the build. Updates affect later builds; execution reads locally without calling the provider. The flow below separates candidate evaluation from onchain execution.
 
 ## Transaction Flow
 
-```mermaid title="Candidate evaluation and guarded execution"
+### 1. Evaluate Candidates Offchain
+
+```mermaid title="Offchain candidate evaluation"
 flowchart TB
-    accTitle: Candidate evaluation and guarded execution
-    accDescr: Offchain assertion failures are excluded. Passing candidates are eligible, not guaranteed included. In a selected block, an authorized marker precedes guard checks and protocol execution. Other builders also reach the guard.
-    subgraph Offchain["Offchain: participating builder"]
-        S["Submitter"] --> RPC["Credible RPC"] --> B["Evaluate candidate assertions"]
-        B -->|Fail| X["Exclude candidate"]
-        B -->|Pass| E["Eligible; selection not guaranteed"]
-    end
-    subgraph Onchain["Onchain: selected block"]
-        M["Authorized marker"] --> G{"Guard allows operation?"}
-        G -->|Yes| P["Protocol checks and execution"]
-        G -->|No| R["Revert"]
-    end
-    E -->|Selected by participating builder| M
-    O["Included by another builder"] --> G
+    accTitle: Offchain candidate evaluation
+    accDescr: The submitter uses the Credible RPC. A participating builder evaluates assertions, excludes failing candidates, and may select passing candidates. Passing does not guarantee inclusion.
+    S["Submitter"] --> RPC["Credible RPC"] --> B["Evaluate candidate<br/>assertions"]
+    B -->|Fail| X["Exclude<br/>candidate"]
+    B -->|Pass| E["Eligible for selection<br/>Inclusion not guaranteed"]
+```
+
+### 2. Check the Guard Onchain
+
+```mermaid title="Onchain guard decision"
+flowchart TB
+    accTitle: Onchain guard decision
+    accDescr: A participating builder marks its selected block before protected operations. Transactions included by another builder also reach the guard. If the guard allows the operation, protocol checks and execution follow; otherwise the operation reverts.
+    M["Participating builder:<br/>mark selected block"] --> G{"Guard allows<br/>operation?"}
+    O["Included by<br/>another builder"] --> G
+    G -->|Yes| P["Protocol checks<br/>and execution"]
+    G -->|No| R["Revert"]
 ```
 
 For paid transactions, the guard allows execution in a credible block, or when its configured fail-open or authorized bypass condition applies. Otherwise it rejects the protected operation. The Registry also permits [zero-gas-price calls](./credible-layer-contracts#zero-gas-price-calls) without a marker. Ordinary protocol authorization and accounting checks still run.
 
 ## Decentralized Block Building
-
-The Credible RPC routes transactions to participating builders. A guard restricts protected execution paths when another builder includes a transaction.
 
 The builder marks the block in the **Credible Registry** before protected operations execute. The marker is bound to the expected block timestamp. The guard checks this attestation. It does not execute assertions or verify a cryptographic proof.
 
@@ -83,19 +82,7 @@ A guard can relax enforcement under its fallback or bypass conditions. A restric
 
 ## Invalidation Lifecycle (Public View)
 
-The integration reports invalidations to the platform and configured alerts. Transaction details remain subject to project access permissions.
-
-```mermaid title="Invalidation reporting and access"
-flowchart TB
-    accTitle: Invalidation reporting and access
-    accDescr: The platform receives assertion invalidations and makes them available to private project review, configured alerts and public posture only where shared.
-    E["Assertion invalidation"] --> P["Ethereum platform"]
-    P --> V["Private project review"]
-    P --> A["Configured alerts"]
-    P --> X["Public posture where shared"]
-```
-
-Use the [investigation guide](./investigate-rejected-transaction) to distinguish assertion failures from guard reverts and submission failures.
+Invalidations go to the platform for project review and configured alerts. Details remain subject to project permissions; only shared posture is public. Use the [investigation guide](./investigate-rejected-transaction) to distinguish assertion failures, guard reverts, and submission failures.
 
 ## System Components
 
@@ -107,6 +94,14 @@ Use the [investigation guide](./investigate-rejected-transaction) to distinguish
 
 ## Integration Paths
 
-- [Protocol teams](./dapp-integration): scope assertions, guards, routing, and recovery.
-- [For Ethereum Builders](./ethereum-builder-integration): connect enforcement, marking, and operations.
-- [L2 and sequencer operators](./l2-integrations/overview): separate network integration designs.
+<Columns cols={3}>
+  <Card title="Protocol teams" icon="shield-halved" href="./dapp-integration">
+    Assertions, guards, routing, and recovery.
+  </Card>
+  <Card title="Ethereum builders" icon="cubes" href="./ethereum-builder-integration">
+    Enforcement, marking, and operations.
+  </Card>
+  <Card title="L2 operators" icon="network-wired" href="./l2-integrations/overview">
+    Network-specific sequencer designs.
+  </Card>
+</Columns>

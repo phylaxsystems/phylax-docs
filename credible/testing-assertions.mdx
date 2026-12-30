@@ -148,9 +148,9 @@ See the [credible-std examples](https://github.com/phylaxsystems/credible-std/tr
 
 ## Gas Limits
 
-Assertion execution has a runtime-configured gas budget. Obtain the active budget from the deployment operator and test the maximum expected workload against it; do not infer it from the local EVM block gas limit.
-
-Exceeding the limit causes `OutOfGas` and invalidates the candidate, even if the intended policy condition would pass. This prevents attackers from bypassing enforcement through expensive inputs. Test the maximum expected workload.
+<Warning>
+Assertion execution has a runtime-configured gas budget. Obtain the active budget from the deployment operator; the local EVM block gas limit is not a substitute. Exceeding the budget causes `OutOfGas` and invalidates the candidate, even when the policy condition would pass.
+</Warning>
 
 ### The Happy Path Problem
 
@@ -158,12 +158,11 @@ Successful checks often cost more gas because loops and checks run to completion
 
 Match the compiler and optimizer settings used for deployment. The `credible-std` protection tests use `FOUNDRY_PROFILE=ci`, which enables optimization. With the reviewed library and PCL 1.6.0, the Safe configuration test with 32 modules exceeds the assertion gas limit under the default unoptimized profile and passes under `ci`.
 
-### Testing Recommendations
+### Testing recommendations
 
-- Test with realistic data volumes - if your assertion loops through items, test with the maximum expected count
-- Test batch operations at maximum expected size
-- Use `pcl test -vvv` to monitor gas usage
-- If approaching the limit, optimize or split the assertion
+- Test maximum realistic data and batch sizes.
+- Use `pcl test -vvv` to monitor gas usage.
+- If you approach the limit, optimize or split the assertion.
 
 ## Run and Verify Your Tests
 
@@ -181,8 +180,11 @@ Then repeat the relevant cases against the real contract code on a fork. A mock 
 
 For a policy covering several calls, use the [batch operation pattern](#batch-operation-testing-pattern). For factory deployments, include unrelated pools or vaults and verify that one adopter cannot consume another's budget. See [Policy Design](./policy-design) for the scope and threshold decisions behind these tests.
 
-## What's Next?
+<span id="what-s-next" />
+## What's next?
 
-- If you encounter issues while testing, check the [Troubleshooting Guide](./troubleshooting)
-- Learn more about [Writing Your Own Policies](./writing-your-own-policies)
-- Explore assertion examples in the [Use Cases Book](../assertions-book/assertions-book-intro)
+<CardGroup cols={3}>
+  <Card title="Troubleshoot" icon="wrench" href="./troubleshooting">Resolve test failures.</Card>
+  <Card title="Write policies" icon="code" href="./writing-your-own-policies">Define the rule and its exceptions.</Card>
+  <Card title="Use case examples" icon="book" href="../assertions-book/assertions-book-intro">Browse tested policy patterns.</Card>
+</CardGroup>

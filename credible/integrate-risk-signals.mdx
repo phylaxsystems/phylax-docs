@@ -13,7 +13,8 @@ For account limits, trading agents, and batch verification, see [Risk Signals us
 - Bash, curl 7.82 or later, and jq for the provider example. Set `SIGNALS_ORIGIN` to the provisioned origin without a path and inject `SIGNALS_KEY` from your secret manager. Keep the key out of client code, logs, and the assertion.
 - A [PCL project](./credible-install) and a target [runtime supporting both signal reads](./risk-signals-reference#compatibility). Confirm that each target builder reads the feed for your environment.
 
-## 1. Define the Clearance Rule
+<Steps>
+<Step title="Define the clearance rule" id="1-define-the-clearance-rule" titleSize="h2">
 
 Agree on the encoding with the provider before sending data. This example uses **positive clearance**. A missing flag alone would tell you nothing about whether the oracle checked the asset.
 
@@ -27,7 +28,9 @@ Agree on the encoding with the provider before sending data. This example uses *
 
 These are example policy choices. A shorter validity period reduces exposure to an old approval but can interrupt borrowing during an outage. Measure your [delivery latency](./risk-signals-api#latency-and-workload-specific-schemas) before choosing either window.
 
-## 2. Publish a Test Result and Read It Back
+</Step>
+
+<Step title="Publish a test result and read it back" id="2-publish-a-test-result-and-read-it-back" titleSize="h2">
 
 Run this in a staging shell with one writer. It **changes the test asset's status to cleared**. For a real observation, calculate expiry from the time your oracle checked the asset. If the result is too old, obtain a new observation.
 
@@ -61,7 +64,9 @@ The first response is a [receipt](./risk-signals-api#submit-and-receipt). On the
 
 Use the same dataset key for both calls. Keep the builder's read-only feed key with the builder operator. A successful GET confirms the store's current value. You still need to check the builder's copy.
 
-## 3. Check the Signal on Each Borrow
+</Step>
+
+<Step title="Check the signal on each borrow" id="3-check-the-signal-on-each-borrow" titleSize="h2">
 
 This pool has one fixed collateral token and one entry point for new debt, `borrow(uint256)`. Set the constructor argument to the same address you published. Assign the assertion to the **pool**. A repayment has a different selector and does not trigger this check.
 
@@ -122,7 +127,9 @@ The assertion limits the validity window relative to the store's change time. Th
 
 For a pool with multiple collateral types, identify the collateral backing the debt and check each relevant asset. Review [all entry points](./policy-inputs-and-coverage#transaction-state-calls-and-mappings) that can increase exposure, including wrappers and batched operations.
 
-## 4. Verify the Decision at the Builder
+</Step>
+
+<Step title="Verify the decision at the builder" id="4-verify-the-decision-at-the-builder" titleSize="h2">
 
 Follow the [fixture setup](https://github.com/phylaxsystems/phylax-docs/tree/main/examples/docs#reproduce), then run the focused tests from `examples/docs`.
 
@@ -164,7 +171,9 @@ Use the same proposed borrow for each case. Keep other policy inputs valid. A pa
 
 Record the observation, store receipt, [reader sync time](./risk-signals-reference#reader-timing-and-health), first build using the change, and assertion result for **each** target builder. Check [Alerting and Enforcement behavior](./testing-strategy) separately. A failed active Enforcement assertion excludes the entire transaction at that builder, including any other operations in the same transaction.
 
-## 5. Handle Failed Updates
+</Step>
+
+<Step title="Handle failed updates" id="5-handle-failed-updates" titleSize="h2">
 
 | Symptom and evidence | Immediate action | Safety consequence | Next verification |
 | --- | --- | --- | --- |
@@ -176,3 +185,5 @@ Record the observation, store receipt, [reader sync time](./risk-signals-referen
 | Row is missing or expired at the assertion | Obtain a current observation before publishing new clearance; check [lookup and expiry semantics](./risk-signals-reference#interpreting-a-lookup). | This policy rejects new borrowing; standalone repayments remain unaffected. A healthy feed alone does not renew clearance. | Test expiry equality, the restored row, and a new build's decision. |
 
 Before activation, rehearse [recovery](./testing-strategy#5-rehearse-recovery) with a stopped provider and confirm [guard and routing coverage](./architecture-overview#guard-coverage-and-routing) for the protected action.
+</Step>
+</Steps>
