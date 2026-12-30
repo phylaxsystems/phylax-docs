@@ -11,7 +11,8 @@ This is a self-contained Book exercise in a `credible-std` checkout. If you want
 
 Install [PCL](../../credible/credible-install) and Git. This walkthrough was re-tested with PCL `1.9.0` and Solidity `0.8.29` on Linux ARM64 on 2026-11-17. It uses local contracts and needs no wallet or RPC connection.
 
-## 1. Check out the reviewed library
+<Steps>
+<Step title="Check out the reviewed library" id="1-check-out-the-reviewed-library" titleSize="h2">
 
 ```bash
 git clone https://github.com/phylaxsystems/credible-std.git
@@ -22,8 +23,9 @@ FOUNDRY_PROFILE=assertions-book pcl test --list
 ```
 
 The command compiles and lists tests for the book profile. Compilation does not execute assertions. At this revision, the book profile has no supplied behavior tests; add the test below before running `pcl test`.
+</Step>
 
-## 2. Add a target and three tests
+<Step title="Add a target and three tests" id="2-add-a-target-and-three-tests" titleSize="h2">
 
 Save this file as `examples/assertions-book/test/OwnerPolicy.t.sol`:
 
@@ -92,8 +94,9 @@ contract OwnerPolicyTest is Test, CredibleTest {
 The target deliberately has an unrestricted ownership setter so the assertion has a violating transaction to reject. Its owner occupies slot `0`, matching the example. It is a test fixture, not a contract to deploy.
 
 `cl.assertion` arms the selected assertion function for the next monitored call. This test selects the owner check. The source also has an admin check, which needs its own fixture and tests.
+</Step>
 
-## 3. Run the tests
+<Step title="Run the tests" id="3-run-the-tests" titleSize="h2">
 
 ```bash
 RUST_MIN_STACK=16777216 FOUNDRY_PROFILE=assertions-book pcl test --match-contract OwnerPolicyTest
@@ -106,6 +109,9 @@ Expected result: **3 passed, 0 failed**.
 | `testAllowsNormalOperation` | A covered operation can succeed without changing the owner |
 | `testRejectsOwnerChangeAndRollsBack` | A permanent change is rejected and the original owner remains |
 | `testEndpointCheckAllowsChangeAndRestore` | An external call observes the temporary owner, but equal endpoints still pass |
+
+</Step>
+</Steps>
 
 <span id="adapt-the-example" />
 

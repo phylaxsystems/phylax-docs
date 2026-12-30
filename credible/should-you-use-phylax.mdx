@@ -3,25 +3,21 @@ title: 'Should you use Phylax?'
 description: 'What to consider before adding runtime enforcement to your protocol.'
 ---
 
-We often hear a version of the same concern:
-
-> “We want protection against drains and unexpected asset loss, but our engineers are busy and legitimate withdrawals need to keep working.”
-
-This page explains the protection Phylax can add, the work involved, and your team's responsibilities before and after activation.
+Assess the protection Phylax can add, the integration work, and your team’s responsibilities before and after activation.
 
 ## How much time does it take?
 
-The timeline depends on the complexity of your protocol, but the policies themselves can be simple and highly effective. With Phylax's forward deployed engineers (FDEs), you can go from onboarding to a live integration in a few days to a few weeks.
+With Phylax’s forward deployed engineers (FDEs), onboarding to live integration can take a few days to a few weeks. Protocol complexity, testing, and approvals determine the timeline.
 
 <AccordionGroup>
   <Accordion title="Do we have to build this ourselves?">
-    Start with your own assertions or work with our FDEs to define policies, write assertions, and prepare and test the integration. Your team contributes protocol knowledge, reviews the work, and controls production signing.
+    Use your own assertions or work with our FDEs on policy design, implementation, and testing. Your team supplies protocol knowledge, reviews the work, and controls production signing.
   </Accordion>
   <Accordion title="How much time will you need from our engineers?">
-    Our FDEs handle implementation and testing. We need your engineers for the initial protocol walkthrough, review of our changes and test results, and launch approval. We agree on your team's expected time commitment during scoping.
+    Your engineers join the protocol walkthrough, review changes and test results, and approve launch. We agree the time commitment during scoping.
   </Accordion>
   <Accordion title="What can make the integration take longer?">
-    A simple policy may still require careful integration and testing. The timeline also depends on:
+    Even a simple policy needs integration and testing. Plan for:
 
     - **Contract and routing changes:** upgrades, guard installation, alternative entry points, and the wallets, keepers, or relayers submitting transactions.
     - **Testing and exceptions:** representative activity, planned migrations or large withdrawals, and any false positives that need investigation.
@@ -30,7 +26,7 @@ The timeline depends on the complexity of your protocol, but the policies themse
     Share these constraints early so your FDE can plan the rollout with your team.
   </Accordion>
   <Accordion title="Can we start with a smaller scope?">
-    Yes. Agree on an initial set of operations and policies, then expand coverage through reviewed releases. A focused first integration still needs guard and routing coverage, testing, and recovery checks. Record what remains outside its scope so your team knows exactly what is protected.
+    Agree an initial set of operations and policies, then expand through reviewed releases. Still test guard and routing coverage and recovery. Record excluded operations so the scope of protection is clear.
   </Accordion>
 </AccordionGroup>
 
@@ -38,13 +34,11 @@ Read [Work with Phylax](./work-with-phylax) for the engagement and responsibilit
 
 ## What do we need for the first call?
 
-Bring a technical contact and the operations or failure scenarios you want to address. Existing tests, audits, and policies help, but you can start with the problem you want to solve.
-
-[Prepare for Your Integration](./evaluate-credible-layer) lists the protocol context and decisions to bring. Our FDEs use that discussion to agree the initial scope with you.
+Bring a technical contact and the operations or failure scenarios to address. Existing tests, audits, and policies help; you can also start with the problem. Use [Prepare for Your Integration](./evaluate-credible-layer) to gather context and agree the initial scope.
 
 ## Can Phylax protect our existing contracts?
 
-Yes. You can add Phylax policies to contracts that are already deployed. This can include immutable contracts with a suitable hook or configurable dependency. Our FDEs review your existing architecture and identify how enforcement can cover the operations you want to protect.
+Yes, when the deployed architecture offers a suitable enforcement point. Our FDEs assess the operations and alternative entry points you want to protect.
 
 | Existing deployment | Integration possibility |
 | --- | --- |
@@ -54,9 +48,7 @@ Yes. You can add Phylax policies to contracts that are already deployed. This ca
 
 <AccordionGroup>
   <Accordion title="What if our contracts are immutable?">
-    Immutable contracts can be supported when their existing architecture provides a suitable integration point.
-
-    A suitable hook or dependency sends protected operations through its guard and prevents completion when the guard rejects them. Our FDEs check alternative entry points and other paths that could bypass enforcement.
+    A suitable hook or dependency must send protected operations through its guard and prevent completion when the guard rejects them. Our FDEs check alternative entry points for paths that could bypass enforcement.
   </Accordion>
   <Accordion title="Will our users, keepers, and integrations still work?">
     The actual submitters of protected transactions need a route to participating builders. Review wallets, multisig executors, keepers, bots, and relayers. A protected call included in a noncredible block reverts while the gate is active. Ordinary reads and unprotected operations can keep their existing providers.
@@ -74,31 +66,27 @@ Review [Ethereum Integration Planning](./dapp-integration) and the [Trust Model]
 
 Phylax checks transaction effects against policies defined separately from your protocol's code. A transaction that passes your protocol's own checks can still be rejected by a participating builder if it violates those policies. On Ethereum, guards require protected operations to execute in a credible block while enforcement is active.
 
-Your team controls policy activation through its own signer set, and every protocol's policy configuration is stored onchain. If Phylax's platform or services are down, your authorized signers can still manage existing policies directly through the [onchain contracts](./credible-layer-contracts#state-oracle) and use the configured recovery paths. These actions follow the deployed permissions and delays without requiring Phylax's platform or team to be online.
+Your signers control policy activation; policy configuration is stored onchain. They can manage existing policies through the [onchain contracts](./credible-layer-contracts#state-oracle) and configured recovery paths even if Phylax’s platform or team is offline. Deployed permissions and delays still apply.
 
 <AccordionGroup>
   <Accordion title="Can we recover if Phylax is unavailable?">
-    Your authorized signers can use the onchain recovery paths agreed for your integration, subject to the deployed permissions and delays. Before activation, we test those paths with your team, including provider outages, unavailable signers, and rules that might block the recovery action itself.
+    Before activation, we test the agreed onchain recovery paths with your team. This includes provider outages, unavailable signers, and active rules that could block recovery itself.
   </Accordion>
   <Accordion title="What if a circuit breaker blocks a legitimate transaction?">
-    Your team may need to correct or remove the rule, or use a separately authorized recovery path. Agree on who can act and how long each action takes before activation. Test recovery against the assertions and guards that will be active; a recovery transaction must remain executable under those rules.
+    Correct or remove the rule, or use a separately authorized recovery path. Before activation, agree who can act and each action’s delay. Test that recovery transactions remain executable under the active assertions and guards.
   </Accordion>
   <Accordion title="Will fail-open automatically fix a bad rule?">
-    The fallback opens after a gap in credible blocks. If builders keep marking blocks while a policy rejects your transactions, recovery requires correcting or removing the rule, or using another authorized path. We test those paths and their delays before activation.
+    No. Fallback opens after a gap in credible blocks. If builders keep marking blocks while a policy rejects your transactions, correct or remove the rule, or use another tested, authorized recovery path.
   </Accordion>
 </AccordionGroup>
 
-Enforcement still relies on participating builders, the Registry, and correctly configured guards. Read [Policy Control and Decentralization](./neutrality) and the [Trust Model](./trust-model) for those dependencies, and the [recovery testing guidance](./testing-strategy#5-rehearse-recovery) for what to rehearse.
+Review the dependencies in [Policy Control and Decentralization](./neutrality) and the [Trust Model](./trust-model), then [rehearse recovery](./testing-strategy#5-rehearse-recovery).
 
 ## What kind of policies do you support?
 
-An active policy checks matching transactions continuously. A circuit breaker rejects activity that exceeds its configured rolling limit and allows activity within the limit. It acts when the rule is violated, before you need to respond to an alert.
+An active policy checks matching transactions continuously. A circuit breaker rejects activity beyond its rolling limit while allowing activity within it, before you respond to an alert. Other patterns constrain changes to administrative controls.
 
-Policy patterns include limits on asset outflows and checks on changes to administrative controls.
-
-Our FDEs study your protocol, existing safeguards, and the failure scenarios you care about to identify where an additional policy can have the most impact. We then define and test that policy with your team, including the legitimate activity and exceptions it must allow.
-
-Explore these examples:
+FDEs assess your existing safeguards and failure scenarios, then define and test the policy with your team—including legitimate activity and exceptions it must allow. Examples:
 
 - [ERC20 Cumulative Outflow Breaker](../assertions-book/assertions/ass20-erc20-drain): limit token outflows over a rolling window.
 - [Owner Change](../assertions-book/assertions/ass05-ownership-change): reject unexpected changes to contract ownership.
@@ -121,7 +109,11 @@ See the [Common Questions on exceptions and recovery](./faq#availability-false-p
 
 ## Who builds it, and what does our team approve?
 
-Within the agreed scope, our FDEs implement assertions and prepare tested contract and routing changes. Your team reviews the intended behavior, code, and evidence. The people who approve protocol changes and control production signing need to be involved before activation.
+| Responsibility | Owner |
+| --- | --- |
+| Assertions, tested contract changes and routing | Phylax FDEs, within the agreed scope. |
+| Intended behavior, code and evidence review | Your team. |
+| Protocol-change approval and production signing | Your authorized approvers and signers, involved before activation. |
 
 <AccordionGroup>
   <Accordion title="Are we giving Phylax control of our protocol?">
@@ -140,12 +132,12 @@ Our FDEs run backtests, fork tests, and custom stress scenarios before you go li
 
 <AccordionGroup>
   <Accordion title="What evidence should we review?">
-    Your forward-deployed engineer will take you through various scenarios so that you get comfortable reading different types of transaction rejections. We keep the protections on a replica of your protocol on a live fork of Ethereum so that you can tune your policies to catch bad behaviour while allowing intended behaviour to continue as normal.
+    Your FDE walks through transaction rejections on a replica of your protocol on a live Ethereum fork. Use those scenarios to tune policies to catch bad behavior while allowing intended activity.
 
     Before signing, confirm that the release targets the intended contracts and contains the code you tested. Investigate each backtest finding, particularly any legitimate transaction the policy would reject. See [Release Review Checks](./release-review-checks) for the platform's verification results.
   </Accordion>
   <Accordion title="How long do you recommend running my policies and protocol in alerting mode?">
-    It depends on your protocol and the policies being tested, but we typically spend one week running through various scenarios in alerting mode. We review flagged activity with you and tune the policies before enabling Enforcement.
+    Typically one week of scenarios in Alerting, depending on the protocol and policies. Review flagged activity and tune policies with your FDE before enabling Enforcement.
   </Accordion>
   <Accordion title="Can we green-light a transaction that is proven benign?">
     Yes, where your integration has an approval backend configured. Your authorized manager can approve the reviewed transaction. If approval is unavailable or the rule needs correcting, use a reviewed policy change with your FDE. See the [approval options](./faq#can-i-greenlight-a-false-positive-with-one-click-slack-or-a-passkey).
@@ -162,12 +154,12 @@ Your signers authorize the reviewed production actions. Phylax prepares and simu
 
 ## How do we know we are live, and who looks after it?
 
-After activation, our FDEs verify live protection with you. The active rules, covered contract paths, transaction routes, and monitoring must match the integration you approved.
+After activation, FDEs verify live protection with you: effective Enforcement assertions, guard coverage, transaction routes, and monitoring must match the approved integration. Release status alone is not enough.
 
-<AccordionGroup>
-  <Accordion title="What proves we are protected?">
-    The platform shows your policy release status. Confirm the effective Enforcement assertions, guard coverage, and transaction routes to establish which operations are protected. [Check a Protocol’s Protection](./verify-protection) walks through that review.
-  </Accordion>
-</AccordionGroup>
+<span id="what-proves-we-are-protected" />
+
+<Card title="Check a protocol’s protection" href="./verify-protection" horizontal>
+  Verify the network, covered operations, active rules, and enforcement evidence.
+</Card>
 
 Ready to discuss your protocol? [Start a conversation](./work-with-phylax#start-a-conversation).

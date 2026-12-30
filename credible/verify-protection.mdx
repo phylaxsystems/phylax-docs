@@ -1,32 +1,41 @@
 ---
 title: 'Check a Protocol’s Protection'
-description: 'Verify active policies, covered contracts, enforcement mode, and guard coverage as a protocol team, LP, or allocator.'
+description: 'Verify a protocol’s active rules, covered operations, and enforcement evidence.'
 ---
 
-Check which operations a protocol protects before relying on or sharing its protection status. You need the network, contract addresses, and access to the project's published information. Project members can also inspect private release and invalidation details.
+Verify the operations a protocol protects before relying on or sharing its protection status.
 
-## 1. Find the Project and Scope
+**Have ready:** the network, contract addresses, and published project information. Project members can also inspect private release and invalidation details.
 
-Open the project's [public Explorer entry](./dapp-explorer), if published, and match the network and contract addresses. Identify the operations covered by each policy: withdrawals, upgrades, ownership changes, or another defined action.
+<Steps>
+  <Step title="Find the Project and Scope" titleSize="h2" id="1-find-the-project-and-scope">
+    Open the project's [public Explorer entry](./dapp-explorer), if published, and match the network and contract addresses. Identify the operations covered by each policy: withdrawals, upgrades, ownership changes, or another defined action.
 
-An LP or allocator can inspect public information and request the integration scope from the protocol. Policy changes require the protocol's authorized management role.
+    An LP or allocator can inspect public information and request the integration scope from the protocol. Policy changes require the protocol's authorized management role.
+  </Step>
+  <Step title="Check the Environment and Active Rules" titleSize="h2" id="2-check-the-environment-and-active-rules">
+    | Mode | What it establishes |
+    | --- | --- |
+    | Alerting | Observes violations. |
+    | Enforcement | Participating builders enforce the rules. |
 
-## 2. Check the Environment and Active Rules
+    Read the assertion code and parameters, assignment addresses, and activation or removal blocks. Use the [contract reference](./credible-layer-contracts) to locate the State Oracle and inspect onchain assignments.
 
-Distinguish **Alerting**, which observes violations, from **Enforcement**, which participating builders enforce. Read the assertion code and parameters, assignment addresses, and activation or removal blocks. Use the [contract reference](./credible-layer-contracts) to locate the relevant State Oracle and inspect onchain assignments.
+    <Note>
+    A project badge or **Active** release is only part of the evidence. Also check coverage and the enforcement path below.
+    </Note>
+  </Step>
+  <Step title="Check How Enforcement Reaches the Contract" titleSize="h2" id="3-check-how-enforcement-reaches-the-contract">
+    - **Ethereum:** identify the installed guard, covered functions, Registry, and transaction route. Confirm bypass and fallback settings.
+    - **L2:** check the network’s [transaction source coverage](./l2-integrations/network-integration#transaction-source-coverage), including deposits and forced inclusion.
 
-A project badge or **Active** release shows only part of the protection status. Check coverage and enforcement in the next step.
+    Ask for evidence of an allowed transaction and an otherwise valid transaction rejected by the intended policy through the actual integration. Protocol teams can collect this evidence with the [integration test plan](./testing-strategy).
+  </Step>
+  <Step title="Review Changes and Operating Responsibilities" titleSize="h2" id="4-review-changes-and-operating-responsibilities">
+    Check recent policy and authority changes, including pending additions or removals. Project members can use **Audit Log** for platform activity; onchain events provide the record of contract changes. Confirm who monitors alerts, maintains policies, and can authorize recovery.
 
-## 3. Check How Enforcement Reaches the Contract
+    Review audits, local tests, historical replays, and live enforcement evidence for their stated scope. A claim about stopping a particular exploit should link to the policy and replay conditions; the [case studies](../assertions-book/previous-hacks/prev-hacks-index) illustrate this approach.
 
-On Ethereum, identify the installed guard, the functions it covers, its Registry, and the transaction route. Confirm the deployment's bypass and fallback settings. For an L2, check that network's [transaction source coverage](./l2-integrations/network-integration#transaction-source-coverage), including deposits and forced inclusion.
-
-Ask for evidence of an allowed transaction and an otherwise valid transaction rejected by the intended policy through the actual integration. Protocol teams can collect this evidence with the [integration test plan](./testing-strategy).
-
-## 4. Review Changes and Operating Responsibilities
-
-Check recent policy and authority changes, including pending additions or removals. Project members can use **Audit Log** for platform activity; onchain events provide the record of contract changes. Confirm who monitors alerts, maintains policies, and can authorize recovery.
-
-Review audits, local tests, historical replays, and live enforcement evidence for their stated scope. A claim about stopping a particular exploit should link to the policy and replay conditions; the [case studies](../assertions-book/previous-hacks/prev-hacks-index) illustrate this approach.
-
-The resulting scope should be concrete: a named network, contracts, operations, policies, and enforcement path. Keep that scope current as the protocol changes.
+    The resulting scope should be concrete: a named network, contracts, operations, policies, and enforcement path. Keep that scope current as the protocol changes.
+  </Step>
+</Steps>

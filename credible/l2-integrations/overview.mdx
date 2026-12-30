@@ -3,7 +3,11 @@ title: 'L2 and Sequencer Integrations'
 description: 'Sequencer enforcement, integration planning, and L2 policy-management workflows.'
 ---
 
-These pages explain how to plan assertion enforcement inside a sequencer’s block-building pipeline. L2 integrations remain part of Phylax’s integration work, with additional integrations planned. Confirm network support, the deployed client, and the assertion specification before use.
+Plan assertion enforcement inside a sequencer’s block-building pipeline. L2 integrations remain part of Phylax’s integration work, with additional integrations planned.
+
+<Note>
+Before use, confirm network support, the deployed client, and its assertion specification. A network design or integration plan is not evidence of a supported production deployment.
+</Note>
 
 For Ethereum, see [Ethereum Architecture](../architecture-overview).
 
@@ -15,8 +19,14 @@ Coverage must account for bridge-originated, delayed, system, and forced-inclusi
 
 ## Integration Designs
 
-- [Plan an L2 integration](./network-integration): transaction-source policies, inclusion boundaries, and operational requirements.
-- [Enforcement pipelines](./validation-pipeline): speculative execution, rollback, bounded response windows, and backpressure.
+<CardGroup cols={2}>
+  <Card title="Plan an integration" href="./network-integration" horizontal>
+    Agree transaction-source coverage, inclusion boundaries, and operational requirements.
+  </Card>
+  <Card title="Design the enforcement pipeline" href="./validation-pipeline" horizontal>
+    Review speculative execution, rollback, response windows, and backpressure.
+  </Card>
+</CardGroup>
 
 ## How Policy Management Works on L2s
 
@@ -24,9 +34,18 @@ Agree the authorization path for a new deployment during [L2 integration plannin
 
 ## Network Designs
 
-The [deployment reference](../credible-layer-contracts#production-deployments) lists Ethereum and Linea contract addresses. Network designs and integration plans are separate from a supported production deployment; confirm the target client and environment during onboarding.
+The [deployment reference](../credible-layer-contracts#production-deployments) lists Ethereum and Linea contract addresses. Confirm the target client and environment during onboarding.
 
-[Linea / Besu integration](./architecture-linea) describes plugin-to-sidecar enforcement. For [OP Stack](./architecture-op-stack) and other new integrations, use [integration planning](./network-integration) to agree the enforcement boundary and client requirements.
+<CardGroup cols={2}>
+  <Card title="Linea / Besu" href="./architecture-linea" horizontal>
+    Plugin-to-sidecar enforcement.
+  </Card>
+  <Card title="OP Stack" href="./architecture-op-stack" horizontal>
+    Plan the enforcement boundary and sequencer-client requirements.
+  </Card>
+</CardGroup>
+
+For other networks, start with [integration planning](./network-integration).
 
 ## Platform Workflows
 

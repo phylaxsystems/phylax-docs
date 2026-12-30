@@ -3,9 +3,7 @@ title: 'Build and Manage Policies with AI'
 description: 'Use AI coding agents to build, test, and deploy policies with pcl.'
 ---
 
-Use an AI coding agent to implement, test, and prepare policy releases with `pcl`. Review its output against the agreed requirements.
-
-Phylax provides reusable workflows in the [agent-skills repository](https://github.com/phylaxsystems/agent-skills).
+Use Phylax’s [agent skills](https://github.com/phylaxsystems/agent-skills) to implement, test, and prepare policy releases with `pcl`. Review the agent’s output against your agreed requirements.
 
 ## Prerequisites
 
@@ -14,9 +12,7 @@ Phylax provides reusable workflows in the [agent-skills repository](https://gith
 - A local protocol repository the agent can inspect and edit
 - For custom integration work, defined policy requirements and assigned review responsibilities
 
-Creating and testing a local assertion project requires no platform login or signing credentials.
-
-For the deployment workflow, also identify the target chain, RPC endpoint, and authorized Protocol Manager. Follow [Deploy Policies with an AI Agent](./agentic-pcl-deploy#1-authenticate-manually) to authenticate before starting that workflow. The L2 workflow is in [L2 Platform Notes](./l2-integrations/platform-and-compatibility).
+Local project creation and testing need no platform login or signing credentials. For deployment, identify the target chain, RPC endpoint, and authorized Protocol Manager, then [authenticate manually](./agentic-pcl-deploy#1-authenticate-manually). For an L2, also check the [platform notes](./l2-integrations/platform-and-compatibility).
 
 <Warning>
 An agent can edit code, create platform resources, and broadcast on-chain transactions. Review its plan and local changes before authorizing remote mutations. Require a successful dry run and explicit approval before any production deployment.
@@ -50,10 +46,14 @@ Restart your agent after installation if it does not discover the new skills in 
 
 ## Choose the workflow
 
-| Goal | Skill | What the agent should do |
-| --- | --- | --- |
-| Create an assertion project | `pcl-assertion-workflow` | Inspect the protocol, create the assertion project structure, configure dependencies, and run local tests |
-| Deploy through the platform | `deploy-credible-assertions` | Use the existing authentication, check RPC configuration, create or resolve the platform project, review and authorize deployment, then verify activation after the configured delay |
+<CardGroup cols={2}>
+  <Card title="Create and test locally" href="./agentic-pcl-create-project" horizontal>
+    Use `pcl-assertion-workflow` to inspect the protocol, configure the project and dependencies, and run local tests.
+  </Card>
+  <Card title="Prepare a deployment" href="./agentic-pcl-deploy" horizontal>
+    Use `deploy-credible-assertions` with existing authentication. Check the RPC, create or resolve the project, obtain deployment approval, then verify activation after the configured delay.
+  </Card>
+</CardGroup>
 
 Use the skill name in your request so the intended workflow is unambiguous.
 
@@ -89,19 +89,8 @@ as the source of truth. Prefer top-level workflow commands, structured JSON
 output, and the next actions returned by pcl.
 ```
 
-This gives the agent guidance for the installed CLI version.
-
 ## Keep a human in the approval loop
 
-Authenticate before starting the deployment agent. Allow local inspection, edits, builds, and tests. Approve the environment, platform changes, and signer use before deployment.
+Allow local inspection, edits, builds, and tests. Before deployment, authenticate manually and approve the environment, platform changes, and signer use.
 
 Do not paste a private key into the conversation or commit it to the repository. Prefer a Foundry keystore and provide its password through a file outside the project.
-
-<CardGroup cols={2}>
-  <Card title="Create a Project with an Agent" icon="folder-plus" href="./agentic-pcl-create-project">
-    Bootstrap and validate an assertion project locally
-  </Card>
-  <Card title="Deploy Policies with an AI Agent" icon="rocket" href="./agentic-pcl-deploy">
-    Review and authorize a release, then verify its activation
-  </Card>
-</CardGroup>

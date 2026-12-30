@@ -44,7 +44,9 @@ Use `vm.assume()` to filter out invalid inputs that would cause the test to fail
 
 ## Best Practices
 
-Constrain inputs to realistic ranges with `vm.assume()`. Include valid boundary cases and combinations of inputs that affect the policy.
+- Constrain inputs to realistic ranges with `vm.assume()`.
+- Include valid boundary cases and combinations of inputs that affect the policy.
+- Add separate tests for intended violations and legitimate exceptions; a passing fuzz run covers only the cases it accepts.
 
 ## Running Fuzz Tests
 
