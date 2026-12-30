@@ -7,31 +7,16 @@ Use this guide when a planned protocol or Safe upgrade conflicts with an active 
 
 ## Upgrade and restoration phases
 
-```mermaid title="Upgrade a protected contract safely"
-sequenceDiagram
-    accTitle: Upgrade a protected contract safely
-    accDescr: Maintenance coordinates policy release and removal with protocol administrators, who perform the upgrade; verification confirms the new behavior before policy protection is restored.
-    participant M as Maintenance owner
-    participant PM as Protocol Manager
-    participant O as State Oracle
-    participant PA as Protocol administrators or Safe owners
-    participant V as Verification operator
-    participant P as Protected protocol
-    M->>PM: Review and authorize policy adjustment
-    PM->>O: Record removal or adjustment lifecycle
-    V->>O: Read effective window and wait until it applies
-    V-->>M: Confirm reduced-protection interval has begun
-    M->>PA: Execute reviewed upgrade or rollback
-    PA->>P: Apply resulting implementation/configuration
-    V->>P: Verify actual resulting state
-    M->>PM: Authorize a new restoration release
-    PM->>O: Record restoration lifecycle
-    V->>O: Wait for effective activation
-    V->>P: Run permitted and negative checks
-    Note over O,P: A guard may remain installed while policy protection is reduced.
+```mermaid title="Maintenance and restoration"
+flowchart TD
+    accTitle: Maintenance and restoration
+    accDescr: Wait for the authorized policy adjustment to take effect, execute the upgrade, verify the resulting state, then wait for restored policies to activate. Protection is reduced between effective adjustment and verified restoration, even if a guard remains installed.
+    ADJUST[Wait for policy adjustment] --> UPGRADE[Execute upgrade]
+    UPGRADE --> CHECK[Verify resulting state]
+    CHECK --> RESTORE[Restore and verify policies]
 ```
 
-The State Oracle records lifecycle windows; it does not call the protocol or perform the upgrade. A rollback still requires verification and restoration for the resulting state.
+**Protection is reduced from effective policy removal until restored activation**, even if the guard remains installed. The State Oracle records policy windows; protocol administrators execute the upgrade. A rollback also requires verification and restoration.
 
 ## Prerequisites
 

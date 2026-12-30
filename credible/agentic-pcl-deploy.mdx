@@ -95,23 +95,15 @@ Do a dry run of the project deployment and verify the correctness of
 credible.toml.
 ```
 
-Review the result for:
+The dry run checks the local build and proposed release payload. Review warnings, assertion logic, contract scope, and constructor arguments. It does **not** verify authentication, chain selection, or manager authority.
 
-- The selected network and chain ID, confirmed separately as described below
-- The protected contract addresses on that network
-- The assertions and constructor arguments
-- Any warnings or failed verification
-
-The dry run stops after the first row. Keep the remaining evidence separate:
-
-| Check | What its result establishes | Evidence still required |
-| --- | --- | --- |
-| Build and release-payload verification | The local project builds and the proposed payload passes verification. | Review warnings, assertion logic, and intended contract scope. |
-| Authentication and platform project | Confirm separately from the authenticated session and project configuration; the dry run does neither. | Correct platform, project ID or new-project intent, and environment. |
-| Target chain and addresses | Compare the project, RPC chain, `credible.toml`, and deployment prompt; the dry run does not validate the chain. | Matching chain ID and protected contract addresses. |
-| Protocol Manager | Inspect separately before authorizing deployment; the dry run does not inspect manager authority. | Correct manager and the authorized signing process. |
-| Effective activation | An onchain confirmation records submission; activation can still be delayed. | Verify the recorded effective state after the delay. |
-| Guard and submitter route | Policy activation does not install guards or configure submitters. | Verify [guard coverage, routing, and recovery](./dapp-integration) for Enforcement. |
+| Verify separately | Required evidence |
+| --- | --- |
+| Platform and project | Authenticated session; correct project ID or new-project intent; selected environment. |
+| Chain and addresses | The prompt, project, RPC chain, and `credible.toml` agree. |
+| Signing authority | Correct Protocol Manager and authorized signing process. |
+| Effective activation | Recorded lifecycle state after the activation delay; confirmation alone is insufficient. |
+| Enforcement integration | [Verified guards, submitter routes, and recovery](./dapp-integration). Policy activation does not configure them. |
 
 ## 5. Approve the deployment
 
@@ -135,10 +127,10 @@ Activation updates assertion policy; it does not install a guard or configure tr
 Keep these identifiers with your deployment record. You can inspect the project and release through the platform or the corresponding `pcl projects` and `pcl releases` commands.
 
 <CardGroup cols={2}>
-  <Card title="pcl Deploy Reference" icon="terminal" href="./cli-reference#deploy">
+  <Card horizontal title="pcl Deploy Reference" icon="terminal" href="./cli-reference#deploy">
     Review commands, configuration, and machine output
   </Card>
-  <Card title="Review and Deploy Policies" icon="window" href="./deploy-assertions-dapp">
+  <Card horizontal title="Review and Deploy Policies" icon="window" href="./deploy-assertions-dapp">
     Review the browser-assisted platform workflow
   </Card>
 </CardGroup>

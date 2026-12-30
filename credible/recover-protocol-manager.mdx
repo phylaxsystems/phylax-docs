@@ -28,26 +28,18 @@ The State Oracle stores each adopter's current manager. The Safe guard's immutab
 
 ## Recovery chooser
 
-```mermaid title="Choose a Protocol Manager recovery path"
+```mermaid title="Choose a manager recovery path"
 flowchart TD
-    accTitle: Choose a Protocol Manager recovery path
-    accDescr: The operator records current evidence, checks whether the manager can sign, reconciles supported groups, chooses transfer or guardian recovery, and verifies onchain and platform agreement.
-    START[Record adopter, network, Oracle, version and manager evidence] --> SIGN{Can the current manager sign?}
-    SIGN -->|Yes| GROUP{One supported active group and stored/onchain agreement?}
-    GROUP -->|Yes| TRANSFER[Transfer each adopter and have replacement accept]
-    TRANSFER --> VERIFY[Verify platform and onchain manager agreement]
-    GROUP -->|No| RECONCILE[Resolve mismatch or multiple groups with FDE]
-    SIGN -->|No| GUARDIAN[Arrange verified guardian and replacement authorization]
-    GUARDIAN --> REVOKE[Revoke manager and verify current/pending manager cleared]
-    REVOKE --> COOL{Cooldown or registration condition applies?}
-    COOL -->|Yes| WAIT[Wait for verified registrationAvailableAt]
-    COOL -->|No| REGISTER[Authorized replacement re-registers each adopter]
-    WAIT --> REGISTER
-    REGISTER --> VERIFY
-    COMP[Suspected platform compromise] -.-> INDEP[Use independent destination/calldata and check affected authority]
+    accTitle: Choose a manager recovery path
+    accDescr: If the current manager can sign, use transfer and acceptance. Otherwise arrange guardian recovery. Both paths must end with verified onchain and platform agreement.
+    SIGN{Can the manager sign?}
+    SIGN -->|Yes| TRANSFER[Transfer and accept]
+    SIGN -->|No| GUARDIAN[Guardian recovery]
+    TRANSFER --> VERIFY[Verify chain and platform agree]
+    GUARDIAN --> VERIFY
 ```
 
-Use the numbered recovery steps and reconciliation table below for transaction-specific details; this chooser does not replace guardian recovery.
+For multiple active groups or a platform/onchain mismatch, reconcile with your FDE before using the UI. Guardian recovery depends on the deployed version, authorization, and any cooldown; follow the steps below.
 
 ## If the Current Manager Can Still Sign
 

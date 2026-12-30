@@ -7,28 +7,31 @@ These enforcement designs apply to L2 sequencer integrations. Ethereum builders 
 
 ## Pipeline choices
 
-```mermaid title="Synchronous and speculative sequencer pipelines"
+```mermaid title="Synchronous sequencer pipeline"
 flowchart TB
-    accTitle: Synchronous and speculative sequencer pipelines
-    accDescr: The synchronous route waits for an assertion report before publication; the speculative route executes provisionally, applies a response window, and rolls back or publishes based on the result.
-    subgraph SYNC[Synchronous]
-        C1[Candidate execution] --> W1[Wait for assertion report]
-        W1 --> D1[Integration applies inclusion decision]
-        D1 --> P1[Eligible result may proceed toward publication]
-    end
-    subgraph SPEC[Speculative]
-        C2[Save checkpoint before candidate] --> X2[Execute bounded candidates and assertions concurrently]
-        X2 --> R2{Rejected before publication?}
-        R2 -->|Yes| RB[Rollback to checkpoint]
-        RB --> EX[Exclude candidate]
-        EX --> RP[Replay later candidates]
-        RP --> V[Validate replayed result]
-        R2 -->|No| ALL[Required checks resolved]
-        V --> ALL
-        ALL --> PG[Publication gate]
-    end
-    NOTE[Sequencer owns rollback, replay and publication; Enforcer returns the report]
+    accTitle: Synchronous sequencer pipeline
+    accDescr: The synchronous route waits for an assertion report before publication, then applies the integration's inclusion decision.
+    C[Execute candidate] --> W[Wait for assertion report]
+    W --> D[Apply inclusion decision]
+    D --> P[Eligible result may proceed]
 ```
+
+```mermaid title="Speculative sequencer pipeline"
+flowchart TB
+    accTitle: Speculative sequencer pipeline
+    accDescr: The speculative route checkpoints state, executes bounded candidates, and rolls back and replays when a candidate is rejected before publication.
+    C[Save checkpoint] --> X[Execute bounded candidates]
+    X --> R{Rejected before publication?}
+    R -->|Yes| RB[Rollback to checkpoint]
+    RB --> EX[Exclude candidate]
+    EX --> RP[Replay later candidates]
+    RP --> V[Validate replay]
+    R -->|No| ALL[Required checks resolved]
+    V --> ALL
+    ALL --> PG[Publication gate]
+```
+
+The sequencer owns rollback, replay, and publication; the Assertion Enforcer returns the report.
 
 Define the window, publication boundary, timeout and worker-backlog response for the target integration; the diagram does not imply automatic success on timeout.
 

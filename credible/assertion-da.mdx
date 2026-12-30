@@ -20,24 +20,22 @@ For an assertion without constructor arguments, the ID is the hash of the creati
 
 ## Artifact path
 
-```mermaid title="Assertion artifact availability"
-sequenceDiagram
-    accTitle: Assertion artifact availability
-    accDescr: The Protocol Manager registers assertion data in the State Oracle; a verifier checks its hash, builders load it into local stores, and the Enforcer consumes the local artifact.
-    participant M as Protocol Manager
-    participant O as State Oracle
-    participant V as DA verifier
-    participant B as Builder
-    participant S as Local Assertion Store
-    participant E as Assertion Enforcer
-    M->>O: addAssertion(creation data in proof)
-    O->>V: Verify keccak256(proof) == assertionId
-    V-->>O: Hash verified
-    O-->>B: AssertionAdded(bytes)
-    B->>B: Check verifier and hash
-    B->>S: Store bytes for assigned active window
-    E->>S: Read assertion artifact while building
-    Note over O,B: Registration integrity and active assignment are separate conditions.
+```mermaid title="Register assertion data"
+flowchart TB
+    accTitle: Register assertion data
+    accDescr: The Protocol Manager registers assertion creation data in the State Oracle. The verifier checks that its hash matches the assertion ID.
+    M[Protocol Manager] -->|creation data| O[State Oracle]
+    O -->|verify| V[DA verifier]
+    V --> OK[Hash verified]
+```
+
+```mermaid title="Prepare assertion data for building"
+flowchart TB
+    accTitle: Prepare assertion data for building
+    accDescr: A builder consumes the registration event, verifies the creation data, stores it for the assigned active window, and supplies it to the Assertion Enforcer.
+    O[State Oracle] -->|event| B[Builder]
+    B -->|verify and assign| S[Local Assertion Store]
+    E[Assertion Enforcer] -->|read artifact| S
 ```
 
 The event supplies the same creation bytes whose hash was verified; the builder still decides when the artifact is assigned and usable.

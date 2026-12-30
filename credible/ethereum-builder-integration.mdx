@@ -7,32 +7,27 @@ This guide is for Ethereum block builders integrating the Assertion Enforcer. Pr
 
 ## Enforcement and guarded execution
 
-```mermaid title="Builder enforcement and guard phases"
-sequenceDiagram
-    accTitle: Builder enforcement and guard phases
-    accDescr: A submitter sends a candidate through Credible RPC to a builder; the selected block is marked, and the Registry and Guard check the protected contract operation.
-    participant S as Submitter
-    participant R as Credible RPC
-    participant B as Builder
-    participant E as Assertion Enforcer
-    participant G as Registry and Guard
-    participant P as Protected contract
-    Note over S,E: Assignments and artifacts are prepared from the configured State Oracle.
-    S->>R: Send candidate
-    R->>B: Route candidate
-    B->>E: Supply execution context
-    E-->>B: Assertion result
-    alt Assertion rejected
-        B-->>S: Exclude candidate and retain invalidation evidence
-    else Assertion passes
-        B-->>S: Candidate is eligible, not guaranteed selected
-    end
-    Note over G,P: Selected-block phase
-    G->>G: Authorized builder marks block
-    S->>P: Selected operation executes
-    P->>G: Guard reads marker
-    G-->>P: Permit or revert by configured conditions
-    Note over E,G: Enforcer result is not a Builder-to-Guard API call.
+```mermaid title="Builder candidate enforcement"
+flowchart TB
+    accTitle: Builder candidate enforcement
+    accDescr: A submitter sends a candidate through Credible RPC to a builder. The builder asks the Assertion Enforcer for a result and excludes a rejected candidate.
+    S[Submitter] -->|candidate| R[Credible RPC]
+    R --> B[Builder]
+    B -->|execution context| E[Assertion Enforcer]
+    E --> D{Assertions pass?}
+    D -->|No| X[Exclude and retain evidence]
+    D -->|Yes| Y[Eligible; selection not guaranteed]
+```
+
+```mermaid title="Selected-block guard check"
+flowchart TB
+    accTitle: Selected-block guard check
+    accDescr: After selection, an authorized builder marks the block. The protected operation then asks the Guard to check the current-block marker.
+    B[Authorized builder] -->|mark block| R[Credible Registry]
+    S[Submitter] -->|protected call| P[Protected contract]
+    P --> G[Guard]
+    G -->|read current marker| R
+    G --> D[Permit or revert by configured conditions]
 ```
 
 The builder owns the inclusion decision; the guard independently checks the selected block marker when the protected operation executes.

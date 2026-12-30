@@ -74,11 +74,11 @@ Now consider a planned transfer to a replacement governance contract. The owner 
 
 Record the results:
 
-| Operation | Example policy result | Review finding |
-| --- | --- | --- |
-| Transfer to the existing owner | Passes in the local test. | This operation leaves the owner unchanged. |
-| Transfer to a different owner | Rejected in the local test. | The rule detects a changed owner. |
-| Approved transfer to new governance | Would also be rejected by the same comparison. | The rule does not encode this legitimate exception. |
+| Operation | Result |
+| --- | --- |
+| Transfer to the current owner | **Passes:** owner stays unchanged. |
+| Transfer to a different owner | **Rejected:** owner would change. |
+| Approved governance transfer | **Would be rejected:** the rule has no approval input. |
 
 The first two rows are test results; the third is a prediction from the rule's logic.
 

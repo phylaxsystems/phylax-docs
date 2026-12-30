@@ -19,14 +19,14 @@ A Registry marker records a credible block. Markers can remain fresh while a par
 flowchart TD
     accTitle: Diagnose an unavailable protected operation
     accDescr: An operator checks marker freshness and block-gap fallback, then chooses evidence collection, recovery, or controlled protection change for an unavailable operation.
-    START[Protected operation unavailable] --> FRESH{Are credible markers fresh?}
-    FRESH -->|No| GAP{Is the block gap strictly greater than the threshold?}
-    GAP -->|No| CLOSED[Fallback not open; collect timing evidence]
-    GAP -->|Yes| ROUTE[Use an eligible fallback route]
-    ROUTE --> RECEIPT[Verify actual inclusion]
-    FRESH -->|Yes| EVIDENCE[Inspect invalidation, builder, guard and authority evidence]
-    CLOSED --> UNKNOWN[Cause not established; collect evidence]
-    EVIDENCE --> TABLE[Use the recovery table for the authorized response]
+    START[Operation unavailable] --> FRESH{Markers fresh?}
+    FRESH -->|No| GAP{Gap > threshold?}
+    GAP -->|No| CLOSED[Collect timing evidence]
+    GAP -->|Yes| ROUTE[Use eligible fallback]
+    ROUTE --> RECEIPT[Verify inclusion]
+    FRESH -->|Yes| EVIDENCE[Inspect invalidation and authority evidence]
+    CLOSED --> UNKNOWN[Cause not established]
+    EVIDENCE --> TABLE[Apply authorized recovery]
 ```
 
 The tree chooses what to investigate; it does not promise that fallback or recovery will succeed or meet a universal deadline.

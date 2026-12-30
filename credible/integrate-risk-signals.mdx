@@ -140,6 +140,7 @@ pcl test --match-contract BorrowClearanceTest
 These tests check trigger registration and policy behavior with simulated PhEVM responses. To check delivery, [prepare a release](./deploy-assertions-dapp) for the staging pool and test with your builder operator. Start a build with clearance in place, then publish a restriction while the build is in progress.
 
 ```mermaid title="A store write affects a later builder snapshot"
+%%{init: {"sequence": {"width": 90, "actorMargin": 20, "mirrorActors": false, "wrap": true}}}%%
 sequenceDiagram
     accTitle: A store write affects a later builder snapshot
     accDescr: Build A pins clearance. A subsequent accepted restriction does not change A. After the builder refreshes, build B uses the restriction and excludes the borrow.
@@ -175,14 +176,36 @@ Record the observation, store receipt, [reader sync time](./risk-signals-referen
 
 <Step title="Handle failed updates" id="5-handle-failed-updates" titleSize="h2">
 
-| Symptom and evidence | Immediate action | Safety consequence | Next verification |
-| --- | --- | --- | --- |
-| Store accepted the update, but the builder still uses the old value | Check that reader's [sync time and errors](./risk-signals-reference#reader-timing-and-health); distinguish a running build from a new build. | Acceptance does not change an already pinned snapshot. | Confirm each target builder's first build using the new result. |
-| Receipt was lost or the request timed out | [Read back every affected subject](./risk-signals-api#errors-and-retry-semantics) and reconcile with the latest oracle decision before resubmitting. | An old approval resent with a fresh nonce can overwrite a newer restriction. | Check value and expiry, then builder propagation. |
-| Update was rejected, including HTTP 429 | Inspect the [problem type](./risk-signals-api#errors-and-retry-semantics), coordinate writers' nonces, and honor `Retry-After`. Confirm the observation is still current before retrying. | Rejection changes no rows; the previous result can remain in use. | Verify the accepted receipt, stored row, and next build using it. |
-| Provider published a wrong result | Publish the correction. If its key was compromised, revoke the key and correct existing rows. | Key revocation does not remove earlier values from the store or builder snapshots. | Verify the corrected value at each target builder. |
-| Row was removed; read-back returns 404 | Check that removal was intended and [verify synchronization](./risk-signals-api#replace-a-value-or-remove-a-subject). | This positive-clearance policy rejects a missing row; a flag-only policy can instead reopen the operation. Old snapshots can retain the prior row. | Confirm the new build sees absence and applies the intended missing-row rule. |
-| Row is missing or expired at the assertion | Obtain a current observation before publishing new clearance; check [lookup and expiry semantics](./risk-signals-reference#interpreting-a-lookup). | This policy rejects new borrowing; standalone repayments remain unaffected. A healthy feed alone does not renew clearance. | Test expiry equality, the restored row, and a new build's decision. |
+Choose the symptom. In each case, verify the next builder snapshot as well as the store.
+
+<AccordionGroup>
+  <Accordion title="The store changed, but the builder still uses the old value">
+    Check the reader's [sync time and errors](./risk-signals-reference#reader-timing-and-health). A running build keeps its pinned snapshot. Confirm the first build using the new result at **each** target builder.
+  </Accordion>
+  <Accordion title="The receipt was lost or the request timed out">
+    [Read back every affected subject](./risk-signals-api#errors-and-retry-semantics). Reconcile value and expiry with the latest oracle decision before resubmitting, then check builder propagation.
+
+    An old approval resent with a fresh nonce can overwrite a newer restriction.
+  </Accordion>
+  <Accordion title="The update was rejected, including HTTP 429">
+    Inspect the [problem type](./risk-signals-api#errors-and-retry-semantics), coordinate writers' nonces, and honor `Retry-After`. Confirm the observation is still current before retrying.
+
+    Rejection changes no rows; the previous result can remain in use. Verify the accepted receipt, stored row, and next build using it.
+  </Accordion>
+  <Accordion title="The provider published a wrong result">
+    Publish a correction. If the key was compromised, revoke it and correct existing rows. Key revocation does not remove earlier store values or builder snapshots. Verify the corrected value at each target builder.
+  </Accordion>
+  <Accordion title="A removed row returns 404">
+    Confirm removal was intended and [verify synchronization](./risk-signals-api#replace-a-value-or-remove-a-subject). A new build must see the absence and apply the intended missing-row rule.
+
+    This positive-clearance policy rejects a missing row. A flag-only policy can reopen the operation, and old snapshots can retain the prior row.
+  </Accordion>
+  <Accordion title="The assertion sees a missing or expired row">
+    Obtain a current observation before publishing new clearance. Check [lookup and expiry semantics](./risk-signals-reference#interpreting-a-lookup), then test expiry equality, the restored row, and a new build's decision.
+
+    New borrowing stays blocked; standalone repayments remain unaffected. A healthy feed alone does not renew clearance.
+  </Accordion>
+</AccordionGroup>
 
 Before activation, rehearse [recovery](./testing-strategy#5-rehearse-recovery) with a stopped provider and confirm [guard and routing coverage](./architecture-overview#guard-coverage-and-routing) for the protected action.
 </Step>

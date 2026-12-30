@@ -110,10 +110,18 @@ It does not divide by the full configured window when the retained activity cove
 
 These are editorial calculations from the documented formulas, not runtime getter output. Assume `tvlSnapshot = 100,000`, `thresholdBps = 1,000`, no opposite-direction flow, all listed buckets retained, and the fixed 10-second bucket denominator. The denominator is not a claim about chain block time.
 
-| Case | Retained state and arithmetic | Cumulative threshold | Calculated rate context | Dispatch/result |
-| --- | --- | ---: | --- | --- |
-| A: equality | One 10,000-token bucket: `10,000 × 10,000 / (100,000 × 10) = 100 bps/s`. With one bucket, peak/latest/mean are each 100 bps/s. | `1,000 = 1,000` | Formula-only; no callback was invoked. | Equality does not dispatch, so `outflowRate()` is not a runtime result (`N/A`). |
-| B: strict breach | Final retained state is 10,000 at `t0`, 1,000 at `t0+10`, and 2,000 at `t0+20`; bucket rates are 100, 10, and 20 bps/s. Active span is 30 seconds, so `floor(13,000 × 10,000 / (100,000 × 30)) = 43 bps/s`. | `1,300 > 1,000` | Peak 100, latest 20, mean 43 bps/s, calculated from the retained state. | The first strict breach occurs at 11,000, when the second bucket is added. This final-state arithmetic is not a trace of a callback accepting all three buckets. |
+<Columns cols={2}>
+  <Card title="Case A — equality">
+    One retained 10,000-token bucket gives `10,000 × 10,000 / (100,000 × 10) = 100 bps/s`; with one bucket, peak, latest, and mean are each 100 bps/s.
+
+    The cumulative threshold is `1,000 = 1,000`, so equality does not dispatch. This is formula-only; `outflowRate()` is not a runtime result (`N/A`).
+  </Card>
+  <Card title="Case B — strict breach">
+    Retained state is 10,000 at `t0`, 1,000 at `t0+10`, and 2,000 at `t0+20`. Bucket rates are 100, 10, and 20 bps/s; the 30-second active span gives `floor(13,000 × 10,000 / (100,000 × 30)) = 43 bps/s`.
+
+    The threshold is `1,300 > 1,000`; the first strict breach occurs at 11,000, when the second bucket is added. Peak is 100, latest 20, and mean 43 bps/s. This final-state arithmetic is not a trace of a callback accepting all three buckets.
+  </Card>
+</Columns>
 
 The strict threshold, zero-baseline behavior, and history reconstruction rules still apply. These calculations do not assert that a live executor returned the displayed context.
 

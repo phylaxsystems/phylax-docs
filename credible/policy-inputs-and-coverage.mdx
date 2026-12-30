@@ -13,12 +13,12 @@ The useful starting question is: **what evidence would distinguish an allowed op
 flowchart TD
     accTitle: Choose an input for a policy
     accDescr: Start with local transaction data, then choose a supported signal when the observation is available; if no supported source covers the requirement, qualify or redesign the policy.
-    NEED[Needed fact] --> LOCAL{Available in transaction state, calls or logs?}
-    LOCAL -->|Yes| API[Choose observation API and boundary]
-    LOCAL -->|No| SUPPORTED{Available through a supported authenticated signal or onchain representation?}
-    SUPPORTED -->|Yes| QUALIFY[Document producer, verification, freshness and unavailable-input policy]
-    SUPPORTED -->|No| REDESIGN[Fact is not established by this transaction; redesign scope or establish a trusted representation]
-    CROSS[Cross-chain backing and private-state examples] -.-> QUALIFY
+    NEED[Needed fact] --> LOCAL{Local state?}
+    LOCAL -->|Yes| API[Choose API and boundary]
+    LOCAL -->|No| SUPPORTED{Supported signal or onchain data?}
+    SUPPORTED -->|Yes| QUALIFY[Document authority, freshness, and outage policy]
+    SUPPORTED -->|No| REDESIGN[Redesign scope or establish trusted data]
+    CROSS[Cross-chain or private state] -.-> QUALIFY
     CROSS -.-> REDESIGN
 ```
 
@@ -62,6 +62,7 @@ This is separate from a guard's Registry-read failure or block-gap fallback. If 
 An allowlist update changes the input data read by the assertion. Onchain allowlists can be updated programmatically through their own authorized contracts. Changing assertion code or constructor parameters follows the [policy release lifecycle](./managing-policy-deployments). Those are different kinds of updates.
 
 <Accordion title="Cross-chain assets and global solvency" id="cross-chain-and-offchain-assets">
+<span id="cross-chain-assets-and-global-solvency" />
 
 An assertion observes the execution state supplied by its network integration. Positions on another chain, in a custodian's books, or in a centralized exchange account need an authenticated representation in that state. A global solvency rule depends on how that representation stays current and reconciles with the original positions.
 

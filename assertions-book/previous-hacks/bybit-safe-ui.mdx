@@ -22,19 +22,20 @@ Safe stores its singleton in slot zero. An EIP-1967 implementation-slot check wo
 ---
 title: Safe implementation replacement path
 ---
+%%{init: {"sequence": {"width": 80, "actorMargin": 5, "mirrorActors": false, "wrap": true}}}%%
 sequenceDiagram
 accTitle: Safe implementation replacement path
 accDescr: The interface shows one transaction, signers authorize it, the Safe proxy delegatecalls a target, and the singleton slot changes; the proposed lock is separate.
-participant UI as Signing interface
-participant S as Safe signers
-participant P as Safe proxy
-participant T as Delegatecall target
+participant UI as UI
+participant S as Signers
+participant P as Safe
+participant T as Target
 UI->>S: Display benign transaction
 S->>P: Authorize payload
 P->>T: Delegatecall in Safe storage context
 T-->>P: Change singleton slot
-P-->>P: Later withdrawals use replacement implementation
-Note over P,T: Proposed singleton-lock control is separate
+P-->>P: Later calls:<br/>new code
+Note over P,T: Proposed lock:<br/>slot 0
 ```
 
 ## Assertion Example

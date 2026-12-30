@@ -7,33 +7,24 @@ Use a separate test Safe to exercise the Enforcement path before protecting your
 
 ## Live Safe test path
 
-```mermaid title="Test a Safe through the Enforcement route"
+```mermaid title="Submit through the Enforcement route"
+%%{init: {"sequence": {"width": 90, "actorMargin": 20, "mirrorActors": false, "wrap": true}}}%%
 sequenceDiagram
-    accTitle: Test a Safe through the Enforcement route
-    accDescr: Safe owners submit an allowed and a policy-rejected candidate through the executor and Credible RPC; the builder and Enforcer determine whether the Guard admits or excludes each one.
-    participant O as Safe owners
-    participant X as Executor or relayer
-    participant R as Credible RPC
-    participant B as Builder
-    participant E as Assertion Enforcer
-    participant G as Safe and installed Guard
-    Note over O,G: Test the route before guard installation; activate the policy before live assertions.
-    O->>X: Authorize outer execTransaction
-    X->>R: Send transaction
-    R->>B: Route candidate
-    B->>E: Evaluate execution
-    alt Assertion rejection
-        E-->>B: Report policy result
-        Note over B: Builder excludes the candidate before inclusion
-        X-->>O: Collect invalidation and verify no state change
-    else Accepted and selected
-        B->>G: Execute selected block operation
-        G-->>O: Inspect receipt and expected state
+    accTitle: Submit through the Enforcement route
+    accDescr: The executor submits through Credible RPC. The builder and Assertion Enforcer evaluate the candidate. A rejected candidate is excluded; a passing candidate may be selected for execution through the Safe guard. An included transaction can still revert.
+    participant X as Executor
+    participant B as Builder + Enforcer
+    participant S as Safe + guard
+    X->>B: Submit via Credible RPC
+    alt Assertion fails
+        B-->>X: Invalidation evidence
+    else Passes and is selected
+        B->>S: Execute guarded call
+        S-->>X: Receipt and resulting state
     end
-    Note over B,G: An included guard/protocol revert is a separate failed-receipt outcome.
 ```
 
-Absence of a receipt or a timeout is not proof of exclusion; check inclusion elsewhere and the matching evidence.
+**Check the outcome:** an assertion rejection excludes the candidate before inclusion. An included guard or protocol revert has a failed receipt. A timeout alone proves neither; check matching evidence and inclusion elsewhere.
 
 ## Before You Start
 

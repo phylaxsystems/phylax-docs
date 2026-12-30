@@ -9,6 +9,25 @@ Declare your policies in `credible.toml`, then create a pending release with `pc
 Prerequisites: approved policies and assigned reviewers; [pcl installed](./credible-install); an assertion [written](./writing-your-own-policies) and [tested](./testing-assertions); and a [project created](./deploy-assertions-dapp#step-2-create-a-project).
 </Note>
 
+## Release preparation at a glance
+
+```mermaid title="Prepare a pending release"
+%%{init: {"sequence": {"width": 90, "actorMargin": 20, "mirrorActors": false, "wrap": true}}}%%
+sequenceDiagram
+    accTitle: Prepare a pending release
+    accDescr: The developer provides configuration, reviews the CLI preview, and confirms release creation. The platform stores a pending release; manager signing and activation happen later.
+    participant D as You
+    participant C as pcl
+    participant P as Platform
+    D->>C: Provide credible.toml
+    C-->>D: Build and preview diff
+    D->>C: Review and confirm
+    C->>P: Create pending release
+    P-->>D: Ready for review
+```
+
+Signing, activation, guards, and transaction routes are separate from release preparation.
+
 ## Step 1: Authenticate
 
 Before creating the release, authenticate with the Ethereum platform:
@@ -30,26 +49,6 @@ pcl auth status
 ```
 
 For Ethereum Enforcement, complete [guard coverage, routing, and recovery planning](./dapp-integration) separately. Creating or activating a release does not configure those controls.
-
-## Release preparation at a glance
-
-```mermaid title="Prepare a pending policy release"
-sequenceDiagram
-    accTitle: Prepare a pending policy release
-    accDescr: The developer gives credible.toml to the CLI; the CLI builds and previews a release, then the platform stores it as pending for review. Signing and activation happen later.
-    participant D as Developer
-    participant C as pcl CLI
-    participant P as Platform project
-    D->>C: Authenticate and provide credible.toml
-    C->>C: Build assertions and preview the diff
-    C-->>D: Report environment, contracts, additions and removals
-    D->>C: Review and confirm
-    C->>P: Create pending release
-    P-->>D: Pending release for review
-    Note over D,P: Pending is not active protection. Signing and activation are separate.
-```
-
-The CLI prepares the pending release for review; it does not sign for the Protocol Manager or configure guards and transaction routes.
 
 ## Step 2: Configure `credible.toml`
 
@@ -148,16 +147,16 @@ The result is a pending release, not active protection. Continue directly to [St
 ## Next Steps
 
 <CardGroup cols={2}>
-  <Card title="Review and Deploy Policies" icon="rocket" href="./deploy-assertions-dapp#step-4-review-release-checks">
+  <Card horizontal title="Review and Deploy Policies" icon="rocket" href="./deploy-assertions-dapp#step-4-review-release-checks">
     Review the prepared release and authorize deployment
   </Card>
-  <Card title="pcl Reference" icon="book" href="./cli-reference">
+  <Card horizontal title="pcl Reference" icon="book" href="./cli-reference">
     Full command reference
   </Card>
-  <Card title="Testing Assertions" icon="flask" href="./testing-assertions">
+  <Card horizontal title="Testing Assertions" icon="flask" href="./testing-assertions">
     Test before deployment
   </Card>
-  <Card title="Troubleshooting" icon="wrench" href="./troubleshooting">
+  <Card horizontal title="Troubleshooting" icon="wrench" href="./troubleshooting">
     Common issues and solutions
   </Card>
 </CardGroup>

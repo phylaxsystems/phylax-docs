@@ -50,23 +50,21 @@ The approving wallet sends `approve(bytes32 digest, uint256 maxUsdcOutflow)` to 
 
 The registry's `approvalDuration()` determines the approval window from its onchain approval time. A duration of zero means no automatic expiry. The window is a registry setting, not a duration selected in the approval dialog.
 
-The states below describe one **chain, registry, and digest**; they are conceptual labels, not a Solidity enum.
+The states below describe one **chain, registry, and digest**. Approve and revoke mean executed onchain transactions. The labels are conceptual, not a Solidity enum.
 
-```mermaid title="Approval lifetime for one matching digest"
+```mermaid title="Approval lifetime"
 stateDiagram-v2
-    accTitle: Approval lifetime for one matching digest
-    accDescr: An executed approval creates an active exception. Another executed approval replaces its cap and restarts its window. Finite expiry or executed revocation ends it. Matching execution does not consume it; a new approval can reactivate an expired or revoked digest.
+    accTitle: Approval lifetime
+    accDescr: An executed approval activates a digest. Expiry or executed revocation ends it; another executed approval can reactivate it. Matching execution does not consume an approval.
     [*] --> Absent
-    Absent --> Active: approve executed
-    Active --> Active: approve executed — renew window and cap
-    Active --> Active: Matching operation — remains reusable
-    Active --> Expired: Nonzero duration elapsed
-    Active --> Revoked: revoke executed
-    Expired --> Active: approve executed
-    Revoked --> Active: approve executed
+    Absent --> Active: Approve
+    Active --> Expired: Duration ends
+    Active --> Revoked: Revoke
+    Expired --> Active: Approve
+    Revoked --> Active: Approve
 ```
 
-Clearing the platform's registry configuration does not revoke approvals already stored onchain. Protocol Manager rotation follows the separate [authority rules](#authority-and-configuration).
+Approving an active digest replaces its cap and restarts its window. Clearing the platform's registry configuration does not revoke approvals already stored onchain. Protocol Manager rotation follows the separate [authority rules](#authority-and-configuration).
 
 <Warning>
   An approval is not consumed by a matching execution. More than one transaction with the same matching fields can use it while it remains active. Protocol nonce rules may restrict a particular operation, but the registry approval itself is not single-use.
@@ -76,10 +74,10 @@ Clearing the platform's registry configuration does not revoke approvals already
 
 Check each evidence source separately:
 
-| Evidence | What it establishes | What remains to check |
-| --- | --- | --- |
-| EOA transaction hash or Safe proposal hash recorded by the platform | Approval submission or proposal | Confirm onchain execution; a Safe proposal alone creates no approval. |
-| Registry state and events, surfaced by platform indexing | Whether the matching approval is active, expired, or revoked | Indexing can lag. Active approvals remain reusable; they do not prove settlement. |
-| Original operation's receipt, retry receipt, and resulting protocol state | Whether the intended operation settled and produced the expected result | Other policies and protocol checks still apply; enforcement has the integration's [trust limits](./trust-model). |
+| Evidence | What it proves—and what to check next |
+| --- | --- |
+| EOA transaction or Safe proposal hash | Submission or proposal only. Confirm onchain execution; a proposal creates no approval. |
+| Registry state and events | Approval status. Indexing can lag; an active approval remains reusable and does not prove settlement. |
+| Original and retry receipts, plus protocol state | Settlement and the resulting effect. Other checks and the integration's [trust limits](./trust-model) still apply. |
 
 The [per-transaction approvals article](https://phylax.systems/blog/ethereum-treasury-controls/#how-this-works-technical-explanation) illustrates this flow with a treasury withdrawal limit.

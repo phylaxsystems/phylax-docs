@@ -11,35 +11,17 @@ Open **Assertions** to check assertion status and linked contracts. For cumulati
 
 <Tabs>
   <Tab title="Cumulative-Flow Breakers">
-    <Frame caption="One hard-outflow breaker: 1. Window. 2. Threshold. 3. Current activity. 4. Reset action.">
-  <div style={{ position: "relative", overflow: "hidden", width: "100%", aspectRatio: "138285 / 24244" }}>
-    <img src="/images/platform/assertions.png" alt="Assertions page showing two Enforcement circuit breakers, their outflow windows and thresholds, and the full assertion list" style={{ position: "absolute", width: "143.4720%", maxWidth: "none", left: "-26.2554%", top: "-105.2632%", margin: 0 }} />
-    <span aria-hidden="true" style={{ position: "absolute", left: "clamp(0.875rem, 41.894%, calc(100% - 0.875rem))", top: "clamp(0.875rem, 78.947%, calc(100% - 0.875rem))", transform: "translate(-50%, -50%)", borderRadius: "50%", background: "#0f172a", color: "#fff", border: "2px solid #fff", width: "1.5rem", height: "1.5rem", display: "grid", placeItems: "center", fontSize: "0.8rem", fontWeight: 700 }}>1</span>
-    <span aria-hidden="true" style={{ position: "absolute", left: "clamp(0.875rem, 47.346%, calc(100% - 0.875rem))", top: "clamp(0.875rem, 78.947%, calc(100% - 0.875rem))", transform: "translate(-50%, -50%)", borderRadius: "50%", background: "#0f172a", color: "#fff", border: "2px solid #fff", width: "1.5rem", height: "1.5rem", display: "grid", placeItems: "center", fontSize: "0.8rem", fontWeight: 700 }}>2</span>
-    <span aria-hidden="true" style={{ position: "absolute", left: "clamp(0.875rem, 83.501%, calc(100% - 0.875rem))", top: "clamp(0.875rem, 78.947%, calc(100% - 0.875rem))", transform: "translate(-50%, -50%)", borderRadius: "50%", background: "#0f172a", color: "#fff", border: "2px solid #fff", width: "1.5rem", height: "1.5rem", display: "grid", placeItems: "center", fontSize: "0.8rem", fontWeight: 700 }}>3</span>
-    <span aria-hidden="true" style={{ position: "absolute", left: "clamp(0.875rem, 95.265%, calc(100% - 0.875rem))", top: "clamp(0.875rem, 78.947%, calc(100% - 0.875rem))", transform: "translate(-50%, -50%)", borderRadius: "50%", background: "#0f172a", color: "#fff", border: "2px solid #fff", width: "1.5rem", height: "1.5rem", display: "grid", placeItems: "center", fontSize: "0.8rem", fontWeight: 700 }}>4</span>
-  </div>
-
-  <div style={{ position: "relative", overflow: "hidden", width: "100%", aspectRatio: "138285 / 8294" }}>
-    <img src="/images/platform/assertions.png" alt="The corresponding TradingVaultOutflowAssertion row has a cumulative-outflow trigger and Production environment" style={{ position: "absolute", width: "143.4720%", maxWidth: "none", left: "-26.2554%", top: "-1246.1538%", margin: 0 }} />
-  </div>
+    <Frame caption="Compare current activity with each breaker’s window and threshold. Reset changes the allowance.">
+  <img src="/images/platform/assertions.png" alt="Assertions page showing two Enforcement circuit breakers, their outflow windows and thresholds, and the full assertion list" />
 </Frame>
-
-[Open full-size capture](../images/platform/assertions.png)
 
 **Reset** is an operational action, not a way to refresh this view. Review its effect on [remaining allowance](./policy-design#exceptions-and-remaining-allowance) before using it.
   </Tab>
   <Tab title="Assertion Details">
-    <Frame caption="Assertion details: 1. Current status. 2. Linked contract. 3. Constructor parameters. Use View source code to check their meaning.">
-  <div style={{ position: "relative", overflow: "hidden", width: "100%", aspectRatio: "156141 / 93075" }}>
-    <img src="/images/platform/assertion-detail.png" alt="Enforced assertion showing its linked contract, constructor arguments, triggers, and View source code action" style={{ position: "absolute", width: "127.0648%", maxWidth: "none", left: "-23.2529%", top: "-12.3288%", margin: 0 }} />
-    <span aria-hidden="true" style={{ position: "absolute", left: "clamp(0.875rem, 18.679%, calc(100% - 0.875rem))", top: "clamp(0.875rem, 8.767%, calc(100% - 0.875rem))", transform: "translate(-50%, -50%)", borderRadius: "50%", background: "#0f172a", color: "#fff", border: "2px solid #fff", width: "1.5rem", height: "1.5rem", display: "grid", placeItems: "center", fontSize: "0.8rem", fontWeight: 700 }}>1</span>
-    <span aria-hidden="true" style={{ position: "absolute", left: "clamp(0.875rem, 80.940%, calc(100% - 0.875rem))", top: "clamp(0.875rem, 48.630%, calc(100% - 0.875rem))", transform: "translate(-50%, -50%)", borderRadius: "50%", background: "#0f172a", color: "#fff", border: "2px solid #fff", width: "1.5rem", height: "1.5rem", display: "grid", placeItems: "center", fontSize: "0.8rem", fontWeight: 700 }}>2</span>
-    <span aria-hidden="true" style={{ position: "absolute", left: "clamp(0.875rem, 80.940%, calc(100% - 0.875rem))", top: "clamp(0.875rem, 69.863%, calc(100% - 0.875rem))", transform: "translate(-50%, -50%)", borderRadius: "50%", background: "#0f172a", color: "#fff", border: "2px solid #fff", width: "1.5rem", height: "1.5rem", display: "grid", placeItems: "center", fontSize: "0.8rem", fontWeight: 700 }}>3</span>
-  </div>
+    <Frame caption="Check status, linked contract, and constructor parameters against View source code.">
+  <img src="/images/platform/assertion-detail.png" alt="Enforced assertion showing its linked contract, constructor arguments, triggers, and View source code action" />
 </Frame>
 
-[Open full-size capture](../images/platform/assertion-detail.png)
   </Tab>
 </Tabs>
 
@@ -61,12 +43,8 @@ To remove the entire release:
 4. Wait for the indexed deactivation blocks and confirm that removal has taken effect.
 
 <Frame caption="Removal schedules deactivation; it does not immediately stop enforcement or permit reactivation of this release.">
-  <div style={{ position: "relative", overflow: "hidden", width: "100%", aspectRatio: "105070 / 105343" }}>
-    <img src="/images/platform/remove-release.png" alt="Remove Release 3 confirmation listing the network and eight assertions to remove, with a notice that enforcement continues until their deactivation blocks" style={{ position: "absolute", width: "285.7143%", maxWidth: "none", left: "-92.8571%", top: "-49.5050%", margin: 0 }} />
-  </div>
+  <img src="/images/platform/remove-release.png" alt="Remove Release 3 confirmation listing the network and eight assertions to remove, with a notice that enforcement continues until their deactivation blocks" />
 </Frame>
-
-[Open full-size capture](../images/platform/remove-release.png)
 
 Enforcement assertions remain enforced until their deactivation blocks; Alerting assertions continue observing until theirs. A removed release cannot be reactivated. To restore policies after removal takes effect, create and deploy a new release.
 

@@ -19,22 +19,14 @@ Use the sections below to record contract coverage, authorization, submission ro
 
 ## Authority lanes and evidence
 
-```mermaid title="Ethereum integration responsibilities"
-flowchart TB
-    accTitle: Ethereum integration responsibilities
-    accDescr: Protocol signers, protocol administrators, transaction executors, and monitoring owners each produce a distinct rollout evidence set; the sets meet at a combined review.
-    PM[Protocol Manager and signers] -->|Review and authorize| PE[Effective assignment evidence]
-    OWN[Protocol administrators and Safe owners] -->|Install and configure guard| GE[Onchain guard and coverage evidence]
-    EX[Actual broadcaster or executor] -->|Configure Credible RPC and submit| RE[Route and receipt evidence]
-    MON[Monitoring and recovery owner] -->|Observe and rehearse recovery| IE[Incident and recovery evidence]
-    PE --> REVIEW[Combined rollout review]
-    GE --> REVIEW
-    RE --> REVIEW
-    IE --> REVIEW
-    REVIEW --> NOTE[Enforcement requires the combined verified configuration]
-```
+| Owner | Evidence for rollout |
+| --- | --- |
+| Protocol Manager and signers | Effective policy assignments. |
+| Protocol administrators and Safe owners | Installed guard and coverage of protected paths. |
+| Broadcaster or executor | Tested submission route and transaction receipts. |
+| Monitoring and recovery owner | Incident response and rehearsed recovery. |
 
-These lanes are responsibilities, not a universal chronological dependency. Use the tables below for supported guard paths, routes and recovery choices.
+Review these responsibilities together; no single row establishes enforcement. The sections below cover each requirement.
 
 ## Map Coverage and Required Contract Changes
 
@@ -135,13 +127,13 @@ Use [Check a Protocol’s Protection](./verify-protection) to verify and record 
 ## Next Steps
 
 <CardGroup cols={2}>
-  <Card title="Review and Deploy Policies" icon="rocket" href="./deploy-assertions-dapp">
+  <Card horizontal title="Review and Deploy Policies" icon="rocket" href="./deploy-assertions-dapp">
     Step-by-step deployment guide
   </Card>
-  <Card title="Assertions Overview" icon="code" href="./assertions-overview">
+  <Card horizontal title="Assertions Overview" icon="code" href="./assertions-overview">
     Learn how assertions work and how to write them
   </Card>
-  <Card title="Platform Overview" icon="browser" href="./dapp-overview">
+  <Card horizontal title="Platform Overview" icon="browser" href="./dapp-overview">
     Understand how the platform is used by teams and users
   </Card>
 </CardGroup>

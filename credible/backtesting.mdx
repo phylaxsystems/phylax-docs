@@ -23,15 +23,9 @@ Open your project and select the release under **Releases**. Review its proposed
 
 Select **Backtesting** and check the block range, watched assertion IDs, and **Transactions With Assertions**. **Passed** reports no violations in the tested activity. **Issue found** means a transaction needs review.
 
-<Frame caption="Completed run: 1. Passed. 2. Zero transactions exercised assertions. This is a different release from the issue-found example below.">
-  <div style={{ position: "relative", overflow: "hidden", width: "100%", aspectRatio: "161880 / 166170" }}>
-    <img src="/images/platform/release-review-backtest.png" alt="Release 3 backtest marked Passed, showing its start and end blocks, eight watched assertion IDs, and Transactions With Assertions equal to zero" style={{ position: "absolute", width: "175.4386%", maxWidth: "none", left: "-71.0526%", top: "-11.4943%", margin: 0 }} />
-    <span aria-hidden="true" style={{ position: "absolute", left: "clamp(0.875rem, 94.737%, calc(100% - 0.875rem))", top: "clamp(0.875rem, 2.759%, calc(100% - 0.875rem))", transform: "translate(-50%, -50%)", borderRadius: "50%", background: "#0f172a", color: "#fff", border: "2px solid #fff", width: "1.5rem", height: "1.5rem", display: "grid", placeItems: "center", fontSize: "0.8rem", fontWeight: 700 }}>1</span>
-    <span aria-hidden="true" style={{ position: "absolute", left: "clamp(0.875rem, 18.421%, calc(100% - 0.875rem))", top: "clamp(0.875rem, 78.736%, calc(100% - 0.875rem))", transform: "translate(-50%, -50%)", borderRadius: "50%", background: "#0f172a", color: "#fff", border: "2px solid #fff", width: "1.5rem", height: "1.5rem", display: "grid", placeItems: "center", fontSize: "0.8rem", fontWeight: 700 }}>2</span>
-  </div>
+<Frame caption="Passed, but no transactions exercised assertions. This run does not establish policy coverage.">
+  <img src="/images/platform/release-review-backtest.png" alt="Release 3 backtest marked Passed, showing its start and end blocks, eight watched assertion IDs, and Transactions With Assertions equal to zero" />
 </Frame>
-
-[Open full-size capture](../images/platform/release-review-backtest.png)
 
 A zero count does not demonstrate that the policies allow intended behavior or reject violations. Exercise those cases in your [local and integration tests](./testing-strategy) before deployment.
 
@@ -39,18 +33,9 @@ A zero count does not demonstrate that the policies allow intended behavior or r
 
 For a finding, check **Matched TX Hash**, **Matched Assertion ID**, and **Matched Assertion Adopter**. These identify the transaction, assertion artifact, and assigned contract. An artifact may contain several assertion functions; use the payload and trace to identify the failing function. The result also shows the block number and check history.
 
-<Frame caption="Separate issue-found run: 1. Finding status. 2. Progress at 3%. 3. Matched transaction and assertion evidence.">
-  <div style={{ position: "relative", overflow: "hidden", width: "100%", aspectRatio: "166644 / 114704" }}>
-    <img src="/images/backtesting-ui.png" alt="Backtesting result for a release showing one historical transaction that would have been invalidated" style={{ position: "absolute", width: "185.1852%", maxWidth: "none", left: "-74.0741%", top: "-25.2336%", margin: 0 }} />
-    <span aria-hidden="true" style={{ position: "absolute", left: "clamp(0.875rem, 90.741%, calc(100% - 0.875rem))", top: "clamp(0.875rem, 3.738%, calc(100% - 0.875rem))", transform: "translate(-50%, -50%)", borderRadius: "50%", background: "#0f172a", color: "#fff", border: "2px solid #fff", width: "1.5rem", height: "1.5rem", display: "grid", placeItems: "center", fontSize: "0.8rem", fontWeight: 700 }}>1</span>
-    <span aria-hidden="true" style={{ position: "absolute", left: "clamp(0.875rem, 96.852%, calc(100% - 0.875rem))", top: "clamp(0.875rem, 29.346%, calc(100% - 0.875rem))", transform: "translate(-50%, -50%)", borderRadius: "50%", background: "#0f172a", color: "#fff", border: "2px solid #fff", width: "1.5rem", height: "1.5rem", display: "grid", placeItems: "center", fontSize: "0.8rem", fontWeight: 700 }}>2</span>
-    <span aria-hidden="true" style={{ position: "absolute", left: "clamp(0.875rem, 3.704%, calc(100% - 0.875rem))", top: "clamp(0.875rem, 75.701%, calc(100% - 0.875rem))", transform: "translate(-50%, -50%)", borderRadius: "50%", background: "#0f172a", color: "#fff", border: "2px solid #fff", width: "1.5rem", height: "1.5rem", display: "grid", placeItems: "center", fontSize: "0.8rem", fontWeight: 700 }}>3</span>
-  </div>
+<Frame caption="A separate run has found an issue at 3% progress; it is not a completed result.">
+  <img src="/images/backtesting-ui.png" alt="Backtesting result for a release showing one historical transaction that would have been invalidated" />
 </Frame>
-
-[Open full-size capture](../images/backtesting-ui.png)
-
-This capture is an in-progress finding, not the completed result of the run shown above.
 
 ## Inspect the invalidated transaction
 
@@ -58,16 +43,9 @@ Open **Matched TX Hash** in the network's block explorer and [compare the execut
 
 Inspect **Matched Incident Payload** to map the revert data to the assertion function and adopter. For policies with historical context, inspect previous transactions and the block environment. Earlier activity can explain a threshold violation.
 
-<Frame caption="Payload evidence: 1. Source. 2. Failure count. 3. Assertion function selector. Open the full-size capture for the raw payload and prior transactions.">
-  <div style={{ position: "relative", overflow: "hidden", width: "100%", aspectRatio: "164916 / 111696" }}>
-    <img src="/images/backtesting-payload.png" alt="Matched incident payload with revert data, assertion metadata, and previous transactions from the backtest" style={{ position: "absolute", width: "185.1852%", maxWidth: "none", left: "-74.0741%", top: "-25.0000%", margin: 0 }} />
-    <span aria-hidden="true" style={{ position: "absolute", left: "clamp(0.875rem, 14.815%, calc(100% - 0.875rem))", top: "clamp(0.875rem, 8.269%, calc(100% - 0.875rem))", transform: "translate(-50%, -50%)", borderRadius: "50%", background: "#0f172a", color: "#fff", border: "2px solid #fff", width: "1.5rem", height: "1.5rem", display: "grid", placeItems: "center", fontSize: "0.8rem", fontWeight: 700 }}>1</span>
-    <span aria-hidden="true" style={{ position: "absolute", left: "clamp(0.875rem, 14.815%, calc(100% - 0.875rem))", top: "clamp(0.875rem, 14.423%, calc(100% - 0.875rem))", transform: "translate(-50%, -50%)", borderRadius: "50%", background: "#0f172a", color: "#fff", border: "2px solid #fff", width: "1.5rem", height: "1.5rem", display: "grid", placeItems: "center", fontSize: "0.8rem", fontWeight: 700 }}>2</span>
-    <span aria-hidden="true" style={{ position: "absolute", left: "clamp(0.875rem, 17.593%, calc(100% - 0.875rem))", top: "clamp(0.875rem, 57.692%, calc(100% - 0.875rem))", transform: "translate(-50%, -50%)", borderRadius: "50%", background: "#0f172a", color: "#fff", border: "2px solid #fff", width: "1.5rem", height: "1.5rem", display: "grid", placeItems: "center", fontSize: "0.8rem", fontWeight: 700 }}>3</span>
-  </div>
+<Frame caption="Use the payload and prior transactions to identify the failing assertion and its execution context.">
+  <img src="/images/backtesting-payload.png" alt="Matched incident payload with revert data, assertion metadata, and previous transactions from the backtest" />
 </Frame>
-
-[Open full-size capture](../images/backtesting-payload.png)
 
 ## Decide what to do next
 
@@ -86,13 +64,13 @@ For a chain not offered by the platform backtester, use a supported local fork w
 ## Next steps
 
 <CardGroup cols={2}>
-  <Card title="Test Assertions" icon="flask" href="./testing-assertions">
+  <Card horizontal title="Test Assertions" icon="flask" href="./testing-assertions">
     Add focused and regression tests before creating another release
   </Card>
-  <Card title="Prepare a Policy Release" icon="code-branch" href="./apply-assertions">
+  <Card horizontal title="Prepare a Policy Release" icon="code-branch" href="./apply-assertions">
     Create a new release after tuning an assertion
   </Card>
-  <Card title="Review and Deploy Policies" icon="rocket" href="./deploy-assertions-dapp#step-4-review-release-checks">
+  <Card horizontal title="Review and Deploy Policies" icon="rocket" href="./deploy-assertions-dapp#step-4-review-release-checks">
     Review release checks and authorize deployment.
   </Card>
 </CardGroup>
