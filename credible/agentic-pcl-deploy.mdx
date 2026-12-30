@@ -102,7 +102,16 @@ Review the result for:
 - The assertions and constructor arguments
 - Any warnings or failed verification
 
-The dry run returns after building and verifying the release payload. It does not authenticate, resolve a platform project, validate a chain, or inspect the protocol manager. Confirm those values separately from your authenticated session, `credible.toml`, and deployment prompt before continuing.
+The dry run stops after the first row. Keep the remaining evidence separate:
+
+| Check | What its result establishes | Evidence still required |
+| --- | --- | --- |
+| Build and release-payload verification | The local project builds and the proposed payload passes verification. | Review warnings, assertion logic, and intended contract scope. |
+| Authentication and platform project | Confirm separately from the authenticated session and project configuration; the dry run does neither. | Correct platform, project ID or new-project intent, and environment. |
+| Target chain and addresses | Compare the project, RPC chain, `credible.toml`, and deployment prompt; the dry run does not validate the chain. | Matching chain ID and protected contract addresses. |
+| Protocol Manager | Inspect separately before authorizing deployment; the dry run does not inspect manager authority. | Correct manager and the authorized signing process. |
+| Effective activation | An onchain confirmation records submission; activation can still be delayed. | Verify the recorded effective state after the delay. |
+| Guard and submitter route | Policy activation does not install guards or configure submitters. | Verify [guard coverage, routing, and recovery](./dapp-integration) for Enforcement. |
 
 ## 5. Approve the deployment
 
@@ -121,7 +130,7 @@ The command resolves the project and manager, builds the release, and waits for 
 
 Record the network and chain ID, project ID, release ID, environment, deployment result, and any remaining activation delay. Include the transaction hash if broadcast. After the delay, verify [Alerting observation](./deploy-assertions-dapp#verify-alerting-observation) or [Enforcement](./deploy-assertions-dapp#verify-ethereum-enforcement), according to the release environment.
 
-Activation updates assertion policy; it does not install a guard or configure transaction submitters. Verify those separately with the [Ethereum integration plan](./dapp-integration).
+Activation updates assertion policy; it does not install a guard or configure transaction submitters. Complete the separate [guard and route checks](#4-require-a-dry-run) before treating Enforcement as ready.
 
 Keep these identifiers with your deployment record. You can inspect the project and release through the platform or the corresponding `pcl projects` and `pcl releases` commands.
 

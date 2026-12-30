@@ -5,6 +5,33 @@ description: 'Integration-specific speculative execution, rollback, response win
 
 These enforcement designs apply to L2 sequencer integrations. Ethereum builders use a [separate integration](../ethereum-builder-integration).
 
+## Pipeline choices
+
+```mermaid title="Synchronous and speculative sequencer pipelines"
+flowchart TB
+    accTitle: Synchronous and speculative sequencer pipelines
+    accDescr: The synchronous route waits for an assertion report before publication; the speculative route executes provisionally, applies a response window, and rolls back or publishes based on the result.
+    subgraph SYNC[Synchronous]
+        C1[Candidate execution] --> W1[Wait for assertion report]
+        W1 --> D1[Integration applies inclusion decision]
+        D1 --> P1[Eligible result may proceed toward publication]
+    end
+    subgraph SPEC[Speculative]
+        C2[Save checkpoint before candidate] --> X2[Execute bounded candidates and assertions concurrently]
+        X2 --> R2{Rejected before publication?}
+        R2 -->|Yes| RB[Rollback to checkpoint]
+        RB --> EX[Exclude candidate]
+        EX --> RP[Replay later candidates]
+        RP --> V[Validate replayed result]
+        R2 -->|No| ALL[Required checks resolved]
+        V --> ALL
+        ALL --> PG[Publication gate]
+    end
+    NOTE[Sequencer owns rollback, replay and publication; Enforcer returns the report]
+```
+
+Define the window, publication boundary, timeout and worker-backlog response for the target integration; the diagram does not imply automatic success on timeout.
+
 ## Synchronous and Speculative Enforcement
 
 A sequencer integration can wait for assertion enforcement before inclusion. Alternatively, it can use bounded speculative execution: create a checkpoint, execute candidate transactions, and run assertions in parallel workers before the publication boundary.

@@ -19,6 +19,21 @@ Checking only the state before the transaction is insufficient when two unstakes
 
 A Solidity interface declares the generated mapping getter as a function; it cannot declare the mapping itself. The returned tuple below preserves the stake fields and reads the final Boolean.
 
+```mermaid title="Vestra DAO Repeated Unstake"
+---
+title: Repeated unstake state check
+---
+flowchart TB
+accTitle: Repeated unstake state check
+accDescr: The historical attacker submits two unstake calls; a separate proposed check reads each saved pre-call stake state and rejects the second inactive call.
+A[Attacker transaction] --> U1[First unStake call]
+U1 --> I[Stake becomes inactive]
+I --> U2[Second unStake call]
+S[Saved pre-call stake states] --> C[Proposed per-call check]
+C --> Q{isActive?}
+Q -->|False on second call| X[Proposed control rejects]
+```
+
 ## Assertion Example
 
 ```solidity

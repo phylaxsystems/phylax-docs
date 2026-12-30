@@ -11,45 +11,32 @@ This page explains the Linea / Besu sequencer integration design. It describes i
 
 ## Integration Pattern
 
-Linea uses a **plugin pattern** that integrates directly with the Besu node through its plugin system
-and delegates assertion execution to a sidecar process.
-
-Key characteristics:
-
-- **Plugin-based enforcement**: Besu plugins hook into block building to enforce assertions on transactions
-- **Sidecar execution**: Assertions run in the Credible Layer sidecar alongside the node
-- **Low-latency flow**: Enforcement happens during block building and returns a valid/invalid decision
+The Besu plugin hooks into block building and delegates assertion execution to a separate sidecar. The following views separate candidate evaluation from artifact preparation.
 
 ## System Overview
 
-```mermaid
----
-title: Linea Besu Integration (High Level)
----
-flowchart LR
-  subgraph BesuNode["Linea Besu Node"]
-    TxPool["Transaction Pool"]
-    Builder["Block Builder"]
-    Plugin["Credible Layer Plugin"]
-  end
+```mermaid title="Linea candidate and result boundary"
+flowchart TB
+    accTitle: Linea candidate and result boundary
+    accDescr: Inside the Besu node, the pool feeds the builder and plugin. The plugin delegates candidate evaluation to the sidecar, which returns an assertion result. The builder applies the inclusion policy.
+    subgraph Node["Linea Besu node"]
+        Pool["Transaction pool"] --> Builder["Block builder"] --> Plugin["Credible Layer plugin"]
+    end
+    subgraph Sidecar["Enforcer sidecar"]
+        E["Assertion Enforcer"] --> Engine["Assertion execution engine"]
+        Store["Local Assertion Store"] -->|Prepared assertions| Engine
+    end
+    Plugin -->|Candidate| E
+    E -->|Assertion result| Plugin
+```
 
-  subgraph SidecarGroup["Enforcer Sidecar"]
-    SidecarSvc["Assertion Enforcer"]
-    Engine["Assertion Execution Engine"]
-    Store["Assertion Store"]
-    SidecarSvc --> Engine
-    Engine --> Store
-  end
-
-  Registry["Registry Data<br/>(On-Chain Events)"]
-  DA["Offchain Assertion DA service"]
-
-  TxPool --> Builder
-  Builder --> Plugin
-  Plugin --> SidecarSvc
-  SidecarSvc --> Plugin
-  SidecarSvc --> Registry
-  SidecarSvc --> DA
+```mermaid title="Linea assertion data dependencies"
+flowchart TB
+    accTitle: Linea assertion data dependencies
+    accDescr: The sidecar reads assignments from onchain events and retrieves artifacts from offchain DA into the local store. These arrows are data inputs, not writes to those sources.
+    Registry["Onchain assignment events"] -->|Index| E["Sidecar preparation"]
+    DA["Offchain Assertion DA"] -->|Fetch artifact by ID| E
+    E --> Store["Local Assertion Store"]
 ```
 
 ## Enforcement Flow
@@ -70,4 +57,3 @@ flowchart LR
 - [Network Integration Overview](./network-integration)
 - [Assertion Enforcer](../assertion-enforcer)
 - [Assertion data availability on Linea](../assertion-da#linea)
-- [Plan an L2 integration](./network-integration)

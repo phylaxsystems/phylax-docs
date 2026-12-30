@@ -18,9 +18,20 @@ The example creates a post-transaction fork identifier but does not use it for i
 
 ## Adaptation requirements
 
-A complete adapter must read the oracle actually used by the covered operation, at the relevant call snapshot. Use `ph.staticcallAt` or `_readUintAt` with that fork, bind the expected oracle, and reject future timestamps explicitly. Set maximum age from the feed's update policy. A 600-second limit is an example, not a universal feed requirement.
+A complete adapter must read the oracle actually used by the covered operation, at the relevant call snapshot. Use `ph.staticcallAt` or `_readUintAt` with that fork, and bind the expected oracle.
 
-## Scenarios
+### Policy contract
+
+| Field | Contract |
+| --- | --- |
+| Observation boundary | Read the oracle update time at the covered operation's relevant call snapshot. |
+| State and units | Compare the reported update timestamp with the current timestamp in seconds; bind the read to the oracle consumed by the operation. |
+| Decision and equality | Age `<= 600` seconds passes; future timestamps must fail explicitly. Choose the maximum age from the feed's update policy; 600 seconds is an example, not a universal requirement. |
+| Evidence | The reviewed upstream snippet is legacy comparison only; the scenario rows are corrected-adapter acceptance tests. |
+| Noncoverage | Freshness does not prove price integrity; feed identity, decimals, update policy, and in-transaction price consumption need separate adaptation. |
+
+<span id="scenarios" />
+## Scenarios (corrected adapter acceptance tests)
 
 These outcomes describe the timestamp comparison once the read is bound to the correct snapshot. Direct getter calls in the isolated assertion runtime can revert before the comparison.
 
@@ -34,8 +45,9 @@ These outcomes describe the timestamp comparison once the read is bound to the c
 Use [oracle checks on risk-increasing calls](./reusable-patterns#oracle-reduce-only-gate) for an independent reference comparison. Protocols with in-transaction price updates need a check on the consumed price, as in the [Aave oracle examples](https://github.com/phylaxsystems/credible-std/blob/fe49de6dcddb8ea1f77ea2828a0c9d7d5f923db0/examples/aave/README.md).
 
 <span id="legacy-source" />
+<span id="reviewed-upstream-source" />
 
-## Reviewed upstream source
+## Reviewed upstream source (legacy comparison only)
 
 [Reviewed source](https://github.com/phylaxsystems/credible-std/blob/fe49de6dcddb8ea1f77ea2828a0c9d7d5f923db0/examples/assertions-book/assertions/src/ass10-oracle-liveness.a.sol). See [running and adapting examples](./run-an-example) for the pinned library revision.
 

@@ -7,19 +7,34 @@ Ethereum enforcement has two linked paths: preparing assertion policy, and enfor
 
 ## Interface Map
 
-```mermaid
-flowchart TD
-    CLI["pcl / Ethereum platform"] --> Release["Release review"]
-    Release --> Manager["Authorized Protocol Manager"]
-    Manager -->|"Signed lifecycle action"| SO["State Oracle"]
-    SO -->|"L1 events with assignments and creation data"| E["Assertion Enforcer"]
-    P["Offchain provider"] -->|"Dataset update"| S["Risk Signals store"]
-    S -->|"Builder pulls feed"| R["Local snapshot"]
-    R -->|"Optional policy input"| E
+These are separate interfaces, not mandatory stages of one transaction.
+
+```mermaid title="Release and assignment interfaces"
+flowchart TB
+    accTitle: Release and assignment interfaces
+    accDescr: The CLI and platform prepare a release for an authorized Protocol Manager. The manager authorizes the State Oracle action; assignment and creation-data events feed the enforcer.
+    CLI["pcl / Ethereum platform"] --> R["Release review"] --> M["Authorized Protocol Manager"]
+    M -->|Signed lifecycle action| SO["State Oracle"]
+    SO -->|Assignments and creation data| E["Assertion Enforcer"]
+```
+
+```mermaid title="Optional signal interfaces"
+flowchart TB
+    accTitle: Optional signal interfaces
+    accDescr: A provider writes the signal store. A builder pulls a complete local snapshot, which supplies optional inputs to the enforcer.
+    P["Signal provider"] -->|Dataset update| S["Risk Signals store"]
+    S -->|Builder pulls feed| L["Local snapshot"] -->|Optional input| E["Assertion Enforcer"]
+```
+
+```mermaid title="Runtime and marker interfaces"
+flowchart TB
+    accTitle: Runtime and marker interfaces
+    accDescr: RPC routes to a participating builder, which exchanges candidate and report with the enforcer. Authorized builders mark the Registry; the operation guard separately checks the Registry during execution.
     RPC["Credible RPC"] --> B["Participating builder"]
-    B <-->|"Candidate / report"| E
-    B -->|"Authorized marker"| CR["Credible Registry"]
-    G["Protected operation's guard"] -->|"Current block check"| CR
+    B -->|Candidate| E["Assertion Enforcer"]
+    E -->|Report| B
+    B -->|Authorized marker| CR["Credible Registry"]
+    G["Protected operation guard"] -->|Current-block check| CR
 ```
 
 ## Responsibilities
@@ -40,9 +55,7 @@ See [Trust Model](./trust-model) for the guarantees and assumptions at each inte
 
 ## Product and Protocol Boundaries
 
-The State Oracle controls assertion authority and timing. The Credible Registry records builder authorization and block markers. Guards check the Registry while preserving ordinary protocol checks.
-
-The platform coordinates release review and operation. Registration publishes assertion creation data on Ethereum mainnet.
+Guard permission still leaves ordinary protocol checks in force. See [Ethereum Architecture](./architecture-overview#transaction-flow) for the separation between candidate evaluation and guarded execution; the interface map does not prove routing, activation or inclusion.
 
 ## Changes Requiring Review
 

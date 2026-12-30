@@ -15,6 +15,20 @@ The relevant authority has several parts. The addresses provider has an owner, a
 
 A legitimate administration transfer also changes these values. A freeze policy therefore requires a planned policy update before a legitimate transfer; an allowlist policy is an alternative when transfers to known successors should remain possible.
 
+```mermaid title="Radiant Capital Ownership Takeover"
+---
+title: Radiant role freeze policy
+---
+flowchart TB
+accTitle: Radiant role freeze policy
+accDescr: The historical compromise changes administrative control; a separate proposed policy compares owner, pool admin, and emergency admin snapshots.
+H[Historical compromised authorization] --> C[Protocol control can move]
+S[Saved role snapshots] --> Q[Proposed compare owner, pool admin, emergency admin]
+Q -->|Unchanged| P[Proposed pass]
+Q -->|Lasting change| X[Proposed reject]
+T[Planned legitimate transfer] --> A[Policy update or allowlist]
+```
+
 ## Assertion Example
 
 ```solidity

@@ -20,7 +20,7 @@ Use simulation to catch problems before signing, and use the actual receipt and 
 | The transaction's total priority fee is below the builder minimum | No receipt; an explicit rejection reason or assertion invalidation may be absent | Check the signed transaction's fees against the [builder fee requirement](#builder-fee-requirement). |
 | It was included and reverted at a guard or native contract check | A failed onchain receipt and gas spent | Show **Failed** and inspect the execution trace. |
 | It passed checks but has not been selected for a block | No receipt yet | Check nonce, fees, routing, and builder availability. |
-| It was included successfully | A successful receipt | Show the confirmation state appropriate for your application. |
+| It was included successfully | A successful receipt | Verify the resulting protocol state before showing completion. A [queued CredibleProxy call](./credible-layer-contracts#credible-proxy) can return success without performing the operation. |
 
 A timeout leaves the outcome unresolved. An invalidation report records a particular builder's decision; the transaction may still reach another builder. Correlate reports with the chain, transaction hash, adopter, assertion, and environment. **Alerting** reports violations while live transactions continue.
 

@@ -22,6 +22,14 @@ The dangerous state is not only "a bridge was compromised." For a dependent prot
 
 ## Assertion Patterns
 
+| Risk state | Proposed control | Enforcement boundary | Noncoverage |
+| --- | --- | --- | --- |
+| Cross-chain inflow spike | Rolling-window inflow cap | Watched token and custody boundary | Does not prove message authenticity or correct upstream observation |
+| Backing/supply mismatch | Compare supply with a configured backing reader | Configured asset and reader | Does not establish that the reader is independent or current |
+| Message-security configuration drift | Check configured endpoint/security parameters | Recorded configuration at the chosen boundary | Does not reconstruct an unverified bridge message path |
+
+These are comparable EVM policy patterns, not proof of the Kelp incident's exact message path.
+
 ### Cross-Chain Inflow Circuit Breaker
 
 An inflow circuit breaker can collect bridged or restaked asset inflow into one bucket per block and limit the cumulative inflow across those per-block buckets over a rolling window.

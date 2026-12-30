@@ -3,23 +3,21 @@ title: 'Troubleshooting'
 description: 'Resolve platform, wallet, activation, transaction submission, and local assertion-testing problems.'
 ---
 
-Choose the area that matches your problem, then find the symptom below:
-
-- [Platform and wallet setup](#platform-and-wallet-setup): Safe signature errors, releases still Activating, missing drafts, and importing contracts.
-- [Transaction submission and enforcement](#ethereum-submission-and-enforcement): pending transactions, guard reverts, simulation differences, and blocked legitimate activity.
-- [Local assertion tests](#quick-reference): checks that did not run, gas limits, triggers, and cheatcodes.
+Choose the symptom in the Quick Reference, then open the linked section for the detailed diagnosis. Keep production, platform, and local-test evidence separate.
 
 ## Quick Reference
 
-| Error | Likely Cause | Quick Fix |
-|-------|--------------|-----------|
-| "Expected 1 assertion to be executed, but 0 were executed" | Transaction reverts or setup after `cl.assertion()` | Check trigger function, move setup before `cl.assertion()` |
-| OutOfGas error | Assertion exceeds the active runtime gas budget | Optimize loops, add early returns, fail fast |
-| `vm.load()` not available | Wrong cheatcode | Use `ph.loadStateAt()` with a `ForkId` instead |
-| Function selector errors | Wrong selector or trigger not registered | Use `Protocol.functionName.selector`, check `triggers()` |
-| Call input double-counting | Using `getAllCallInputs()` | Use specific call type function |
-| Test contract address in error | Inline function call consumed `vm.prank()` | Store view function results before `vm.prank()` |
-| Cheatcode fails in constructor | Cheatcodes not available in constructors | Move logic to assertion function |
+| Symptom | First check | Detailed section |
+| --- | --- | --- |
+| “Expected 1 assertion to be executed, but 0 were executed” | Confirm the trigger and place `cl.assertion()` immediately before the target call. | [Assertion not executing](#expected-1-assertion-to-be-executed-but-0-were-executed) |
+| `OutOfGas` error | Compare the assertion's work with the active runtime gas budget. | [Gas limit exceeded](#gas-limit-exceeded) |
+| `vm.load()` not available | Use the supported snapshot read and an explicit `ForkId`. | [Storage access errors](#storage-access-errors) |
+| Function selector errors | Compare the registered trigger selector with the target function selector. | [Function selector errors](#function-selector-errors) |
+| Call input double-counting | Use the specific call-input type instead of `getAllCallInputs()`. | [Call input double-counting](#call-input-double-counting) |
+| Test contract address in error | Store view results before the `vm.prank()` call. | [Inline function calls consuming `vm.prank()`](#inline-function-calls-consuming-vmprank) |
+| Cheatcode fails in constructor | Move cheatcode-dependent logic into the assertion function. | [Constructor limitations](#constructor-limitations) |
+| Release is missing or still Activating | Confirm the project/environment, release completion, receipt, and effective block. | [Release status](#a-release-is-missing-or-still-activating) |
+| Backtesting reports an issue | Review the matched transaction, assertion ID, adopter, and block environment before deploying. | [Release backtesting findings](#release-backtesting-findings) |
 
 ## Ethereum Submission and Enforcement
 

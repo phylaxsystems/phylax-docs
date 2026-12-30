@@ -11,12 +11,25 @@ A credible-block guard connects protected operations to participating builders. 
 
 ## Why a Protected Operation Can Become Unavailable
 
-Two situations need different responses:
+A Registry marker records a credible block. Markers can remain fresh while a particular protocol's transactions are excluded; the chooser below separates that case from a missing-marker gap.
 
-- **Builders stop marking credible blocks.** The guard's block-gap fallback can reopen the protected path after its configured threshold.
-- **Credible blocks continue, but an operation is excluded.** Investigate the assertion or builder decision and use the corresponding recovery path.
+## Choose the recovery path
 
-A Registry marker records a credible block. Markers can remain fresh while a particular protocol's transactions are excluded. The block-gap fallback addresses missing markers; policy rejections need a response to the rule or builder decision.
+```mermaid title="Diagnose an unavailable protected operation"
+flowchart TD
+    accTitle: Diagnose an unavailable protected operation
+    accDescr: An operator checks marker freshness and block-gap fallback, then chooses evidence collection, recovery, or controlled protection change for an unavailable operation.
+    START[Protected operation unavailable] --> FRESH{Are credible markers fresh?}
+    FRESH -->|No| GAP{Is the block gap strictly greater than the threshold?}
+    GAP -->|No| CLOSED[Fallback not open; collect timing evidence]
+    GAP -->|Yes| ROUTE[Use an eligible fallback route]
+    ROUTE --> RECEIPT[Verify actual inclusion]
+    FRESH -->|Yes| EVIDENCE[Inspect invalidation, builder, guard and authority evidence]
+    CLOSED --> UNKNOWN[Cause not established; collect evidence]
+    EVIDENCE --> TABLE[Use the recovery table for the authorized response]
+```
+
+The tree chooses what to investigate; it does not promise that fallback or recovery will succeed or meet a universal deadline.
 
 ## Who Can Restore Access
 

@@ -17,6 +17,25 @@ Ordinary chain validity, protocol checks, and finality rules still apply. Assert
 
 For the separate sequencer inclusion boundary, see [L2 and Sequencer Integrations](./l2-integrations/overview).
 
+## Authority relationships
+
+```mermaid title="Trust model authority boundaries"
+flowchart TB
+    accTitle: Trust model authority boundaries
+    accDescr: Independent authorities control policy assignment, Registry membership, guard configuration, transaction submission, and monitoring; no lane implicitly grants another lane's authority.
+    PM[Protocol Manager] -->|Can change assignments and lifecycle| ORACLE[State Oracle]
+    PO[Protocol owners and upgrade admins] -->|Can change protocol, guard and exit configuration| GUARD[Protocol and guard path]
+    RA[Registry administrators and guardians] -->|Schedule or cancel builder authorization| REG[Credible Registry]
+    AB[Authorized builders] -->|Publish marker attestation| REG
+    OR[State Oracle roles] -->|Version-dependent lifecycle and recovery controls| ORACLE
+    PJ[Platform project members] -->|Project access| PLATFORM[Platform project]
+    SUB[Submitters] -->|Delivery route| ROUTE[Credible RPC]
+    DS[Optional dataset writers] -->|Signal inputs| SIGNAL[Risk Signals]
+    REG -->|Marker is an attestation, not proof| GUARD
+```
+
+The role table below remains the complete searchable authority specification; these edges describe powers, not an execution order.
+
 ## Decentralized Builders
 
 Participating builders enforce assertions while Ethereum's consensus rules remain unchanged. The Credible RPC routes transactions to those builders. Other builders can still include a transaction, so protected operations need an unavoidable guard to restrict execution.

@@ -20,7 +20,8 @@ The template creates pre- and post-transaction fork identifiers, then calls `twa
 
 Bind the spot and reference reads to explicit snapshots. Compare scaled products before division, with overflow-safe arithmetic, and define how a zero reference is handled. Validate the reference window, decimals, and independence from the operation being protected.
 
-## Scenarios
+<span id="scenarios" />
+## Scenarios (corrected adapter acceptance tests)
 
 | Scenario | Meaning |
 | --- | --- |
@@ -32,8 +33,9 @@ Bind the spot and reference reads to explicit snapshots. Compare scaled products
 Use the [oracle reduce-only pattern](./reusable-patterns#oracle-reduce-only-gate) for a simpler pre-call comparison. That pattern uses the smaller price as its percentage denominator; it is not the same formula as deviation from a fixed TWAP.
 
 <span id="legacy-source" />
+<span id="reviewed-upstream-source" />
 
-## Reviewed upstream source
+## Reviewed upstream source (legacy comparison only)
 
 [Reviewed source](https://github.com/phylaxsystems/credible-std/blob/fe49de6dcddb8ea1f77ea2828a0c9d7d5f923db0/examples/assertions-book/assertions/src/ass11-twap-deviation.a.sol). See [running and adapting examples](./run-an-example) for the pinned library revision.
 

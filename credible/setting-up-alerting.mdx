@@ -11,33 +11,60 @@ For PagerDuty setup, coordinate the integration with your Phylax team. The walkt
 
 Open your project in the [Phylax platform](https://ethereum.phylax.systems). Go to **Settings → Slack** under **Integrations**. Select **Connect to Slack** and create the preconfigured app in your Slack workspace.
 
-<Frame caption="Connect to Slack from your project's integration settings">
-  <img src="/images/platform/slack-connect.png" alt="Slack settings showing the Connect to Slack button and the next step to paste a webhook URL" />
+<Frame caption="Settings → Slack: 1. Connect the app. 2. Return with the channel webhook.">
+  <div style={{ position: "relative", overflow: "hidden", width: "100%", aspectRatio: "99050 / 51200" }}>
+    <img src="/images/platform/slack-connect.png" alt="Slack settings showing the Connect to Slack button and the next step to paste a webhook URL" style={{ position: "absolute", width: "200.0000%", maxWidth: "none", left: "-76.0000%", top: "-30.0000%", margin: 0 }} />
+    <span aria-hidden="true" style={{ position: "absolute", left: "clamp(0.875rem, 8.000%, calc(100% - 0.875rem))", top: "clamp(0.875rem, 57.000%, calc(100% - 0.875rem))", transform: "translate(-50%, -50%)", borderRadius: "50%", background: "#0f172a", color: "#fff", border: "2px solid #fff", width: "1.5rem", height: "1.5rem", display: "grid", placeItems: "center", fontSize: "0.8rem", fontWeight: 700 }}>1</span>
+    <span aria-hidden="true" style={{ position: "absolute", left: "clamp(0.875rem, 5.000%, calc(100% - 0.875rem))", top: "clamp(0.875rem, 87.500%, calc(100% - 0.875rem))", transform: "translate(-50%, -50%)", borderRadius: "50%", background: "#0f172a", color: "#fff", border: "2px solid #fff", width: "1.5rem", height: "1.5rem", display: "grid", placeItems: "center", fontSize: "0.8rem", fontWeight: 700 }}>2</span>
+  </div>
 </Frame>
+
+[Open full-size capture](../images/platform/slack-connect.png)
 
 ## 2. Copy the Channel Webhook
 
 In the Slack app settings, enable **Incoming Webhooks** and add a webhook for the channel that should receive alerts. Select **Copy** beside its URL.
 
-<Frame caption="Copy the webhook for the channel that should receive alerts">
-  <img src="/images/platform/slack-webhook.png" alt="Slack incoming webhook list showing the destination channel and Copy button beside its URL" />
+<Frame caption="Match the intended channel, then use Copy on that row.">
+  <div style={{ position: "relative", overflow: "hidden", width: "100%", aspectRatio: "55514 / 22472" }}>
+    <img src="/images/platform/slack-webhook.png" alt="Slack webhook row showing the Copy control beside the protocol-alert-smoketest channel; URL and author metadata are outside this view." style={{ position: "absolute", width: "243.9024%", maxWidth: "none", left: "-86.5854%", top: "-13.2075%", margin: 0 }} />
+  </div>
 </Frame>
+
+[Open full-size capture](../images/platform/slack-webhook.png)
 
 ## 3. Save and Enable Alerts
 
 Return to Phylax, paste the webhook URL, and select **Save**. Make sure **Invalidation alerts** is enabled.
 
-<Frame caption="A saved webhook with invalidation alerts enabled">
-  <img src="/images/platform/slack-alerts-enabled.png" alt="Connected Slack settings with Invalidation alerts enabled, a saved webhook, and the Send Test Notification button" />
+<Frame caption="Both setup checks are complete (1, 2), and Invalidation alerts is on (3). The separate detail below locates the test action.">
+  <div style={{ position: "relative", overflow: "hidden", width: "100%", aspectRatio: "97812 / 34560" }}>
+    <img src="/images/platform/slack-alerts-enabled.png" alt="Two completed Slack setup checks and Invalidation alerts enabled; the test button is shown separately below" style={{ position: "absolute", width: "202.0202%", maxWidth: "none", left: "-77.7778%", top: "-64.8148%", margin: 0 }} />
+    <span aria-hidden="true" style={{ position: "absolute", left: "clamp(0.875rem, 93.535%, calc(100% - 0.875rem))", top: "clamp(0.875rem, 17.778%, calc(100% - 0.875rem))", transform: "translate(-50%, -50%)", borderRadius: "50%", background: "#0f172a", color: "#fff", border: "2px solid #fff", width: "1.5rem", height: "1.5rem", display: "grid", placeItems: "center", fontSize: "0.8rem", fontWeight: 700 }}>1</span>
+    <span aria-hidden="true" style={{ position: "absolute", left: "clamp(0.875rem, 93.535%, calc(100% - 0.875rem))", top: "clamp(0.875rem, 45.556%, calc(100% - 0.875rem))", transform: "translate(-50%, -50%)", borderRadius: "50%", background: "#0f172a", color: "#fff", border: "2px solid #fff", width: "1.5rem", height: "1.5rem", display: "grid", placeItems: "center", fontSize: "0.8rem", fontWeight: 700 }}>2</span>
+    <span aria-hidden="true" style={{ position: "absolute", left: "clamp(0.875rem, 86.667%, calc(100% - 0.875rem))", top: "clamp(0.875rem, 73.704%, calc(100% - 0.875rem))", transform: "translate(-50%, -50%)", borderRadius: "50%", background: "#0f172a", color: "#fff", border: "2px solid #fff", width: "1.5rem", height: "1.5rem", display: "grid", placeItems: "center", fontSize: "0.8rem", fontWeight: 700 }}>3</span>
+  </div>
+
+  <div style={{ position: "relative", overflow: "hidden", width: "100%", aspectRatio: "24700 / 7040" }}>
+    <img src="/images/platform/slack-alerts-enabled.png" alt="Send Test Notification button in the same Slack settings capture" style={{ position: "absolute", width: "800.0000%", maxWidth: "none", left: "-340.0000%", top: "-945.4545%", margin: 0 }} />
+  </div>
 </Frame>
+
+[Open full-size capture](../images/platform/slack-alerts-enabled.png)
+
+Keep the webhook URL in your integration settings; do not include it in support screenshots or messages.
 
 ## 4. Test the Connection
 
 Select **Send Test Notification**. Confirm that **Slack alerts connected** appears in your chosen channel. If it does not, check the saved webhook and the app's access to that channel.
 
-<Frame caption="The test message confirms the connection; no invalidation occurred">
-  <img src="/images/platform/slack-test-message.png" alt="Slack test message confirming that alerts are connected and describing the information included in real invalidation alerts" />
+<Frame caption="Test notification: connection successful; no invalidation occurred.">
+  <div style={{ position: "relative", overflow: "hidden", width: "100%", aspectRatio: "109200 / 21784" }}>
+    <img src="/images/platform/slack-test-message.png" alt="Slack test message confirming that alerts are connected and describing the information included in real invalidation alerts" style={{ position: "absolute", width: "153.8462%", maxWidth: "none", left: "-15.3846%", top: "-35.7143%", margin: 0 }} />
+  </div>
 </Frame>
+
+[Open full-size capture](../images/platform/slack-test-message.png)
 
 When an alert arrives, follow its investigation link to [investigate the invalidation](./investigate-rejected-transaction).
 

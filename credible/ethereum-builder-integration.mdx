@@ -5,6 +5,38 @@ description: 'Scope Ethereum builder enforcement, credible-block markers, routin
 
 This guide is for Ethereum block builders integrating the Assertion Enforcer. Protocol teams should use [Ethereum integration planning](./dapp-integration).
 
+## Enforcement and guarded execution
+
+```mermaid title="Builder enforcement and guard phases"
+sequenceDiagram
+    accTitle: Builder enforcement and guard phases
+    accDescr: A submitter sends a candidate through Credible RPC to a builder; the selected block is marked, and the Registry and Guard check the protected contract operation.
+    participant S as Submitter
+    participant R as Credible RPC
+    participant B as Builder
+    participant E as Assertion Enforcer
+    participant G as Registry and Guard
+    participant P as Protected contract
+    Note over S,E: Assignments and artifacts are prepared from the configured State Oracle.
+    S->>R: Send candidate
+    R->>B: Route candidate
+    B->>E: Supply execution context
+    E-->>B: Assertion result
+    alt Assertion rejected
+        B-->>S: Exclude candidate and retain invalidation evidence
+    else Assertion passes
+        B-->>S: Candidate is eligible, not guaranteed selected
+    end
+    Note over G,P: Selected-block phase
+    G->>G: Authorized builder marks block
+    S->>P: Selected operation executes
+    P->>G: Guard reads marker
+    G-->>P: Permit or revert by configured conditions
+    Note over E,G: Enforcer result is not a Builder-to-Guard API call.
+```
+
+The builder owns the inclusion decision; the guard independently checks the selected block marker when the protected operation executes.
+
 ## Prerequisites
 
 Agree on the target Ethereum deployment, approved builder software, State Oracle and Credible Registry deployments, builder authorization, and the supported assertion specification. Obtain the deployment-specific operator runbook and endpoints through onboarding.

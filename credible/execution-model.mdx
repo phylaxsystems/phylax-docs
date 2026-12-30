@@ -22,17 +22,15 @@ In local `CredibleTest` tests, failed assertions cause **reverts**. This lets yo
 
 In Enforcement mode, the [Assertion Enforcer](./assertion-enforcer) enforces assertions on transactions during block building:
 
-```mermaid
-flowchart LR
-    TX[Transaction] --> AE[Assertion Enforcer]
-    AE --> |Identify triggers| MATCH{Triggers<br/>match?}
-    MATCH --> |Yes| RUN[Run active Enforcement assertions]
-    MATCH --> |No| INCLUDE[Eligible for inclusion]
-    RUN --> |All pass| INCLUDE
-    RUN --> |Any fails| REPORT[Report rejection]
-    
-    style REPORT fill:#e74c3c,color:#fff
-    style INCLUDE fill:#27ae60,color:#fff
+```mermaid title="Enforcement reports candidate eligibility"
+flowchart TB
+    accTitle: Enforcement reports candidate eligibility
+    accDescr: Matching triggers run active Enforcement assertions. No matching trigger or all passing assertions leaves a candidate eligible; a failure is reported for exclusion. Eligibility is not inclusion.
+    TX["Candidate transaction"] --> M{"Matching triggers?"}
+    M -->|No| E["Eligible; inclusion not guaranteed"]
+    M -->|Yes| A["Run active Enforcement assertions"]
+    A -->|All pass| E
+    A -->|Any fail| R["Report rejection to builder"]
 ```
 
 The candidate must pass its matching active Enforcement assertions. The builder excludes failing candidates. Satisfying the enforced assertions does not guarantee inclusion. Guards restrict protected operations in other builders' blocks.
@@ -41,34 +39,25 @@ The candidate must pass its matching active Enforcement assertions. The builder 
 
 In local tests, `cl.assertion()` registers an assertion to run on the next external call:
 
-```mermaid
-flowchart LR
-    CL["cl.assertion()"] --> |Register| NEXT[Next external call]
-    NEXT --> MATCH{Trigger matches?}
-    MATCH --> |Yes| RUN[Run specified<br/>assertion function]
-    MATCH --> |No| MISSING[Expected assertion did not execute]
-    RUN --> |Passes| PERSIST[State persisted]
-    RUN --> |Fails| REVERT[Transaction reverts]
-    
-    style REVERT fill:#e74c3c,color:#fff
-    style PERSIST fill:#27ae60,color:#fff
+```mermaid title="One local assertion registration"
+flowchart TB
+    accTitle: One local assertion registration
+    accDescr: cl.assertion selects one function for the next external call. A matching trigger runs it; no match produces an expected-execution failure. A passing call persists state and a failed assertion reverts it.
+    C["cl.assertion: select one function"] --> N["Next external call consumes registration"]
+    N --> M{"Trigger matches?"}
+    M -->|No| Z["Expected assertion did not execute"]
+    M -->|Yes| R["Run selected assertion function"]
+    R -->|Pass| P["Retain state changes"]
+    R -->|Fail| F["Revert and roll back"]
 ```
 
-Key behaviors:
-- You specify the assertion function via `fnSelector`, but triggers still determine if it runs
-- Only the specified assertion runs, not all assertions for the contract
-- Assertions are enforced on only the next external call, then the registration is consumed
-- Reverts simulate drops - use `vm.expectRevert()` to test failure cases
+<span id="the-classertion-mental-model" />
 
-## The `cl.assertion()` Mental Model
-
-`cl.assertion()` selects one assertion function for the next monitored external call. An intervening external call consumes the registration. The selected function still needs a matching trigger; selecting it is not a substitute for registering the trigger.
-
-The test wrapper models assertion rejection as a revert so a test can check both the reason and rollback. It does not reproduce Ethereum builder selection, credible-block marking, or an onchain guard decision. See [How to Test Assertions](./testing-assertions#register-an-assertion-for-the-next-external-call) for the setup pattern.
+`cl.assertion()` selects only `fnSelector` for the next monitored external call. An intervening external call consumes it; a matching trigger is still required. The wrapper models rejection as a revert for `vm.expectRevert()` and rollback checks. It does not reproduce builder selection, credible-block marking or guard decisions. See the [registration pattern](./testing-assertions#register-an-assertion-for-the-next-external-call).
 
 ### State Persistence
 
-A passing operation retains its state changes for later calls in the test. A rejected operation rolls back. Each subsequent monitored call needs its own registration. To test several operations as one transaction, use a [batch helper](./testing-assertions#batch-operation-testing-pattern).
+Each subsequent monitored call needs its own registration. To test several operations as one transaction, use a [batch helper](./testing-assertions#batch-operation-testing-pattern).
 
 ## Common Pitfalls
 

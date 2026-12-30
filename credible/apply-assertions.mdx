@@ -33,6 +33,26 @@ pcl auth status
 
 For Ethereum Enforcement, complete [guard coverage, routing, and recovery planning](./dapp-integration) separately. Creating or activating a release does not configure those controls.
 
+## Release preparation at a glance
+
+```mermaid title="Prepare a pending policy release"
+sequenceDiagram
+    accTitle: Prepare a pending policy release
+    accDescr: The developer gives credible.toml to the CLI; the CLI builds and previews a release, then the platform stores it as pending for review. Signing and activation happen later.
+    participant D as Developer
+    participant C as pcl CLI
+    participant P as Platform project
+    D->>C: Authenticate and provide credible.toml
+    C->>C: Build assertions and preview the diff
+    C-->>D: Report environment, contracts, additions and removals
+    D->>C: Review and confirm
+    C->>P: Create pending release
+    P-->>D: Pending release for review
+    Note over D,P: Pending is not active protection. Signing and activation are separate.
+```
+
+The CLI prepares the pending release for review; it does not sign for the Protocol Manager or configure guards and transaction routes.
+
 ## Step 2: Configure `credible.toml`
 
 Create `assertions/credible.toml` to declare the protected contracts and their assertions. These examples prepare an **Alerting** release so you can observe policy behavior. For an approved Enforcement rollout, set `environment = "production"` after completing the [integration test plan](./testing-strategy). Replace the address and file placeholders with your reviewed targets:

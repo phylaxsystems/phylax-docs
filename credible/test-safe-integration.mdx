@@ -5,6 +5,36 @@ description: 'Run an isolated Safe pilot with an allowed call, a policy-rejected
 
 Use a separate test Safe to exercise the Enforcement path before protecting your operational Safe. Run an allowed call and a policy-rejected candidate, collect their results, then clean up the pilot.
 
+## Live Safe test path
+
+```mermaid title="Test a Safe through the Enforcement route"
+sequenceDiagram
+    accTitle: Test a Safe through the Enforcement route
+    accDescr: Safe owners submit an allowed and a policy-rejected candidate through the executor and Credible RPC; the builder and Enforcer determine whether the Guard admits or excludes each one.
+    participant O as Safe owners
+    participant X as Executor or relayer
+    participant R as Credible RPC
+    participant B as Builder
+    participant E as Assertion Enforcer
+    participant G as Safe and installed Guard
+    Note over O,G: Test the route before guard installation; activate the policy before live assertions.
+    O->>X: Authorize outer execTransaction
+    X->>R: Send transaction
+    R->>B: Route candidate
+    B->>E: Evaluate execution
+    alt Assertion rejection
+        E-->>B: Report policy result
+        Note over B: Builder excludes the candidate before inclusion
+        X-->>O: Collect invalidation and verify no state change
+    else Accepted and selected
+        B->>G: Execute selected block operation
+        G-->>O: Inspect receipt and expected state
+    end
+    Note over B,G: An included guard/protocol revert is a separate failed-receipt outcome.
+```
+
+Absence of a receipt or a timeout is not proof of exclusion; check inclusion elsewhere and the matching evidence.
+
 ## Before You Start
 
 - Agree the supported network, submission endpoint, release environment, and cleanup with your FDE. The [deployment reference](./credible-layer-contracts#production-deployments) lists mainnet addresses. A mainnet pilot uses real transactions and gas; confirm testnet availability separately.

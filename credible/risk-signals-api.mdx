@@ -18,8 +18,10 @@ For a working request with a fresh nonce and a matching Solidity assertion, see 
 
 Use the dataset key (`sig_`) for both writes and read-back. The feed-reader key (`rdr_`) belongs to the service that synchronizes the shared feed across datasets. An assertion needs neither key. Dataset and credential provisioning use a private administration listener outside this contract.
 
-```mermaid
+```mermaid title="From accepted write to local assertion reads"
 sequenceDiagram
+    accTitle: From accepted write to local assertion reads
+    accDescr: The workload receives store acceptance. A participating builder separately downloads all feed pages, publishes a complete snapshot, and pins one for a build. Assertions read the pinned value and synchronization time locally.
     participant W as Signal workload
     participant S as Store
     participant T as Participating builder

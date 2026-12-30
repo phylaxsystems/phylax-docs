@@ -17,6 +17,22 @@ The example binds every inspected price to an explicit snapshot. Configure the r
 
 A 500-bps limit permits a 5% change from the starting value. It is an illustrative policy setting. An authorization assertion should separately check the effective keeper and original-caller rules for each forwarding entry point; allowing only the forwarding contract would repeat the original trust mistake.
 
+```mermaid title="KiloEx Forwarder and Price Manipulation"
+---
+title: Forwarder authorization and price snapshots
+---
+flowchart TB
+accTitle: Forwarder authorization and price snapshots
+accDescr: The historical forwarded call passes a trusted-forwarder check without intended keeper authorization; separate proposed checks cover authorization and saved price snapshots.
+O[Original caller] --> F[Inherited forwarder execute]
+F --> T[Trusted-forwarder check passes]
+T --> P[Temporary price consumed and restored]
+S[Saved pre/post price snapshots] --> C[Proposed deviation check]
+K[Effective keeper and caller] --> A[Proposed authorization check]
+C --> R[Proposed result]
+A --> R
+```
+
 ## Assertion Example
 
 ```solidity

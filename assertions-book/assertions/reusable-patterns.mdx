@@ -11,7 +11,25 @@ Build all seven examples from the [reviewed checkout](./run-an-example#1-check-o
 FOUNDRY_PROFILE=micro-patterns forge build
 ```
 
-This profile has no supplied behavior tests at the reviewed revision. A successful build proves compilation, not trigger coverage. Use the scenarios below to define tests against your protocol.
+### Policy contract
+
+| Field | Contract |
+| --- | --- |
+| Observation boundary | Each pattern defines its own call or transaction boundary; confirm the local `Trigger` and registration text before reuse. |
+| State and units | Read the target's getters or call arguments at the documented boundary, and keep compared values in the target's units and valuation boundary. |
+| Decision and equality | Use the section's invariant and scenario table; equality semantics are pattern-specific and must not be inferred from another example. |
+| Evidence | Reviewed source plus `forge build`; this profile has no supplied behavior tests, so compilation does not prove trigger coverage or deployment readiness. |
+| Noncoverage | Toy interfaces, selectors, snapshots, custody, decimals, nested calls, and legitimate exceptions require page-specific adaptation and tests. |
+
+| Pattern | Boundary | Primary decision |
+| --- | --- | --- |
+| Accounting conservation | Transaction end | Assets equal idle plus invested, and cover liabilities plus pending withdrawals. |
+| Deposit preview, return, and event | `deposit` call | Preview, return, and exactly one matching event agree on receiver, assets, and shares. |
+| Post-operation solvency | Borrow/withdraw/liquidation call | Health meets the floor; liquidation improves and fully restores health where required. |
+| Oracle reduce-only gate | Registered borrow/withdraw call | Reported and market prices remain within the configured basis-point tolerance. |
+| Configuration guard | Transaction end | Initialization, authorities, epoch, and veto bounds remain valid. |
+| Tiered circuit breaker | Rolling outflow callback | Soft/hard thresholds select the permitted liquidation exception or reject. |
+| Participant gate | Covered call | The immediate caller belongs to the configured participant set. |
 
 ## Accounting conservation
 

@@ -62,8 +62,10 @@ Feed age and row age are separate. A policy imposing a maximum feed age must han
 
 The runtime returns the row even when its validity period has ended. The following decision tree classifies the lookup before you apply your own feed-age limit and value rules.
 
-```mermaid
+```mermaid title="Classify absence and expiry before applying value rules"
 flowchart TD
+    accTitle: Classify absence and expiry before applying value rules
+    accDescr: A zero updatedAt means missing. Otherwise a reached finite expiry means expired. Other rows are present and unexpired even when their value is zero; feed age is a separate policy check.
     R["Read result"] --> A{"updatedAt = 0?"}
     A -->|Yes| M["Missing"]
     A -->|No| B{"Finite expiry reached?"}

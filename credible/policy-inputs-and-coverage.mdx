@@ -7,6 +7,23 @@ A policy describes a condition that a transaction must satisfy. Its assertion ch
 
 The useful starting question is: **what evidence would distinguish an allowed operation from the failure we want to stop?** The answer determines both the assertion and its inputs.
 
+## Select an evidence source
+
+```mermaid title="Choose an input for a policy"
+flowchart TD
+    accTitle: Choose an input for a policy
+    accDescr: Start with local transaction data, then choose a supported signal when the observation is available; if no supported source covers the requirement, qualify or redesign the policy.
+    NEED[Needed fact] --> LOCAL{Available in transaction state, calls or logs?}
+    LOCAL -->|Yes| API[Choose observation API and boundary]
+    LOCAL -->|No| SUPPORTED{Available through a supported authenticated signal or onchain representation?}
+    SUPPORTED -->|Yes| QUALIFY[Document producer, verification, freshness and unavailable-input policy]
+    SUPPORTED -->|No| REDESIGN[Fact is not established by this transaction; redesign scope or establish a trusted representation]
+    CROSS[Cross-chain backing and private-state examples] -.-> QUALIFY
+    CROSS -.-> REDESIGN
+```
+
+Do not treat an external HTTP request as an assertion input. The source and its authority, freshness, meaning and correction path must be documented.
+
 ## Transaction State, Calls, and Mappings
 
 Assertions can inspect transaction state, call inputs, logs, storage changes, and call-frame context through [PhEVM's data APIs](./use-case-mappings/intro-use-case-mapping). Explicit snapshots allow comparisons before and after the transaction or around an individual call. This allows checks on effects that a frontend or an ordinary pre-signing simulation might miss.

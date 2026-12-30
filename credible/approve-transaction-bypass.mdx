@@ -23,9 +23,13 @@ Open the invalidation report from **All invalidations** or an alert's investigat
 
 If the panel says **Bypass is not available for this contract**, ask your FDE to check the registry configuration and the recorded transaction fields. If the policy should change for ordinary activity, use a reviewed replacement release instead.
 
-<Frame caption="An invalidation report with bypass approval unavailable for the contract">
-  <img src="/images/platform/bypass-unavailable.webp" alt="Invalid transaction report showing a DEMO outflow-limit rejection and a Bypass approval panel stating that bypass is unavailable for this contract" />
+<Frame caption="Unavailable state: the contract has no usable bypass workflow in this report.">
+  <div style={{ position: "relative", overflow: "hidden", width: "100%", aspectRatio: "34672 / 31824" }}>
+    <img src="/images/platform/bypass-unavailable.webp" alt="Bypass approval card saying the bypass is unavailable for this contract; the full-size report retains transaction and contract context." style={{ position: "absolute", width: "298.5075%", maxWidth: "none", left: "-198.5075%", top: "-22.2222%", margin: 0 }} />
+  </div>
 </Frame>
+
+[Open full-size capture](../images/platform/bypass-unavailable.webp)
 
 ## 2. Approve the Exception
 
@@ -34,9 +38,13 @@ If the panel says **Bypass is not available for this contract**, ask your FDE to
 3. Review **Outflow cap**. If your policy uses the USDC cap, enter the intended maximum per transaction, with up to six decimal places. Leaving it unconfigured supplies no USDC cap; it does not broaden the matching transaction fields or disable other policies.
 4. Select **Approve in wallet** and authorize the registry transaction with the Protocol Manager. For a Safe, collect the required signatures and execute the approval proposal.
 
-<Frame caption="The blog walkthrough shows the Approve bypass action for an eligible transaction">
-  <img src="/images/platform/bypass-approve.webp" alt="Invalid transaction report for a 1,000 DEMO transfer with no active approval and an Approve bypass button" />
+<Frame caption="Available state: no active approval. Approve a matching exception, then resubmit separately.">
+  <div style={{ position: "relative", overflow: "hidden", width: "100%", aspectRatio: "56800 / 27800" }}>
+    <img src="/images/platform/bypass-approve.webp" alt="Bypass approval card with Approve bypass, expiry or revocation wording, and an instruction to resubmit separately after approval." style={{ position: "absolute", width: "281.6901%", maxWidth: "none", left: "-170.4225%", top: "-71.9424%", margin: 0 }} />
+  </div>
 </Frame>
+
+[Open full-size capture](../images/platform/bypass-approve.webp)
 
 <Warning>
   Approval does not submit the original operation. A matching approval can be used more than once before expiry or revocation. See [approval scope and lifetime](./transaction-approvals).
@@ -54,7 +62,7 @@ If the registry manager differs from the current Protocol Manager, resolve that 
 
 Before retrying, recheck the original receipt, nonce, approval expiry, current state, and whether the operation is still appropriate. Submit through the originating wallet, relayer, or service, following [transaction retry guidance](./transaction-experience#withdrawal-queues-batches-and-retries).
 
-Keep the approved matching fields unchanged. An outer transaction nonce or fee change does not change the approval digest, but changing a nonce or signature embedded in calldata does. Such a calldata change needs a matching approval of its own.
+Keep the approved [matching fields](./transaction-approvals#exact-transaction-matching) unchanged. In particular, changing a Safe nonce or signature embedded in calldata requires a matching approval of its own.
 
 Verify the retry's receipt and resulting balances or protocol state. **Approval active** confirms the exception, not settlement of the original operation. Other assertions and protocol checks still apply.
 

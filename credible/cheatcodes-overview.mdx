@@ -28,7 +28,7 @@ Use cheatcodes when a policy needs execution history or state from another snaps
 
 ## Snapshot Read Guidance
 
-Read only the snapshots needed by the policy. Specify whether “pre-state” and “post-state” refer to the transaction or the matched call; a transaction-end comparison can miss an intermediate change that was later restored.
+Read only the snapshots needed by the policy. Specify whether “pre-state” and “post-state” refer to the transaction or the matched call; a transaction-end comparison can miss an intermediate change that was later restored. Use the [snapshot timeline](./use-case-mappings/call-frame-context#snapshot-selection) to choose the boundary.
 
 <Note>
 Choose the assertion specification supported by your target deployment. Reshiram (V2) helpers require V2 support in the enforcer; a local test passing does not establish deployment compatibility. See [Assertion Specifications](./credible-std-overview#assertion-specifications) for shared registration and deployment requirements.

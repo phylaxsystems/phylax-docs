@@ -15,6 +15,20 @@ A policy that watches only `changeThreshold` or `addOwnerWithThreshold` misses a
 
 For a minimum of two signers, a final threshold of one fails even if an approved owner requested it. Replacing an owner with an unapproved address also fails, even when the threshold stays at two.
 
+```mermaid title="UxLink Multisig Compromise"
+---
+title: Safe configuration after multisig compromise
+---
+flowchart TB
+accTitle: Safe configuration after multisig compromise
+accDescr: The historical compromise reaches privileged execution; a separate proposed control checks the resulting threshold and approved owner set.
+H[Historical compromised multisig] --> D[Privileged delegatecall or owner change]
+D --> S[Persistent Safe configuration]
+S --> M[Token administration and minting risk]
+R[Saved resulting Safe configuration] --> C[Proposed threshold and owner-set check]
+C --> O[Proposed allow or reject]
+```
+
 ## Assertion Example
 
 ```solidity

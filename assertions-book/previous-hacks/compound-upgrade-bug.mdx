@@ -22,6 +22,21 @@ The later accrual calculation then used an index difference of roughly `1e36`, r
 
 `distributeSupplierComp` is an internal Solidity function, so EVM call-input tracing cannot discover those invocations. The example below limits net COMP leaving a configured rewards treasury in one transaction. It contains the payout even when the faulty internal function has already over-accrued rewards.
 
+```mermaid title="Compound Reward Accrual Upgrade Bug"
+---
+title: Compound index initialization failure
+---
+flowchart TB
+accTitle: Compound index initialization failure
+accDescr: The historical equality condition leaves a supplier index unset and risks over-accrual; a separate proposed payout cap limits net treasury outflow.
+S[Supplier index unset] --> Q{Supply index > initial index?}
+Q -->|No, equality| Z[Supplier index remains zero]
+Q -->|Yes| I[Initialization path]
+Z --> A[Index difference risks excess accrual]
+A --> C[Separate proposed net COMP payout cap]
+C --> R[Proposed allow or reject]
+```
+
 ## Assertion Example
 
 ```solidity

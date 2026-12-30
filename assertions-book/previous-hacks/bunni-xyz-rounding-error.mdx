@@ -19,6 +19,21 @@ The policy below compares each withdrawal's observed active-balance reduction wi
 
 The required accounting reader has an explicit interface: at a supplied snapshot it must return `(shareSupply, active0, active1)` for **one selected pool**. That reader must derive active balances from the target Bunni revision, including idle balances and rehypothecated assets. The assertion code is complete, but a Bunni-specific reader is still required; this is not a drop-in Bunni deployment.
 
+```mermaid title="Bunni Withdrawal Rounding"
+---
+title: Composed rounding budget
+---
+flowchart TB
+accTitle: Composed rounding budget
+accDescr: An attacker transaction changes active balance, repeated withdrawals accumulate rounding excess, and a proposed transaction-wide budget checks the saved calls.
+A[Attacker transaction swaps] --> B[Pool active balance 28 to 4 wei]
+B --> W[Withdrawal entry point repeats]
+W --> L[Pool accounting accumulates rounding loss]
+L --> S[Later swaps use distorted estimate]
+I[Saved withdrawal calls] --> C[Proposed transaction-wide budget]
+C --> R[Proposed allow or reject]
+```
+
 ## Assertion Example
 
 ```solidity

@@ -5,6 +5,22 @@ description: 'Plan the tests your protocol needs before opting into enforcement 
 
 Plan tests for your policies, builders, guards, routing, and recovery before enabling Ethereum enforcement. Start with local tests and mainnet forks, review Alerting results, then test the live integration.
 
+## Readiness plan
+
+```mermaid title="Testing readiness path"
+flowchart TB
+    accTitle: Testing readiness path
+    accDescr: Readiness proceeds through six evidence gates from policy tests to live recovery rehearsal; an unexpected result returns the team to a regression test before release.
+    L[1. Test rules locally<br/>allowed, failure and exception cases] --> R[2. Review release evidence<br/>target, diff and replay findings]
+    R --> A[3. Observe Alerting behavior<br/>exercised assertions and invalidations]
+    A --> I[4. Test guards and submission path<br/>route, receipt and coverage]
+    I --> REC[5. Rehearse recovery<br/>authorized restoration path]
+    REC --> READY[6. Review production readiness<br/>unresolved gaps and ownership]
+    A -.->|Unexpected result| L
+```
+
+Each node links to the detailed section below. The path organizes evidence; it is not a certification guarantee or fixed production schedule.
+
 ## Prerequisites
 
 Identify the protected contracts and entry points, assertion specification, intended guard implementation, transaction submitters, Protocol Manager, and recovery roles. Confirm the available test environment. Alerting mirrors transaction execution; end-to-end testing needs a supported deployment environment.

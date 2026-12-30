@@ -9,10 +9,12 @@ This edition is reviewed against [credible-std at `fe49de6`](https://github.com/
 
 ## Choose a starting point
 
-- [Test the limits of an ownership policy](./run-an-example): execute allowed and rejected operations, then observe a temporary change escaping an endpoint check.
-- [ERC-4626 policy reference](./vault-policies): inspect a composition of call-level share-price checks and a rolling outflow cap.
-- [Balancer Vault breaker reference](./balancer-outflow): look up the custody address, token, threshold, and window parameters.
-- [Reusable patterns](./reusable-patterns): accounting, call results, account health, oracle gates, configuration, and tiered limits.
+| Need | Boundary and measured state | Evidence or status | Reference |
+| --- | --- | --- | --- |
+| Compare deposit or withdrawal share price | Pre/post operation; compare the asset/share products at the covered call boundary. | Teaching template; zero supply and rounding limits remain local to the example. | [Deposit and withdrawal share price](./ass13-erc4626-deposit-withdraw) |
+| Limit cumulative token flow | Rolling window; net ERC-20 flow against `tvlSnapshot`. | Scenario rows cover equality and offsetting flow; rolling dispatch still needs adapter tests. | [Cumulative outflow](./ass20-erc20-drain) |
+| Check oracle freshness | Relevant call snapshot; update age in seconds. | Snapshot correction is required; freshness is not price integrity. | [Oracle freshness](./ass10-oracle-validation) |
+| Limit Balancer custody flow | Vault aggregate custody; configured token, threshold, and window. | Configuration example; supplied tests do not prove rolling aggregation. | [Balancer Vault breaker](./balancer-outflow) |
 
 <span id="limit-token-flow" />
 

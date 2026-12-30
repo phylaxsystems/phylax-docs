@@ -37,6 +37,14 @@ This can be expressed as several enforceable properties:
 
 ## Assertion Patterns
 
+| Risk or invariant | Proposed control | Enforcement boundary | Noncoverage |
+| --- | --- | --- | --- |
+| Administrative role or threshold changes | Compare the configured role graph | Resulting configured state | Does not prove signer authenticity or detect a temporary restored change |
+| High-impact selector bypasses governance | Allow only configured selectors/routes | Covered calls and configured targets | Does not cover unlisted routes or Solana deployment behavior |
+| Admin-controlled high-value outflow | Apply a configured cumulative outflow limit | Watched custody boundary and token | Does not prove the message or signer is authentic |
+
+These are comparable EVM policy patterns, not a reconstruction of Drift's deployed controls.
+
 ### Admin Role-Graph Assertion
 
 An assertion can inspect role, owner, and threshold changes in the transaction and reject unsafe transitions.

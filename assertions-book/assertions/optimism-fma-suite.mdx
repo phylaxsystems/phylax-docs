@@ -15,41 +15,18 @@ Each assertion checks a condition identified by the failure mode analysis. For e
 
 ## Assertion Collections Overview
 
-### [FMA ETH Lockbox Assertions](https://github.com/phylaxsystems/optimism/blob/feat/fma-assertions/packages/contracts-bedrock/assertions/src/fma-eth-lockbox-assertions.a.sol)
+<span id="fma-eth-lockbox-assertions" />
+<span id="key-checks" />
+<span id="risk-context" />
+<span id="fma-interop-portal-assertions" />
+<span id="key-checks-1" />
+<span id="risk-context-1" />
+<span id="fma-l2-message-passing-assertions" />
+<span id="key-checks-2" />
+<span id="risk-context-2" />
 
-This collection targets the **ETHLockbox** contract's security properties, corresponding to the [ETH Lockbox FMA document](https://github.com/phylaxsystems/optimism/blob/feat/fma-assertions/packages/contracts-bedrock/assertions/fma/fma-eth-lockbox.md):
-
-#### Key Checks:
-- **FM1: Unauthorized Access Protection** - Checks whether only authorized portals call `lockETH` and `unlockETH` functions
-- **FM2: Drain Bound** - Proposes preventing the lockbox from being drained to zero balance in a single transaction
-- **FM3: Proxy Upgrade Protection** - Monitors for unexpected proxy implementation address changes that could indicate buggy upgrades
-
-#### Risk Context:
-The FMA rates these failures as critical: high impact and low likelihood. Unauthorized access or bugs could drain the lockbox.
-
-### [FMA Interop Portal Assertions](https://github.com/phylaxsystems/optimism/blob/feat/fma-assertions/packages/contracts-bedrock/assertions/src/fma-interop-portal.a.sol)
-
-This collection targets the **OptimismPortal2** and **AnchorStateRegistry** integration, corresponding to the [Interop Portal FMA document](https://github.com/phylaxsystems/optimism/blob/feat/fma-assertions/packages/contracts-bedrock/assertions/fma/fma-interop-portal.md):
-
-#### Key Checks:
-- **FM1: AnchorStateRegistry Integrity** - Validates retirement timestamp updates, respected game type changes, anchor state transitions, and blacklist operations
-- **FM2: Migration Logic Safety** - Checks migration conditions intended to preserve fund safety and state consistency
-- **FM4: SuperRoots Toggle Validation** - Validates that `superRootsActive` flag changes follow proper authorization and state requirements
-
-#### Risk Context:
-The FMA rates these failures as low likelihood with high or critical impact. Incorrect state or migrations could compromise withdrawal safety or availability.
-
-### [FMA L2 Message Passing Assertions](https://github.com/phylaxsystems/optimism/blob/feat/fma-assertions/packages/contracts-bedrock/assertions/src/fma-l2-message-passing.a.sol)
-
-This collection targets cross-chain message passing contracts, corresponding to the [Message Passing FMA document](https://github.com/phylaxsystems/optimism/blob/feat/fma-assertions/packages/contracts-bedrock/assertions/fma/fma-message-passing-contracts.md):
-
-#### Key Checks:
-- **FM1: Destination Chain Validation** - Checks for invalid message destinations (same chain, zero chain ID, etc.)
-- **FM2: Message Validation Integrity** - Validates message identifiers and parameters for cross-chain message validation
-- **FM3: Message Relay Completeness** - Checks recording and relay conditions for sent messages
-- **FM4: Replay Protection** - Checks duplicate message execution using `successfulMessages` tracking
-- **FM5: Reentrancy Protection** - Checks relay atomicity and reentrancy conditions
-- **FM6: Repeated Identifier Validation** - Checks for duplicate identifier usage within the same transaction
-
-#### Risk Context:
-The FMA rates these failures as medium likelihood with high or critical impact. Message errors could permit theft, duplicate minting, or lost funds.
+| Collection | Scope and checks | FMA risk context |
+| --- | --- | --- |
+| ETH Lockbox ([implementation](https://github.com/phylaxsystems/optimism/blob/feat/fma-assertions/packages/contracts-bedrock/assertions/src/fma-eth-lockbox-assertions.a.sol)) | FM1 portal authorization; FM2 prevent draining the lockbox to zero in one transaction; FM3 proxy implementation changes. See the [ETH Lockbox FMA](https://github.com/phylaxsystems/optimism/blob/feat/fma-assertions/packages/contracts-bedrock/assertions/fma/fma-eth-lockbox.md). | Critical impact; high impact and low likelihood. |
+| Interop Portal ([implementation](https://github.com/phylaxsystems/optimism/blob/feat/fma-assertions/packages/contracts-bedrock/assertions/src/fma-interop-portal.a.sol)) | FM1 AnchorStateRegistry integrity; FM2 migration constraints preserve fund safety and state consistency; FM4 `superRootsActive` changes require proper authorization and state. See the [Interop Portal FMA](https://github.com/phylaxsystems/optimism/blob/feat/fma-assertions/packages/contracts-bedrock/assertions/fma/fma-interop-portal.md). | High or critical impact; low likelihood. |
+| L2 Message Passing ([implementation](https://github.com/phylaxsystems/optimism/blob/feat/fma-assertions/packages/contracts-bedrock/assertions/src/fma-l2-message-passing.a.sol)) | FM1 destination-chain validation; FM2 identifier/parameter validation; FM3 relay completeness; FM4 replay protection; FM5 relay atomicity/reentrancy; FM6 repeated identifiers within one transaction. See the [Message Passing FMA](https://github.com/phylaxsystems/optimism/blob/feat/fma-assertions/packages/contracts-bedrock/assertions/fma/fma-message-passing-contracts.md). | High or critical impact; medium likelihood. |

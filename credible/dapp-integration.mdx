@@ -17,6 +17,25 @@ Your team approves policies and exceptions. Engineers implement and test the ass
 
 Use the sections below to record contract coverage, authorization, submission routes, and recovery. Policy deployment authority is separate from project membership and protocol administration.
 
+## Authority lanes and evidence
+
+```mermaid title="Ethereum integration responsibilities"
+flowchart TB
+    accTitle: Ethereum integration responsibilities
+    accDescr: Protocol signers, protocol administrators, transaction executors, and monitoring owners each produce a distinct rollout evidence set; the sets meet at a combined review.
+    PM[Protocol Manager and signers] -->|Review and authorize| PE[Effective assignment evidence]
+    OWN[Protocol administrators and Safe owners] -->|Install and configure guard| GE[Onchain guard and coverage evidence]
+    EX[Actual broadcaster or executor] -->|Configure Credible RPC and submit| RE[Route and receipt evidence]
+    MON[Monitoring and recovery owner] -->|Observe and rehearse recovery| IE[Incident and recovery evidence]
+    PE --> REVIEW[Combined rollout review]
+    GE --> REVIEW
+    RE --> REVIEW
+    IE --> REVIEW
+    REVIEW --> NOTE[Enforcement requires the combined verified configuration]
+```
+
+These lanes are responsibilities, not a universal chronological dependency. Use the tables below for supported guard paths, routes and recovery choices.
+
 ## Map Coverage and Required Contract Changes
 
 Identify the protected operations, relevant state, dependencies, and coverage gaps. Every protected execution path must reach a suitable guard.

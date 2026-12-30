@@ -41,16 +41,22 @@ The builder excludes candidates that fail active Enforcement rules. Passing asse
 
 ## Transaction Flow
 
-```mermaid
-flowchart TD
-    S["Transaction submitter"] --> RPC["Credible RPC"]
-    RPC --> B["Participating builder<br/>runs assertions"]
-    B -->|"Fail"| X["Exclude transaction"]
-    B -->|"Pass and selected"| M["Block with<br/>authorized marker"]
-    M --> G{"On-chain guard"}
-    O["Other builder"] --> G
-    G -->|"Allowed"| P["Protocol checks<br/>and execution"]
-    G -->|"Blocked"| R["Revert"]
+```mermaid title="Candidate evaluation and guarded execution"
+flowchart TB
+    accTitle: Candidate evaluation and guarded execution
+    accDescr: Offchain assertion failures are excluded. Passing candidates are eligible, not guaranteed included. In a selected block, an authorized marker precedes guard checks and protocol execution. Other builders also reach the guard.
+    subgraph Offchain["Offchain: participating builder"]
+        S["Submitter"] --> RPC["Credible RPC"] --> B["Evaluate candidate assertions"]
+        B -->|Fail| X["Exclude candidate"]
+        B -->|Pass| E["Eligible; selection not guaranteed"]
+    end
+    subgraph Onchain["Onchain: selected block"]
+        M["Authorized marker"] --> G{"Guard allows operation?"}
+        G -->|Yes| P["Protocol checks and execution"]
+        G -->|No| R["Revert"]
+    end
+    E -->|Selected by participating builder| M
+    O["Included by another builder"] --> G
 ```
 
 For paid transactions, the guard allows execution in a credible block, or when its configured fail-open or authorized bypass condition applies. Otherwise it rejects the protected operation. The Registry also permits [zero-gas-price calls](./credible-layer-contracts#zero-gas-price-calls) without a marker. Ordinary protocol authorization and accounting checks still run.
@@ -71,7 +77,7 @@ Configure the Credible RPC on the top-level transaction submitter. Off-chain sig
 
 ### Exclusion, Reverts, and Availability
 
-Builder exclusion occurs before inclusion and consumes no onchain execution gas. An included transaction that reverts at a guard consumes gas. A timeout alone cannot distinguish these outcomes.
+[Transaction Experience](./transaction-experience#pending-excluded-and-reverted) distinguishes pre-inclusion exclusion, included reverts, their gas costs, and unresolved timeouts.
 
 A guard can relax enforcement under its fallback or bypass conditions. A restrictive assertion may still reject legitimate operations while credible blocks continue. See [Availability and Recovery](./trust-model#availability-and-recovery).
 
@@ -79,8 +85,10 @@ A guard can relax enforcement under its fallback or bypass conditions. A restric
 
 The integration reports invalidations to the platform and configured alerts. Transaction details remain subject to project access permissions.
 
-```mermaid
-flowchart LR
+```mermaid title="Invalidation reporting and access"
+flowchart TB
+    accTitle: Invalidation reporting and access
+    accDescr: The platform receives assertion invalidations and makes them available to private project review, configured alerts and public posture only where shared.
     E["Assertion invalidation"] --> P["Ethereum platform"]
     P --> V["Private project review"]
     P --> A["Configured alerts"]
